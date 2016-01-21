@@ -1,0 +1,10 @@
+brace-style,11,11
+curly,1,1
+guard-for-in,1,1
+indent,879,829
+max-depth,1,1
+max-len,3,3
+no-trailing-spaces,10,2
+no-undef,318,232
+one-var,42,23
+quotes,501,357
