@@ -1,0 +1,5 @@
+curly,1,1
+guard-for-in,1,1
+max-depth,1,1
+max-len,3,3
+no-undef,318,232
