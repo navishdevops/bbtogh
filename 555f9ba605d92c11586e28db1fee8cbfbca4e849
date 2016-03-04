@@ -1,0 +1,7 @@
+curly,0,0
+eqeqeq,1,1
+max-depth,1,1
+max-len,0,0
+no-trailing-spaces,1,1
+no-undef,2,2
+quotes,10,10
