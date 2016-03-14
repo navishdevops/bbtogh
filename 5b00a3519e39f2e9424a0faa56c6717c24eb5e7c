@@ -1,0 +1,9 @@
+brace-style,5,5
+curly,3,0
+eqeqeq,1,1
+indent,48,47
+max-depth,1,1
+no-trailing-spaces,1,1
+no-undef,6,2
+one-var,2,2
+quotes,3,3
