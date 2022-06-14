@@ -28,7 +28,7 @@ describe('flag api module', () => {
       flagCallback._id = 'abc123';
       flagCallback._context = {
         extension: {
-          extension_id: 'an-extension-id'
+          id: 'an-extension-id'
         }
       };
       new FlagModule.create.constructor({
@@ -49,7 +49,7 @@ describe('flag api module', () => {
       flagCallback._id = 'a1';
       flagCallback._context = {
         extension: {
-          extension_id: 'an-extension-id'
+          id: 'an-extension-id'
         }
       };
       var flag = new FlagModule.create.constructor({
@@ -99,7 +99,7 @@ describe('flag api module', () => {
       flagCallback._id = 'abc1234';
       flagCallback._context = {
         extension: {
-          extension_id: 'some-extension-id'
+          id: 'some-extension-id'
         }
       };
       var flag = new FlagModule.create.constructor({
