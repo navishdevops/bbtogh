@@ -46,14 +46,10 @@ function extensionConfigSanitizer(extension) {
 }
 
 function loadConditionalModules(addonKey) {
-  if (getBooleanFeatureFlag('com.atlassian.connect.acjs-oc-1657-add-performance-timing-api')
-      && addonKey === ADDON_KEY_CODEBARREL
-  ) {
+  if (addonKey === ADDON_KEY_CODEBARREL) {
     definePerformanceModule();
   }
-  if (getBooleanFeatureFlag('com.atlassian.connect.acjs.oc-1890-enable-iframe-feature-flags')) {
-    defineFeatureFlagModule();
-  }
+  defineFeatureFlagModule();
 }
 
 export default {
