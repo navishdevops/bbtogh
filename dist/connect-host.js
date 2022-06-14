@@ -3716,13 +3716,11 @@
   }
 
   function loadConditionalModules(addonKey) {
-    if (getBooleanFeatureFlag('com.atlassian.connect.acjs-oc-1657-add-performance-timing-api') && addonKey === ADDON_KEY_CODEBARREL) {
+    if (addonKey === ADDON_KEY_CODEBARREL) {
       definePerformanceModule();
     }
 
-    if (getBooleanFeatureFlag('com.atlassian.connect.acjs.oc-1890-enable-iframe-feature-flags')) {
-      defineFeatureFlagModule();
-    }
+    defineFeatureFlagModule();
   }
 
   var simpleXdmUtils = {
@@ -7436,7 +7434,7 @@
 
 
   if (!window._AP.version) {
-    window._AP.version = '5.3.64';
+    window._AP.version = '5.3.65';
   }
 
   host$1.defineModule('messages', messages);
