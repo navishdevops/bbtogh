@@ -112,7 +112,7 @@ export default {
       }
     }
   }),
-   /**
+  /**
    * Hide the footer.
    *
    * @method

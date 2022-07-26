@@ -5802,12 +5802,12 @@
     }),
 
     /**
-    * Hide the footer.
-    *
-    * @method
-    * @param {boolean} hideFooter Whether the footer should be hidden.
-    * @ignore
-    */
+     * Hide the footer.
+     *
+     * @method
+     * @param {boolean} hideFooter Whether the footer should be hidden.
+     * @ignore
+     */
     hideFooter: function hideFooter(_hideFooter) {
       if (_hideFooter) {
         EnvActions.hideFooter(_hideFooter);
