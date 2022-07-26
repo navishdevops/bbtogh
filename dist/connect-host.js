@@ -6935,11 +6935,6 @@
     };
   }
 
-  /**
-  * Hosts are the primary method for Connect apps to interact with the page.
-  * @module Host
-  */
-  var TEXT_NODE_TYPE = 3;
   var host = {
     /*
      This function could be used in Connect app for moving focus to Host app.
@@ -6952,34 +6947,9 @@
       });
       window.document.querySelector('a').blur();
     },
-
-    /**
-     * Gets the selected text on the page.
-     * @noDemo
-     * @deprecated This feature is no longer supported, for security and privacy reasons.
-     * @name getSelectedText
-     * @method
-     * @param {Function} callback - Callback method to be executed with the selected text.
-     * @example
-     * AP.host.getSelectedText(function (selection) {
-     *   console.log(selection);
-     * });
-     *
-     */
     getSelectedText: deprecateHost(function (callback) {
-      if (getBooleanFeatureFlag('com.atlassian.connect.acjs-vuln-610109-deprecate-getselectedtext')) {
-        callback('');
-        return;
-      }
-
-      var text = '';
-      var selection = window.document.getSelection();
-
-      if (selection && selection.anchorNode && selection.anchorNode.nodeType === TEXT_NODE_TYPE) {
-        text = selection.toString();
-      }
-
-      callback(text);
+      callback('');
+      return;
     }, 'AP.host.getSelectedText()')
   };
 
