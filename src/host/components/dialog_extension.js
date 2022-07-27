@@ -4,7 +4,6 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import HostApi from '../host-api';
 import EventActions from '../actions/event_actions';
 import dialogUtils from '../utils/dialog';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 class DialogExtension {
 

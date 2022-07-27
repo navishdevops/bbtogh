@@ -562,32 +562,6 @@
     }
   });
 
-  function getBooleanFeatureFlag(flagName) {
-    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-      return true;
-    }
-
-    var flagContent = window.featureFlags || AJS && AJS.Meta && AJS.Meta.get && AJS.Meta.get('fe-feature-flags');
-
-    if (!flagContent) {
-      return false;
-    }
-
-    var flagJson = {};
-
-    try {
-      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-    } catch (err) {
-      return false;
-    }
-
-    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-      return false;
-    }
-
-    return flagJson[flagName].value;
-  }
-
   var EVENT_NAME_PREFIX = 'connect.addon.';
   /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -3655,29 +3629,6 @@
     host$1.defineModule('_performance', performanceModule);
   }
 
-  var defined = false;
-  function defineFeatureFlagModule() {
-    if (defined) {
-      return;
-    }
-
-    defined = true;
-    var featureFlagModule = {
-      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName) {
-        return new Promise(function (resolve, reject) {
-          if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
-            reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
-            return;
-          }
-
-          resolve(getBooleanFeatureFlag(flagName));
-        });
-      }
-    };
-    host$1.returnsPromise(featureFlagModule.getBooleanFeatureFlag);
-    host$1.defineModule('_featureFlag', featureFlagModule);
-  }
-
   function createSimpleXdmExtension(extension) {
     var extensionConfig = extensionConfigSanitizer(extension);
     var systemExtensionConfigOptions = ExtensionConfigurationOptionsStore$1.get();
@@ -3719,8 +3670,6 @@
     if (addonKey === ADDON_KEY_CODEBARREL) {
       definePerformanceModule();
     }
-
-    defineFeatureFlagModule();
   }
 
   var simpleXdmUtils = {
@@ -4517,10 +4466,6 @@
 
     _proto.hasJwt = function hasJwt(url) {
       return urlUtils.hasJwt(url);
-    };
-
-    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName) {
-      return getBooleanFeatureFlag(flagName);
     } // set configuration option system wide for all extensions
     // can be either key,value or an object
     ;
@@ -7446,7 +7391,6 @@
       dispatchEvent();
     }
   });
-  host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
 
   return HostApi$1;
 

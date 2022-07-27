@@ -8,7 +8,6 @@ import DialogUtils from '../utils/dialog';
 import HostApi from '../host-api';
 import Util from '../util';
 import dialogUtils from '../utils/dialog';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const _dialogs = {};
 

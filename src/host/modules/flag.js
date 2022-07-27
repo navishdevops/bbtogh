@@ -10,7 +10,6 @@ import FlagComponent from '../components/flag';
 import util from '../util';
 import EventActions from '../actions/event_actions';
 import ModuleProviders from '../module-providers';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const _flags = {};
 

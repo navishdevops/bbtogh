@@ -1,7 +1,6 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const EVENT_NAME_PREFIX = 'connect.addon.';
 

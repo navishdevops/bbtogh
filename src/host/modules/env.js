@@ -2,7 +2,6 @@ import EnvActions from '../actions/env_actions';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import util from '../util';
 import ModuleProviders from '../module-providers';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 var debounce = util.debounce;
 var resizeFuncHolder = {};
