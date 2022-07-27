@@ -58,14 +58,6 @@ simpleXDM.registerRequestNotifier(function (data) {
         addonKey: data.addon_key,
         moduleKey: data.key
       });
-    } else if (data.type === 'sub') {
-      AnalyticsDispatcher.dispatch('bridge.register-sub', {
-        subAddonKey: data.sub.addon_key,
-        subModuleKey: data.sub.key,
-        addonKey: data.addon_key,
-        moduleKey: data.key,
-        blocked: data.blocked,
-      });
     }
   }
 
