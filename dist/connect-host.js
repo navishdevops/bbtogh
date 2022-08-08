@@ -1436,7 +1436,8 @@
         key_triggered: _this._handleKeyTriggered,
         addon_clicked: _this._handleAddonClick,
         get_host_offset: _this._getHostOffset,
-        unload: _this._handleUnload
+        unload: _this._handleUnload,
+        sub: _this._handleSubInit
       };
       return _this;
     }
@@ -1483,6 +1484,32 @@
 
       if (event.data.targets) {
         this._verifyAPI(event, reg);
+      }
+    } // postMessage method to do registerExtension
+    ;
+
+    _proto._handleSubInit = function _handleSubInit(event, reg) {
+      var blocked = reg.extension.options.noSub || this._getBooleanFeatureFlag && this._getBooleanFeatureFlag('com.atlassian.connect.resolve_inner_iframe_url');
+
+      var data = event.data;
+
+      if (blocked) {
+        util.error("Sub-Extension requested by [" + reg.extension.addon_key + "] but feature is disabled");
+      } else {
+        this.registerExtension(data.ext.id, {
+          extension: data.ext
+        });
+      }
+
+      if (this._registeredRequestNotifier) {
+        this._registeredRequestNotifier.call(null, {
+          sub: data.ext,
+          type: data.type,
+          addon_key: reg.extension.addon_key,
+          key: reg.extension.key,
+          extension_id: reg.extension_id,
+          blocked: blocked
+        });
       }
     };
 
@@ -7434,6 +7461,14 @@
           fn: data.fn,
           addonKey: data.addon_key,
           moduleKey: data.key
+        });
+      } else if (data.type === 'sub') {
+        analytics$1.dispatch('bridge.register-sub', {
+          subAddonKey: data.sub.addon_key,
+          subModuleKey: data.sub.key,
+          addonKey: data.addon_key,
+          moduleKey: data.key,
+          blocked: data.blocked
         });
       }
     };

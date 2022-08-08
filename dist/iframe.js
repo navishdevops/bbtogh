@@ -343,7 +343,8 @@ var AP = (function () {
         key_triggered: _this._handleKeyTriggered,
         addon_clicked: _this._handleAddonClick,
         get_host_offset: _this._getHostOffset,
-        unload: _this._handleUnload
+        unload: _this._handleUnload,
+        sub: _this._handleSubInit
       };
       return _this;
     }
@@ -390,6 +391,32 @@ var AP = (function () {
 
       if (event.data.targets) {
         this._verifyAPI(event, reg);
+      }
+    } // postMessage method to do registerExtension
+    ;
+
+    _proto._handleSubInit = function _handleSubInit(event, reg) {
+      var blocked = reg.extension.options.noSub || this._getBooleanFeatureFlag && this._getBooleanFeatureFlag('com.atlassian.connect.resolve_inner_iframe_url');
+
+      var data = event.data;
+
+      if (blocked) {
+        util.error("Sub-Extension requested by [" + reg.extension.addon_key + "] but feature is disabled");
+      } else {
+        this.registerExtension(data.ext.id, {
+          extension: data.ext
+        });
+      }
+
+      if (this._registeredRequestNotifier) {
+        this._registeredRequestNotifier.call(null, {
+          sub: data.ext,
+          type: data.type,
+          addon_key: reg.extension.addon_key,
+          key: reg.extension.key,
+          extension_id: reg.extension_id,
+          blocked: blocked
+        });
       }
     };
 
@@ -2110,6 +2137,16 @@ var AP = (function () {
       }, this._initTimeout);
     };
 
+    _proto.sendSubCreate = function sendSubCreate(extension_id, options) {
+      options.id = extension_id;
+
+      this._topHost.postMessage({
+        eid: this._data.extension_id,
+        type: 'sub',
+        ext: options
+      }, this._hostOrigin);
+    };
+
     _proto.broadcast = function broadcast(event, evnt) {
       if (!util.isString(event)) {
         throw new Error("Event type must be string");
@@ -2224,6 +2261,11 @@ var AP = (function () {
         extensionOptions.options = extensionOptions.options || {};
         extensionOptions.options.targets = util.extend({}, this.parentTargets, extensionOptions.options.targets);
         var extension = this.create(extensionOptions, initCallback);
+
+        if (!this._data.options.globalOptions.resolve_inner_iframe_url) {
+          plugin.sendSubCreate(extension.id, extensionOptions);
+        }
+
         return extension;
       };
 
