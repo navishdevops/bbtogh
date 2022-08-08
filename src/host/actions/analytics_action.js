@@ -13,6 +13,12 @@ export default {
       values: values
     });
   },
+  trackContentResolverEvent(success, extra) {
+    EventDispatcher.dispatch('analytics-content-resolver-track', {
+      success: success,
+      extra: extra
+    })
+  },
   trackIframePerformanceMetrics(metrics, extension) {
     if(metrics && Object.getOwnPropertyNames(metrics).length > 0) {
       EventDispatcher.dispatch('analytics-iframe-performance', {metrics, extension});
