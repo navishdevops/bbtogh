@@ -252,6 +252,22 @@ class AnalyticsDispatcher {
     });
   }
 
+  trackGasV3ContentResolver(isSuccess, extension) {
+    const action = isSuccess ? 'contentResolverSucceeded' : 'contentResolverFailed';
+    this._trackGasV3('operational', {
+      action: action,
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension['addon_key'],
+      attributes: {
+        moduleType: this._getModuleType(extension),
+        moduleKey: extension.key,
+        moduleLocation: this._getModuleLocation(extension),
+        pearApp: this._getPearApp(extension)
+      },
+      source: extension.addon_key
+    });
+  }
+
   trackGasV3LoadingEnded (extension) {
     var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
     this._trackGasV3('operational', {
@@ -330,6 +346,12 @@ EventDispatcher.register('iframe-destroyed', function (data) {
 
 EventDispatcher.register('analytics-external-event-track', function (data) {
   analytics.trackExternal(data.eventName, data.values);
+});
+
+EventDispatcher.register('analytics-content-resolver-track', function (data) {
+  const success = data.success;
+  const extension = data.extra.extension;
+  analytics.trackGasV3ContentResolver(success, extension);
 });
 
 EventDispatcher.register('iframe-bridge-timeout', function (data) {

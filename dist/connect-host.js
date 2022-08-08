@@ -854,6 +854,23 @@
       });
     };
 
+    _proto.trackGasV3ContentResolver = function trackGasV3ContentResolver(isSuccess, extension) {
+      var action = isSuccess ? 'contentResolverSucceeded' : 'contentResolverFailed';
+
+      this._trackGasV3('operational', {
+        action: action,
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleType: this._getModuleType(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension)
+        },
+        source: extension.addon_key
+      });
+    };
+
     _proto.trackGasV3LoadingEnded = function trackGasV3LoadingEnded(extension) {
       var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
 
@@ -931,6 +948,11 @@
   });
   EventDispatcher$1.register('analytics-external-event-track', function (data) {
     analytics$1.trackExternal(data.eventName, data.values);
+  });
+  EventDispatcher$1.register('analytics-content-resolver-track', function (data) {
+    var success = data.success;
+    var extension = data.extra.extension;
+    analytics$1.trackGasV3ContentResolver(success, extension);
   });
   EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
     analytics$1.trackGasV3LoadingTimeout(data.extension);
@@ -4036,6 +4058,12 @@
         values: values
       });
     },
+    trackContentResolverEvent: function trackContentResolverEvent(success, extra) {
+      EventDispatcher$1.dispatch('analytics-content-resolver-track', {
+        success: success,
+        extra: extra
+      });
+    },
     trackIframePerformanceMetrics: function trackIframePerformanceMetrics(metrics, extension) {
       if (metrics && Object.getOwnPropertyNames(metrics).length > 0) {
         EventDispatcher$1.dispatch('analytics-iframe-performance', {
@@ -4296,6 +4324,9 @@
         }
       };
       this.registerContentResolver = {
+        // This function is not called when a product calls resolveByExtension
+        // This is just a wrapper for ACJS to be able to call the product implementation
+        // Calls from the product will bypass this method and call the product implementation directly
         resolveByExtension: function resolveByExtension(callback) {
           _this._contentResolver = callback;
           jwtActions.registerContentResolver({
@@ -4474,6 +4505,10 @@
 
     _proto.trackAnalyticsEvent = function trackAnalyticsEvent(name, values) {
       AnalyticsAction.trackExternalEvent(name, values);
+    };
+
+    _proto.trackContentResolverEvent = function trackContentResolverEvent(success, extra) {
+      AnalyticsAction.trackContentResolverEvent(success, extra);
     };
 
     _proto.setJwtClockSkew = function setJwtClockSkew(skew) {

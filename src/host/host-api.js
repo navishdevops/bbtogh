@@ -46,6 +46,9 @@ class HostApi {
       }
     }
     this.registerContentResolver = {
+      // This function is not called when a product calls resolveByExtension
+      // This is just a wrapper for ACJS to be able to call the product implementation
+      // Calls from the product will bypass this method and call the product implementation directly
       resolveByExtension: (callback) => {
         this._contentResolver = callback;
         jwtActions.registerContentResolver({callback: callback});
@@ -195,6 +198,10 @@ class HostApi {
 
   trackAnalyticsEvent(name, values) {
     AnalyticsAction.trackExternalEvent(name, values);
+  }
+
+  trackContentResolverEvent(success, extra) {
+    AnalyticsAction.trackContentResolverEvent(success, extra);
   }
 
   setJwtClockSkew(skew) {
