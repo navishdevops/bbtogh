@@ -54,8 +54,12 @@ class AnalyticsDispatcher {
       const analyticsCrossProduct = window.require('ac/analytics');
       analyticsCrossProduct.emitGasV3(eventType, event);
     } catch (e) {
-      // this is not serious. It usually means the product is doing analytics using another mechanism
-      console.info('Connect GasV3 catch', e);
+      if (!window.Confluence) {
+        // this is not serious. It usually means the product is doing analytics using another mechanism
+        // Confluence no longer uses ac/analytics so we should stop reporting it as an error
+        // @see https://stash.atlassian.com/projects/confcloud/repos/confluence-frontend/browse/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
+        console.info('Connect GasV3 catch', e);
+      }
     }
   }
 
