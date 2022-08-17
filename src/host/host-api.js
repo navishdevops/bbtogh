@@ -288,6 +288,22 @@ class HostApi {
     }
   }
 
+  onContentResolverEvent (callback) {
+    var wrapper = function(data) {
+      callback.call({}, data);
+    };
+    callback._wrapper = wrapper.bind(this);
+    EventDispatcher.register('after:analytics-content-resolver-track', callback._wrapper);
+  }
+
+  offContentResolverEvent (callback) {
+    if(callback._wrapper){
+      EventDispatcher.unregister('after:analytics-content-resolver-track', callback._wrapper);
+    } else {
+      throw new Error('cannot unregister event dispatch listener without _wrapper reference');
+    }
+  }
+
 }
 
 export default new HostApi();

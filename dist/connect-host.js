@@ -645,8 +645,12 @@
 
         analyticsCrossProduct.emitGasV3(eventType, event);
       } catch (e) {
-        // this is not serious. It usually means the product is doing analytics using another mechanism
-        console.info('Connect GasV3 catch', e);
+        if (!window.Confluence) {
+          // this is not serious. It usually means the product is doing analytics using another mechanism
+          // Confluence no longer uses ac/analytics so we should stop reporting it as an error
+          // @see https://stash.atlassian.com/projects/confcloud/repos/confluence-frontend/browse/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
+          console.info('Connect GasV3 catch', e);
+        }
       }
     };
 
@@ -4621,6 +4625,23 @@
     _proto.offIframeVisible = function offIframeVisible(callback) {
       if (callback._wrapper) {
         EventDispatcher$1.unregister('after:iframe-visible', callback._wrapper);
+      } else {
+        throw new Error('cannot unregister event dispatch listener without _wrapper reference');
+      }
+    };
+
+    _proto.onContentResolverEvent = function onContentResolverEvent(callback) {
+      var wrapper = function wrapper(data) {
+        callback.call({}, data);
+      };
+
+      callback._wrapper = wrapper.bind(this);
+      EventDispatcher$1.register('after:analytics-content-resolver-track', callback._wrapper);
+    };
+
+    _proto.offContentResolverEvent = function offContentResolverEvent(callback) {
+      if (callback._wrapper) {
+        EventDispatcher$1.unregister('after:analytics-content-resolver-track', callback._wrapper);
       } else {
         throw new Error('cannot unregister event dispatch listener without _wrapper reference');
       }
