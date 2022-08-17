@@ -19,6 +19,17 @@ const LOADING_TIME_THRESHOLD = 20000;
  */
 const LOADING_TIME_TRIMP_PRECISION = 100;
 
+/**
+ * Determines whether a sampled event should be sent based on given rate.
+ * @param {int} rate Rate as an integer percentage.
+ * @returns {boolean}
+ */
+function shouldSampleEvent(rate) {
+  return Math.random() * 100 <= rate
+}
+// Only send 10% of content resolver events
+const CONTENT_RESOLVER_SAMPLE_RATE = 10;
+
 
 class AnalyticsDispatcher {
 
@@ -256,18 +267,23 @@ class AnalyticsDispatcher {
     });
   }
 
-  trackGasV3ContentResolver(isSuccess, extension) {
+  trackGasV3ContentResolver(isSuccess, extra) {
+    if (!shouldSampleEvent(CONTENT_RESOLVER_SAMPLE_RATE)) {
+      return;
+    }
+    const extension = extra.extension;
+    const attrs = extra.attrs;
     const action = isSuccess ? 'contentResolverSucceeded' : 'contentResolverFailed';
     this._trackGasV3('operational', {
       action: action,
       actionSubject: 'connectAddon',
       actionSubjectId: extension['addon_key'],
-      attributes: {
+      attributes: Object.assign({}, attrs, {
         moduleType: this._getModuleType(extension),
         moduleKey: extension.key,
         moduleLocation: this._getModuleLocation(extension),
         pearApp: this._getPearApp(extension)
-      },
+      }),
       source: extension.addon_key
     });
   }
@@ -354,8 +370,8 @@ EventDispatcher.register('analytics-external-event-track', function (data) {
 
 EventDispatcher.register('analytics-content-resolver-track', function (data) {
   const success = data.success;
-  const extension = data.extra.extension;
-  analytics.trackGasV3ContentResolver(success, extension);
+  const extra = data.extra;
+  analytics.trackGasV3ContentResolver(success, extra);
 });
 
 EventDispatcher.register('iframe-bridge-timeout', function (data) {
