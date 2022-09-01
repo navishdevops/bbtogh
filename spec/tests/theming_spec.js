@@ -1,4 +1,4 @@
-import ThemingModule from 'src/host/modules/theming';
+import ThemingModule from 'src/plugin/theming';
 
 describe('theming module', () => {
   it('should set the supplied theme on the DOM', () => {
