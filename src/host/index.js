@@ -11,6 +11,7 @@ import analytics from './modules/analytics';
 import scrollPosition from './modules/scroll-position';
 import dropdown from './modules/dropdown';
 import host from './modules/host';
+import theming from './modules/theming';
 import HostApi from './host-api';
 import InlineDialogWebItemComponent from './components/inline_dialog_webitem';
 import DialogWebItemComponent from './components/dialog_webitem';
@@ -44,6 +45,7 @@ simpleXDM.defineModule('_analytics', analytics);
 simpleXDM.defineModule('scrollPosition', scrollPosition);
 simpleXDM.defineModule('dropdown', dropdown);
 simpleXDM.defineModule('host', host);
+simpleXDM.defineModule('theming', theming);
 
 EventDispatcher.register('module-define-custom', function (data) {
   simpleXDM.defineModule(data.name, data.methods);
@@ -56,7 +58,7 @@ simpleXDM.registerRequestNotifier(function (data) {
         module: data.module,
         fn: data.fn,
         addonKey: data.addon_key,
-        moduleKey: data.key
+        moduleKey: data.key,
       });
     } else if (data.type === 'sub') {
       AnalyticsDispatcher.dispatch('bridge.register-sub', {
@@ -67,7 +69,7 @@ simpleXDM.registerRequestNotifier(function (data) {
         blocked: data.blocked,
       });
     }
-  }
+  };
 
   if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(dispatchEvent, { timeout: 1000 });

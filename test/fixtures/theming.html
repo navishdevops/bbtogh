@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Connect + Theming</title>
+    <style>
+        html[data-theme="light"] {
+          --background-color: white;
+          --text-color: black;
+        }
+
+        html[data-theme="dark"] {
+          --background-color: black;
+          --text-color: white;
+        }
+
+        body {
+          background: var(--background-color);
+          color: var(--text-color);
+        }
+      </style>
+  </head>
+  <body>
+    <p>Hello world</p>
+    <script>
+      AP.require("theming", function (events) {
+          events.setTheme("dark");
+      });
+  </script>
+  </body>
+</html>
