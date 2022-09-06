@@ -271,7 +271,9 @@ var AP = (function () {
     }
   };
 
-  var PostMessage = /*#__PURE__*/function () {
+  var PostMessage =
+  /*#__PURE__*/
+  function () {
     function PostMessage(data) {
       var d = data || {};
 
@@ -309,7 +311,9 @@ var AP = (function () {
 
   var VALID_EVENT_TIME_MS = 30000; //30 seconds
 
-  var XDMRPC = /*#__PURE__*/function (_PostMessage) {
+  var XDMRPC =
+  /*#__PURE__*/
+  function (_PostMessage) {
     inheritsLoose(XDMRPC, _PostMessage);
 
     var _proto = XDMRPC.prototype;
@@ -961,7 +965,9 @@ var AP = (function () {
     return XDMRPC;
   }(PostMessage);
 
-  var Connect = /*#__PURE__*/function () {
+  var Connect =
+  /*#__PURE__*/
+  function () {
     function Connect() {
       this._xdm = new XDMRPC();
     }
@@ -1247,7 +1253,9 @@ var AP = (function () {
   /**
   * Extension wide configuration values
   */
-  var ConfigurationOptions = /*#__PURE__*/function () {
+  var ConfigurationOptions =
+  /*#__PURE__*/
+  function () {
     function ConfigurationOptions() {
       this.options = {};
     }
@@ -1466,7 +1474,9 @@ var AP = (function () {
     }
   };
 
-  var AutoResizeAction = /*#__PURE__*/function () {
+  var AutoResizeAction =
+  /*#__PURE__*/
+  function () {
     function AutoResizeAction(callback) {
       this.resizeError = util.throttle(function (msg) {
         console.info(msg);
@@ -1525,7 +1535,9 @@ var AP = (function () {
     return AutoResizeAction;
   }();
 
-  var ConsumerOptions = /*#__PURE__*/function () {
+  var ConsumerOptions =
+  /*#__PURE__*/
+  function () {
     function ConsumerOptions() {}
 
     var _proto = ConsumerOptions.prototype;
@@ -1600,7 +1612,9 @@ var AP = (function () {
 
   var POSSIBLE_MODIFIER_KEYS = ['ctrl', 'shift', 'alt', 'meta'];
 
-  var AP = /*#__PURE__*/function (_PostMessage) {
+  var AP =
+  /*#__PURE__*/
+  function (_PostMessage) {
     inheritsLoose(AP, _PostMessage);
 
     function AP(options, initCheck) {
@@ -2183,7 +2197,9 @@ var AP = (function () {
     return AP;
   }(PostMessage);
 
-  var Combined = /*#__PURE__*/function (_Host) {
+  var Combined =
+  /*#__PURE__*/
+  function (_Host) {
     inheritsLoose(Combined, _Host);
 
     function Combined(initCheck) {
@@ -2500,7 +2516,9 @@ var AP = (function () {
    * @module
    */
 
-  var Events = /*#__PURE__*/function () {
+  var Events =
+  /*#__PURE__*/
+  function () {
     function Events() {
       this._events = {};
       this.ANY_PREFIX = '_any';
@@ -2721,7 +2739,9 @@ var AP = (function () {
 
   var EventsInstance = new Events();
 
-  var PublicEvents = /*#__PURE__*/function (_Events) {
+  var PublicEvents =
+  /*#__PURE__*/
+  function (_Events) {
     inheritsLoose(PublicEvents, _Events);
 
     function PublicEvents() {
@@ -3170,27 +3190,41 @@ var AP = (function () {
   var setGlobalTheme$1 = setGlobalTheme;
 
   function initialize() {
-    if (combined._theming && combined._theming.trackIframePerformanceMetrics) {
-      var activeTheme = combined._theming.getTheme();
-
-      if (activeTheme) {
-        setGlobalTheme$1(activeTheme);
-        return;
-      } // Remove theme attribute if no theme is supplied
-
-
-      var htmlEl = document.documentElement;
-      delete htmlEl.dataset.theme;
+    if (!combined._theming) {
+      return;
     }
+
+    combined._theming.getTheme().then(function (activeTheme) {
+      return setTheme(activeTheme);
+    });
+  }
+  /**
+   * Sets the theme, or removes the theme if none provided.
+   * @param {string | undefined} theme
+   */
+
+
+  function setTheme(theme) {
+    if (theme) {
+      setGlobalTheme$1(theme);
+      return;
+    } // Remove theme attribute if no theme is supplied
+
+
+    var htmlEl = document.documentElement;
+    delete htmlEl.dataset.theme;
   }
 
   var theming = {
-    initialize: initialize
+    initialize: initialize,
+    setTheme: setTheme
   };
 
   // duplicated from ./host/stores/extension_configuration_options_store
 
-  var ExtensionConfigurationOptionsStore = /*#__PURE__*/function () {
+  var ExtensionConfigurationOptionsStore =
+  /*#__PURE__*/
+  function () {
     function ExtensionConfigurationOptionsStore() {
       this.store = {};
     }

@@ -6,10 +6,17 @@ function initialize() {
     return
   }
 
-  const activeTheme = AP._theming.getTheme();
+  AP._theming.getTheme()
+    .then(activeTheme => setTheme(activeTheme));
+}
 
-  if (activeTheme) {
-    setGlobalTheme(activeTheme);
+/**
+ * Sets the theme, or removes the theme if none provided.
+ * @param {string | undefined} theme
+ */
+function setTheme(theme) {
+  if (theme) {
+    setGlobalTheme(theme);
     return;
   }
 
@@ -19,5 +26,6 @@ function initialize() {
 }
 
 export default {
-  initialize
+  initialize,
+  setTheme
 }
