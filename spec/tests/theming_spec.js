@@ -41,4 +41,8 @@ describe('theming module', () => {
   it('should no nothing if undefined is supplied and no theme has been set', () => {
     expect(document.documentElement.dataset.theme).toBeUndefined(undefined);
   });
+
+  it('should error on incorrect theme value', () => {
+    expect(() => ThemingModule.setTheme('invalid')).toThrow();
+  });
 });

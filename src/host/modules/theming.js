@@ -4,7 +4,10 @@ const ThemeModule = {
   getTheme() {
     return new Promise((resolve) => {
       const htmlEl = document.documentElement;
-      resolve(htmlEl.dataset.theme);
+      const theme = htmlEl.dataset.theme
+
+      // We have to return a non-undefined value otherwise SimpleXDM promise will error
+      resolve(theme || null);
     });
   },
 };
