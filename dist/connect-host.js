@@ -7458,7 +7458,7 @@
   host$1.defineModule('dropdown', dropdown);
   host$1.defineModule('host', host);
 
-  if (getBooleanFeatureFlag('com.atlassian.connect.acjs.DSP-5019-design-tokens-integration')) {
+  if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
     host$1.defineModule('_theming', ThemeModule);
   }
 

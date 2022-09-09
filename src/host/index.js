@@ -46,10 +46,7 @@ simpleXDM.defineModule('scrollPosition', scrollPosition);
 simpleXDM.defineModule('dropdown', dropdown);
 simpleXDM.defineModule('host', host);
 
-if (
-  getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens') ||
-  getBooleanFeatureFlag('confluence.com.atlassian.connect.acjs.dsp-5019-design-tokens')
-) {
+if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
   simpleXDM.defineModule('_theming', theming);
 }
 

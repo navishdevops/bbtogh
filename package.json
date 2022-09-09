@@ -24,7 +24,8 @@
     "test-ci": "npm run lint && npm run karma-ci",
     "test-mem": "cd memleak-check && node index",
     "test-sl": "SAUCE_LABS=true SAUCE_USERNAME=$SAUCE_USERNAME SAUCE_ACCESS_KEY=$SAUCE_ACCESS_KEY npm run test-ci",
-    "tag": "PACKAGE_VERSION=$(node -p \"require('./package.json').version\") && git tag $PACKAGE_VERSION && git push --tags"
+    "tag": "PACKAGE_VERSION=$(node -p \"require('./package.json').version\") && git tag $PACKAGE_VERSION && git push --tags",
+    "prepare": "husky install"
   },
   "devDependencies": {
     "@atlassian/eslint-config-atlassian-fecq": "^3.0.1",
@@ -57,6 +58,7 @@
     "gulp-concat": "2.6.0",
     "gulp-watch": "^5.0.1",
     "http-server": "0.11.1",
+    "husky": "^8.0.0",
     "jasmine-core": "2.5.2",
     "karma": "^6.3.9",
     "karma-chrome-launcher": "2.0.0",
@@ -74,6 +76,7 @@
     "karma-sinon": "1.0.5",
     "karma-sourcemap-loader": "^0.3.8",
     "karma-webpack": "^4.0.2",
+    "lint-staged": "^13.0.3",
     "lodash": "4.16.6",
     "merge-stream": "1.0.0",
     "qunitjs": "2.0.1",
