@@ -454,9 +454,7 @@
     return ret;
   }
 
-  var EventDispatcher =
-  /*#__PURE__*/
-  function (_EventEmitter) {
+  var EventDispatcher = /*#__PURE__*/function (_EventEmitter) {
     inheritsLoose(EventDispatcher, _EventEmitter);
 
     function EventDispatcher() {
@@ -616,9 +614,7 @@
 
   var CONTENT_RESOLVER_SAMPLE_RATE = 10;
 
-  var AnalyticsDispatcher =
-  /*#__PURE__*/
-  function () {
+  var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
     }
@@ -657,7 +653,7 @@
 
         analyticsCrossProduct.emitGasV3(eventType, event);
       } catch (e) {
-        if (!window.Confluence) {
+        if (!window.Confluence && !window.__karma__) {
           // this is not serious. It usually means the product is doing analytics using another mechanism
           // Confluence no longer uses ac/analytics so we should stop reporting it as an error
           // @see https://stash.atlassian.com/projects/confcloud/repos/confluence-frontend/browse/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
@@ -1003,9 +999,7 @@
   };
   var LOADING_TIMEOUT = 12000;
 
-  var LoadingIndicator =
-  /*#__PURE__*/
-  function () {
+  var LoadingIndicator = /*#__PURE__*/function () {
     function LoadingIndicator() {
       this._stateRegistry = {};
     }
@@ -1386,9 +1380,7 @@
     }
   };
 
-  var PostMessage =
-  /*#__PURE__*/
-  function () {
+  var PostMessage = /*#__PURE__*/function () {
     function PostMessage(data) {
       var d = data || {};
 
@@ -1426,9 +1418,7 @@
 
   var VALID_EVENT_TIME_MS = 30000; //30 seconds
 
-  var XDMRPC =
-  /*#__PURE__*/
-  function (_PostMessage) {
+  var XDMRPC = /*#__PURE__*/function (_PostMessage) {
     inheritsLoose(XDMRPC, _PostMessage);
 
     var _proto = XDMRPC.prototype;
@@ -2080,9 +2070,7 @@
     return XDMRPC;
   }(PostMessage);
 
-  var Connect =
-  /*#__PURE__*/
-  function () {
+  var Connect = /*#__PURE__*/function () {
     function Connect() {
       this._xdm = new XDMRPC();
     }
@@ -2477,9 +2465,7 @@
     }
   };
 
-  var ButtonUtils =
-  /*#__PURE__*/
-  function () {
+  var ButtonUtils = /*#__PURE__*/function () {
     function ButtonUtils() {}
 
     var _proto = ButtonUtils.prototype;
@@ -2494,9 +2480,7 @@
 
   var buttonUtilsInstance = new ButtonUtils();
 
-  var DialogUtils =
-  /*#__PURE__*/
-  function () {
+  var DialogUtils = /*#__PURE__*/function () {
     function DialogUtils() {}
 
     var _proto = DialogUtils.prototype;
@@ -2506,8 +2490,8 @@
       var parsedInt = parseInt(parsed, 10);
       var parsedMaxPxVal = parseInt(maxPxVal, 10);
 
-      if (parsed.indexOf('%') > -1 && parsedInt >= 100 || // %
-      parsedInt > parsedMaxPxVal) {
+      if (parsed.indexOf('%') > -1 && parsedInt >= 100 // %
+      || parsedInt > parsedMaxPxVal) {
         // px
         return '100%';
       }
@@ -3609,9 +3593,7 @@
     }
   };
 
-  var ExtensionConfigurationOptionsStore =
-  /*#__PURE__*/
-  function () {
+  var ExtensionConfigurationOptionsStore = /*#__PURE__*/function () {
     function ExtensionConfigurationOptionsStore() {
       this.store = {};
     }
@@ -3772,9 +3754,7 @@
     extensionConfigSanitizer: extensionConfigSanitizer
   };
 
-  var Iframe =
-  /*#__PURE__*/
-  function () {
+  var Iframe = /*#__PURE__*/function () {
     function Iframe() {
       this._contentResolver = false;
     }
@@ -3913,9 +3893,7 @@
   var BUTTON_TYPES = ['primary', 'link', 'secondary'];
   var buttonId = 0;
 
-  var Button$1 =
-  /*#__PURE__*/
-  function () {
+  var Button$1 = /*#__PURE__*/function () {
     function Button() {
       this.AP_BUTTON_CLASS = 'ap-aui-button';
     }
@@ -4033,9 +4011,7 @@
 
   var CONTAINER_CLASSES = ['ap-iframe-container'];
 
-  var IframeContainer =
-  /*#__PURE__*/
-  function () {
+  var IframeContainer = /*#__PURE__*/function () {
     function IframeContainer() {}
 
     var _proto = IframeContainer.prototype;
@@ -4340,9 +4316,7 @@
 
   var acjsFrameworkAdaptor = new ACJSFrameworkAdaptor();
 
-  var HostApi =
-  /*#__PURE__*/
-  function () {
+  var HostApi = /*#__PURE__*/function () {
     function HostApi() {
       var _this = this;
 
@@ -4707,9 +4681,7 @@
     });
   }
 
-  var Dialog$1 =
-  /*#__PURE__*/
-  function () {
+  var Dialog$1 = /*#__PURE__*/function () {
     function Dialog() {}
 
     var _proto = Dialog.prototype;
@@ -5092,9 +5064,7 @@
     }
   });
 
-  var DialogExtension =
-  /*#__PURE__*/
-  function () {
+  var DialogExtension = /*#__PURE__*/function () {
     function DialogExtension() {}
 
     var _proto = DialogExtension.prototype;
@@ -5284,9 +5254,7 @@
    */
 
 
-  var Button =
-  /*#__PURE__*/
-  function () {
+  var Button = /*#__PURE__*/function () {
     function Button(identifier, callback) {
       callback = Util.last(arguments);
       var frameworkAdaptor = HostApi$1.getFrameworkAdaptor();
@@ -6324,9 +6292,7 @@
   var FLAG_CLASS = 'ac-aui-flag';
   var FLAG_ACTION_CLASS = 'ac-flag-actions';
 
-  var Flag$1 =
-  /*#__PURE__*/
-  function () {
+  var Flag$1 = /*#__PURE__*/function () {
     function Flag() {}
 
     var _proto = Flag.prototype;
@@ -6462,9 +6428,7 @@
   * });
   */
 
-  var Flag =
-  /*#__PURE__*/
-  function () {
+  var Flag = /*#__PURE__*/function () {
     function Flag(options, callback) {
       callback = Util.last(arguments);
 
@@ -7027,9 +6991,19 @@
     }, 'AP.host.getSelectedText()')
   };
 
-  var WebItem =
-  /*#__PURE__*/
-  function () {
+  var ThemeModule = {
+    getTheme: function getTheme() {
+      return new Promise(function (resolve) {
+        var htmlEl = document.documentElement;
+        var theme = htmlEl.dataset.theme; // We have to return a non-undefined value otherwise SimpleXDM promise will error
+
+        resolve(theme || null);
+      });
+    }
+  };
+  host$1.returnsPromise(ThemeModule.getTheme);
+
+  var WebItem = /*#__PURE__*/function () {
     function WebItem() {
       this._webitems = {};
 
@@ -7173,9 +7147,7 @@
     }
   };
 
-  var InlineDialog =
-  /*#__PURE__*/
-  function () {
+  var InlineDialog = /*#__PURE__*/function () {
     function InlineDialog() {}
 
     var _proto = InlineDialog.prototype;
@@ -7280,9 +7252,7 @@
   var ITEM_NAME$1 = 'inline-dialog';
   var SELECTOR$1 = '.ap-inline-dialog';
   var WEBITEM_UID_KEY$1 = 'inline-dialog-target-uid';
-  var InlineDialogWebItem =
-  /*#__PURE__*/
-  function () {
+  var InlineDialogWebItem = /*#__PURE__*/function () {
     function InlineDialogWebItem() {
       this._inlineDialogWebItemSpec = {
         name: ITEM_NAME$1,
@@ -7408,9 +7378,7 @@
     chrome: true
   };
 
-  var DialogWebItem =
-  /*#__PURE__*/
-  function () {
+  var DialogWebItem = /*#__PURE__*/function () {
     function DialogWebItem() {
       this._dialogWebItem = {
         name: ITEM_NAME,
@@ -7489,6 +7457,11 @@
   host$1.defineModule('scrollPosition', scrollPosition);
   host$1.defineModule('dropdown', dropdown);
   host$1.defineModule('host', host);
+
+  if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
+    host$1.defineModule('_theming', ThemeModule);
+  }
+
   EventDispatcher$1.register('module-define-custom', function (data) {
     host$1.defineModule(data.name, data.methods);
   });

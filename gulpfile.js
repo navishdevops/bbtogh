@@ -17,6 +17,9 @@ const { visualizer } = require('rollup-plugin-visualizer');
 const deployPath = argv.deployPath || '../atlassian-connect/jsapi-v5/src/main/resources/v5';
 
 function build(entryModule, distModule, options) {
+  // Required for transform-inline-environment-variables plugin
+  process.env.NODE_ENV = 'production'
+
   return rollup.rollup({
     input: entryModule,
     plugins: [
@@ -25,7 +28,8 @@ function build(entryModule, distModule, options) {
         plugins: [
           '@babel/plugin-transform-runtime',
           // Stage 2
-          ['@babel/plugin-proposal-decorators', { 'legacy': true }]
+          ['@babel/plugin-proposal-decorators', { 'legacy': true }],
+          'transform-inline-environment-variables'
         ],
         presets: [
           ['@babel/preset-env', {
