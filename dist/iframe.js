@@ -3182,11 +3182,19 @@ var AP = (function () {
   function setTheme(theme) {
     if (theme) {
       setGlobalTheme$1(theme);
-      var link = document.createElement('link');
-      link.type = 'text/css';
-      link.rel = 'stylesheet';
-      link.href = "https://ads-cdn-public.ap-southeast-2.dev.public.atl-paas.net/latest/atlassian-" + theme + ".css";
-      document.head.appendChild(link);
+      /**
+       * Prevent duplicate theme CSS file links being added if they already exist.
+       */
+
+      if (!document.querySelector("link[data-theme=\"" + theme + "\"]")) {
+        var link = document.createElement('link');
+        link.type = 'text/css';
+        link.rel = 'stylesheet';
+        link.href = "https://unpkg.com/@atlaskit/tokens@0.10.19/css/atlassian-" + theme + ".css";
+        link.dataset.theme = theme;
+        document.head.appendChild(link);
+      }
+
       return;
     } // Remove theme attribute if no theme is supplied
 
