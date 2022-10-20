@@ -27,12 +27,14 @@ module.exports = {
     firefox_latest_windows: {
         base: 'SauceLabs',
         browserName: 'firefox',
-        platform: 'Windows 10'
+        platform: 'Windows 10',
+        'moz:debuggerAddress': true
     },
     firefox_latest_osx: {
         base: 'SauceLabs',
         browserName: 'firefox',
-        platform: 'OS X 10.15'
+        platform: 'OS X 10.15',
+        'moz:debuggerAddress': true
     },
 
     // Safari latest
