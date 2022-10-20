@@ -23,18 +23,6 @@ module.exports = {
         platform: 'OS X 10.15'
     },
 
-    // Firefox latest
-    firefox_latest_windows: {
-        base: 'SauceLabs',
-        browserName: 'firefox',
-        platform: 'Windows 10'
-    },
-    firefox_latest_osx: {
-        base: 'SauceLabs',
-        browserName: 'firefox',
-        platform: 'OS X 10.15'
-    },
-
     // Safari latest
     safari_latest_osx: {
         base: 'SauceLabs',

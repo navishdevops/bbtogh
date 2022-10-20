@@ -59,9 +59,6 @@ module.exports = function(config) {
       'karma-qunit',
       'karma-sinon',
       'karma-chrome-launcher',
-      'karma-firefox-launcher',
-      'karma-safari-launcher',
-      'karma-ie-launcher'
     ],
     // web server port
     port: 9876,
@@ -81,15 +78,7 @@ module.exports = function(config) {
 
 
     // Start these browsers, currently available:
-    // - Chrome
-    // - ChromeCanary
-    // - Firefox
-    // - Opera
-    // - Safari (only Mac)
-    // - PhantomJS
-    // - IE (only Windows)
-    //browsers: ['Chrome', 'Safari', 'Firefox', 'Opera', 'IE11 - Win7', 'IE10 - Win7', 'IE9 - Win7'],
-    browsers: ['Chrome', 'Safari', 'Firefox', 'IE11 - Win7'],
+    browsers: ['Chrome'],
 
 
     // If browser does not capture in given timeout [ms], kill it
