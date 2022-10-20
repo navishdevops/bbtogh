@@ -2,7 +2,7 @@
   "name": "atlassian-connect-js",
   "version": "5.3.73",
   "license": "Apache-2.0",
-  "description": "Atlassian Connect JavaScript bridge",
+  "description": "Atlassian Connect JavaScript bridge saucelabs",
   "main": "dist/connect-host.js",
   "repository": {
     "type": "git",
