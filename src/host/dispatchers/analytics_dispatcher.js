@@ -28,7 +28,7 @@ function shouldSampleEvent(rate) {
   return Math.random() * 100 <= rate
 }
 // Only send 10% of content resolver events
-const CONTENT_RESOLVER_SAMPLE_RATE = 10;
+const CONTENT_RESOLVER_SAMPLE_RATE = 5;
 
 
 class AnalyticsDispatcher {
