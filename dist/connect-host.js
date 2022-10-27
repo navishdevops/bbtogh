@@ -612,7 +612,7 @@
   } // Only send 10% of content resolver events
 
 
-  var CONTENT_RESOLVER_SAMPLE_RATE = 10;
+  var CONTENT_RESOLVER_SAMPLE_RATE = 5;
 
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
@@ -7444,7 +7444,7 @@
 
 
   if (!window._AP.version) {
-    window._AP.version = '5.3.74';
+    window._AP.version = '5.3.75';
   }
 
   host$1.defineModule('messages', messages);
