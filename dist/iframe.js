@@ -3154,10 +3154,118 @@ var AP = (function () {
     }
   };
 
-  var setGlobalTheme = function setGlobalTheme(theme) {
+  var THEME_DATA_ATTRIBUTE = 'data-theme';
+  var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
+
+  /**
+   * This file contains the source of truth for themes and all associated meta data.
+   */
+
+  /**
+   * Themes: The internal identifier of a theme.
+   * These ids are what the actual theme files/folders are called.
+   * style-dictionary will attempt to locate these in the file-system.
+   */
+
+  /**
+   * Theme kinds: The type of theme.
+   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
+   * In the future other types may be introduced such as typography.
+   */
+
+  /**
+   * Theme modes: The general purpose of a theme.
+   * This attr is used to apply the appropriate system-preference media selector
+   * It may also be used as a selector for mode-specific overrides such as light/dark images.
+   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
+   */
+
+  /**
+   * Theme ids: The value that will mounted to the DOM as a data attr
+   * For example: `data-theme="light"
+   *
+   * These ids must be kebab case
+   */
+
+  /**
+   * Palettes: The set of base tokens a given theme may be populated with.
+   * For example: legacy light & dark themes use the "legacyPalette" containing colors from our
+   * previous color set.
+   */
+
+  /**
+   * ThemeConfig: the source of truth for all theme meta-data.
+   * This object should be used whenever interfacing with themes.
+   */
+  var themeConfig = {
+    'atlassian-light': {
+      id: 'light',
+      displayName: 'Light Theme',
+      palette: 'defaultPalette',
+      attributes: {
+        type: 'color',
+        mode: 'light'
+      }
+    },
+    'atlassian-dark': {
+      id: 'dark',
+      displayName: 'Dark Theme',
+      palette: 'defaultPalette',
+      attributes: {
+        type: 'color',
+        mode: 'dark'
+      }
+    },
+    'atlassian-legacy-light': {
+      id: 'legacy-light',
+      displayName: 'Light Theme (legacy)',
+      palette: 'legacyPalette',
+      attributes: {
+        type: 'color',
+        mode: 'light'
+      }
+    },
+    'atlassian-legacy-dark': {
+      id: 'legacy-dark',
+      displayName: 'Dark Theme (legacy)',
+      palette: 'legacyPalette',
+      attributes: {
+        type: 'color',
+        mode: 'dark'
+      }
+    },
+    'atlassian-spacing': {
+      id: 'spacing',
+      displayName: 'Atlassian Spacing',
+      palette: 'spacingScale',
+      attributes: {
+        type: 'spacing'
+      }
+    }
+  };
+  var themeConfig$1 = themeConfig;
+
+  var setGlobalTheme = function setGlobalTheme(themeId) {
+    var shouldMatchSystem = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    var theme = Object.values(themeConfig$1).find(function (_ref) {
+      var id = _ref.id;
+      return id === themeId;
+    });
+
+    if (!theme) {
+      return;
+    }
 
     var element = document.documentElement;
-    element.setAttribute('data-theme', theme);
+    element.setAttribute(THEME_DATA_ATTRIBUTE, theme.id);
+
+    if (theme.attributes.type === 'color') {
+      element.setAttribute(COLOR_MODE_ATTRIBUTE, theme.attributes.mode);
+    }
+
+    if (shouldMatchSystem) {
+      element.setAttribute(COLOR_MODE_ATTRIBUTE, 'auto');
+    }
   };
 
   var setGlobalTheme$1 = setGlobalTheme;
@@ -3201,6 +3309,7 @@ var AP = (function () {
 
     var htmlEl = document.documentElement;
     delete htmlEl.dataset.theme;
+    delete htmlEl.dataset['color-mode'];
   }
 
   var theming = {
