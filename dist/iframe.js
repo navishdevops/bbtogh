@@ -3309,6 +3309,7 @@ var AP = (function () {
 
     var htmlEl = document.documentElement;
     delete htmlEl.dataset.theme;
+    delete htmlEl.dataset['color-mode'];
   }
 
   var theming = {

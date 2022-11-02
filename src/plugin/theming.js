@@ -37,6 +37,7 @@ function setTheme(theme) {
   // Remove theme attribute if no theme is supplied
   const htmlEl = document.documentElement;
   delete htmlEl.dataset.theme;
+  delete htmlEl.dataset['color-mode'];
 }
 
 export default {
