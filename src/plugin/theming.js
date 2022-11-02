@@ -26,7 +26,7 @@ function setTheme(theme) {
       const link = document.createElement('link');
       link.type = 'text/css';
       link.rel = 'stylesheet';
-      link.href = `https://unpkg.com/@atlaskit/tokens@0.10.19/css/atlassian-${theme}.css`;
+      link.href = `https://unpkg.com/@atlaskit/tokens@0.10.30/css/atlassian-${theme}.css`;
       link.dataset.theme = theme;
       document.head.appendChild(link);
     }
