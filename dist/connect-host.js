@@ -2785,13 +2785,13 @@
   };
 
   var token = '%[a-f0-9]{2}';
-  var singleMatcher = new RegExp(token, 'gi');
+  var singleMatcher = new RegExp('(' + token + ')|([^%]+?)', 'gi');
   var multiMatcher = new RegExp('(' + token + ')+', 'gi');
 
   function decodeComponents(components, split) {
     try {
       // Try to decode the entire string first
-      return decodeURIComponent(components.join(''));
+      return [decodeURIComponent(components.join(''))];
     } catch (err) {// Do nothing
     }
 
@@ -2810,11 +2810,11 @@
     try {
       return decodeURIComponent(input);
     } catch (err) {
-      var tokens = input.match(singleMatcher);
+      var tokens = input.match(singleMatcher) || [];
 
       for (var i = 1; i < tokens.length; i++) {
         input = decodeComponents(tokens, i).join('');
-        tokens = input.match(singleMatcher);
+        tokens = input.match(singleMatcher) || [];
       }
 
       return input;
@@ -2958,6 +2958,23 @@
   				return [...result, [encode(key, options), '[]=', encode(value, options)].join('')];
   			};
 
+  		case 'colon-list-separator':
+  			return key => (result, value) => {
+  				if (
+  					value === undefined ||
+  					(options.skipNull && value === null) ||
+  					(options.skipEmptyString && value === '')
+  				) {
+  					return result;
+  				}
+
+  				if (value === null) {
+  					return [...result, [encode(key, options), ':list='].join('')];
+  				}
+
+  				return [...result, [encode(key, options), ':list=', encode(value, options)].join('')];
+  			};
+
   		case 'comma':
   		case 'separator':
   		case 'bracket-separator': {
@@ -3030,6 +3047,24 @@
   			return (key, value, accumulator) => {
   				result = /(\[\])$/.exec(key);
   				key = key.replace(/\[\]$/, '');
+
+  				if (!result) {
+  					accumulator[key] = value;
+  					return;
+  				}
+
+  				if (accumulator[key] === undefined) {
+  					accumulator[key] = [value];
+  					return;
+  				}
+
+  				accumulator[key] = [].concat(accumulator[key], value);
+  			};
+
+  		case 'colon-list-separator':
+  			return (key, value, accumulator) => {
+  				result = /(:list)$/.exec(key);
+  				key = key.replace(/:list$/, '');
 
   				if (!result) {
   					accumulator[key] = value;
