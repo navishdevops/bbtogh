@@ -7479,7 +7479,7 @@
 
 
   if (!window._AP.version) {
-    window._AP.version = '5.3.77';
+    window._AP.version = '5.3.78';
   }
 
   host$1.defineModule('messages', messages);
