@@ -28,6 +28,10 @@
   border:none;
 }
 
+iframe.sized-to-parent {
+  display: block;
+}
+
 .ap-status-indicator .small-spinner {
   width: 20px;
   height: 20px;

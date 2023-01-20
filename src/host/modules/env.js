@@ -2,7 +2,7 @@ import EnvActions from '../actions/env_actions';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import util from '../util';
 import ModuleProviders from '../module-providers';
-import getBooleanFeatureFlag from '../utils/feature-flag';
+import {Flags} from '../utils/feature-flag';
 
 var debounce = util.debounce;
 var resizeFuncHolder = {};
@@ -103,6 +103,9 @@ export default {
       if (callback._context.extension.options.isFullPage) {
         // This adds border between the iframe and the page footer as the connect addon has scrolling content and can't do this
         util.getIframeByExtensionId(callback._context.extension_id).addClass('full-size-general-page');
+        if (Flags.isSetBlockDisplayFlagEnabled()) {
+          util.getIframeByExtensionId(callback._context.extension_id).addClass('sized-to-parent');
+        }
         EnvActions.sizeToParent(callback._context.extension_id, hideFooter);
         sizeToParentExtension[callback._context.extension_id] = { hideFooter: hideFooter };
       } else {
