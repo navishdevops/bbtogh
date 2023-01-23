@@ -21,6 +21,11 @@ export default function getBooleanFeatureFlag(flagName) {
   return flagJson[flagName].value;
 }
 
+function isSetBlockDisplayFlagEnabled() {
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display')
+}
+
 export const Flags = {
   getBooleanFeatureFlag,
+  isSetBlockDisplayFlagEnabled
 }

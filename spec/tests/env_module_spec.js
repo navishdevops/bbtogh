@@ -1,5 +1,6 @@
 import envModule from 'src/host/modules/env';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
+import {Flags} from '../../src/host/utils/feature-flag';
 
 describe('env module', () => {
 
@@ -37,6 +38,7 @@ describe('env module', () => {
     });
 
     it('changes the dimensions of the iframe to fill the rest of the page', (done) => {
+      spyOn(Flags, 'isSetBlockDisplayFlagEnabled').and.returnValue(true);
       var $contentPage = $('<div class="ac-content-page" />');
       var $nav = $('<nav />').css('height', '23px');
       var $header = $('<header id="header"></header>').append($nav);
@@ -65,6 +67,8 @@ describe('env module', () => {
       function spy (data){
         if(data.$el.attr('id') === callback._context.extension_id) {
           expect($el.height()).toEqual(correctIframeHeight);
+          expect($el.attr('class')).toContain('sized-to-parent');
+          expect($el.css('display')).toEqual('block');
           EventDispatcher.unregister('iframe-resize', spy);
           done();
         }
