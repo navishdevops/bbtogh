@@ -45,4 +45,9 @@ describe('theming module', () => {
   it('should error on incorrect theme value', () => {
     expect(() => ThemingModule.setTheme('invalid')).toThrow();
   });
+
+  it('should extract colorMode from theme if host is using tokens 1.0.0', () => {
+    ThemingModule.setTheme('light:light dark:dark typography:typography colorMode:dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
 });

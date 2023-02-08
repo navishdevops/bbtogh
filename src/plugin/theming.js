@@ -17,7 +17,22 @@ function initialize() {
  */
 function setTheme(theme) {
   if (theme) {
-    setGlobalTheme(theme);
+    const isLegacyTheme = theme === 'dark' || theme === 'light' || theme === 'auto';
+
+    if (isLegacyTheme) {
+      setGlobalTheme(theme);
+    } else {
+      // Fallback for tokens 1.0.0, where data-theme has a different structure.
+      // E.g. 'light:light dark:dark colorMode:light typography:typography' instead of 'light' / 'dark'.
+      // The colorMode property is equivalent to the old data-theme value, so this extracts and uses that.
+      const colorMode = theme
+        .split(' ')
+        .filter((theme) => theme.includes('colorMode:'))
+        .join()
+        .replace('colorMode:', '');
+
+      setGlobalTheme(colorMode);
+    }
 
     /**
      * Prevent duplicate theme CSS file links being added if they already exist.

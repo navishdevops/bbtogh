@@ -3289,10 +3289,23 @@ var AP = (function () {
 
   function setTheme(theme) {
     if (theme) {
-      setGlobalTheme$1(theme);
+      var isLegacyTheme = theme === 'dark' || theme === 'light' || theme === 'auto';
+
+      if (isLegacyTheme) {
+        setGlobalTheme$1(theme);
+      } else {
+        // Fallback for tokens 1.0.0, where data-theme has a different structure.
+        // E.g. 'light:light dark:dark colorMode:light typography:typography' instead of 'light' / 'dark'.
+        // The colorMode property is equivalent to the old data-theme value, so this extracts and uses that.
+        var colorMode = theme.split(' ').filter(function (theme) {
+          return theme.includes('colorMode:');
+        }).join().replace('colorMode:', '');
+        setGlobalTheme$1(colorMode);
+      }
       /**
        * Prevent duplicate theme CSS file links being added if they already exist.
        */
+
 
       if (!document.querySelector("link[data-theme=\"" + theme + "\"]")) {
         var link = document.createElement('link');
