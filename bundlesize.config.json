@@ -2,12 +2,12 @@
   "files": [
     {
       "path": "./dist/connect-host.js",
-      "maxSize": "50 kB",
+      "maxSize": "55 kB",
       "compression": "gzip"
     },
     {
       "path": "./dist/iframe.js",
-      "maxSize": "25 kB",
+      "maxSize": "40 kB",
       "compression": "gzip"
     }
   ]

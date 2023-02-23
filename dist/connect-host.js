@@ -7040,17 +7040,301 @@
     }, 'AP.host.getSelectedText()')
   };
 
-  var ThemeModule = {
-    getTheme: function getTheme() {
-      return new Promise(function (resolve) {
-        var htmlEl = document.documentElement;
-        var theme = htmlEl.dataset.theme; // We have to return a non-undefined value otherwise SimpleXDM promise will error
+  var THEME_DATA_ATTRIBUTE = 'data-theme';
+  var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
 
-        resolve(theme || null);
+  function _defineProperty(obj, key, value) {
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+
+    return obj;
+  }
+
+  var defineProperty = _defineProperty;
+
+  function _arrayWithHoles(arr) {
+    if (Array.isArray(arr)) return arr;
+  }
+
+  var arrayWithHoles$1 = _arrayWithHoles;
+
+  function _iterableToArrayLimit(arr, i) {
+    var _arr = [];
+    var _n = true;
+    var _d = false;
+    var _e = undefined;
+
+    try {
+      for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
+        _arr.push(_s.value);
+
+        if (i && _arr.length === i) break;
+      }
+    } catch (err) {
+      _d = true;
+      _e = err;
+    } finally {
+      try {
+        if (!_n && _i["return"] != null) _i["return"]();
+      } finally {
+        if (_d) throw _e;
+      }
+    }
+
+    return _arr;
+  }
+
+  var iterableToArrayLimit$1 = _iterableToArrayLimit;
+
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance");
+  }
+
+  var nonIterableRest$1 = _nonIterableRest;
+
+  var arrayWithHoles = arrayWithHoles$1;
+
+  var iterableToArrayLimit = iterableToArrayLimit$1;
+
+  var nonIterableRest = nonIterableRest$1;
+
+  function _slicedToArray(arr, i) {
+    return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || nonIterableRest();
+  }
+
+  var slicedToArray = _slicedToArray;
+
+  /**
+   * This file contains the source of truth for themes and all associated meta data.
+   */
+
+  /**
+   * Themes: The internal identifier of a theme.
+   * These ids are what the actual theme files/folders are called.
+   * style-dictionary will attempt to locate these in the file-system.
+   */
+
+  /**
+   * Theme kinds: The type of theme.
+   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
+   * In the future other types may be introduced such as typography.
+   */
+
+  /**
+   * Theme modes: The general purpose of a theme.
+   * This attr is used to apply the appropriate system-preference option
+   * It may also be used as a selector for mode-specific overrides such as light/dark images.
+   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
+   */
+  var themeColorModes = ['light', 'dark', 'auto'];
+  /**
+   * Theme ids: The value that will be mounted to the DOM as a data attr
+   * For example: `data-theme="light:light dark:dark spacing:spacing"
+   *
+   * These ids must be kebab case
+   */
+
+  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography'];
+
+  var themeKinds = ['light', 'dark', 'spacing', 'typography'];
+
+  var isThemeKind = function isThemeKind(themeKind) {
+    return themeKinds.find(function (kind) {
+      return kind === themeKind;
+    }) !== undefined;
+  };
+
+  var isThemeIds = function isThemeIds(themeId) {
+    return themeIds.find(function (id) {
+      return id === themeId;
+    }) !== undefined;
+  };
+
+  var isColorMode = function isColorMode(modeId) {
+    return ['light', 'dark', 'auto'].includes(modeId);
+  };
+  /**
+   * Converts a string that is formatted for the `data-theme` HTML attribute
+   * to an object that can be passed to `setGlobalTheme`.
+   *
+   * @param {string} themes The themes that should be applied.
+   *
+   * @example
+   * ```
+   * themeStringToObject('dark:dark light:legacy-light spacing:spacing');
+   * // returns { dark: 'dark', light: 'legacy-light', spacing: 'spacing' }
+   * ```
+   */
+
+
+  var themeStringToObject = function themeStringToObject(themeState) {
+    return themeState.split(' ').map(function (theme) {
+      return theme.split(':');
+    }).reduce(function (themeObject, _ref) {
+      var _ref2 = slicedToArray(_ref, 2),
+          kind = _ref2[0],
+          id = _ref2[1];
+
+      if (kind === 'colorMode' && isColorMode(id)) {
+        themeObject[kind] = id;
+      }
+
+      if (isThemeKind(kind) && isThemeIds(id)) {
+        themeObject[kind] = id;
+      }
+
+      return themeObject;
+    }, {});
+  };
+
+  function ownKeys(object, enumerableOnly) {
+    var keys = Object.keys(object);
+
+    if (Object.getOwnPropertySymbols) {
+      var symbols = Object.getOwnPropertySymbols(object);
+      enumerableOnly && (symbols = symbols.filter(function (sym) {
+        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
+      })), keys.push.apply(keys, symbols);
+    }
+
+    return keys;
+  }
+
+  function _objectSpread(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = null != arguments[i] ? arguments[i] : {};
+      i % 2 ? ownKeys(Object(source), !0).forEach(function (key) {
+        defineProperty(target, key, source[key]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) {
+        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
       });
     }
+
+    return target;
+  }
+
+  var isThemeColorMode = function isThemeColorMode(colorMode) {
+    return themeColorModes.find(function (mode) {
+      return mode === colorMode;
+    }) !== undefined;
   };
-  host$1.returnsPromise(ThemeModule.getTheme);
+
+  var getGlobalTheme = function getGlobalTheme() {
+    if (typeof document === 'undefined') {
+      return {};
+    }
+
+    var element = document.documentElement;
+    var colorMode = element.getAttribute(COLOR_MODE_ATTRIBUTE) || '';
+    var theme = element.getAttribute(THEME_DATA_ATTRIBUTE) || '';
+    return _objectSpread(_objectSpread({}, themeStringToObject(theme)), isThemeColorMode(colorMode) && {
+      colorMode: colorMode
+    });
+  };
+
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+
+  var classCallCheck = _classCallCheck;
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, descriptor.key, descriptor);
+    }
+  }
+
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    return Constructor;
+  }
+
+  var createClass = _createClass;
+
+  /**
+   * A MutationObserver which watches the `<html>` element for changes to the theme.
+   *
+   * In React, use the {@link useThemeObserver `useThemeObserver`} hook instead.
+   *
+   * @param {function} callback - A callback function which fires when the theme changes.
+   *
+   * @example
+   * ```
+   * const observer = new ThemeMutationObserver((theme) => {});
+   * observer.observe();
+   * ```
+   */
+
+  var ThemeMutationObserver = /*#__PURE__*/function () {
+    function ThemeMutationObserver(callback) {
+      classCallCheck(this, ThemeMutationObserver);
+
+      defineProperty(this, "observer", null);
+
+      defineProperty(this, "mediaObserver", null);
+
+      this.callback = callback;
+    }
+
+    createClass(ThemeMutationObserver, [{
+      key: "observe",
+      value: function observe() {
+        var _this = this;
+
+        if (!this.observer) {
+          this.observer = new MutationObserver(function () {
+            _this.callback(getGlobalTheme());
+          });
+        }
+
+        this.observer.observe(document.documentElement, {
+          attributeFilter: [THEME_DATA_ATTRIBUTE, COLOR_MODE_ATTRIBUTE]
+        });
+      }
+    }, {
+      key: "disconnect",
+      value: function disconnect() {
+        this.observer && this.observer.disconnect();
+      }
+    }]);
+
+    return ThemeMutationObserver;
+  }();
+
+  var ThemingModule = {
+    /**
+     * Observer that will only trigger on changes to data-theme on the root html element.
+     * Dispatches the new theme to the plugin when the theme changes.
+     */
+    themeObserver: new ThemeMutationObserver(function (newTheme) {
+      host$1.broadcast('theme_changed', {}, newTheme);
+    }),
+
+    /**
+     * Starts observing theme changes and dispatches the `theme_initialized` event to the plugin.
+     * This event causes the plugin to react when the host's theme changes.
+     */
+    initializeTheming: function initializeTheming() {
+      var initialTheme = getGlobalTheme();
+      host$1.broadcast('theme_initialized', {}, initialTheme);
+      this.themeObserver.observe(document.documentElement);
+    }
+  };
 
   var WebItem = /*#__PURE__*/function () {
     function WebItem() {
@@ -7508,7 +7792,7 @@
   host$1.defineModule('host', host);
 
   if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
-    host$1.defineModule('_theming', ThemeModule);
+    host$1.defineModule('theming', ThemingModule);
   }
 
   EventDispatcher$1.register('module-define-custom', function (data) {

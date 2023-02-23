@@ -47,7 +47,7 @@ simpleXDM.defineModule('dropdown', dropdown);
 simpleXDM.defineModule('host', host);
 
 if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
-  simpleXDM.defineModule('_theming', theming);
+  simpleXDM.defineModule('theming', theming);
 }
 
 EventDispatcher.register('module-define-custom', function (data) {

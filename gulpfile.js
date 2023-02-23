@@ -78,7 +78,8 @@ function build(entryModule, distModule, options) {
       indent: true,
       format: options.format || 'umd',
       name: options.standalone || distModule,
-      file: './dist/' + distModule + '.js'
+      file: './dist/' + distModule + '.js',
+      inlineDynamicImports: true
     });
   });
 }
