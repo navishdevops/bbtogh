@@ -4466,7 +4466,7 @@ var AP = (function () {
 	            case 0:
 	              this.isThemingEnabled = true;
 	              _context.next = 3;
-	              return setGlobalTheme$1(initialTheme);
+	              return this.onThemeChanged(initialTheme);
 
 	            case 3:
 	            case "end":
@@ -4488,17 +4488,28 @@ var AP = (function () {
 	        while (1) {
 	          switch (_context2.prev = _context2.next) {
 	            case 0:
-	              _context2.t0 = this.isThemingEnabled;
-
-	              if (!_context2.t0) {
-	                _context2.next = 4;
+	              if (this.isThemingEnabled) {
+	                _context2.next = 2;
 	                break;
 	              }
 
-	              _context2.next = 4;
+	              return _context2.abrupt("return");
+
+	            case 2:
+	              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
+	                _context2.next = 6;
+	                break;
+	              }
+
+	              document.documentElement.removeAttribute('data-theme');
+	              document.documentElement.removeAttribute('data-color-mode');
+	              return _context2.abrupt("return");
+
+	            case 6:
+	              _context2.next = 8;
 	              return setGlobalTheme$1(newTheme);
 
-	            case 4:
+	            case 8:
 	            case "end":
 	              return _context2.stop();
 	          }

@@ -6,11 +6,21 @@ const Theming = {
 
   async onThemeInitialized(initialTheme) {
     this.isThemingEnabled = true;
-    await setGlobalTheme(initialTheme);
+    await this.onThemeChanged(initialTheme);
   },
 
   async onThemeChanged(newTheme) {
-    this.isThemingEnabled && await setGlobalTheme(newTheme);
+    if (!this.isThemingEnabled) {
+      return;
+    }
+
+    if (!newTheme || Object.keys(newTheme).length === 0) {
+      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.removeAttribute('data-color-mode');
+      return;
+    }
+
+    await setGlobalTheme(newTheme);
   },
 
   initializeThemeListeners() {
