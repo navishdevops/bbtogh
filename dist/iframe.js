@@ -4464,16 +4464,16 @@ var AP = (function () {
 	        while (1) {
 	          switch (_context.prev = _context.next) {
 	            case 0:
-	              this.isThemingEnabled = true;
+	              Theming.isThemingEnabled = true;
 	              _context.next = 3;
-	              return this.onThemeChanged(initialTheme);
+	              return Theming.onThemeChanged(initialTheme);
 
 	            case 3:
 	            case "end":
 	              return _context.stop();
 	          }
 	        }
-	      }, _callee, this);
+	      }, _callee);
 	    }));
 
 	    function onThemeInitialized(_x) {
@@ -4488,7 +4488,7 @@ var AP = (function () {
 	        while (1) {
 	          switch (_context2.prev = _context2.next) {
 	            case 0:
-	              if (this.isThemingEnabled) {
+	              if (Theming.isThemingEnabled) {
 	                _context2.next = 2;
 	                break;
 	              }
@@ -4514,7 +4514,7 @@ var AP = (function () {
 	              return _context2.stop();
 	          }
 	        }
-	      }, _callee2, this);
+	      }, _callee2);
 	    }));
 
 	    function onThemeChanged(_x2) {
@@ -4529,8 +4529,8 @@ var AP = (function () {
 	    }
 
 	    combined.register({
-	      theme_initialized: this.onThemeInitialized,
-	      theme_changed: this.onThemeChanged
+	      theme_initialized: Theming.onThemeInitialized,
+	      theme_changed: Theming.onThemeChanged
 	    });
 	  }
 	};

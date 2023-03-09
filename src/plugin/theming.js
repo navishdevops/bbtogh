@@ -5,12 +5,12 @@ const Theming = {
   isThemingEnabled: false,
 
   async onThemeInitialized(initialTheme) {
-    this.isThemingEnabled = true;
-    await this.onThemeChanged(initialTheme);
+    Theming.isThemingEnabled = true;
+    await Theming.onThemeChanged(initialTheme);
   },
 
   async onThemeChanged(newTheme) {
-    if (!this.isThemingEnabled) {
+    if (!Theming.isThemingEnabled) {
       return;
     }
 
@@ -29,8 +29,8 @@ const Theming = {
     }
 
     AP.register({
-      theme_initialized: this.onThemeInitialized,
-      theme_changed: this.onThemeChanged,
+      theme_initialized: Theming.onThemeInitialized,
+      theme_changed: Theming.onThemeChanged,
     });
   }
 }
