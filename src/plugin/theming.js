@@ -5,12 +5,22 @@ const Theming = {
   isThemingEnabled: false,
 
   async onThemeInitialized(initialTheme) {
-    this.isThemingEnabled = true;
-    await setGlobalTheme(initialTheme);
+    Theming.isThemingEnabled = true;
+    await Theming.onThemeChanged(initialTheme);
   },
 
   async onThemeChanged(newTheme) {
-    this.isThemingEnabled && await setGlobalTheme(newTheme);
+    if (!Theming.isThemingEnabled) {
+      return;
+    }
+
+    if (!newTheme || Object.keys(newTheme).length === 0) {
+      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.removeAttribute('data-color-mode');
+      return;
+    }
+
+    await setGlobalTheme(newTheme);
   },
 
   initializeThemeListeners() {
@@ -19,8 +29,8 @@ const Theming = {
     }
 
     AP.register({
-      theme_initialized: this.onThemeInitialized,
-      theme_changed: this.onThemeChanged,
+      theme_initialized: Theming.onThemeInitialized,
+      theme_changed: Theming.onThemeChanged,
     });
   }
 }

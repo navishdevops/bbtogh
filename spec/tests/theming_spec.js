@@ -123,6 +123,42 @@ describe('theming module', () => {
       done();
     });
 
+    it('should unset themes on the DOM when theming is disabled', async (done) => {
+      const initialTheme = {
+        dark: 'dark',
+        light: 'light',
+        typography: 'typography',
+        colorMode: 'light'
+      };
+
+      await ThemingPlugin.onThemeInitialized(initialTheme);
+
+      expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+      const newTheme = {};
+
+      await ThemingPlugin.onThemeChanged(newTheme);
+
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(
+        false
+      );
+      done();
+    });
+
+    it('should not set up themes when initializeTheming is called but the host has theming disabled', async (done) => {
+      const initialTheme = {};
+
+      await ThemingPlugin.onThemeInitialized(initialTheme);
+
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(
+        false
+      );
+      done();
+    });
+
     it('should NOT set the new theme in the DOM when theme changes and theming is NOT initialized', async (done) => {
       const newTheme = {
         dark: 'dark',
