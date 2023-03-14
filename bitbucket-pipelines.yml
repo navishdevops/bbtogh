@@ -28,6 +28,7 @@ pipelines:
                 - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
                 - npm ci
                 - npm run build
+                - git --no-pager diff
                 - if git diff --exit-code; then true 
                   else echo "You have unbuilt changes that need to be committed. Please \"npm run build\" and commit the changes."; 
                     exit 1; 
