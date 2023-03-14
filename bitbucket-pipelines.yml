@@ -1,9 +1,22 @@
 image: node:16
 
+definitions:
+  caches:
+    node-lock:
+      key:
+        files:
+          - .npmrc
+          - .nvmrc
+          - package-lock.json
+      path: ~/.npm # We cache this instead of node_modules as npm ci clears node_modules
+
 pipelines:
     branches:
       master:
         - step:
+            name: Publish to NPM
+            caches:
+              - node-lock
             script:
               - npm set //packages.atlassian.com/:always-auth=true
               - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
@@ -13,7 +26,7 @@ pipelines:
               - git config user.email "${BUILDBOT_EMAIL}"
               - git config user.name "${BUILDBOT_NAME}"
               - npm version patch --no-git-tag-version
-              - npm ci
+              - npm ci --prefer-offline
               - npm run build
               - npm run test-sl
               - npm publish --loglevel silly
@@ -23,14 +36,20 @@ pipelines:
 
     default:
         - step:
+            name: Test
+            caches:
+              - node-lock
             script:
                 - npm set //packages.atlassian.com/:always-auth=true
                 - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
-                - npm ci
+                - npm ci --prefer-offline
                 - npm run build
                 - git --no-pager diff
-                - if git diff --exit-code; then true 
-                  else echo "You have unbuilt changes that need to be committed. Please \"npm run build\" and commit the changes."; 
+                - >- 
+                  if git diff --exit-code; then
+                    echo "Up to date!" 
+                  else 
+                    echo "You have unbuilt changes that need to be committed. Please \"npm run build\" and commit the changes."; 
                     exit 1; 
                   fi
                 - npm run bundlesize:all
