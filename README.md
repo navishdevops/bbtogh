@@ -174,7 +174,7 @@ Building
 
 To build the distribution:
 
-    gulp
+    npm run build
 
 Running tests
 -------------
