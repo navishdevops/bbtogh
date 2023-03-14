@@ -17,5 +17,6 @@ reports
 bower_components
 test/test-reports
 /coverage
+/dist
 .yalc
 yalc.lock

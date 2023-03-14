@@ -12,6 +12,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "build": "npx gulp",
     "bundlesize": "bundlesize --config=bundlesize.config.json",
     "bundlesize:all": "npm run bundlesize; npm run bundlesize:nozip",
     "bundlesize:nozip": "bundlesize --config=bundlesize-nozip.config.json",
@@ -19,7 +20,7 @@
     "karma": "karma start spec/config/karma.conf.js",
     "karma-ci": "npm run karma -- --single-run",
     "lint": "eslint \"**/*.js\"",
-    "prepublish": "node_modules/gulp/bin/gulp.js",
+    "prepublish": "npm run build",
     "test": "npm run lint && npm run karma",
     "test-ci": "npm run lint && npm run karma-ci",
     "test-mem": "cd memleak-check && node index",
