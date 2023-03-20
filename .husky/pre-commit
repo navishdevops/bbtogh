@@ -2,3 +2,13 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 npx lint-staged
+
+# Ensure built changes are included
+npm run build
+if git diff --exit-code dist; then
+  echo "Up to date!"
+else
+  echo "You have unbuilt dist changes that need to be committed."
+  echo "Please \"npm run build\" and commit the changes.";
+  exit 1;
+fi
