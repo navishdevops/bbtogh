@@ -7318,11 +7318,24 @@
 
   var ThemingModule = {
     /**
+     * An array containing extension ID's for each app that has enabled theming.
+     * Theme change events are only sent to apps listed in this array.
+     */
+    extensionIds: [],
+
+    /**
      * Observer that will only trigger on changes to data-theme on the root html element.
      * Dispatches the new theme to the plugin when the theme changes.
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
-      host$1.broadcast('theme_changed', {}, newTheme);
+      // Using the module name here because `this` would be undefined.
+      if (ThemingModule.extensionIds.length) {
+        ThemingModule.extensionIds.forEach(function (id) {
+          host$1.broadcast('theme_changed', {
+            id: id
+          }, newTheme);
+        });
+      }
     }),
 
     /**
@@ -7330,8 +7343,28 @@
      * This event causes the plugin to react when the host's theme changes.
      */
     initializeTheming: function initializeTheming() {
-      var initialTheme = getGlobalTheme();
-      host$1.broadcast('theme_initialized', {}, initialTheme);
+      var callback = Util.last(arguments);
+
+      if (!callback || !callback._context || !callback._context.extension_id) {
+        return;
+      }
+
+      var extension_id = callback._context.extension_id;
+
+      if (!extension_id) {
+        return;
+      }
+
+      var initialTheme = getGlobalTheme(); // Do nothing if theming has already been enabled for the app.
+
+      if (this.extensionIds.includes(extension_id)) {
+        return;
+      }
+
+      this.extensionIds.push(extension_id);
+      host$1.broadcast('theme_initialized', {
+        id: extension_id
+      }, initialTheme);
       this.themeObserver.observe(document.documentElement);
     }
   };
