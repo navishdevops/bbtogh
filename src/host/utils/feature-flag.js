@@ -1,9 +1,25 @@
+/**
+ *
+ * @param {string} key Key of the meta property to get
+ * @returns {string=}
+ */
+const getMeta = (key) => {
+  const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
+  return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+};
+
+/**
+ *
+ * @param {string} flagName Feature flag name
+ * @returns {boolean}
+ */
 export default function getBooleanFeatureFlag(flagName) {
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
     return true;
   }
 
-  const flagContent = window.featureFlags || (AJS && AJS.Meta && AJS.Meta.get && AJS.Meta.get('fe-feature-flags'));
+  const flagContent = window.featureFlags || getMeta('fe-feature-flags');
+
   if (!flagContent) {
     return false;
   }
