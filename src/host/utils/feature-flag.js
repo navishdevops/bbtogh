@@ -3,7 +3,10 @@ export default function getBooleanFeatureFlag(flagName) {
     return true;
   }
 
-  const flagContent = window.featureFlags || (AJS && AJS.Meta && AJS.Meta.get && AJS.Meta.get('fe-feature-flags'));
+  const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
+  
+  const flagContent = window.featureFlags || (metaTag === null ? undefined : metaTag.getAttribute('content') || undefined);
+  
   if (!flagContent) {
     return false;
   }

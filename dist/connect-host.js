@@ -565,7 +565,8 @@
       return true;
     }
 
-    var flagContent = window.featureFlags || AJS && AJS.Meta && AJS.Meta.get && AJS.Meta.get('fe-feature-flags');
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    var flagContent = window.featureFlags || (metaTag === null ? undefined : metaTag.getAttribute('content') || undefined);
 
     if (!flagContent) {
       return false;
