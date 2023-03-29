@@ -560,13 +560,28 @@
     }
   });
 
+  /**
+   *
+   * @param {string} key Key of the meta property to get
+   * @returns {string=}
+   */
+  var getMeta = function getMeta(key) {
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+  };
+  /**
+   *
+   * @param {string} flagName Feature flag name
+   * @returns {boolean}
+   */
+
+
   function getBooleanFeatureFlag(flagName) {
     if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
       return true;
     }
 
-    var metaTag = document.querySelector("meta[name='ajs-" + flagName + "']");
-    var flagContent = window.featureFlags || (metaTag === null ? undefined : metaTag.getAttribute('content') || undefined);
+    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
 
     if (!flagContent) {
       return false;
