@@ -50,6 +50,26 @@ describe('theming module', () => {
       expect(spy).toHaveBeenCalledWith('theme_initialized', { id: fakeCallback._context.extension_id }, initialTheme);
     });
 
+    it('should broadcast theme_initialized when initializeTheming is called more than once', () => {
+      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const spy = spyOn(host, 'broadcast');
+
+      const fakeCallback = getFakeCallback();
+
+      document.documentElement.dataset.theme = 'light:light dark:dark typography:typography';
+      document.documentElement.setAttribute('data-color-mode', 'dark');
+
+      ThemingHost.initializeTheming(fakeCallback);
+      ThemingHost.initializeTheming(fakeCallback);
+
+      // Should only observe once even though initializeTheming was called twice for the same ID
+      expect(observerSpy).toHaveBeenCalledTimes(1);
+      // Should only add the ID to the array once
+      expect(ThemingHost.extensionIds.length).toBe(1);
+      // Should still broadcast the event twice
+      expect(spy).toHaveBeenCalledTimes(2);
+    });
+
     it('should NOT broadcast theme_changed when the theme changes in the host if no extension has enabled theming', (done) => {
       document.documentElement.dataset.theme = 'light:light dark:dark typography:typography';
       document.documentElement.setAttribute('data-color-mode', 'light');
@@ -87,9 +107,6 @@ describe('theming module', () => {
     });
 
     it('should broadcast theme_changed to all extensions that have enabled theming', (done) => {
-      const extensionId1 = 'abc123';
-      const extensionId2 = 'def456';
-
       const fakeCallback1 = getFakeCallback();
       const fakeCallback2 = getFakeCallback('def456');
 
