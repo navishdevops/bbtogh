@@ -7371,17 +7371,19 @@
         return;
       }
 
-      var initialTheme = getGlobalTheme(); // Do nothing if theming has already been enabled for the app.
+      var initialTheme = getGlobalTheme(); // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
+      // This is to ensure that theming works in multi-page apps after navigating to a different page.
+      // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
+      // The theme_initialized event is needed to change it to `true` for any new page.
 
-      if (this.extensionIds.includes(extension_id)) {
-        return;
-      }
-
-      this.extensionIds.push(extension_id);
       host$1.broadcast('theme_initialized', {
         id: extension_id
       }, initialTheme);
-      this.themeObserver.observe(document.documentElement);
+
+      if (!this.extensionIds.includes(extension_id)) {
+        this.extensionIds.push(extension_id);
+        this.themeObserver.observe(document.documentElement);
+      }
     }
   };
 
