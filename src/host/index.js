@@ -45,10 +45,7 @@ simpleXDM.defineModule('_analytics', analytics);
 simpleXDM.defineModule('scrollPosition', scrollPosition);
 simpleXDM.defineModule('dropdown', dropdown);
 simpleXDM.defineModule('host', host);
-
-if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
-  simpleXDM.defineModule('theming', theming);
-}
+simpleXDM.defineModule('theming', theming);
 
 EventDispatcher.register('module-define-custom', function (data) {
   simpleXDM.defineModule(data.name, data.methods);

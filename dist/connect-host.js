@@ -7841,11 +7841,7 @@
   host$1.defineModule('scrollPosition', scrollPosition);
   host$1.defineModule('dropdown', dropdown);
   host$1.defineModule('host', host);
-
-  if (getBooleanFeatureFlag('com.atlassian.connect.acjs.dsp-5019-design-tokens')) {
-    host$1.defineModule('theming', ThemingModule);
-  }
-
+  host$1.defineModule('theming', ThemingModule);
   EventDispatcher$1.register('module-define-custom', function (data) {
     host$1.defineModule(data.name, data.methods);
   });
