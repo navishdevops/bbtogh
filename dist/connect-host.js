@@ -7158,7 +7158,7 @@
    * These ids must be kebab case
    */
 
-  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography'];
+  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape'];
 
   var themeKinds = ['light', 'dark', 'spacing', 'typography'];
 
@@ -7344,12 +7344,16 @@
      * Dispatches the new theme to the plugin when the theme changes.
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
-      // Using the module name here because `this` would be undefined.
+      var isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln'); // Using the module name here because `this` would be undefined.
+
       if (ThemingModule.extensionIds.length) {
         ThemingModule.extensionIds.forEach(function (id) {
           host$1.broadcast('theme_changed', {
             id: id
-          }, newTheme);
+          }, {
+            newTheme: newTheme,
+            isDarkModeIterationEnabled: isDarkModeIterationEnabled
+          });
         });
       }
     }),
@@ -7371,14 +7375,18 @@
         return;
       }
 
-      var initialTheme = getGlobalTheme(); // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
+      var initialTheme = getGlobalTheme();
+      var isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln'); // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
       // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
       // The theme_initialized event is needed to change it to `true` for any new page.
 
       host$1.broadcast('theme_initialized', {
         id: extension_id
-      }, initialTheme);
+      }, {
+        initialTheme: initialTheme,
+        isDarkModeIterationEnabled: isDarkModeIterationEnabled
+      });
 
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);

@@ -4132,6 +4132,67 @@ var AP = (function () {
 	// eslint-disable-next-line @repo/internal/react/use-noop
 	function noop() {}
 
+	var _ref, _globalThis$process, _globalThis$process$e, _globalThis$process2, _globalThis$process2$; // We can't rely on NODE_ENV === 'test' if its value is already configured by the consumer to some other value, so better to use JEST_WORKER_ID
+	// https://jestjs.io/docs/environment-variables#jest_worker_id
+
+
+	var TESTS_MODE = (_ref = (globalThis === null || globalThis === void 0 ? void 0 : (_globalThis$process = globalThis.process) === null || _globalThis$process === void 0 ? void 0 : (_globalThis$process$e = _globalThis$process.env) === null || _globalThis$process$e === void 0 ? void 0 : _globalThis$process$e.JEST_WORKER_ID) !== undefined) !== null && _ref !== void 0 ? _ref : false;
+	var DEBUG_MODE = !TESTS_MODE && (globalThis === null || globalThis === void 0 ? void 0 : (_globalThis$process2 = globalThis.process) === null || _globalThis$process2 === void 0 ? void 0 : (_globalThis$process2$ = _globalThis$process2.env) === null || _globalThis$process2$ === void 0 ? void 0 : _globalThis$process2$.NODE_ENV) !== 'production';
+	var debug = function debug() {
+	  var _console;
+
+	  if (!DEBUG_MODE) {
+	    return;
+	  } // eslint-disable-next-line no-console
+
+
+	  (_console = console).debug.apply(_console, arguments);
+	};
+
+	var pkgName = '@atlaskit/platform-feature-flags';
+	var hasProcessEnv = typeof process !== 'undefined' && typeof process.env !== 'undefined'; // FF global overrides can be configured by test runners or Storybook
+
+	var ENV_ENABLE_PLATFORM_FF = hasProcessEnv ? // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
+	undefined === 'true' : false; // STORYBOOK_ENABLE_PLATFORM_FF is included as storybook only allows env vars prefixed with STORYBOOK
+	// https://github.com/storybookjs/storybook/issues/12270
+
+	var ENV_STORYBOOK_ENABLE_PLATFORM_FF = hasProcessEnv ? // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
+	undefined === 'true' : false;
+	var ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE = ENV_ENABLE_PLATFORM_FF || ENV_STORYBOOK_ENABLE_PLATFORM_FF;
+
+	var booleanResolver = function booleanResolver() {
+	  return false;
+	};
+	function resolveBooleanFlag(flagKey) {
+	  if (ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE) {
+	    debug('[%s]: The feature flags were enabled while running tests. The flag "%s" will be always enabled.', pkgName, flagKey);
+	    return true;
+	  }
+
+	  try {
+	    var result = booleanResolver(flagKey);
+
+	    if (typeof result !== 'boolean') {
+	      // eslint-disable-next-line no-console
+	      console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
+	      return false;
+	    }
+
+	    return result;
+	  } catch (e) {
+	    return false;
+	  }
+	}
+
+	/**
+	 * Returns the value of a feature flag. If the flag does not resolve, it returns the "false" as a default value.
+	 * @param name
+	 */
+
+	function getBooleanFF(name) {
+	  return resolveBooleanFlag(name);
+	}
+
 	/**
 	 * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
 	 *
@@ -4140,7 +4201,7 @@ var AP = (function () {
 	 * This allows users to compose their themes and only use the tokens that are requested.
 	 * When a new theme is created, the import should automatically be added to the map
 	 *
-	 * @codegen <<SignedSource::dca5807b567cf95fcec4906be228f65f>>
+	 * @codegen <<SignedSource::3466f435e0d35c0443ddeafe9240dbc2>>
 	 * @codegenCommand yarn build tokens
 	 */
 	var themeImportsMap = {
@@ -4161,6 +4222,12 @@ var AP = (function () {
 	  },
 	  'typography': function typography() {
 	    return Promise.resolve().then(function () { return atlassianTypography$1; });
+	  },
+	  'shape': function shape() {
+	    return Promise.resolve().then(function () { return atlassianShape$1; });
+	  },
+	  'dark-iteration': function darkIteration() {
+	    return Promise.resolve().then(function () { return atlassianDarkIteration$1; });
 	  }
 	};
 	var themeImportMap = themeImportsMap;
@@ -4241,7 +4308,7 @@ var AP = (function () {
 	 * These ids must be kebab case
 	 */
 
-	var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography'];
+	var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape'];
 
 	var themeKinds = ['light', 'dark', 'spacing', 'typography'];
 
@@ -4347,7 +4414,12 @@ var AP = (function () {
 	            _ref2 = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : {}, _ref2$colorMode = _ref2.colorMode, colorMode = _ref2$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref2$colorMode, _ref2$dark = _ref2.dark, dark = _ref2$dark === void 0 ? themeStateDefaults['dark'] : _ref2$dark, _ref2$light = _ref2.light, light = _ref2$light === void 0 ? themeStateDefaults['light'] : _ref2$light, _ref2$spacing = _ref2.spacing, spacing = _ref2$spacing === void 0 ? themeStateDefaults['spacing'] : _ref2$spacing, _ref2$typography = _ref2.typography, typography = _ref2$typography === void 0 ? themeStateDefaults['typography'] : _ref2$typography; // Dedupe list of themes to avoid race condition
 
 	            themePreferences = new Set([dark, light, spacing, typography]);
-	            _context2.next = 4;
+
+	            if (getBooleanFF('design-system-team.dark-theme-iteration_dk1ln') && themePreferences.has('dark')) {
+	              themePreferences.add('dark-iteration');
+	            }
+
+	            _context2.next = 5;
 	            return Promise.all(toConsumableArray(themePreferences).filter(function (themeId) {
 	              return themeId !== undefined;
 	            }).map( /*#__PURE__*/function () {
@@ -4375,7 +4447,7 @@ var AP = (function () {
 	              };
 	            }()));
 
-	          case 4:
+	          case 5:
 	            if (colorMode === 'auto' && darkModeMql) {
 	              colorMode = darkModeMql.matches ? 'dark' : 'light'; // Add an event listener for changes to the system theme.
 	              // If the function exists, it will not be added again.
@@ -4404,7 +4476,7 @@ var AP = (function () {
 	            });
 	            return _context2.abrupt("return", unbindThemeChangeListener);
 
-	          case 8:
+	          case 9:
 	          case "end":
 	            return _context2.stop();
 	        }
@@ -4459,16 +4531,21 @@ var AP = (function () {
 	var Theming = {
 	  isThemingEnabled: false,
 	  onThemeInitialized: function () {
-	    var _onThemeInitialized = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(initialTheme) {
+	    var _onThemeInitialized = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(_ref) {
+	      var initialTheme, isDarkModeIterationEnabled;
 	      return regenerator.wrap(function _callee$(_context) {
 	        while (1) {
 	          switch (_context.prev = _context.next) {
 	            case 0:
+	              initialTheme = _ref.initialTheme, isDarkModeIterationEnabled = _ref.isDarkModeIterationEnabled;
 	              Theming.isThemingEnabled = true;
-	              _context.next = 3;
-	              return Theming.onThemeChanged(initialTheme);
+	              _context.next = 4;
+	              return Theming.onThemeChanged({
+	                newTheme: initialTheme,
+	                isDarkModeIterationEnabled: isDarkModeIterationEnabled
+	              });
 
-	            case 3:
+	            case 4:
 	            case "end":
 	              return _context.stop();
 	          }
@@ -4483,21 +4560,24 @@ var AP = (function () {
 	    return onThemeInitialized;
 	  }(),
 	  onThemeChanged: function () {
-	    var _onThemeChanged = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(newTheme) {
+	    var _onThemeChanged = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(_ref2) {
+	      var newTheme, isDarkModeIterationEnabled, iterationStyles, style;
 	      return regenerator.wrap(function _callee2$(_context2) {
 	        while (1) {
 	          switch (_context2.prev = _context2.next) {
 	            case 0:
+	              newTheme = _ref2.newTheme, isDarkModeIterationEnabled = _ref2.isDarkModeIterationEnabled;
+
 	              if (Theming.isThemingEnabled) {
-	                _context2.next = 2;
+	                _context2.next = 3;
 	                break;
 	              }
 
 	              return _context2.abrupt("return");
 
-	            case 2:
+	            case 3:
 	              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-	                _context2.next = 6;
+	                _context2.next = 7;
 	                break;
 	              }
 
@@ -4505,11 +4585,21 @@ var AP = (function () {
 	              document.documentElement.removeAttribute('data-color-mode');
 	              return _context2.abrupt("return");
 
-	            case 6:
-	              _context2.next = 8;
+	            case 7:
+	              _context2.next = 9;
 	              return setGlobalTheme$1(newTheme);
 
-	            case 8:
+	            case 9:
+	              iterationStyles = document.querySelector('[data-theme=dark-iteration]');
+
+	              if (isDarkModeIterationEnabled && !iterationStyles) {
+	                style = document.createElement('style');
+	                style.textContent = 'html[data-color-mode="light"][data-theme~="light:dark"], html[data-color-mode="dark"][data-theme~="dark:dark"] { --ds-text: #B6C2CF; --ds-text-inverse: #1D2125; --ds-text-selected: #6EAAFF; --ds-text-warning-inverse: #1D2125; --ds-text-subtlest: #8C9BAB; --ds-link: #6EAAFF; --ds-link-pressed: #A8CCFF; --ds-icon-inverse: #1D2125; --ds-icon-selected: #6EAAFF; --ds-icon-warning-inverse: #1D2125; --ds-icon-subtle: #8C9BAB; --ds-background-accent-red-subtlest: #4F1C16; --ds-background-accent-orange-subtlest: #513010; --ds-background-accent-yellow-subtlest: #473602; --ds-background-accent-green-subtlest: #143E2C; --ds-background-accent-teal-subtlest: #193E42; --ds-background-accent-blue-subtlest: #092957; --ds-background-accent-purple-subtlest: #2B2451; --ds-background-accent-magenta-subtlest: #421F34; --ds-background-accent-gray-bolder: #8C9BAB; --ds-background-input: #22272B; --ds-background-input-hovered: #282E33; --ds-background-input-pressed: #22272B; --ds-background-selected: #082145; --ds-background-selected-pressed: #0055CC; --ds-background-danger: #4F1C16; --ds-background-danger-pressed: #872518; --ds-background-warning: #473602; --ds-background-warning-pressed: #6B5103; --ds-background-success: #143E2C; --ds-background-success-pressed: #1B5A40; --ds-background-discovery: #2B2451; --ds-background-discovery-pressed: #4A3D8A; --ds-background-information: #092957; --ds-background-information-pressed: #073A83; --ds-blanket: #10121499; --ds-chart-neutral-hovered: #8C9BAB; --ds-chart-gray-bold-hovered: #8C9BAB; --ds-chart-gray-bolder: #8C9BAB; --ds-surface: #1D2125; --ds-surface-hovered: #22272B; --ds-surface-pressed: #282E33; --ds-surface-overlay: #282E33; --ds-surface-overlay-pressed: #38414A; --ds-surface-raised: #22272B; --ds-surface-raised-hovered: #282E33; --ds-surface-sunken: #161A1D; --ds-shadow-overlay: inset 0px 0px 0px 1px #BCD6F01F, 0px 8px 12px #0304045C, 0px 0px 1px #03040480; }';
+	                style.dataset.theme = 'dark-iteration';
+	                document.head.appendChild(style);
+	              }
+
+	            case 11:
 	            case "end":
 	              return _context2.stop();
 	          }
@@ -4785,6 +4875,30 @@ var AP = (function () {
 	var atlassianTypography$1 = /*#__PURE__*/Object.freeze({
 		__proto__: null,
 		'default': atlassianTypography
+	});
+
+	/**
+	 * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+	 * @codegen <<SignedSource::e1827dff880ab23a73ac703dfb8f2018>>
+	 * @codegenCommand yarn build tokens
+	 */
+	var atlassianShape = "\nhtml[data-theme~=\"shape:shape\"] {\n  --ds-radius-050: 0.125rem;\n  --ds-radius-100: 0.25rem;\n  --ds-radius-200: 0.5rem;\n  --ds-radius-300: 0.75rem;\n  --ds-radius-400: 1rem;\n  --ds-radius-round: 50%;\n  --ds-width-0: 0;\n  --ds-width-050: 0.0625rem;\n  --ds-width-100: 0.125rem;\n}\n";
+
+	var atlassianShape$1 = /*#__PURE__*/Object.freeze({
+		__proto__: null,
+		'default': atlassianShape
+	});
+
+	/**
+	 * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+	 * @codegen <<SignedSource::337e80050595184e7a6198ba1c75e2fc>>
+	 * @codegenCommand yarn build tokens
+	 */
+	var atlassianDarkIteration = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  --ds-text: #B6C2CF;\n  --ds-text-inverse: #1D2125;\n  --ds-text-selected: #6EAAFF;\n  --ds-text-warning-inverse: #1D2125;\n  --ds-text-subtlest: #8C9BAB;\n  --ds-link: #6EAAFF;\n  --ds-link-pressed: #A8CCFF;\n  --ds-icon-inverse: #1D2125;\n  --ds-icon-selected: #6EAAFF;\n  --ds-icon-warning-inverse: #1D2125;\n  --ds-icon-subtle: #8C9BAB;\n  --ds-background-accent-red-subtlest: #4F1C16;\n  --ds-background-accent-orange-subtlest: #513010;\n  --ds-background-accent-yellow-subtlest: #473602;\n  --ds-background-accent-green-subtlest: #143E2C;\n  --ds-background-accent-teal-subtlest: #193E42;\n  --ds-background-accent-blue-subtlest: #092957;\n  --ds-background-accent-purple-subtlest: #2B2451;\n  --ds-background-accent-magenta-subtlest: #421F34;\n  --ds-background-accent-gray-bolder: #8C9BAB;\n  --ds-background-input: #22272B;\n  --ds-background-input-hovered: #282E33;\n  --ds-background-input-pressed: #22272B;\n  --ds-background-selected: #082145;\n  --ds-background-selected-pressed: #0055CC;\n  --ds-background-danger: #4F1C16;\n  --ds-background-danger-pressed: #872518;\n  --ds-background-warning: #473602;\n  --ds-background-warning-pressed: #6B5103;\n  --ds-background-success: #143E2C;\n  --ds-background-success-pressed: #1B5A40;\n  --ds-background-discovery: #2B2451;\n  --ds-background-discovery-pressed: #4A3D8A;\n  --ds-background-information: #092957;\n  --ds-background-information-pressed: #073A83;\n  --ds-blanket: #10121499;\n  --ds-chart-neutral-hovered: #8C9BAB;\n  --ds-chart-gray-bold-hovered: #8C9BAB;\n  --ds-chart-gray-bolder: #8C9BAB;\n  --ds-surface: #1D2125;\n  --ds-surface-hovered: #22272B;\n  --ds-surface-pressed: #282E33;\n  --ds-surface-overlay: #282E33;\n  --ds-surface-overlay-pressed: #38414A;\n  --ds-surface-raised: #22272B;\n  --ds-surface-raised-hovered: #282E33;\n  --ds-surface-sunken: #161A1D;\n  --ds-shadow-overlay: inset 0px 0px 0px 1px #BCD6F01F, 0px 8px 12px #0304045C, 0px 0px 1px #03040480;\n}\n";
+
+	var atlassianDarkIteration$1 = /*#__PURE__*/Object.freeze({
+		__proto__: null,
+		'default': atlassianDarkIteration
 	});
 
 	return combined;
