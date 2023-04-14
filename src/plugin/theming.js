@@ -4,14 +4,35 @@ import { setGlobalTheme } from '@atlaskit/tokens';
 const Theming = {
   isThemingEnabled: false,
 
-  async onThemeInitialized({ initialTheme, isDarkModeIterationEnabled }) {
+  async onThemeInitialized(data) {
     Theming.isThemingEnabled = true;
-    await Theming.onThemeChanged({ newTheme: initialTheme, isDarkModeIterationEnabled });
+    await Theming.onThemeChanged(data);
   },
 
-  async onThemeChanged({ newTheme, isDarkModeIterationEnabled }) {
+  async onThemeChanged(data) {
     if (!Theming.isThemingEnabled) {
       return;
+    }
+
+    let newTheme;
+    let isDarkModeIterationEnabled = false;
+
+    // This logic is temporarily here because `data` can be either
+    // Partial<ThemeState>
+    // OR
+    // {
+    //   initialTheme?: Partial<ThemeState>;
+    //   newTheme?: Partial<ThemeState>;
+    //   isDarkModeIterationEnabled: boolean;
+    // }
+    // Until both the plugin and host sides have been updated and are in sync.
+    if (data.isDarkModeIterationEnabled === undefined) {
+      // In this case `data` is Partial<ThemeState>
+      newTheme = data;
+    } else {
+      // There will always be either an `initialTheme` or `newTheme`.
+      newTheme = data.initialTheme || data.newTheme;
+      isDarkModeIterationEnabled = data.isDarkModeIterationEnabled;
     }
 
     if (!newTheme || Object.keys(newTheme).length === 0) {

@@ -4531,21 +4531,16 @@ var AP = (function () {
 	var Theming = {
 	  isThemingEnabled: false,
 	  onThemeInitialized: function () {
-	    var _onThemeInitialized = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(_ref) {
-	      var initialTheme, isDarkModeIterationEnabled;
+	    var _onThemeInitialized = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(data) {
 	      return regenerator.wrap(function _callee$(_context) {
 	        while (1) {
 	          switch (_context.prev = _context.next) {
 	            case 0:
-	              initialTheme = _ref.initialTheme, isDarkModeIterationEnabled = _ref.isDarkModeIterationEnabled;
 	              Theming.isThemingEnabled = true;
-	              _context.next = 4;
-	              return Theming.onThemeChanged({
-	                newTheme: initialTheme,
-	                isDarkModeIterationEnabled: isDarkModeIterationEnabled
-	              });
+	              _context.next = 3;
+	              return Theming.onThemeChanged(data);
 
-	            case 4:
+	            case 3:
 	            case "end":
 	              return _context.stop();
 	          }
@@ -4560,24 +4555,41 @@ var AP = (function () {
 	    return onThemeInitialized;
 	  }(),
 	  onThemeChanged: function () {
-	    var _onThemeChanged = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(_ref2) {
+	    var _onThemeChanged = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(data) {
 	      var newTheme, isDarkModeIterationEnabled, iterationStyles, style;
 	      return regenerator.wrap(function _callee2$(_context2) {
 	        while (1) {
 	          switch (_context2.prev = _context2.next) {
 	            case 0:
-	              newTheme = _ref2.newTheme, isDarkModeIterationEnabled = _ref2.isDarkModeIterationEnabled;
-
 	              if (Theming.isThemingEnabled) {
-	                _context2.next = 3;
+	                _context2.next = 2;
 	                break;
 	              }
 
 	              return _context2.abrupt("return");
 
-	            case 3:
+	            case 2:
+	              isDarkModeIterationEnabled = false; // This logic is temporarily here because `data` can be either
+	              // Partial<ThemeState>
+	              // OR
+	              // {
+	              //   initialTheme?: Partial<ThemeState>;
+	              //   newTheme?: Partial<ThemeState>;
+	              //   isDarkModeIterationEnabled: boolean;
+	              // }
+	              // Until both the plugin and host sides have been updated and are in sync.
+
+	              if (data.isDarkModeIterationEnabled === undefined) {
+	                // In this case `data` is Partial<ThemeState>
+	                newTheme = data;
+	              } else {
+	                // There will always be either an `initialTheme` or `newTheme`.
+	                newTheme = data.initialTheme || data.newTheme;
+	                isDarkModeIterationEnabled = data.isDarkModeIterationEnabled;
+	              }
+
 	              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-	                _context2.next = 7;
+	                _context2.next = 8;
 	                break;
 	              }
 
@@ -4585,11 +4597,11 @@ var AP = (function () {
 	              document.documentElement.removeAttribute('data-color-mode');
 	              return _context2.abrupt("return");
 
-	            case 7:
-	              _context2.next = 9;
+	            case 8:
+	              _context2.next = 10;
 	              return setGlobalTheme$1(newTheme);
 
-	            case 9:
+	            case 10:
 	              iterationStyles = document.querySelector('[data-theme=dark-iteration]');
 
 	              if (isDarkModeIterationEnabled && !iterationStyles) {
@@ -4599,7 +4611,7 @@ var AP = (function () {
 	                document.head.appendChild(style);
 	              }
 
-	            case 11:
+	            case 12:
 	            case "end":
 	              return _context2.stop();
 	          }
