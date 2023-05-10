@@ -11,14 +11,13 @@ EventDispatcher.register('iframe-resize', function(data) {
 EventDispatcher.register('iframe-size-to-parent', function(data) {
   var height;
   var $el = util.getIframeByExtensionId(data.extensionId);
-  height = $(window).height() - $el.offset().top - 1; //1px comes from margin given by full-size-general-page
+  height = ($(window).height() - $el.offset().top - 1) + 'px'; //1px comes from margin given by full-size-general-page
   if(getBooleanFeatureFlag('com.atlassian.connect.acjs.hc-290-iframe-sizetoparent-generalpagemodule') && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
-    var $iframeContainer = $el.parent();
-    height = $iframeContainer.height();
+    height = '100%';
   }
   EventDispatcher.dispatch('iframe-resize', {
     width: '100%',
-    height: height + 'px',
+    height: height,
     $el
   });
 });
