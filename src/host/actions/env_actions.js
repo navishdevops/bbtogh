@@ -2,6 +2,7 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import util from '../util';
 import IframeComponent from '../components/iframe';
 import $ from '../dollar';
+import getBooleanFeatureFlag from '../utils/feature-flag';
 
 EventDispatcher.register('iframe-resize', function(data) {
   IframeComponent.resize(data.width, data.height, data.$el);
@@ -10,11 +11,13 @@ EventDispatcher.register('iframe-resize', function(data) {
 EventDispatcher.register('iframe-size-to-parent', function(data) {
   var height;
   var $el = util.getIframeByExtensionId(data.extensionId);
-  height = $(window).height() - $el.offset().top - 1; //1px comes from margin given by full-size-general-page
-
+  height = ($(window).height() - $el.offset().top - 1) + 'px'; //1px comes from margin given by full-size-general-page
+  if(getBooleanFeatureFlag('com.atlassian.connect.acjs.hc-290-iframe-sizetoparent-generalpagemodule') && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
+    height = '100%';
+  }
   EventDispatcher.dispatch('iframe-resize', {
     width: '100%',
-    height: height + 'px',
+    height: height,
     $el
   });
 });
