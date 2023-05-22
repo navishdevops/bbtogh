@@ -3,6 +3,10 @@ import { getGlobalTheme, ThemeMutationObserver } from '@atlaskit/tokens';
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 
+const getDarkModeIterationFF = () =>
+  getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln') ||
+  getBooleanFeatureFlag('platform.design-system-team.dark-iteration-confluence_e2t22');
+
 const ThemingModule = {
   /**
    * An array containing extension ID's for each app that has enabled theming.
@@ -14,7 +18,7 @@ const ThemingModule = {
    * Dispatches the new theme to the plugin when the theme changes.
    */
   themeObserver: new ThemeMutationObserver((newTheme) => {
-    const isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln');
+    const isDarkModeIterationEnabled = getDarkModeIterationFF();
 
     // Using the module name here because `this` would be undefined.
     if (ThemingModule.extensionIds.length) {
@@ -41,7 +45,7 @@ const ThemingModule = {
     }
 
     const initialTheme = getGlobalTheme();
-    const isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln');
+    const isDarkModeIterationEnabled = getDarkModeIterationFF();
 
     // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
     // This is to ensure that theming works in multi-page apps after navigating to a different page.

@@ -7336,6 +7336,10 @@
     return ThemeMutationObserver;
   }();
 
+  var getDarkModeIterationFF = function getDarkModeIterationFF() {
+    return getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln') || getBooleanFeatureFlag('platform.design-system-team.dark-iteration-confluence_e2t22');
+  };
+
   var ThemingModule = {
     /**
      * An array containing extension ID's for each app that has enabled theming.
@@ -7348,7 +7352,7 @@
      * Dispatches the new theme to the plugin when the theme changes.
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
-      var isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln'); // Using the module name here because `this` would be undefined.
+      var isDarkModeIterationEnabled = getDarkModeIterationFF(); // Using the module name here because `this` would be undefined.
 
       if (ThemingModule.extensionIds.length) {
         ThemingModule.extensionIds.forEach(function (id) {
@@ -7380,7 +7384,7 @@
       }
 
       var initialTheme = getGlobalTheme();
-      var isDarkModeIterationEnabled = getBooleanFeatureFlag('design-system-team.dark-theme-iteration_dk1ln'); // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
+      var isDarkModeIterationEnabled = getDarkModeIterationFF(); // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
       // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
       // The theme_initialized event is needed to change it to `true` for any new page.

@@ -4556,7 +4556,7 @@ var AP = (function () {
 	  }(),
 	  onThemeChanged: function () {
 	    var _onThemeChanged = asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(data) {
-	      var newTheme, isDarkModeIterationEnabled, iterationStyles, style;
+	      var newTheme, iterationStyles, style;
 	      return regenerator.wrap(function _callee2$(_context2) {
 	        while (1) {
 	          switch (_context2.prev = _context2.next) {
@@ -4569,27 +4569,11 @@ var AP = (function () {
 	              return _context2.abrupt("return");
 
 	            case 2:
-	              isDarkModeIterationEnabled = false; // This logic is temporarily here because `data` can be either
-	              // Partial<ThemeState>
-	              // OR
-	              // {
-	              //   initialTheme?: Partial<ThemeState>;
-	              //   newTheme?: Partial<ThemeState>;
-	              //   isDarkModeIterationEnabled: boolean;
-	              // }
-	              // Until both the plugin and host sides have been updated and are in sync.
-
-	              if (data.isDarkModeIterationEnabled === undefined) {
-	                // In this case `data` is Partial<ThemeState>
-	                newTheme = data;
-	              } else {
-	                // There will always be either an `initialTheme` or `newTheme`.
-	                newTheme = data.initialTheme || data.newTheme;
-	                isDarkModeIterationEnabled = data.isDarkModeIterationEnabled;
-	              }
+	              // There will always be either an `initialTheme` or `newTheme`.
+	              newTheme = data.initialTheme || data.newTheme;
 
 	              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-	                _context2.next = 8;
+	                _context2.next = 7;
 	                break;
 	              }
 
@@ -4597,21 +4581,21 @@ var AP = (function () {
 	              document.documentElement.removeAttribute('data-color-mode');
 	              return _context2.abrupt("return");
 
-	            case 8:
-	              _context2.next = 10;
+	            case 7:
+	              _context2.next = 9;
 	              return setGlobalTheme$1(newTheme);
 
-	            case 10:
+	            case 9:
 	              iterationStyles = document.querySelector('[data-theme=dark-iteration]');
 
-	              if (isDarkModeIterationEnabled && !iterationStyles) {
+	              if (data.isDarkModeIterationEnabled && !iterationStyles) {
 	                style = document.createElement('style');
 	                style.textContent = 'html[data-color-mode="light"][data-theme~="light:dark"], html[data-color-mode="dark"][data-theme~="dark:dark"] { --ds-text: #B6C2CF; --ds-text-inverse: #1D2125; --ds-text-selected: #6EAAFF; --ds-text-warning-inverse: #1D2125; --ds-text-subtlest: #8C9BAB; --ds-link: #6EAAFF; --ds-link-pressed: #A8CCFF; --ds-icon-inverse: #1D2125; --ds-icon-selected: #6EAAFF; --ds-icon-warning-inverse: #1D2125; --ds-icon-subtle: #8C9BAB; --ds-background-accent-red-subtlest: #4F1C16; --ds-background-accent-orange-subtlest: #513010; --ds-background-accent-yellow-subtlest: #473602; --ds-background-accent-green-subtlest: #143E2C; --ds-background-accent-teal-subtlest: #193E42; --ds-background-accent-blue-subtlest: #092957; --ds-background-accent-purple-subtlest: #2B2451; --ds-background-accent-magenta-subtlest: #421F34; --ds-background-accent-gray-bolder: #8C9BAB; --ds-background-input: #22272B; --ds-background-input-hovered: #282E33; --ds-background-input-pressed: #22272B; --ds-background-selected: #082145; --ds-background-selected-pressed: #0055CC; --ds-background-danger: #4F1C16; --ds-background-danger-pressed: #872518; --ds-background-warning: #473602; --ds-background-warning-pressed: #6B5103; --ds-background-success: #143E2C; --ds-background-success-pressed: #1B5A40; --ds-background-discovery: #2B2451; --ds-background-discovery-pressed: #4A3D8A; --ds-background-information: #092957; --ds-background-information-pressed: #073A83; --ds-blanket: #10121499; --ds-chart-neutral-hovered: #8C9BAB; --ds-chart-gray-bold-hovered: #8C9BAB; --ds-chart-gray-bolder: #8C9BAB; --ds-surface: #1D2125; --ds-surface-hovered: #22272B; --ds-surface-pressed: #282E33; --ds-surface-overlay: #282E33; --ds-surface-overlay-pressed: #38414A; --ds-surface-raised: #22272B; --ds-surface-raised-hovered: #282E33; --ds-surface-sunken: #161A1D; --ds-shadow-overlay: inset 0px 0px 0px 1px #BCD6F01F, 0px 8px 12px #0304045C, 0px 0px 1px #03040480; }';
 	                style.dataset.theme = 'dark-iteration';
 	                document.head.appendChild(style);
 	              }
 
-	            case 12:
+	            case 11:
 	            case "end":
 	              return _context2.stop();
 	          }
