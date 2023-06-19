@@ -134,7 +134,7 @@ describe('Iframe component', () => {
       var extension = {
         addon_key: 'some-addon-key',
         key: 'some-module-key',
-        url: 'https://www.example.com?jwt=abc123'
+        url: 'https://www.example.com/?jwt=abc123'
       };
       var $container = $('<div />');
       spyOn(urlUtil,'hasJwt').and.returnValue(true);

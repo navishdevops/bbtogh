@@ -7,6 +7,7 @@ import ExtensionConfigurationOptionStore from '../stores/extension_configuration
 import getBooleanFeatureFlag from './feature-flag';
 import definePerformanceModule, {ADDON_KEY_CODEBARREL} from '../modules/_performance';
 import defineFeatureFlagModule from '../modules/_featureFlag';
+import { getGlobalTheme } from '@atlaskit/tokens';
 
 // nowhere better to put this. Wires an extension for oldschool and new enviroments
 function createSimpleXdmExtension(extension){
@@ -37,10 +38,19 @@ function createSimpleXdmExtension(extension){
 }
 
 function extensionConfigSanitizer(extension) {
+  let url = extension.url;
+
+  if (
+    getBooleanFeatureFlag('platform.design-system-team.color-mode-in-acjs-url') ||
+    getBooleanFeatureFlag('confluence.platform.design-system-team.color-mode-in-acjs-url')
+  ) {
+    url = addColorModeToUrl(extension.url);
+  }
+
   return {
     addon_key: extension.addon_key,
     key: extension.key,
-    url: extension.url,
+    url,
     options: extension.options
   };
 }
@@ -50,6 +60,24 @@ function loadConditionalModules(addonKey) {
     definePerformanceModule();
   }
   defineFeatureFlagModule();
+}
+
+/**
+ * Takes a URL and appends the active color mode to it as a query parameter called `initialColorMode`.
+ *
+ * This can be used to apply styles to extensions immediately so as to avoid a flash of unstyled content.
+ * @param {string} urlString
+ * @returns {string}
+ */
+function addColorModeToUrl(urlString) {
+  const { colorMode } = getGlobalTheme();
+  const url = new URL(urlString, document.baseURI);
+
+  if (colorMode) {
+    url.searchParams.set('initialColorMode', colorMode);
+  }
+
+  return url.toString();
 }
 
 export default {
