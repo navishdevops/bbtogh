@@ -47,7 +47,7 @@ describe('theming module', () => {
 
       const initialTheme = darkTheme;
 
-      expect(spy).toHaveBeenCalledWith('theme_initialized', { id: fakeCallback._context.extension_id }, { initialTheme, isDarkModeIterationEnabled: false });
+      expect(spy).toHaveBeenCalledWith('theme_initialized', { id: fakeCallback._context.extension_id }, { initialTheme });
     });
 
     it('should broadcast theme_initialized when initializeTheming is called more than once', () => {
@@ -101,7 +101,7 @@ describe('theming module', () => {
       const newTheme = darkTheme;
 
       setTimeout(() => {
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback._context.extension_id }, { newTheme, isDarkModeIterationEnabled: false });
+        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback._context.extension_id }, { newTheme });
         done();
       });
     });
@@ -125,8 +125,8 @@ describe('theming module', () => {
 
       setTimeout(() => {
         expect(spy).toHaveBeenCalledTimes(2);
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback1._context.extension_id }, { newTheme, isDarkModeIterationEnabled: false });
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback2._context.extension_id }, { newTheme, isDarkModeIterationEnabled: false });
+        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback1._context.extension_id }, { newTheme });
+        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback2._context.extension_id }, { newTheme });
         done();
       });
     });
@@ -136,10 +136,6 @@ describe('theming module', () => {
     beforeEach(() => {
       plugin.theming = ThemingHost;
       ThemingPlugin.isThemingEnabled = false;
-
-      const darkModeIterationStyles = document.querySelector('[data-theme=dark-iteration]');
-
-      darkModeIterationStyles && darkModeIterationStyles.remove();
     });
 
     it('should register event listeners when initializeThemeListeners is called', () => {
@@ -165,7 +161,7 @@ describe('theming module', () => {
     it('should set the initial theme when theming is initialized', async (done) => {
       const initialTheme = lightTheme;
 
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
       expect(['light', 'dark']).toContain(
@@ -177,7 +173,7 @@ describe('theming module', () => {
     it('should set the new theme in the DOM when theme changes and theming is initialized', async (done) => {
       const initialTheme = lightTheme;
 
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
       expect(['light', 'dark']).toContain(
@@ -186,7 +182,7 @@ describe('theming module', () => {
 
       const newTheme = darkTheme;
 
-      await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeChanged({ newTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
       expect(document.documentElement.getAttribute('data-color-mode')).toBe('dark');
@@ -196,7 +192,7 @@ describe('theming module', () => {
     it('should set default themes on the DOM when theming is disabled', async (done) => {
       const initialTheme = lightTheme;
 
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
       expect(['light', 'dark']).toContain(
@@ -205,7 +201,7 @@ describe('theming module', () => {
 
       const newTheme = {};
 
-      await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeChanged({ newTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
         'dark:dark light:light'
@@ -220,7 +216,7 @@ describe('theming module', () => {
     it('should set up default themes when initializeTheming is called but the host has theming disabled', async (done) => {
       const initialTheme = {};
 
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
         'dark:dark light:light'
@@ -234,60 +230,10 @@ describe('theming module', () => {
     it('should NOT set the new theme in the DOM when theme changes and theming is NOT initialized', async (done) => {
       const newTheme = darkTheme;
 
-      await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: false });
+      await ThemingPlugin.onThemeChanged({ newTheme });
 
       expect(document.documentElement.dataset.theme).toBeUndefined();
       expect(document.documentElement.getAttribute('data-color-mode')).toBeNull();
-      done();
-    });
-
-    it('should NOT add dark mode iteration styles to the DOM on theme initialization when feature flag is disabled', async (done) => {
-      const initialTheme = lightTheme;
-
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
-
-      expect(document.querySelector('[data-theme=dark-iteration]')).toBeNull();
-      done();
-    });
-
-    it('should add dark mode iteration styles to the DOM on theme initialization when feature flag is enabled', async (done) => {
-      const initialTheme = lightTheme;
-
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: true });
-
-      expect(document.querySelector('[data-theme=dark-iteration]')).toBeTruthy();
-      done();
-    });
-
-    it('should NOT add dark mode iteration styles to the DOM on theme change when feature flag is disabled', async (done) => {
-      const initialTheme = lightTheme;
-      const newTheme = darkTheme;
-
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
-      await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: false });
-
-      expect(document.querySelector('[data-theme=dark-iteration]')).toBeNull();
-      done();
-    });
-
-    it('should add dark mode iteration styles to the DOM on theme change when feature flag is enabled', async (done) => {
-      const initialTheme = lightTheme;
-      const newTheme = darkTheme;
-
-      await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
-      await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: true });
-
-      expect(document.querySelector('[data-theme=dark-iteration]')).toBeTruthy();
-      done();
-    });
-
-    it('should NOT add dark mode iteration styles element to the DOM more than once', async (done) => {
-      await ThemingPlugin.onThemeInitialized({ initialTheme: darkTheme, isDarkModeIterationEnabled: true });
-      await ThemingPlugin.onThemeChanged({ newTheme: lightTheme, isDarkModeIterationEnabled: true });
-      await ThemingPlugin.onThemeChanged({ newTheme: darkTheme, isDarkModeIterationEnabled: true });
-      await ThemingPlugin.onThemeChanged({ newTheme: lightTheme, isDarkModeIterationEnabled: true });
-
-      expect(document.querySelectorAll('[data-theme=dark-iteration]').length).toBe(1);
       done();
     });
   });
