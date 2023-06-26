@@ -12,7 +12,7 @@ EventDispatcher.register('iframe-size-to-parent', function(data) {
   var height;
   var $el = util.getIframeByExtensionId(data.extensionId);
   height = ($(window).height() - $el.offset().top - 1) + 'px'; //1px comes from margin given by full-size-general-page
-  if(getBooleanFeatureFlag('com.atlassian.connect.acjs.hc-290-iframe-sizetoparent-generalpagemodule') && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
+  if(JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
     height = '100%';
   }
   EventDispatcher.dispatch('iframe-resize', {
