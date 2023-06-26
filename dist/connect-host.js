@@ -4,12 +4,19 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory());
 })(this, (function () { 'use strict';
 
+  function _setPrototypeOf(o, p) {
+    _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) {
+      o.__proto__ = p;
+      return o;
+    };
+    return _setPrototypeOf(o, p);
+  }
+
   function _inheritsLoose(subClass, superClass) {
     subClass.prototype = Object.create(superClass.prototype);
     subClass.prototype.constructor = subClass;
-    subClass.__proto__ = superClass;
+    _setPrototypeOf(subClass, superClass);
   }
-  var inheritsLoose = _inheritsLoose;
 
   var domain;
 
@@ -70,45 +77,35 @@
     if (isFn) handler.call(self);else {
       var len = handler.length;
       var listeners = arrayClone(handler, len);
-      for (var i = 0; i < len; ++i) {
-        listeners[i].call(self);
-      }
+      for (var i = 0; i < len; ++i) listeners[i].call(self);
     }
   }
   function emitOne(handler, isFn, self, arg1) {
     if (isFn) handler.call(self, arg1);else {
       var len = handler.length;
       var listeners = arrayClone(handler, len);
-      for (var i = 0; i < len; ++i) {
-        listeners[i].call(self, arg1);
-      }
+      for (var i = 0; i < len; ++i) listeners[i].call(self, arg1);
     }
   }
   function emitTwo(handler, isFn, self, arg1, arg2) {
     if (isFn) handler.call(self, arg1, arg2);else {
       var len = handler.length;
       var listeners = arrayClone(handler, len);
-      for (var i = 0; i < len; ++i) {
-        listeners[i].call(self, arg1, arg2);
-      }
+      for (var i = 0; i < len; ++i) listeners[i].call(self, arg1, arg2);
     }
   }
   function emitThree(handler, isFn, self, arg1, arg2, arg3) {
     if (isFn) handler.call(self, arg1, arg2, arg3);else {
       var len = handler.length;
       var listeners = arrayClone(handler, len);
-      for (var i = 0; i < len; ++i) {
-        listeners[i].call(self, arg1, arg2, arg3);
-      }
+      for (var i = 0; i < len; ++i) listeners[i].call(self, arg1, arg2, arg3);
     }
   }
   function emitMany(handler, isFn, self, args) {
     if (isFn) handler.apply(self, args);else {
       var len = handler.length;
       var listeners = arrayClone(handler, len);
-      for (var i = 0; i < len; ++i) {
-        listeners[i].apply(self, args);
-      }
+      for (var i = 0; i < len; ++i) listeners[i].apply(self, args);
     }
   }
   EventEmitter.prototype.emit = function emit(type) {
@@ -158,9 +155,7 @@
       // slower
       default:
         args = new Array(len - 1);
-        for (i = 1; i < len; i++) {
-          args[i - 1] = arguments[i];
-        }
+        for (i = 1; i < len; i++) args[i - 1] = arguments[i];
         emitMany(handler, isFn, this, args);
     }
     return true;
@@ -366,16 +361,12 @@
 
   // About 1.5x faster than the two-arg version of Array#splice().
   function spliceOne(list, index) {
-    for (var i = index, k = i + 1, n = list.length; k < n; i += 1, k += 1) {
-      list[i] = list[k];
-    }
+    for (var i = index, k = i + 1, n = list.length; k < n; i += 1, k += 1) list[i] = list[k];
     list.pop();
   }
   function arrayClone(arr, i) {
     var copy = new Array(i);
-    while (i--) {
-      copy[i] = arr[i];
-    }
+    while (i--) copy[i] = arr[i];
     return copy;
   }
   function unwrapListeners(arr) {
@@ -387,7 +378,7 @@
   }
 
   var EventDispatcher = /*#__PURE__*/function (_EventEmitter) {
-    inheritsLoose(EventDispatcher, _EventEmitter);
+    _inheritsLoose(EventDispatcher, _EventEmitter);
     function EventDispatcher() {
       var _this;
       _this = _EventEmitter.call(this) || this;
@@ -982,47 +973,34 @@
     }
     return target;
   }
-  var objectWithoutPropertiesLoose = _objectWithoutPropertiesLoose;
 
-  function _setPrototypeOf(o, p) {
-    setPrototypeOf$1 = _setPrototypeOf = Object.setPrototypeOf || function _setPrototypeOf(o, p) {
-      o.__proto__ = p;
-      return o;
-    };
-    return _setPrototypeOf(o, p);
-  }
-  var setPrototypeOf$1 = _setPrototypeOf;
-
-  var setPrototypeOf = setPrototypeOf$1;
-  function isNativeReflectConstruct() {
+  function _isNativeReflectConstruct() {
     if (typeof Reflect === "undefined" || !Reflect.construct) return false;
     if (Reflect.construct.sham) return false;
     if (typeof Proxy === "function") return true;
     try {
-      Date.prototype.toString.call(Reflect.construct(Date, [], function () {}));
+      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
       return true;
     } catch (e) {
       return false;
     }
   }
+
   function _construct(Parent, args, Class) {
-    if (isNativeReflectConstruct()) {
-      construct = _construct = Reflect.construct;
+    if (_isNativeReflectConstruct()) {
+      _construct = Reflect.construct.bind();
     } else {
-      construct = _construct = function _construct(Parent, args, Class) {
+      _construct = function _construct(Parent, args, Class) {
         var a = [null];
         a.push.apply(a, args);
         var Constructor = Function.bind.apply(Parent, a);
         var instance = new Constructor();
-        if (Class) setPrototypeOf(instance, Class.prototype);
+        if (Class) _setPrototypeOf(instance, Class.prototype);
         return instance;
       };
     }
     return _construct.apply(null, arguments);
   }
-  var construct = _construct;
-
-  var _construct$1 = construct;
 
   var LOG_PREFIX = "[Simple-XDM] ";
   var nativeBind = Function.prototype.bind;
@@ -1234,7 +1212,7 @@
 
   var VALID_EVENT_TIME_MS = 30000; //30 seconds
   var XDMRPC = /*#__PURE__*/function (_PostMessage) {
-    inheritsLoose(XDMRPC, _PostMessage);
+    _inheritsLoose(XDMRPC, _PostMessage);
     var _proto = XDMRPC.prototype;
     _proto._padUndefinedArguments = function _padUndefinedArguments(array, length) {
       return array.length >= length ? array : array.concat(new Array(length - array.length));
@@ -1400,7 +1378,7 @@
                 for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
                   args[_key] = arguments[_key];
                 }
-                var inst = _construct$1(Cls.constructor, args);
+                var inst = _construct(Cls.constructor, args);
                 var callback = args[args.length - 1];
                 inst._id = callback._id;
                 inst._context = callback._context;
@@ -1895,6 +1873,7 @@
 
   var host$1 = new Connect();
 
+  var _excluded = ["contextJwt", "url"];
   var EventActions = {
     broadcast: function broadcast(type, targetSpec, event) {
       host$1.dispatch(type, targetSpec, event);
@@ -1913,7 +1892,7 @@
       var _ref = sender.options || {};
         _ref.contextJwt;
         _ref.url;
-        var filteredOptions = objectWithoutPropertiesLoose(_ref, ["contextJwt", "url"]);
+        var filteredOptions = _objectWithoutPropertiesLoose(_ref, _excluded);
       host$1.dispatch(type, {}, {
         sender: {
           addonKey: sender.addon_key,
@@ -2971,12 +2950,10 @@
   }(queryString));
 
   var toByteArray_1 = toByteArray;
-  var lookup = [];
   var revLookup = [];
   var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array;
   var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   for (var i = 0, len = code.length; i < len; ++i) {
-    lookup[i] = code[i];
     revLookup[code.charCodeAt(i)] = i;
   }
 
@@ -3271,7 +3248,34 @@
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
 
+  function _typeof(obj) {
+    "@babel/helpers - typeof";
+
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+      return typeof obj;
+    } : function (obj) {
+      return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+    }, _typeof(obj);
+  }
+
+  function _toPrimitive(input, hint) {
+    if (_typeof(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
+
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof(key) === "symbol" ? key : String(key);
+  }
+
   function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
     if (key in obj) {
       Object.defineProperty(obj, key, {
         value: value,
@@ -3284,49 +3288,61 @@
     }
     return obj;
   }
-  var defineProperty = _defineProperty;
 
   function _arrayWithHoles(arr) {
     if (Array.isArray(arr)) return arr;
   }
-  var arrayWithHoles$1 = _arrayWithHoles;
 
   function _iterableToArrayLimit(arr, i) {
-    var _arr = [];
-    var _n = true;
-    var _d = false;
-    var _e = undefined;
-    try {
-      for (var _i = arr[Symbol.iterator](), _s; !(_n = (_s = _i.next()).done); _n = true) {
-        _arr.push(_s.value);
-        if (i && _arr.length === i) break;
-      }
-    } catch (err) {
-      _d = true;
-      _e = err;
-    } finally {
+    var _i = null == arr ? null : "undefined" != typeof Symbol && arr[Symbol.iterator] || arr["@@iterator"];
+    if (null != _i) {
+      var _s,
+        _e,
+        _x,
+        _r,
+        _arr = [],
+        _n = !0,
+        _d = !1;
       try {
-        if (!_n && _i["return"] != null) _i["return"]();
+        if (_x = (_i = _i.call(arr)).next, 0 === i) {
+          if (Object(_i) !== _i) return;
+          _n = !1;
+        } else for (; !(_n = (_s = _x.call(_i)).done) && (_arr.push(_s.value), _arr.length !== i); _n = !0);
+      } catch (err) {
+        _d = !0, _e = err;
       } finally {
-        if (_d) throw _e;
+        try {
+          if (!_n && null != _i["return"] && (_r = _i["return"](), Object(_r) !== _r)) return;
+        } finally {
+          if (_d) throw _e;
+        }
       }
+      return _arr;
     }
-    return _arr;
   }
-  var iterableToArrayLimit$1 = _iterableToArrayLimit;
+
+  function _arrayLikeToArray(arr, len) {
+    if (len == null || len > arr.length) len = arr.length;
+    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+    return arr2;
+  }
+
+  function _unsupportedIterableToArray(o, minLen) {
+    if (!o) return;
+    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+    var n = Object.prototype.toString.call(o).slice(8, -1);
+    if (n === "Object" && o.constructor) n = o.constructor.name;
+    if (n === "Map" || n === "Set") return Array.from(o);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+  }
 
   function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance");
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
   }
-  var nonIterableRest$1 = _nonIterableRest;
 
-  var arrayWithHoles = arrayWithHoles$1;
-  var iterableToArrayLimit = iterableToArrayLimit$1;
-  var nonIterableRest = nonIterableRest$1;
   function _slicedToArray(arr, i) {
-    return arrayWithHoles(arr) || iterableToArrayLimit(arr, i) || nonIterableRest();
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
   }
-  var slicedToArray = _slicedToArray;
 
   /**
    * This file contains the source of truth for themes and all associated meta data.
@@ -3396,7 +3412,7 @@
     return themeState.split(' ').map(function (theme) {
       return theme.split(':');
     }).reduce(function (themeObject, _ref) {
-      var _ref2 = slicedToArray(_ref, 2),
+      var _ref2 = _slicedToArray(_ref, 2),
         kind = _ref2[0],
         id = _ref2[1];
       if (kind === 'colorMode' && isColorMode(id)) {
@@ -3424,7 +3440,7 @@
     for (var i = 1; i < arguments.length; i++) {
       var source = null != arguments[i] ? arguments[i] : {};
       i % 2 ? ownKeys(Object(source), !0).forEach(function (key) {
-        defineProperty(target, key, source[key]);
+        _defineProperty(target, key, source[key]);
       }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) {
         Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
       });
@@ -3453,7 +3469,6 @@
       throw new TypeError("Cannot call a class as a function");
     }
   }
-  var classCallCheck = _classCallCheck;
 
   function _defineProperties(target, props) {
     for (var i = 0; i < props.length; i++) {
@@ -3461,15 +3476,17 @@
       descriptor.enumerable = descriptor.enumerable || false;
       descriptor.configurable = true;
       if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, descriptor.key, descriptor);
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
     }
   }
   function _createClass(Constructor, protoProps, staticProps) {
     if (protoProps) _defineProperties(Constructor.prototype, protoProps);
     if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
     return Constructor;
   }
-  var createClass = _createClass;
 
   /**
    * A MutationObserver which watches the `<html>` element for changes to the theme.
@@ -3486,12 +3503,12 @@
    */
   var ThemeMutationObserver = /*#__PURE__*/function () {
     function ThemeMutationObserver(callback) {
-      classCallCheck(this, ThemeMutationObserver);
-      defineProperty(this, "observer", null);
-      defineProperty(this, "mediaObserver", null);
+      _classCallCheck(this, ThemeMutationObserver);
+      _defineProperty(this, "observer", null);
+      _defineProperty(this, "mediaObserver", null);
       this.callback = callback;
     }
-    createClass(ThemeMutationObserver, [{
+    _createClass(ThemeMutationObserver, [{
       key: "observe",
       value: function observe() {
         var _this = this;
