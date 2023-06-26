@@ -17,16 +17,15 @@ module.exports = {
         browserName: 'microsoftedge',
         platform: 'Windows 10'
     },
-        edge_latest_osx: {
+    edge_latest_osx: {
         base: 'SauceLabs',
         browserName: 'microsoftedge',
         platform: 'OS X 10.15'
     },
 
-    // Safari latest
+    // Safari latest (omit macOS version to always use latest)
     safari_latest_osx: {
         base: 'SauceLabs',
-        browserName: 'safari',
-        platform: 'OS X 10.15'
+        browserName: 'safari'
     }
 };

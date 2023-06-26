@@ -94,6 +94,6 @@
     "simple-xdm": "^2.0.0"
   },
   "overrides": {
-    "saucelabs": "7.2.0"
+    "saucelabs": "7.2.2"
   }
 }
