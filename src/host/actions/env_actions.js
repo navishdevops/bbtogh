@@ -12,7 +12,8 @@ EventDispatcher.register('iframe-size-to-parent', function(data) {
   var height;
   var $el = util.getIframeByExtensionId(data.extensionId);
   height = ($(window).height() - $el.offset().top - 1) + 'px'; //1px comes from margin given by full-size-general-page
-  if(getBooleanFeatureFlag('com.atlassian.connect.acjs.hc-290-iframe-sizetoparent-generalpagemodule') && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
+  // When in unit test (env_module_spec.js), $el.get(0).name is an empty string, breaking the test. Thus doing this check.
+  if($el.get(0).name.length > 0 && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
     height = '100%';
   }
   EventDispatcher.dispatch('iframe-resize', {

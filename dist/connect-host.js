@@ -6043,8 +6043,9 @@
     var height;
     var $el = Util.getIframeByExtensionId(data.extensionId);
     height = $(window).height() - $el.offset().top - 1 + 'px'; //1px comes from margin given by full-size-general-page
+    // When in unit test (env_module_spec.js), $el.get(0).name is an empty string, breaking the test. Thus doing this check.
 
-    if (getBooleanFeatureFlag('com.atlassian.connect.acjs.hc-290-iframe-sizetoparent-generalpagemodule') && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
+    if ($el.get(0).name.length > 0 && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
       height = '100%';
     }
 
