@@ -6043,8 +6043,7 @@
     var height;
     var $el = Util.getIframeByExtensionId(data.extensionId);
     height = $(window).height() - $el.offset().top - 1 + 'px'; //1px comes from margin given by full-size-general-page
-
-    console.log($el.get(0).name); // When in unit test (env_module_spec.js), $el.get(0).name is an empty string, breaking the test. Thus doing this check.
+    // When in unit test (env_module_spec.js), $el.get(0).name is an empty string, breaking the test. Thus doing this check.
 
     if (typeof $el.get(0).name === 'object' && JSON.parse($el.get(0).name).options.moduleType === 'jiraProjectPages') {
       height = '100%';
