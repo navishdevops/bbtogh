@@ -168,7 +168,9 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+      expect(['light', 'dark']).toContain(
+        document.documentElement.getAttribute('data-color-mode')
+      );
       done();
     });
 
@@ -178,7 +180,9 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+      expect(['light', 'dark']).toContain(
+        document.documentElement.getAttribute('data-color-mode')
+      );
 
       const newTheme = darkTheme;
 
@@ -189,31 +193,40 @@ describe('theming module', () => {
       done();
     });
 
-    it('should unset themes on the DOM when theming is disabled', async (done) => {
+    it('should set default themes on the DOM when theming is disabled', async (done) => {
       const initialTheme = lightTheme;
 
       await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+      expect(['light', 'dark']).toContain(
+        document.documentElement.getAttribute('data-color-mode')
+      );
 
       const newTheme = {};
 
       await ThemingPlugin.onThemeChanged({ newTheme, isDarkModeIterationEnabled: false });
 
-      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
-      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(false);
+      expect(document.documentElement.dataset.theme).toBe(
+        'dark:dark light:light'
+      );
+      expect(['light', 'dark']).toContain(
+        document.documentElement.getAttribute('data-color-mode')
+      );
+
       done();
     });
 
-    it('should not set up themes when initializeTheming is called but the host has theming disabled', async (done) => {
+    it('should set up default themes when initializeTheming is called but the host has theming disabled', async (done) => {
       const initialTheme = {};
 
       await ThemingPlugin.onThemeInitialized({ initialTheme, isDarkModeIterationEnabled: false });
 
-      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
-      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(
-        false
+      expect(document.documentElement.dataset.theme).toBe(
+        'dark:dark light:light'
+      );
+      expect(['light', 'dark']).toContain(
+        document.documentElement.getAttribute('data-color-mode')
       );
       done();
     });

@@ -4577,8 +4577,10 @@ var AP = (function () {
 	                break;
 	              }
 
-	              document.documentElement.removeAttribute('data-theme');
-	              document.documentElement.removeAttribute('data-color-mode');
+	              _context2.next = 6;
+	              return setGlobalTheme$1();
+
+	            case 6:
 	              return _context2.abrupt("return");
 
 	            case 7:
