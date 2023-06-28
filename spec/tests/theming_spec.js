@@ -164,9 +164,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(['light', 'dark']).toContain(
-        document.documentElement.getAttribute('data-color-mode')
-      );
+      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
       done();
     });
 
@@ -176,9 +174,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(['light', 'dark']).toContain(
-        document.documentElement.getAttribute('data-color-mode')
-      );
+      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
 
       const newTheme = darkTheme;
 
@@ -195,9 +191,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(['light', 'dark']).toContain(
-        document.documentElement.getAttribute('data-color-mode')
-      );
+      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
 
       const newTheme = {};
 
@@ -206,9 +200,7 @@ describe('theming module', () => {
       expect(document.documentElement.dataset.theme).toBe(
         'dark:dark light:light'
       );
-      expect(['light', 'dark']).toContain(
-        document.documentElement.getAttribute('data-color-mode')
-      );
+      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
 
       done();
     });
@@ -221,9 +213,7 @@ describe('theming module', () => {
       expect(document.documentElement.dataset.theme).toBe(
         'dark:dark light:light'
       );
-      expect(['light', 'dark']).toContain(
-        document.documentElement.getAttribute('data-color-mode')
-      );
+      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
       done();
     });
 
