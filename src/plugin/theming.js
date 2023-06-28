@@ -18,7 +18,7 @@ const Theming = {
     const newTheme = data.initialTheme || data.newTheme;
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
-      await setGlobalTheme();
+      await setGlobalTheme({ colorMode: 'light' });
       return;
     }
 
