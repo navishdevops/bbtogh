@@ -164,7 +164,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
       done();
     });
 
@@ -174,7 +174,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
 
       const newTheme = darkTheme;
 
@@ -191,29 +191,25 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
-      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
 
       const newTheme = {};
 
       await ThemingPlugin.onThemeChanged({ newTheme });
 
-      expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light'
-      );
-      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(false);
 
       done();
     });
 
-    it('should set up default themes when initializeTheming is called but the host has theming disabled', async (done) => {
+    it('should not set up themes when initializeTheming is called but the host has theming disabled', async (done) => {
       const initialTheme = {};
 
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
-      expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light'
-      );
-      expect(document.documentElement.getAttribute('data-color-mode')).toContain('light');
+      expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+      expect(document.documentElement.hasAttribute('data-color-mode')).toBe(false)
       done();
     });
 

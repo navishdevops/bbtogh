@@ -3985,11 +3985,8 @@ var AP = (function () {
 	                _context2.next = 7;
 	                break;
 	              }
-	              _context2.next = 6;
-	              return setGlobalTheme$1({
-	                colorMode: 'light'
-	              });
-	            case 6:
+	              document.documentElement.removeAttribute('data-theme');
+	              document.documentElement.removeAttribute('data-color-mode');
 	              return _context2.abrupt("return");
 	            case 7:
 	              _context2.next = 9;
