@@ -18,6 +18,11 @@ const Theming = {
     const newTheme = data.initialTheme || data.newTheme;
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
+      if (data.featureFlags && data.featureFlags.isTokensFirstEnabled){
+        await setGlobalTheme({ colorMode: 'light' });
+        return;
+      }
+
       document.documentElement.removeAttribute('data-theme');
       document.documentElement.removeAttribute('data-color-mode');
       return;

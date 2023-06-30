@@ -3687,16 +3687,27 @@ var AP = (function () {
               // There will always be either an `initialTheme` or `newTheme`.
               newTheme = data.initialTheme || data.newTheme;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 7;
+                _context2.next = 11;
                 break;
               }
+              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled)) {
+                _context2.next = 8;
+                break;
+              }
+              _context2.next = 7;
+              return setGlobalTheme$1({
+                colorMode: 'light'
+              });
+            case 7:
+              return _context2.abrupt("return");
+            case 8:
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 7:
-              _context2.next = 9;
+            case 11:
+              _context2.next = 13;
               return setGlobalTheme$1(newTheme);
-            case 9:
+            case 13:
             case "end":
               return _context2.stop();
           }
