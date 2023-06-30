@@ -73,22 +73,20 @@ function build(entryModule, distModule, options) {
         open: false
       })
     ]
-  }).then(function (bundle) {
+  }).then((bundle) => {
     return bundle.write({
       indent: true,
-      format: options.format || 'umd',
-      name: options.standalone || distModule,
-      file: './dist/' + distModule + '.js',
-      inlineDynamicImports: true
+      ...options
     });
   });
 }
 
 function buildPlugin() {
   return build('src/plugin/index.js', 'iframe', {
+    name: 'AP',
+    dir: './dist',
     standalone: 'AP',
-    env: {ENV: 'plugin'},
-    format: 'iife'
+    env: {ENV: 'plugin'}
   });
 }
 
@@ -101,8 +99,10 @@ function watchPlugin() {
 
 function buildHost() {
   return build('src/host/index.js', 'connect-host', {
-    standalone: 'connectHost',
-    env: {ENV: 'host'}
+    env: {ENV: 'host'},
+    name: 'connectHost',
+    file: './dist/connect-host.js',
+    format: 'umd'
   });
 }
 
