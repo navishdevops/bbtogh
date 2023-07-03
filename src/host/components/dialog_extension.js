@@ -5,6 +5,7 @@ import HostApi from '../host-api';
 import EventActions from '../actions/event_actions';
 import dialogUtils from '../utils/dialog';
 import getBooleanFeatureFlag from '../utils/feature-flag';
+import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
 
 class DialogExtension {
 
@@ -60,7 +61,7 @@ class DialogExtension {
 
 var DialogExtensionComponent = new DialogExtension();
 EventDispatcher.register('dialog-extension-open', function(data){
-  const dialogExtension = data.extension;
+  const dialogExtension = getAccessNarrowingSpaceContext(data.extension);
   let dialogOptions = dialogUtils.sanitizeOptions(data.options);
 
   const frameworkAdaptor = HostApi.getFrameworkAdaptor();
@@ -81,7 +82,7 @@ EventDispatcher.register('dialog-extension-open', function(data){
         EventActions.broadcast(`dialog.${action.identifier}`, {addon_key, key}, eventData);
       }
       EventActions.broadcast('dialog.button.click', {addon_key, key}, eventData);
-    }
+    };
 
 
     dialogExtension.options.preventDialogCloseOnEscape = dialogOptions.closeOnEscape === false;
@@ -89,7 +90,7 @@ EventDispatcher.register('dialog-extension-open', function(data){
     dialogProvider.create(dialogOptions, dialogExtension);
 
   } else {
-    DialogExtensionComponent.render(data.extension, data.options);
+    DialogExtensionComponent.render(dialogExtension, data.options);
   }
 });
 
