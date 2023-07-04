@@ -3,7 +3,7 @@
     "@atlassian/atlassian-fecq"
   ],
   "parserOptions": {
-    "ecmaVersion": 9,
+    "ecmaVersion": "latest",
     "sourceType": "module"
   },
   "env": {
@@ -13,7 +13,8 @@
   "rules": {
     "indent": [2, 2],
     "brace-style": [2, "1tbs"],
-    "quotes": [2, "single"]
+    "quotes": [2, "single"],
+    "no-unsafe-optional-chaining": "error"
   },
   "globals": {
     "AJS": true,
