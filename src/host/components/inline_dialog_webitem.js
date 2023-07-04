@@ -9,6 +9,7 @@ import $ from '../dollar';
 import IframeCreate from '../iframe-create';
 import Util from '../util';
 import urlUtils from '../utils/url';
+import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
 
 const ITEM_NAME = 'inline-dialog';
 const SELECTOR = '.ap-inline-dialog';
@@ -74,7 +75,8 @@ export class InlineDialogWebItem {
         }
       }
     }
-    var contentRequest = WebitemComponent.requestContent(data.extension);
+    const dialogExtension = getAccessNarrowingSpaceContext(data.extension);
+    const contentRequest = WebitemComponent.requestContent(dialogExtension);
     if(!contentRequest){
       console.warn('no content resolver found');
       return false;

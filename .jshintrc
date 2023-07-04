@@ -1,4 +1,5 @@
 {
+    "esversion": 11,
     "globals": {
         "AJS": true,
         "_AP": true,
@@ -24,7 +25,6 @@
     "curly": true,
     "devel": true,
     "eqeqeq": true,
-    "esnext": true,
     "immed": true,
     "indent": 4,
     "jquery": true,
