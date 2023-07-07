@@ -47,7 +47,7 @@ describe('theming module', () => {
 
       const initialTheme = darkTheme;
 
-      expect(spy).toHaveBeenCalledWith('theme_initialized', { id: fakeCallback._context.extension_id }, { initialTheme });
+      expect(spy).toHaveBeenCalledWith('theme_initialized', { id: fakeCallback._context.extension_id }, { initialTheme, featureFlags: { isTokensFirstEnabled: false } });
     });
 
     it('should broadcast theme_initialized when initializeTheming is called more than once', () => {
@@ -101,7 +101,11 @@ describe('theming module', () => {
       const newTheme = darkTheme;
 
       setTimeout(() => {
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback._context.extension_id }, { newTheme });
+        expect(spy).toHaveBeenCalledWith(
+          'theme_changed',
+          { id: fakeCallback._context.extension_id },
+          { newTheme, featureFlags: { isTokensFirstEnabled: false } }
+        );
         done();
       });
     });
@@ -125,8 +129,8 @@ describe('theming module', () => {
 
       setTimeout(() => {
         expect(spy).toHaveBeenCalledTimes(2);
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback1._context.extension_id }, { newTheme });
-        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback2._context.extension_id }, { newTheme });
+        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback1._context.extension_id }, { newTheme, featureFlags: { isTokensFirstEnabled: false } });
+        expect(spy).toHaveBeenCalledWith('theme_changed', { id: fakeCallback2._context.extension_id }, { newTheme, featureFlags: { isTokensFirstEnabled: false } });
         done();
       });
     });
@@ -185,7 +189,7 @@ describe('theming module', () => {
       done();
     });
 
-    it('should set default themes on the DOM when theming is disabled', async (done) => {
+    it('should remove themes on the DOM when theming is disabled', async (done) => {
       const initialTheme = lightTheme;
 
       await ThemingPlugin.onThemeInitialized({ initialTheme });
@@ -199,6 +203,38 @@ describe('theming module', () => {
 
       expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
       expect(document.documentElement.hasAttribute('data-color-mode')).toBe(false);
+
+      done();
+    });
+
+    it('should set default themes on the DOM when theming is disabled by default', async (done) => {
+      const initialTheme = {};
+
+      await ThemingPlugin.onThemeInitialized({ initialTheme, featureFlags: { isTokensFirstEnabled: true } });
+
+      expect(document.documentElement.dataset.theme).toBe('dark:dark light:light');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+      done();
+    });
+
+    it('should set default themes on the DOM when theming is disabled', async (done) => {
+      const initialTheme = lightTheme;
+
+      await ThemingPlugin.onThemeInitialized({ initialTheme, featureFlags: { isTokensFirstEnabled: true } });
+
+      expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+      const newTheme = {};
+
+      await ThemingPlugin.onThemeChanged({
+        newTheme,
+        featureFlags: { isTokensFirstEnabled: true },
+      });
+
+      expect(document.documentElement.dataset.theme).toBe('dark:dark light:light');
+      expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
 
       done();
     });

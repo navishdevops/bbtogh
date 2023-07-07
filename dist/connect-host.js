@@ -6501,6 +6501,9 @@
     }, 'AP.host.getSelectedText()')
   };
 
+  var getTokensFirstFF = function getTokensFirstFF() {
+    return getBooleanFeatureFlag('connect-tokens-first-jira_f1ufl') || getBooleanFeatureFlag('com.atlassian.connect.connect.tokensfirst_3dg08');
+  };
   var ThemingModule = {
     /**
      * An array containing extension ID's for each app that has enabled theming.
@@ -6512,13 +6515,18 @@
      * Dispatches the new theme to the plugin when the theme changes.
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
+      var featureFlags = {
+        isTokensFirstEnabled: getTokensFirstFF()
+      };
+
       // Using the module name here because `this` would be undefined.
       if (ThemingModule.extensionIds.length) {
         ThemingModule.extensionIds.forEach(function (id) {
           host$1.broadcast('theme_changed', {
             id: id
           }, {
-            newTheme: newTheme
+            newTheme: newTheme,
+            featureFlags: featureFlags
           });
         });
       }
@@ -6537,6 +6545,9 @@
         return;
       }
       var initialTheme = getGlobalTheme();
+      var featureFlags = {
+        isTokensFirstEnabled: getTokensFirstFF()
+      };
 
       // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
@@ -6545,7 +6556,8 @@
       host$1.broadcast('theme_initialized', {
         id: extension_id
       }, {
-        initialTheme: initialTheme
+        initialTheme: initialTheme,
+        featureFlags: featureFlags
       });
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);
