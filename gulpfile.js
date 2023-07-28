@@ -13,6 +13,7 @@ const { nodeResolve } = require('@rollup/plugin-node-resolve');
 const builtins = require('rollup-plugin-node-builtins');
 const replace = require('@rollup/plugin-replace');
 const { visualizer } = require('rollup-plugin-visualizer');
+const { getThemeStyles } = require('@atlaskit/tokens');
 
 const deployPath = argv.deployPath || '../atlassian-connect/jsapi-v5/src/main/resources/v5';
 
@@ -23,6 +24,20 @@ function build(entryModule, distModule, options) {
   return rollup.rollup({
     input: entryModule,
     plugins: [
+      {
+        name: 'output-theme-css',
+        generateBundle: async function (outputOptions, bundle) {
+          const themeStyles = await getThemeStyles('all');
+
+          themeStyles.map(({ id, css }) => {
+            this.emitFile({
+              type: 'asset',
+              fileName: `themes/atlaskit-tokens_${id}.css`,
+              source: css,
+            });
+          });
+        }
+      },
       babel({
         exclude: new RegExp('node_modules\/(promise\-polyfill|query\-string)'),
         plugins: [
