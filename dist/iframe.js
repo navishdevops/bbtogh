@@ -3031,8 +3031,369 @@ var AP = (function () {
     }
   }
 
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   * @codegen <<SignedSource::ee9558f71e21d57dd7abb1686236b1ed>>
+   * @codegenCommand yarn build tokens
+   */
+  var tokens = {
+    'color.text': '--ds-text',
+    'color.text.accent.lime': '--ds-text-accent-lime',
+    'color.text.accent.lime.bolder': '--ds-text-accent-lime-bolder',
+    'color.text.accent.red': '--ds-text-accent-red',
+    'color.text.accent.red.bolder': '--ds-text-accent-red-bolder',
+    'color.text.accent.orange': '--ds-text-accent-orange',
+    'color.text.accent.orange.bolder': '--ds-text-accent-orange-bolder',
+    'color.text.accent.yellow': '--ds-text-accent-yellow',
+    'color.text.accent.yellow.bolder': '--ds-text-accent-yellow-bolder',
+    'color.text.accent.green': '--ds-text-accent-green',
+    'color.text.accent.green.bolder': '--ds-text-accent-green-bolder',
+    'color.text.accent.teal': '--ds-text-accent-teal',
+    'color.text.accent.teal.bolder': '--ds-text-accent-teal-bolder',
+    'color.text.accent.blue': '--ds-text-accent-blue',
+    'color.text.accent.blue.bolder': '--ds-text-accent-blue-bolder',
+    'color.text.accent.purple': '--ds-text-accent-purple',
+    'color.text.accent.purple.bolder': '--ds-text-accent-purple-bolder',
+    'color.text.accent.magenta': '--ds-text-accent-magenta',
+    'color.text.accent.magenta.bolder': '--ds-text-accent-magenta-bolder',
+    'color.text.accent.gray': '--ds-text-accent-gray',
+    'color.text.accent.gray.bolder': '--ds-text-accent-gray-bolder',
+    'color.text.disabled': '--ds-text-disabled',
+    'color.text.inverse': '--ds-text-inverse',
+    'color.text.selected': '--ds-text-selected',
+    'color.text.brand': '--ds-text-brand',
+    'color.text.danger': '--ds-text-danger',
+    'color.text.warning': '--ds-text-warning',
+    'color.text.warning.inverse': '--ds-text-warning-inverse',
+    'color.text.success': '--ds-text-success',
+    'color.text.discovery': '--ds-text-discovery',
+    'color.text.information': '--ds-text-information',
+    'color.text.subtlest': '--ds-text-subtlest',
+    'color.text.subtle': '--ds-text-subtle',
+    'color.link': '--ds-link',
+    'color.link.pressed': '--ds-link-pressed',
+    'color.icon': '--ds-icon',
+    'color.icon.accent.lime': '--ds-icon-accent-lime',
+    'color.icon.accent.red': '--ds-icon-accent-red',
+    'color.icon.accent.orange': '--ds-icon-accent-orange',
+    'color.icon.accent.yellow': '--ds-icon-accent-yellow',
+    'color.icon.accent.green': '--ds-icon-accent-green',
+    'color.icon.accent.teal': '--ds-icon-accent-teal',
+    'color.icon.accent.blue': '--ds-icon-accent-blue',
+    'color.icon.accent.purple': '--ds-icon-accent-purple',
+    'color.icon.accent.magenta': '--ds-icon-accent-magenta',
+    'color.icon.accent.gray': '--ds-icon-accent-gray',
+    'color.icon.disabled': '--ds-icon-disabled',
+    'color.icon.inverse': '--ds-icon-inverse',
+    'color.icon.selected': '--ds-icon-selected',
+    'color.icon.brand': '--ds-icon-brand',
+    'color.icon.danger': '--ds-icon-danger',
+    'color.icon.warning': '--ds-icon-warning',
+    'color.icon.warning.inverse': '--ds-icon-warning-inverse',
+    'color.icon.success': '--ds-icon-success',
+    'color.icon.discovery': '--ds-icon-discovery',
+    'color.icon.information': '--ds-icon-information',
+    'color.icon.subtle': '--ds-icon-subtle',
+    'color.border': '--ds-border',
+    'color.border.accent.lime': '--ds-border-accent-lime',
+    'color.border.accent.red': '--ds-border-accent-red',
+    'color.border.accent.orange': '--ds-border-accent-orange',
+    'color.border.accent.yellow': '--ds-border-accent-yellow',
+    'color.border.accent.green': '--ds-border-accent-green',
+    'color.border.accent.teal': '--ds-border-accent-teal',
+    'color.border.accent.blue': '--ds-border-accent-blue',
+    'color.border.accent.purple': '--ds-border-accent-purple',
+    'color.border.accent.magenta': '--ds-border-accent-magenta',
+    'color.border.accent.gray': '--ds-border-accent-gray',
+    'color.border.disabled': '--ds-border-disabled',
+    'color.border.focused': '--ds-border-focused',
+    'color.border.input': '--ds-border-input',
+    'color.border.inverse': '--ds-border-inverse',
+    'color.border.selected': '--ds-border-selected',
+    'color.border.brand': '--ds-border-brand',
+    'color.border.danger': '--ds-border-danger',
+    'color.border.warning': '--ds-border-warning',
+    'color.border.success': '--ds-border-success',
+    'color.border.discovery': '--ds-border-discovery',
+    'color.border.information': '--ds-border-information',
+    'color.border.bold': '--ds-border-bold',
+    'color.background.accent.lime.subtlest': '--ds-background-accent-lime-subtlest',
+    'color.background.accent.lime.subtler': '--ds-background-accent-lime-subtler',
+    'color.background.accent.lime.subtle': '--ds-background-accent-lime-subtle',
+    'color.background.accent.lime.bolder': '--ds-background-accent-lime-bolder',
+    'color.background.accent.red.subtlest': '--ds-background-accent-red-subtlest',
+    'color.background.accent.red.subtler': '--ds-background-accent-red-subtler',
+    'color.background.accent.red.subtle': '--ds-background-accent-red-subtle',
+    'color.background.accent.red.bolder': '--ds-background-accent-red-bolder',
+    'color.background.accent.orange.subtlest': '--ds-background-accent-orange-subtlest',
+    'color.background.accent.orange.subtler': '--ds-background-accent-orange-subtler',
+    'color.background.accent.orange.subtle': '--ds-background-accent-orange-subtle',
+    'color.background.accent.orange.bolder': '--ds-background-accent-orange-bolder',
+    'color.background.accent.yellow.subtlest': '--ds-background-accent-yellow-subtlest',
+    'color.background.accent.yellow.subtler': '--ds-background-accent-yellow-subtler',
+    'color.background.accent.yellow.subtle': '--ds-background-accent-yellow-subtle',
+    'color.background.accent.yellow.bolder': '--ds-background-accent-yellow-bolder',
+    'color.background.accent.green.subtlest': '--ds-background-accent-green-subtlest',
+    'color.background.accent.green.subtler': '--ds-background-accent-green-subtler',
+    'color.background.accent.green.subtle': '--ds-background-accent-green-subtle',
+    'color.background.accent.green.bolder': '--ds-background-accent-green-bolder',
+    'color.background.accent.teal.subtlest': '--ds-background-accent-teal-subtlest',
+    'color.background.accent.teal.subtler': '--ds-background-accent-teal-subtler',
+    'color.background.accent.teal.subtle': '--ds-background-accent-teal-subtle',
+    'color.background.accent.teal.bolder': '--ds-background-accent-teal-bolder',
+    'color.background.accent.blue.subtlest': '--ds-background-accent-blue-subtlest',
+    'color.background.accent.blue.subtler': '--ds-background-accent-blue-subtler',
+    'color.background.accent.blue.subtle': '--ds-background-accent-blue-subtle',
+    'color.background.accent.blue.bolder': '--ds-background-accent-blue-bolder',
+    'color.background.accent.purple.subtlest': '--ds-background-accent-purple-subtlest',
+    'color.background.accent.purple.subtler': '--ds-background-accent-purple-subtler',
+    'color.background.accent.purple.subtle': '--ds-background-accent-purple-subtle',
+    'color.background.accent.purple.bolder': '--ds-background-accent-purple-bolder',
+    'color.background.accent.magenta.subtlest': '--ds-background-accent-magenta-subtlest',
+    'color.background.accent.magenta.subtler': '--ds-background-accent-magenta-subtler',
+    'color.background.accent.magenta.subtle': '--ds-background-accent-magenta-subtle',
+    'color.background.accent.magenta.bolder': '--ds-background-accent-magenta-bolder',
+    'color.background.accent.gray.subtlest': '--ds-background-accent-gray-subtlest',
+    'color.background.accent.gray.subtler': '--ds-background-accent-gray-subtler',
+    'color.background.accent.gray.subtle': '--ds-background-accent-gray-subtle',
+    'color.background.accent.gray.bolder': '--ds-background-accent-gray-bolder',
+    'color.background.disabled': '--ds-background-disabled',
+    'color.background.input': '--ds-background-input',
+    'color.background.input.hovered': '--ds-background-input-hovered',
+    'color.background.input.pressed': '--ds-background-input-pressed',
+    'color.background.inverse.subtle': '--ds-background-inverse-subtle',
+    'color.background.inverse.subtle.hovered': '--ds-background-inverse-subtle-hovered',
+    'color.background.inverse.subtle.pressed': '--ds-background-inverse-subtle-pressed',
+    'color.background.neutral': '--ds-background-neutral',
+    'color.background.neutral.hovered': '--ds-background-neutral-hovered',
+    'color.background.neutral.pressed': '--ds-background-neutral-pressed',
+    'color.background.neutral.subtle': '--ds-background-neutral-subtle',
+    'color.background.neutral.subtle.hovered': '--ds-background-neutral-subtle-hovered',
+    'color.background.neutral.subtle.pressed': '--ds-background-neutral-subtle-pressed',
+    'color.background.neutral.bold': '--ds-background-neutral-bold',
+    'color.background.neutral.bold.hovered': '--ds-background-neutral-bold-hovered',
+    'color.background.neutral.bold.pressed': '--ds-background-neutral-bold-pressed',
+    'color.background.selected': '--ds-background-selected',
+    'color.background.selected.hovered': '--ds-background-selected-hovered',
+    'color.background.selected.pressed': '--ds-background-selected-pressed',
+    'color.background.selected.bold': '--ds-background-selected-bold',
+    'color.background.selected.bold.hovered': '--ds-background-selected-bold-hovered',
+    'color.background.selected.bold.pressed': '--ds-background-selected-bold-pressed',
+    'color.background.brand.subtlest': '--ds-background-brand-subtlest',
+    'color.background.brand.subtlest.hovered': '--ds-background-brand-subtlest-hovered',
+    'color.background.brand.subtlest.pressed': '--ds-background-brand-subtlest-pressed',
+    'color.background.brand.bold': '--ds-background-brand-bold',
+    'color.background.brand.bold.hovered': '--ds-background-brand-bold-hovered',
+    'color.background.brand.bold.pressed': '--ds-background-brand-bold-pressed',
+    'color.background.brand.boldest': '--ds-background-brand-boldest',
+    'color.background.brand.boldest.hovered': '--ds-background-brand-boldest-hovered',
+    'color.background.brand.boldest.pressed': '--ds-background-brand-boldest-pressed',
+    'color.background.danger': '--ds-background-danger',
+    'color.background.danger.hovered': '--ds-background-danger-hovered',
+    'color.background.danger.pressed': '--ds-background-danger-pressed',
+    'color.background.danger.bold': '--ds-background-danger-bold',
+    'color.background.danger.bold.hovered': '--ds-background-danger-bold-hovered',
+    'color.background.danger.bold.pressed': '--ds-background-danger-bold-pressed',
+    'color.background.warning': '--ds-background-warning',
+    'color.background.warning.hovered': '--ds-background-warning-hovered',
+    'color.background.warning.pressed': '--ds-background-warning-pressed',
+    'color.background.warning.bold': '--ds-background-warning-bold',
+    'color.background.warning.bold.hovered': '--ds-background-warning-bold-hovered',
+    'color.background.warning.bold.pressed': '--ds-background-warning-bold-pressed',
+    'color.background.success': '--ds-background-success',
+    'color.background.success.hovered': '--ds-background-success-hovered',
+    'color.background.success.pressed': '--ds-background-success-pressed',
+    'color.background.success.bold': '--ds-background-success-bold',
+    'color.background.success.bold.hovered': '--ds-background-success-bold-hovered',
+    'color.background.success.bold.pressed': '--ds-background-success-bold-pressed',
+    'color.background.discovery': '--ds-background-discovery',
+    'color.background.discovery.hovered': '--ds-background-discovery-hovered',
+    'color.background.discovery.pressed': '--ds-background-discovery-pressed',
+    'color.background.discovery.bold': '--ds-background-discovery-bold',
+    'color.background.discovery.bold.hovered': '--ds-background-discovery-bold-hovered',
+    'color.background.discovery.bold.pressed': '--ds-background-discovery-bold-pressed',
+    'color.background.information': '--ds-background-information',
+    'color.background.information.hovered': '--ds-background-information-hovered',
+    'color.background.information.pressed': '--ds-background-information-pressed',
+    'color.background.information.bold': '--ds-background-information-bold',
+    'color.background.information.bold.hovered': '--ds-background-information-bold-hovered',
+    'color.background.information.bold.pressed': '--ds-background-information-bold-pressed',
+    'color.blanket': '--ds-blanket',
+    'color.blanket.selected': '--ds-blanket-selected',
+    'color.blanket.danger': '--ds-blanket-danger',
+    'color.interaction.hovered': '--ds-interaction-hovered',
+    'color.interaction.pressed': '--ds-interaction-pressed',
+    'color.skeleton': '--ds-skeleton',
+    'color.skeleton.subtle': '--ds-skeleton-subtle',
+    'color.chart.categorical.1': '--ds-chart-categorical-1',
+    'color.chart.categorical.1.hovered': '--ds-chart-categorical-1-hovered',
+    'color.chart.categorical.2': '--ds-chart-categorical-2',
+    'color.chart.categorical.2.hovered': '--ds-chart-categorical-2-hovered',
+    'color.chart.categorical.3': '--ds-chart-categorical-3',
+    'color.chart.categorical.3.hovered': '--ds-chart-categorical-3-hovered',
+    'color.chart.categorical.4': '--ds-chart-categorical-4',
+    'color.chart.categorical.4.hovered': '--ds-chart-categorical-4-hovered',
+    'color.chart.categorical.5': '--ds-chart-categorical-5',
+    'color.chart.categorical.5.hovered': '--ds-chart-categorical-5-hovered',
+    'color.chart.categorical.6': '--ds-chart-categorical-6',
+    'color.chart.categorical.6.hovered': '--ds-chart-categorical-6-hovered',
+    'color.chart.categorical.7': '--ds-chart-categorical-7',
+    'color.chart.categorical.7.hovered': '--ds-chart-categorical-7-hovered',
+    'color.chart.categorical.8': '--ds-chart-categorical-8',
+    'color.chart.categorical.8.hovered': '--ds-chart-categorical-8-hovered',
+    'color.chart.lime.bold': '--ds-chart-lime-bold',
+    'color.chart.lime.bold.hovered': '--ds-chart-lime-bold-hovered',
+    'color.chart.lime.bolder': '--ds-chart-lime-bolder',
+    'color.chart.lime.bolder.hovered': '--ds-chart-lime-bolder-hovered',
+    'color.chart.lime.boldest': '--ds-chart-lime-boldest',
+    'color.chart.lime.boldest.hovered': '--ds-chart-lime-boldest-hovered',
+    'color.chart.neutral': '--ds-chart-neutral',
+    'color.chart.neutral.hovered': '--ds-chart-neutral-hovered',
+    'color.chart.red.bold': '--ds-chart-red-bold',
+    'color.chart.red.bold.hovered': '--ds-chart-red-bold-hovered',
+    'color.chart.red.bolder': '--ds-chart-red-bolder',
+    'color.chart.red.bolder.hovered': '--ds-chart-red-bolder-hovered',
+    'color.chart.red.boldest': '--ds-chart-red-boldest',
+    'color.chart.red.boldest.hovered': '--ds-chart-red-boldest-hovered',
+    'color.chart.orange.bold': '--ds-chart-orange-bold',
+    'color.chart.orange.bold.hovered': '--ds-chart-orange-bold-hovered',
+    'color.chart.orange.bolder': '--ds-chart-orange-bolder',
+    'color.chart.orange.bolder.hovered': '--ds-chart-orange-bolder-hovered',
+    'color.chart.orange.boldest': '--ds-chart-orange-boldest',
+    'color.chart.orange.boldest.hovered': '--ds-chart-orange-boldest-hovered',
+    'color.chart.yellow.bold': '--ds-chart-yellow-bold',
+    'color.chart.yellow.bold.hovered': '--ds-chart-yellow-bold-hovered',
+    'color.chart.yellow.bolder': '--ds-chart-yellow-bolder',
+    'color.chart.yellow.bolder.hovered': '--ds-chart-yellow-bolder-hovered',
+    'color.chart.yellow.boldest': '--ds-chart-yellow-boldest',
+    'color.chart.yellow.boldest.hovered': '--ds-chart-yellow-boldest-hovered',
+    'color.chart.green.bold': '--ds-chart-green-bold',
+    'color.chart.green.bold.hovered': '--ds-chart-green-bold-hovered',
+    'color.chart.green.bolder': '--ds-chart-green-bolder',
+    'color.chart.green.bolder.hovered': '--ds-chart-green-bolder-hovered',
+    'color.chart.green.boldest': '--ds-chart-green-boldest',
+    'color.chart.green.boldest.hovered': '--ds-chart-green-boldest-hovered',
+    'color.chart.teal.bold': '--ds-chart-teal-bold',
+    'color.chart.teal.bold.hovered': '--ds-chart-teal-bold-hovered',
+    'color.chart.teal.bolder': '--ds-chart-teal-bolder',
+    'color.chart.teal.bolder.hovered': '--ds-chart-teal-bolder-hovered',
+    'color.chart.teal.boldest': '--ds-chart-teal-boldest',
+    'color.chart.teal.boldest.hovered': '--ds-chart-teal-boldest-hovered',
+    'color.chart.blue.bold': '--ds-chart-blue-bold',
+    'color.chart.blue.bold.hovered': '--ds-chart-blue-bold-hovered',
+    'color.chart.blue.bolder': '--ds-chart-blue-bolder',
+    'color.chart.blue.bolder.hovered': '--ds-chart-blue-bolder-hovered',
+    'color.chart.blue.boldest': '--ds-chart-blue-boldest',
+    'color.chart.blue.boldest.hovered': '--ds-chart-blue-boldest-hovered',
+    'color.chart.purple.bold': '--ds-chart-purple-bold',
+    'color.chart.purple.bold.hovered': '--ds-chart-purple-bold-hovered',
+    'color.chart.purple.bolder': '--ds-chart-purple-bolder',
+    'color.chart.purple.bolder.hovered': '--ds-chart-purple-bolder-hovered',
+    'color.chart.purple.boldest': '--ds-chart-purple-boldest',
+    'color.chart.purple.boldest.hovered': '--ds-chart-purple-boldest-hovered',
+    'color.chart.magenta.bold': '--ds-chart-magenta-bold',
+    'color.chart.magenta.bold.hovered': '--ds-chart-magenta-bold-hovered',
+    'color.chart.magenta.bolder': '--ds-chart-magenta-bolder',
+    'color.chart.magenta.bolder.hovered': '--ds-chart-magenta-bolder-hovered',
+    'color.chart.magenta.boldest': '--ds-chart-magenta-boldest',
+    'color.chart.magenta.boldest.hovered': '--ds-chart-magenta-boldest-hovered',
+    'color.chart.gray.bold': '--ds-chart-gray-bold',
+    'color.chart.gray.bold.hovered': '--ds-chart-gray-bold-hovered',
+    'color.chart.gray.bolder': '--ds-chart-gray-bolder',
+    'color.chart.gray.bolder.hovered': '--ds-chart-gray-bolder-hovered',
+    'color.chart.gray.boldest': '--ds-chart-gray-boldest',
+    'color.chart.gray.boldest.hovered': '--ds-chart-gray-boldest-hovered',
+    'color.chart.brand': '--ds-chart-brand',
+    'color.chart.brand.hovered': '--ds-chart-brand-hovered',
+    'color.chart.danger': '--ds-chart-danger',
+    'color.chart.danger.hovered': '--ds-chart-danger-hovered',
+    'color.chart.danger.bold': '--ds-chart-danger-bold',
+    'color.chart.danger.bold.hovered': '--ds-chart-danger-bold-hovered',
+    'color.chart.warning': '--ds-chart-warning',
+    'color.chart.warning.hovered': '--ds-chart-warning-hovered',
+    'color.chart.warning.bold': '--ds-chart-warning-bold',
+    'color.chart.warning.bold.hovered': '--ds-chart-warning-bold-hovered',
+    'color.chart.success': '--ds-chart-success',
+    'color.chart.success.hovered': '--ds-chart-success-hovered',
+    'color.chart.success.bold': '--ds-chart-success-bold',
+    'color.chart.success.bold.hovered': '--ds-chart-success-bold-hovered',
+    'color.chart.discovery': '--ds-chart-discovery',
+    'color.chart.discovery.hovered': '--ds-chart-discovery-hovered',
+    'color.chart.discovery.bold': '--ds-chart-discovery-bold',
+    'color.chart.discovery.bold.hovered': '--ds-chart-discovery-bold-hovered',
+    'color.chart.information': '--ds-chart-information',
+    'color.chart.information.hovered': '--ds-chart-information-hovered',
+    'color.chart.information.bold': '--ds-chart-information-bold',
+    'color.chart.information.bold.hovered': '--ds-chart-information-bold-hovered',
+    'elevation.surface': '--ds-surface',
+    'elevation.surface.hovered': '--ds-surface-hovered',
+    'elevation.surface.pressed': '--ds-surface-pressed',
+    'elevation.surface.overlay': '--ds-surface-overlay',
+    'elevation.surface.overlay.hovered': '--ds-surface-overlay-hovered',
+    'elevation.surface.overlay.pressed': '--ds-surface-overlay-pressed',
+    'elevation.surface.raised': '--ds-surface-raised',
+    'elevation.surface.raised.hovered': '--ds-surface-raised-hovered',
+    'elevation.surface.raised.pressed': '--ds-surface-raised-pressed',
+    'elevation.surface.sunken': '--ds-surface-sunken',
+    'elevation.shadow.overflow': '--ds-shadow-overflow',
+    'elevation.shadow.overflow.perimeter': '--ds-shadow-overflow-perimeter',
+    'elevation.shadow.overflow.spread': '--ds-shadow-overflow-spread',
+    'elevation.shadow.overlay': '--ds-shadow-overlay',
+    'elevation.shadow.raised': '--ds-shadow-raised',
+    'opacity.disabled': '--ds-opacity-disabled',
+    'opacity.loading': '--ds-opacity-loading',
+    'utility.UNSAFE.transparent': '--ds-UNSAFE-transparent',
+    'border.radius.050': '--ds-border-radius-050',
+    'border.radius': '--ds-border-radius',
+    'border.radius.100': '--ds-border-radius-100',
+    'border.radius.200': '--ds-border-radius-200',
+    'border.radius.300': '--ds-border-radius-300',
+    'border.radius.400': '--ds-border-radius-400',
+    'border.radius.circle': '--ds-border-radius-circle',
+    'border.width': '--ds-border-width',
+    'border.width.0': '--ds-border-width-0',
+    'border.width.indicator': '--ds-border-width-indicator',
+    'border.width.outline': '--ds-border-width-outline',
+    'space.0': '--ds-space-0',
+    'space.025': '--ds-space-025',
+    'space.050': '--ds-space-050',
+    'space.075': '--ds-space-075',
+    'space.100': '--ds-space-100',
+    'space.150': '--ds-space-150',
+    'space.200': '--ds-space-200',
+    'space.250': '--ds-space-250',
+    'space.300': '--ds-space-300',
+    'space.400': '--ds-space-400',
+    'space.500': '--ds-space-500',
+    'space.600': '--ds-space-600',
+    'space.800': '--ds-space-800',
+    'space.1000': '--ds-space-1000',
+    'font.family.monospace': '--ds-font-family-monospace',
+    'font.family.sans': '--ds-font-family-sans',
+    'font.size.050': '--ds-font-size-050',
+    'font.size.075': '--ds-font-size-075',
+    'font.size.100': '--ds-font-size-100',
+    'font.size.200': '--ds-font-size-200',
+    'font.size.300': '--ds-font-size-300',
+    'font.size.400': '--ds-font-size-400',
+    'font.size.500': '--ds-font-size-500',
+    'font.size.600': '--ds-font-size-600',
+    'font.weight.bold': '--ds-font-weight-bold',
+    'font.weight.medium': '--ds-font-weight-medium',
+    'font.weight.regular': '--ds-font-weight-regular',
+    'font.weight.semibold': '--ds-font-weight-semibold',
+    'font.lineHeight.100': '--ds-font-lineHeight-100',
+    'font.lineHeight.200': '--ds-font-lineHeight-200',
+    'font.lineHeight.300': '--ds-font-lineHeight-300',
+    'font.lineHeight.400': '--ds-font-lineHeight-400',
+    'font.lineHeight.500': '--ds-font-lineHeight-500',
+    'font.lineHeight.600': '--ds-font-lineHeight-600'
+  };
+  var tokens$1 = tokens;
+
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
+  var CUSTOM_THEME_ATTRIBUTE = 'data-custom-theme';
 
   function _typeof(obj) {
     "@babel/helpers - typeof";
@@ -3303,6 +3664,225 @@ var AP = (function () {
   }
 
   /**
+   * This file contains the source of truth for themes and all associated meta data.
+   */
+  /**
+   * Theme ids: The value that will be mounted to the DOM as a data attr
+   * For example: `data-theme="light:light dark:dark spacing:spacing"
+   *
+   * These ids must be kebab case
+   */
+  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape'];
+
+  // valid hex color with 6 digits
+  var isValidBrandHex = function isValidBrandHex(hex) {
+    return /^#[0-9A-F]{6}$/i.test(hex);
+  };
+
+  // valid hex color with 4, 6 or 8 digits
+  var isValidHex = function isValidHex(hex) {
+    return /^#([A-Fa-f0-9]{3,4}){1,2}$/.test(hex);
+  };
+  function rgbToHex(r, g, b) {
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+  function getAlpha(hex) {
+    if (hex.length === 9) {
+      var int = parseInt(hex.slice(7, 9), 16) / 255;
+      return Number(parseFloat(int.toString()).toFixed(2));
+    }
+    return 1;
+  }
+  function hexToRgbA(hex) {
+    if (!isValidHex(hex)) {
+      throw new Error('Invalid HEX');
+    }
+    var c;
+    c = hex.substring(1).split('');
+    if (c.length === 3) {
+      c = [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c = '0x' + c.join('');
+    return [c >> 16 & 255, c >> 8 & 255, c & 255, getAlpha(hex)];
+  }
+  function hexToRgb(hex) {
+    if (!isValidHex(hex)) {
+      throw new Error('Invalid HEX');
+    }
+    var c;
+    c = hex.substring(1).split('');
+    if (c.length === 3) {
+      c = [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c = '0x' + c.join('');
+    return [c >> 16 & 255, c >> 8 & 255, c & 255];
+  }
+  function hexToHSL(hex) {
+    if (!isValidHex(hex)) {
+      throw new Error('Invalid HEX');
+    }
+    var r = 0,
+      g = 0,
+      b = 0;
+    if (hex.length === 4) {
+      r = '0x' + hex[1] + hex[1];
+      g = '0x' + hex[2] + hex[2];
+      b = '0x' + hex[3] + hex[3];
+    } else if (hex.length === 7) {
+      r = '0x' + hex[1] + hex[2];
+      g = '0x' + hex[3] + hex[4];
+      b = '0x' + hex[5] + hex[6];
+    }
+    // Then to HSL
+    r /= 255;
+    g /= 255;
+    b /= 255;
+    var cmin = Math.min(r, g, b),
+      cmax = Math.max(r, g, b),
+      delta = cmax - cmin,
+      h = 0,
+      s = 0,
+      l = 0;
+    if (delta === 0) {
+      h = 0;
+    } else if (cmax === r) {
+      h = (g - b) / delta % 6;
+    } else if (cmax === g) {
+      h = (b - r) / delta + 2;
+    } else {
+      h = (r - g) / delta + 4;
+    }
+    h = Math.round(h * 60);
+    if (h < 0) {
+      h += 360;
+    }
+    l = (cmax + cmin) / 2;
+    s = delta === 0 ? 0 : delta / (1 - Math.abs(2 * l - 1));
+    s = +(s * 100).toFixed(1);
+    l = +(l * 100).toFixed(1);
+    return [h, s, l];
+  }
+  function HSLToRGB(h, s, l) {
+    s /= 100;
+    l /= 100;
+    var k = function k(n) {
+      return (n + h / 30) % 12;
+    };
+    var a = s * Math.min(l, 1 - l);
+    var f = function f(n) {
+      return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    };
+    return [255 * f(0), 255 * f(8), 255 * f(4)];
+  }
+  function relativeLuminanceW3C(r, g, b) {
+    var RsRGB = r / 255;
+    var GsRGB = g / 255;
+    var BsRGB = b / 255;
+    var R = RsRGB <= 0.03928 ? RsRGB / 12.92 : Math.pow((RsRGB + 0.055) / 1.055, 2.4);
+    var G = GsRGB <= 0.03928 ? GsRGB / 12.92 : Math.pow((GsRGB + 0.055) / 1.055, 2.4);
+    var B = BsRGB <= 0.03928 ? BsRGB / 12.92 : Math.pow((BsRGB + 0.055) / 1.055, 2.4);
+
+    // For the sRGB colorspace, the relative luminance of a color is defined as:
+    var L = 0.2126 * R + 0.7152 * G + 0.0722 * B;
+    return L;
+  }
+  function getContrastRatio(foreground, background) {
+    if (!isValidHex(foreground) || !isValidHex(background)) {
+      throw new Error('Invalid HEX');
+    }
+    var foregroundRgb = hexToRgb(foreground);
+    var backgroundRgb = hexToRgb(background);
+    var foregroundLuminance = relativeLuminanceW3C(foregroundRgb[0], foregroundRgb[1], foregroundRgb[2]);
+    var backgroundLuminance = relativeLuminanceW3C(backgroundRgb[0], backgroundRgb[1], backgroundRgb[2]);
+    // calculate the color contrast ratio
+    var brightest = Math.max(foregroundLuminance, backgroundLuminance);
+    var darkest = Math.min(foregroundLuminance, backgroundLuminance);
+    return (brightest + 0.05) / (darkest + 0.05);
+  }
+  function deltaE(rgbA, rgbB) {
+    var labA = rgbToLab(rgbA);
+    var labB = rgbToLab(rgbB);
+    var deltaL = labA[0] - labB[0];
+    var deltaA = labA[1] - labB[1];
+    var deltaB = labA[2] - labB[2];
+    var c1 = Math.sqrt(labA[1] * labA[1] + labA[2] * labA[2]);
+    var c2 = Math.sqrt(labB[1] * labB[1] + labB[2] * labB[2]);
+    var deltaC = c1 - c2;
+    var deltaH = deltaA * deltaA + deltaB * deltaB - deltaC * deltaC;
+    deltaH = deltaH < 0 ? 0 : Math.sqrt(deltaH);
+    var sc = 1.0 + 0.045 * c1;
+    var sh = 1.0 + 0.015 * c1;
+    var deltaLKlsl = deltaL / 1.0;
+    var deltaCkcsc = deltaC / sc;
+    var deltaHkhsh = deltaH / sh;
+    var i = deltaLKlsl * deltaLKlsl + deltaCkcsc * deltaCkcsc + deltaHkhsh * deltaHkhsh;
+    return i < 0 ? 0 : Math.sqrt(i);
+  }
+  function rgbToLab(rgb) {
+    var r = rgb[0] / 255,
+      g = rgb[1] / 255,
+      b = rgb[2] / 255,
+      x,
+      y,
+      z;
+    r = r > 0.04045 ? Math.pow((r + 0.055) / 1.055, 2.4) : r / 12.92;
+    g = g > 0.04045 ? Math.pow((g + 0.055) / 1.055, 2.4) : g / 12.92;
+    b = b > 0.04045 ? Math.pow((b + 0.055) / 1.055, 2.4) : b / 12.92;
+    x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+    y = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 1.0;
+    z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+    x = x > 0.008856 ? Math.pow(x, 1 / 3) : 7.787 * x + 16 / 116;
+    y = y > 0.008856 ? Math.pow(y, 1 / 3) : 7.787 * y + 16 / 116;
+    z = z > 0.008856 ? Math.pow(z, 1 / 3) : 7.787 * z + 16 / 116;
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+
+  var hash = function hash(str) {
+    var hash = 0;
+    for (var i = 0; i < str.length; i++) {
+      var char = str.charCodeAt(i);
+      hash = (hash << 5) - hash + char;
+      hash &= hash; // Convert to 32bit integer
+    }
+
+    return new Uint32Array([hash])[0].toString(36);
+  };
+
+  function findMissingCustomStyleElements(UNSAFE_themeOptions, mode) {
+    var optionString = JSON.stringify(UNSAFE_themeOptions);
+    var uniqueId = hash(optionString);
+    var attrOfMissingCustomStyles = [];
+    (mode === 'auto' ? ['light', 'dark'] : [mode]).forEach(function (themeId) {
+      var element = document.head.querySelector("style[".concat(CUSTOM_THEME_ATTRIBUTE, "=\"").concat(uniqueId, "\"][").concat(THEME_DATA_ATTRIBUTE, "=\"").concat(themeId, "\"]"));
+      if (element) {
+        // Append the existing custom styles to take precedence over others
+        document.head.appendChild(element);
+      } else {
+        attrOfMissingCustomStyles.push(themeId);
+      }
+    });
+    return attrOfMissingCustomStyles;
+  }
+  function limitSizeOfCustomStyleElements(sizeThreshold) {
+    var styleTags = _toConsumableArray(document.head.querySelectorAll("style[".concat(CUSTOM_THEME_ATTRIBUTE, "][").concat(THEME_DATA_ATTRIBUTE, "]")));
+    if (styleTags.length < sizeThreshold) {
+      return;
+    }
+    styleTags.slice(0, styleTags.length - (sizeThreshold - 1)).forEach(function (element) {
+      return element.remove();
+    });
+  }
+  function reduceTokenMap(tokenMap, themeRamp) {
+    return Object.entries(tokenMap).reduce(function (acc, _ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        key = _ref2[0],
+        value = _ref2[1];
+      var cssVar = tokens$1[key];
+      return cssVar ? "".concat(acc, "\n  ").concat(cssVar, ": ").concat(themeRamp[value], ";") : acc;
+    }, '');
+  }
+
+  /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
    *
    * This file contains a dynamic import for each theme this package exports.
@@ -3351,7 +3931,7 @@ var AP = (function () {
       return regenerator.wrap(function _callee$(_context) {
         while (1) switch (_context.prev = _context.next) {
           case 0:
-            if (!document.head.querySelector("style[".concat(THEME_DATA_ATTRIBUTE, "=\"").concat(themeId, "\"]"))) {
+            if (!document.head.querySelector("style[".concat(THEME_DATA_ATTRIBUTE, "=\"").concat(themeId, "\"]:not([").concat(CUSTOM_THEME_ATTRIBUTE, "])"))) {
               _context.next = 2;
               break;
             }
@@ -3398,17 +3978,6 @@ var AP = (function () {
     };
   }();
 
-  /**
-   * This file contains the source of truth for themes and all associated meta data.
-   */
-  /**
-   * Theme ids: The value that will be mounted to the DOM as a data attr
-   * For example: `data-theme="light:light dark:dark spacing:spacing"
-   *
-   * These ids must be kebab case
-   */
-  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape'];
-
   var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
   var isThemeKind = function isThemeKind(themeKind) {
     return themeKinds.find(function (kind) {
@@ -3440,7 +4009,7 @@ var AP = (function () {
       var _ref4 = _slicedToArray(_ref3, 2),
         kind = _ref4[0],
         id = _ref4[1];
-      return (kind === 'colorMode' || isThemeKind(kind)) && (isThemeIds(id) || isColorMode(id)) ? themeString + "".concat(themeString ? ' ' : '') + "".concat(kind, ":").concat(id) : themeString;
+      return (kind === 'colorMode' || isThemeKind(kind)) && typeof id === 'string' && (isThemeIds(id) || isColorMode(id)) ? themeString + "".concat(themeString ? ' ' : '') + "".concat(kind, ":").concat(id) : themeString;
     }, '');
   };
 
@@ -3457,7 +4026,8 @@ var AP = (function () {
     light: 'light',
     shape: undefined,
     spacing: undefined,
-    typography: undefined
+    typography: undefined,
+    UNSAFE_themeOptions: undefined
   };
 
   /**
@@ -3488,9 +4058,6 @@ var AP = (function () {
 
     // Load shape and spacing by default, currently behind a feature flag
     if (getBooleanFF('platform.design-system-team.space-and-shape-tokens_q5me6')) {
-      if (!themePreferences.includes('shape')) {
-        themePreferences.push('shape');
-      }
       if (!themePreferences.includes('spacing')) {
         themePreferences.push('spacing');
       }
@@ -3508,6 +4075,8 @@ var AP = (function () {
    * @param {string} themeState.shape The shape theme to be applied.
    * @param {string} themeState.spacing The spacing theme to be applied.
    * @param {string} themeState.typography The typography theme to be applied.
+   * @param {Object} themeState.UNSAFE_themeOptions The custom branding options to be used for custom theme generation
+   * @param {function} themeLoader Callback function used to override the default theme loading functionality.
    *
    * @returns A Promise of an unbind function, that can be used to stop listening for changes to system theme.
    *
@@ -3517,7 +4086,7 @@ var AP = (function () {
    * ```
    */
   var setGlobalTheme = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
+    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3() {
       var _ref2,
         _ref2$colorMode,
         colorMode,
@@ -3531,13 +4100,18 @@ var AP = (function () {
         spacing,
         _ref2$typography,
         typography,
+        _ref2$UNSAFE_themeOpt,
+        UNSAFE_themeOptions,
+        themeLoader,
         themePreferences,
+        loadingStrategy,
         themeAttributes,
-        _args2 = arguments;
-      return regenerator.wrap(function _callee2$(_context2) {
-        while (1) switch (_context2.prev = _context2.next) {
+        _args3 = arguments;
+      return regenerator.wrap(function _callee3$(_context3) {
+        while (1) switch (_context3.prev = _context3.next) {
           case 0:
-            _ref2 = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : {}, _ref2$colorMode = _ref2.colorMode, colorMode = _ref2$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref2$colorMode, _ref2$dark = _ref2.dark, dark = _ref2$dark === void 0 ? themeStateDefaults['dark'] : _ref2$dark, _ref2$light = _ref2.light, light = _ref2$light === void 0 ? themeStateDefaults['light'] : _ref2$light, _ref2$shape = _ref2.shape, shape = _ref2$shape === void 0 ? themeStateDefaults['shape'] : _ref2$shape, _ref2$spacing = _ref2.spacing, spacing = _ref2$spacing === void 0 ? themeStateDefaults['spacing'] : _ref2$spacing, _ref2$typography = _ref2.typography, typography = _ref2$typography === void 0 ? themeStateDefaults['typography'] : _ref2$typography;
+            _ref2 = _args3.length > 0 && _args3[0] !== undefined ? _args3[0] : {}, _ref2$colorMode = _ref2.colorMode, colorMode = _ref2$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref2$colorMode, _ref2$dark = _ref2.dark, dark = _ref2$dark === void 0 ? themeStateDefaults['dark'] : _ref2$dark, _ref2$light = _ref2.light, light = _ref2$light === void 0 ? themeStateDefaults['light'] : _ref2$light, _ref2$shape = _ref2.shape, shape = _ref2$shape === void 0 ? themeStateDefaults['shape'] : _ref2$shape, _ref2$spacing = _ref2.spacing, spacing = _ref2$spacing === void 0 ? themeStateDefaults['spacing'] : _ref2$spacing, _ref2$typography = _ref2.typography, typography = _ref2$typography === void 0 ? themeStateDefaults['typography'] : _ref2$typography, _ref2$UNSAFE_themeOpt = _ref2.UNSAFE_themeOptions, UNSAFE_themeOptions = _ref2$UNSAFE_themeOpt === void 0 ? themeStateDefaults['UNSAFE_themeOptions'] : _ref2$UNSAFE_themeOpt;
+            themeLoader = _args3.length > 1 ? _args3[1] : undefined;
             themePreferences = getThemePreferences({
               colorMode: colorMode,
               dark: dark,
@@ -3546,14 +4120,15 @@ var AP = (function () {
               spacing: spacing,
               typography: typography
             });
-            _context2.next = 4;
-            return Promise.all(themePreferences.map( /*#__PURE__*/function () {
+            loadingStrategy = themeLoader ? themeLoader : loadAndAppendThemeCss;
+            _context3.next = 6;
+            return Promise.all([].concat(_toConsumableArray(themePreferences.map( /*#__PURE__*/function () {
               var _ref3 = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(themeId) {
                 return regenerator.wrap(function _callee$(_context) {
                   while (1) switch (_context.prev = _context.next) {
                     case 0:
                       _context.next = 2;
-                      return loadAndAppendThemeCss(themeId);
+                      return loadingStrategy(themeId);
                     case 2:
                       return _context.abrupt("return", _context.sent);
                     case 3:
@@ -3565,8 +4140,42 @@ var AP = (function () {
               return function (_x) {
                 return _ref3.apply(this, arguments);
               };
-            }()));
-          case 4:
+            }())), [_asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
+              var mode, attrOfMissingCustomStyles, _yield$import, loadAndAppendCustomThemeCss;
+              return regenerator.wrap(function _callee2$(_context2) {
+                while (1) switch (_context2.prev = _context2.next) {
+                  case 0:
+                    if (!(!themeLoader && UNSAFE_themeOptions && isValidBrandHex(UNSAFE_themeOptions === null || UNSAFE_themeOptions === void 0 ? void 0 : UNSAFE_themeOptions.brandColor))) {
+                      _context2.next = 11;
+                      break;
+                    }
+                    mode = colorMode || themeStateDefaults['colorMode'];
+                    attrOfMissingCustomStyles = findMissingCustomStyleElements(UNSAFE_themeOptions, mode);
+                    if (!(attrOfMissingCustomStyles.length === 0)) {
+                      _context2.next = 5;
+                      break;
+                    }
+                    return _context2.abrupt("return", false);
+                  case 5:
+                    _context2.next = 7;
+                    return Promise.resolve().then(function () { return customTheme; });
+                  case 7:
+                    _yield$import = _context2.sent;
+                    loadAndAppendCustomThemeCss = _yield$import.loadAndAppendCustomThemeCss;
+                    _context2.next = 11;
+                    return loadAndAppendCustomThemeCss({
+                      colorMode: attrOfMissingCustomStyles.length === 2 ? 'auto' :
+                      // only load the missing custom theme styles
+                      attrOfMissingCustomStyles[0],
+                      UNSAFE_themeOptions: UNSAFE_themeOptions
+                    });
+                  case 11:
+                  case "end":
+                    return _context2.stop();
+                }
+              }, _callee2);
+            }))()]));
+          case 6:
             if (colorMode === 'auto' && darkModeMql) {
               colorMode = darkModeMql.matches ? 'dark' : 'light';
               // Add an event listener for changes to the system theme.
@@ -3584,20 +4193,21 @@ var AP = (function () {
               light: light,
               shape: shape,
               spacing: spacing,
-              typography: typography
+              typography: typography,
+              UNSAFE_themeOptions: themeLoader ? undefined : UNSAFE_themeOptions
             });
-            Object.entries(themeAttributes).forEach(function (_ref4) {
-              var _ref5 = _slicedToArray(_ref4, 2),
-                key = _ref5[0],
-                value = _ref5[1];
+            Object.entries(themeAttributes).forEach(function (_ref5) {
+              var _ref6 = _slicedToArray(_ref5, 2),
+                key = _ref6[0],
+                value = _ref6[1];
               document.documentElement.setAttribute(key, value);
             });
-            return _context2.abrupt("return", unbindThemeChangeListener);
-          case 8:
+            return _context3.abrupt("return", unbindThemeChangeListener);
+          case 10:
           case "end":
-            return _context2.stop();
+            return _context3.stop();
         }
-      }, _callee2);
+      }, _callee3);
     }));
     return function setGlobalTheme() {
       return _ref.apply(this, arguments);
@@ -3614,24 +4224,27 @@ var AP = (function () {
    * @param {string} themeState.light The color theme to be applied when the color mode resolves to 'light'.
    * @param {string} themeState.spacing The spacing theme to be applied.
    * @param {string} themeState.typography The typography theme to be applied.
+   * @param {Object} themeState.UNSAFE_themeOptions The custom branding options to be used for custom theme generation
    *
    * @returns {Object} Object of HTML attributes to be applied to the document root
    */
   var getThemeHtmlAttrs = function getThemeHtmlAttrs() {
-    var _ref10;
-    var _ref9 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-      _ref9$colorMode = _ref9.colorMode,
-      colorMode = _ref9$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref9$colorMode,
-      _ref9$dark = _ref9.dark,
-      dark = _ref9$dark === void 0 ? themeStateDefaults['dark'] : _ref9$dark,
-      _ref9$light = _ref9.light,
-      light = _ref9$light === void 0 ? themeStateDefaults['light'] : _ref9$light,
-      _ref9$shape = _ref9.shape,
-      shape = _ref9$shape === void 0 ? themeStateDefaults['shape'] : _ref9$shape,
-      _ref9$spacing = _ref9.spacing,
-      spacing = _ref9$spacing === void 0 ? themeStateDefaults['spacing'] : _ref9$spacing,
-      _ref9$typography = _ref9.typography,
-      typography = _ref9$typography === void 0 ? themeStateDefaults['typography'] : _ref9$typography;
+    var _result;
+    var _ref10 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+      _ref10$colorMode = _ref10.colorMode,
+      colorMode = _ref10$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref10$colorMode,
+      _ref10$dark = _ref10.dark,
+      dark = _ref10$dark === void 0 ? themeStateDefaults['dark'] : _ref10$dark,
+      _ref10$light = _ref10.light,
+      light = _ref10$light === void 0 ? themeStateDefaults['light'] : _ref10$light,
+      _ref10$shape = _ref10.shape,
+      shape = _ref10$shape === void 0 ? themeStateDefaults['shape'] : _ref10$shape,
+      _ref10$spacing = _ref10.spacing,
+      spacing = _ref10$spacing === void 0 ? themeStateDefaults['spacing'] : _ref10$spacing,
+      _ref10$typography = _ref10.typography,
+      typography = _ref10$typography === void 0 ? themeStateDefaults['typography'] : _ref10$typography,
+      _ref10$UNSAFE_themeOp = _ref10.UNSAFE_themeOptions,
+      UNSAFE_themeOptions = _ref10$UNSAFE_themeOp === void 0 ? themeStateDefaults['UNSAFE_themeOptions'] : _ref10$UNSAFE_themeOp;
     var themePreferences = {
       dark: dark,
       light: light,
@@ -3640,21 +4253,62 @@ var AP = (function () {
       typography: typography
     };
 
-    // Load shape and spacing by default, currently behind a feature flag
+    // Load spacing by default, currently behind a feature flag
     if (getBooleanFF('platform.design-system-team.space-and-shape-tokens_q5me6')) {
       themePreferences = {
         dark: dark,
         light: light,
-        shape: 'shape',
+        shape: shape,
         spacing: 'spacing',
         typography: typography
       };
     }
     var themeAttribute = themeObjectToString(themePreferences);
-    return _ref10 = {}, _defineProperty(_ref10, THEME_DATA_ATTRIBUTE, themeAttribute), _defineProperty(_ref10, COLOR_MODE_ATTRIBUTE, colorMode === 'auto' ? defaultColorMode : colorMode), _ref10;
+    var result = (_result = {}, _defineProperty(_result, THEME_DATA_ATTRIBUTE, themeAttribute), _defineProperty(_result, COLOR_MODE_ATTRIBUTE, colorMode === 'auto' ? defaultColorMode : colorMode), _result);
+    if (UNSAFE_themeOptions && isValidBrandHex(UNSAFE_themeOptions.brandColor)) {
+      var optionString = JSON.stringify(UNSAFE_themeOptions);
+      var uniqueId = hash(optionString);
+      result[CUSTOM_THEME_ATTRIBUTE] = uniqueId;
+    }
+    return result;
   };
   var setGlobalTheme$1 = setGlobalTheme;
 
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+
+  function themeLoader(id) {
+    var stylesheetUrl = "https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_" + id + ".css";
+    if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
+      return;
+    }
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = stylesheetUrl;
+    link.dataset.theme = id;
+    document.head.appendChild(link);
+  }
   var Theming = {
     isThemingEnabled: false,
     onThemeInitialized: function onThemeInitialized(data) {
@@ -3674,7 +4328,7 @@ var AP = (function () {
     },
     onThemeChanged: function onThemeChanged(data) {
       return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
-        var newTheme;
+        var newTheme, themeLoadingStrategy;
         return regenerator.wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -3686,28 +4340,29 @@ var AP = (function () {
             case 2:
               // There will always be either an `initialTheme` or `newTheme`.
               newTheme = data.initialTheme || data.newTheme;
+              themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 11;
+                _context2.next = 12;
                 break;
               }
               if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled)) {
-                _context2.next = 8;
+                _context2.next = 9;
                 break;
               }
-              _context2.next = 7;
+              _context2.next = 8;
               return setGlobalTheme$1({
                 colorMode: 'light'
-              });
-            case 7:
-              return _context2.abrupt("return");
+              }, themeLoadingStrategy);
             case 8:
+              return _context2.abrupt("return");
+            case 9:
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 11:
-              _context2.next = 13;
-              return setGlobalTheme$1(newTheme);
-            case 13:
+            case 12:
+              _context2.next = 14;
+              return setGlobalTheme$1(newTheme, themeLoadingStrategy);
+            case 14:
             case "end":
               return _context2.stop();
           }
@@ -3886,10 +4541,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::4775571c3069bfd6624c6d9e47870342>>
+   * @codegen <<SignedSource::b43cd34188f48573ad15a23eeca733c5>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianLight = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: light;\n  --ds-text: #172B4D;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #AE2A19;\n  --ds-text-accent-red-bolder: #601E16;\n  --ds-text-accent-orange: #974F0C;\n  --ds-text-accent-orange-bolder: #5F3811;\n  --ds-text-accent-yellow: #7F5F01;\n  --ds-text-accent-yellow-bolder: #533F04;\n  --ds-text-accent-green: #216E4E;\n  --ds-text-accent-green-bolder: #164B35;\n  --ds-text-accent-teal: #206B74;\n  --ds-text-accent-teal-bolder: #1D474C;\n  --ds-text-accent-blue: #0055CC;\n  --ds-text-accent-blue-bolder: #09326C;\n  --ds-text-accent-purple: #5E4DB2;\n  --ds-text-accent-purple-bolder: #352C63;\n  --ds-text-accent-magenta: #943D73;\n  --ds-text-accent-magenta-bolder: #50253F;\n  --ds-text-accent-gray: #44546F;\n  --ds-text-accent-gray-bolder: #091E42;\n  --ds-text-disabled: #091E424F;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #0C66E4;\n  --ds-text-brand: #0C66E4;\n  --ds-text-danger: #AE2A19;\n  --ds-text-warning: #974F0C;\n  --ds-text-warning-inverse: #172B4D;\n  --ds-text-success: #216E4E;\n  --ds-text-discovery: #5E4DB2;\n  --ds-text-information: #0055CC;\n  --ds-text-subtlest: #626F86;\n  --ds-text-subtle: #44546F;\n  --ds-link: #0C66E4;\n  --ds-link-pressed: #0055CC;\n  --ds-icon: #44546F;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #E34935;\n  --ds-icon-accent-orange: #D97008;\n  --ds-icon-accent-yellow: #B38600;\n  --ds-icon-accent-green: #22A06B;\n  --ds-icon-accent-teal: #1D9AAA;\n  --ds-icon-accent-blue: #1D7AFC;\n  --ds-icon-accent-purple: #8270DB;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #758195;\n  --ds-icon-disabled: #091E424F;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #0C66E4;\n  --ds-icon-brand: #0C66E4;\n  --ds-icon-danger: #E34935;\n  --ds-icon-warning: #D97008;\n  --ds-icon-warning-inverse: #172B4D;\n  --ds-icon-success: #22A06B;\n  --ds-icon-discovery: #8270DB;\n  --ds-icon-information: #1D7AFC;\n  --ds-icon-subtle: #626F86;\n  --ds-border: #091E4224;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #E34935;\n  --ds-border-accent-orange: #D97008;\n  --ds-border-accent-yellow: #B38600;\n  --ds-border-accent-green: #22A06B;\n  --ds-border-accent-teal: #1D9AAA;\n  --ds-border-accent-blue: #1D7AFC;\n  --ds-border-accent-purple: #8270DB;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #758195;\n  --ds-border-disabled: #091E420F;\n  --ds-border-focused: #388BFF;\n  --ds-border-input: #091E4224;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #0C66E4;\n  --ds-border-brand: #0C66E4;\n  --ds-border-danger: #E34935;\n  --ds-border-warning: #D97008;\n  --ds-border-success: #22A06B;\n  --ds-border-discovery: #8270DB;\n  --ds-border-information: #1D7AFC;\n  --ds-border-bold: #758195;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #FFEDEB;\n  --ds-background-accent-red-subtler: #FFD2CC;\n  --ds-background-accent-red-subtle: #F87462;\n  --ds-background-accent-red-bolder: #CA3521;\n  --ds-background-accent-orange-subtlest: #FFF4E5;\n  --ds-background-accent-orange-subtler: #FFE2BD;\n  --ds-background-accent-orange-subtle: #FAA53D;\n  --ds-background-accent-orange-bolder: #B65C02;\n  --ds-background-accent-yellow-subtlest: #FFF7D6;\n  --ds-background-accent-yellow-subtler: #F8E6A0;\n  --ds-background-accent-yellow-subtle: #E2B203;\n  --ds-background-accent-yellow-bolder: #946F00;\n  --ds-background-accent-green-subtlest: #DFFCF0;\n  --ds-background-accent-green-subtler: #BAF3DB;\n  --ds-background-accent-green-subtle: #4BCE97;\n  --ds-background-accent-green-bolder: #1F845A;\n  --ds-background-accent-teal-subtlest: #E3FAFC;\n  --ds-background-accent-teal-subtler: #C1F0F5;\n  --ds-background-accent-teal-subtle: #60C6D2;\n  --ds-background-accent-teal-bolder: #1D7F8C;\n  --ds-background-accent-blue-subtlest: #E9F2FF;\n  --ds-background-accent-blue-subtler: #CCE0FF;\n  --ds-background-accent-blue-subtle: #579DFF;\n  --ds-background-accent-blue-bolder: #0C66E4;\n  --ds-background-accent-purple-subtlest: #F3F0FF;\n  --ds-background-accent-purple-subtler: #DFD8FD;\n  --ds-background-accent-purple-subtle: #9F8FEF;\n  --ds-background-accent-purple-bolder: #6E5DC6;\n  --ds-background-accent-magenta-subtlest: #FFECF8;\n  --ds-background-accent-magenta-subtler: #FDD0EC;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-bolder: #AE4787;\n  --ds-background-accent-gray-subtlest: #F1F2F4;\n  --ds-background-accent-gray-subtler: #DCDFE4;\n  --ds-background-accent-gray-subtle: #8590A2;\n  --ds-background-accent-gray-bolder: #626F86;\n  --ds-background-disabled: #091E4208;\n  --ds-background-input: #FFFFFF;\n  --ds-background-input-hovered: #F7F8F9;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #091E420F;\n  --ds-background-neutral-hovered: #091E4224;\n  --ds-background-neutral-pressed: #091E424F;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #091E420F;\n  --ds-background-neutral-subtle-pressed: #091E4224;\n  --ds-background-neutral-bold: #44546F;\n  --ds-background-neutral-bold-hovered: #2C3E5D;\n  --ds-background-neutral-bold-pressed: #172B4D;\n  --ds-background-selected: #E9F2FF;\n  --ds-background-selected-hovered: #CCE0FF;\n  --ds-background-selected-pressed: #85B8FF;\n  --ds-background-selected-bold: #0C66E4;\n  --ds-background-selected-bold-hovered: #0055CC;\n  --ds-background-selected-bold-pressed: #09326C;\n  --ds-background-brand-bold: #0C66E4;\n  --ds-background-brand-bold-hovered: #0055CC;\n  --ds-background-brand-bold-pressed: #09326C;\n  --ds-background-danger: #FFEDEB;\n  --ds-background-danger-hovered: #FFD2CC;\n  --ds-background-danger-pressed: #FF9C8F;\n  --ds-background-danger-bold: #CA3521;\n  --ds-background-danger-bold-hovered: #AE2A19;\n  --ds-background-danger-bold-pressed: #601E16;\n  --ds-background-warning: #FFF7D6;\n  --ds-background-warning-hovered: #F8E6A0;\n  --ds-background-warning-pressed: #F5CD47;\n  --ds-background-warning-bold: #E2B203;\n  --ds-background-warning-bold-hovered: #CF9F02;\n  --ds-background-warning-bold-pressed: #B38600;\n  --ds-background-success: #DFFCF0;\n  --ds-background-success-hovered: #BAF3DB;\n  --ds-background-success-pressed: #7EE2B8;\n  --ds-background-success-bold: #1F845A;\n  --ds-background-success-bold-hovered: #216E4E;\n  --ds-background-success-bold-pressed: #164B35;\n  --ds-background-discovery: #F3F0FF;\n  --ds-background-discovery-hovered: #DFD8FD;\n  --ds-background-discovery-pressed: #B8ACF6;\n  --ds-background-discovery-bold: #6E5DC6;\n  --ds-background-discovery-bold-hovered: #5E4DB2;\n  --ds-background-discovery-bold-pressed: #352C63;\n  --ds-background-information: #E9F2FF;\n  --ds-background-information-hovered: #CCE0FF;\n  --ds-background-information-pressed: #85B8FF;\n  --ds-background-information-bold: #0C66E4;\n  --ds-background-information-bold-hovered: #0055CC;\n  --ds-background-information-bold-pressed: #09326C;\n  --ds-blanket: #091E427D;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #091E420F;\n  --ds-skeleton-subtle: #091E4208;\n  --ds-chart-categorical-1: #1D9AAA;\n  --ds-chart-categorical-1-hovered: #1D7F8C;\n  --ds-chart-categorical-2: #5E4DB2;\n  --ds-chart-categorical-2-hovered: #352C63;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #B65C02;\n  --ds-chart-categorical-4: #943D73;\n  --ds-chart-categorical-4-hovered: #50253F;\n  --ds-chart-categorical-5: #09326C;\n  --ds-chart-categorical-5-hovered: #092957;\n  --ds-chart-categorical-6: #8F7EE7;\n  --ds-chart-categorical-6-hovered: #8270DB;\n  --ds-chart-categorical-7: #50253F;\n  --ds-chart-categorical-7-hovered: #421F34;\n  --ds-chart-categorical-8: #974F0C;\n  --ds-chart-categorical-8-hovered: #5F3811;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #8590A2;\n  --ds-chart-neutral-hovered: #758195;\n  --ds-chart-red-bold: #EF5C48;\n  --ds-chart-red-bold-hovered: #E34935;\n  --ds-chart-red-bolder: #E34935;\n  --ds-chart-red-bolder-hovered: #CA3521;\n  --ds-chart-red-boldest: #AE2A19;\n  --ds-chart-red-boldest-hovered: #601E16;\n  --ds-chart-orange-bold: #D97008;\n  --ds-chart-orange-bold-hovered: #B65C02;\n  --ds-chart-orange-bolder: #B65C02;\n  --ds-chart-orange-bolder-hovered: #974F0C;\n  --ds-chart-orange-boldest: #974F0C;\n  --ds-chart-orange-boldest-hovered: #5F3811;\n  --ds-chart-yellow-bold: #B38600;\n  --ds-chart-yellow-bold-hovered: #946F00;\n  --ds-chart-yellow-bolder: #946F00;\n  --ds-chart-yellow-bolder-hovered: #7F5F01;\n  --ds-chart-yellow-boldest: #7F5F01;\n  --ds-chart-yellow-boldest-hovered: #533F04;\n  --ds-chart-green-bold: #22A06B;\n  --ds-chart-green-bold-hovered: #1F845A;\n  --ds-chart-green-bolder: #1F845A;\n  --ds-chart-green-bolder-hovered: #216E4E;\n  --ds-chart-green-boldest: #216E4E;\n  --ds-chart-green-boldest-hovered: #164B35;\n  --ds-chart-teal-bold: #1D9AAA;\n  --ds-chart-teal-bold-hovered: #1D7F8C;\n  --ds-chart-teal-bolder: #1D7F8C;\n  --ds-chart-teal-bolder-hovered: #206B74;\n  --ds-chart-teal-boldest: #206B74;\n  --ds-chart-teal-boldest-hovered: #1D474C;\n  --ds-chart-blue-bold: #388BFF;\n  --ds-chart-blue-bold-hovered: #1D7AFC;\n  --ds-chart-blue-bolder: #1D7AFC;\n  --ds-chart-blue-bolder-hovered: #0C66E4;\n  --ds-chart-blue-boldest: #0055CC;\n  --ds-chart-blue-boldest-hovered: #09326C;\n  --ds-chart-purple-bold: #8F7EE7;\n  --ds-chart-purple-bold-hovered: #8270DB;\n  --ds-chart-purple-bolder: #8270DB;\n  --ds-chart-purple-bolder-hovered: #6E5DC6;\n  --ds-chart-purple-boldest: #5E4DB2;\n  --ds-chart-purple-boldest-hovered: #352C63;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #8590A2;\n  --ds-chart-gray-bold-hovered: #758195;\n  --ds-chart-gray-bolder: #758195;\n  --ds-chart-gray-bolder-hovered: #626F86;\n  --ds-chart-gray-boldest: #44546F;\n  --ds-chart-gray-boldest-hovered: #2C3E5D;\n  --ds-chart-brand: #1D7AFC;\n  --ds-chart-brand-hovered: #0C66E4;\n  --ds-chart-danger: #EF5C48;\n  --ds-chart-danger-hovered: #E34935;\n  --ds-chart-danger-bold: #AE2A19;\n  --ds-chart-danger-bold-hovered: #601E16;\n  --ds-chart-warning: #B38600;\n  --ds-chart-warning-hovered: #946F00;\n  --ds-chart-warning-bold: #7F5F01;\n  --ds-chart-warning-bold-hovered: #533F04;\n  --ds-chart-success: #22A06B;\n  --ds-chart-success-hovered: #1F845A;\n  --ds-chart-success-bold: #216E4E;\n  --ds-chart-success-bold-hovered: #164B35;\n  --ds-chart-discovery: #8F7EE7;\n  --ds-chart-discovery-hovered: #8270DB;\n  --ds-chart-discovery-bold: #5E4DB2;\n  --ds-chart-discovery-bold-hovered: #352C63;\n  --ds-chart-information: #388BFF;\n  --ds-chart-information-hovered: #1D7AFC;\n  --ds-chart-information-bold: #0055CC;\n  --ds-chart-information-bold-hovered: #09326C;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #F1F2F4;\n  --ds-surface-pressed: #DCDFE4;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #F1F2F4;\n  --ds-surface-overlay-pressed: #DCDFE4;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #F1F2F4;\n  --ds-surface-raised-pressed: #DCDFE4;\n  --ds-surface-sunken: #F7F8F9;\n  --ds-shadow-overflow: 0px 0px 8px #091E4229, 0px 0px 1px #091E421F;\n  --ds-shadow-overflow-perimeter: #091e421f;\n  --ds-shadow-overflow-spread: #091e4229;\n  --ds-shadow-overlay: 0px 8px 12px #091E4226, 0px 0px 1px #091E424F;\n  --ds-shadow-raised: 0px 1px 1px #091E4240, 0px 0px 1px #091E424F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
+  var atlassianLight = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: light;\n  --ds-text: #172B4D;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #AE2A19;\n  --ds-text-accent-red-bolder: #601E16;\n  --ds-text-accent-orange: #974F0C;\n  --ds-text-accent-orange-bolder: #5F3811;\n  --ds-text-accent-yellow: #7F5F01;\n  --ds-text-accent-yellow-bolder: #533F04;\n  --ds-text-accent-green: #216E4E;\n  --ds-text-accent-green-bolder: #164B35;\n  --ds-text-accent-teal: #206B74;\n  --ds-text-accent-teal-bolder: #1D474C;\n  --ds-text-accent-blue: #0055CC;\n  --ds-text-accent-blue-bolder: #09326C;\n  --ds-text-accent-purple: #5E4DB2;\n  --ds-text-accent-purple-bolder: #352C63;\n  --ds-text-accent-magenta: #943D73;\n  --ds-text-accent-magenta-bolder: #50253F;\n  --ds-text-accent-gray: #44546F;\n  --ds-text-accent-gray-bolder: #091E42;\n  --ds-text-disabled: #091E424F;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #0C66E4;\n  --ds-text-brand: #0C66E4;\n  --ds-text-danger: #AE2A19;\n  --ds-text-warning: #974F0C;\n  --ds-text-warning-inverse: #172B4D;\n  --ds-text-success: #216E4E;\n  --ds-text-discovery: #5E4DB2;\n  --ds-text-information: #0055CC;\n  --ds-text-subtlest: #626F86;\n  --ds-text-subtle: #44546F;\n  --ds-link: #0C66E4;\n  --ds-link-pressed: #0055CC;\n  --ds-icon: #44546F;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #E34935;\n  --ds-icon-accent-orange: #D97008;\n  --ds-icon-accent-yellow: #B38600;\n  --ds-icon-accent-green: #22A06B;\n  --ds-icon-accent-teal: #1D9AAA;\n  --ds-icon-accent-blue: #1D7AFC;\n  --ds-icon-accent-purple: #8270DB;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #758195;\n  --ds-icon-disabled: #091E424F;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #0C66E4;\n  --ds-icon-brand: #0C66E4;\n  --ds-icon-danger: #E34935;\n  --ds-icon-warning: #D97008;\n  --ds-icon-warning-inverse: #172B4D;\n  --ds-icon-success: #22A06B;\n  --ds-icon-discovery: #8270DB;\n  --ds-icon-information: #1D7AFC;\n  --ds-icon-subtle: #626F86;\n  --ds-border: #091E4224;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #E34935;\n  --ds-border-accent-orange: #D97008;\n  --ds-border-accent-yellow: #B38600;\n  --ds-border-accent-green: #22A06B;\n  --ds-border-accent-teal: #1D9AAA;\n  --ds-border-accent-blue: #1D7AFC;\n  --ds-border-accent-purple: #8270DB;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #758195;\n  --ds-border-disabled: #091E420F;\n  --ds-border-focused: #388BFF;\n  --ds-border-input: #091E4224;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #0C66E4;\n  --ds-border-brand: #0C66E4;\n  --ds-border-danger: #E34935;\n  --ds-border-warning: #D97008;\n  --ds-border-success: #22A06B;\n  --ds-border-discovery: #8270DB;\n  --ds-border-information: #1D7AFC;\n  --ds-border-bold: #758195;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #FFEDEB;\n  --ds-background-accent-red-subtler: #FFD2CC;\n  --ds-background-accent-red-subtle: #F87462;\n  --ds-background-accent-red-bolder: #CA3521;\n  --ds-background-accent-orange-subtlest: #FFF4E5;\n  --ds-background-accent-orange-subtler: #FFE2BD;\n  --ds-background-accent-orange-subtle: #FAA53D;\n  --ds-background-accent-orange-bolder: #B65C02;\n  --ds-background-accent-yellow-subtlest: #FFF7D6;\n  --ds-background-accent-yellow-subtler: #F8E6A0;\n  --ds-background-accent-yellow-subtle: #E2B203;\n  --ds-background-accent-yellow-bolder: #946F00;\n  --ds-background-accent-green-subtlest: #DFFCF0;\n  --ds-background-accent-green-subtler: #BAF3DB;\n  --ds-background-accent-green-subtle: #4BCE97;\n  --ds-background-accent-green-bolder: #1F845A;\n  --ds-background-accent-teal-subtlest: #E3FAFC;\n  --ds-background-accent-teal-subtler: #C1F0F5;\n  --ds-background-accent-teal-subtle: #60C6D2;\n  --ds-background-accent-teal-bolder: #1D7F8C;\n  --ds-background-accent-blue-subtlest: #E9F2FF;\n  --ds-background-accent-blue-subtler: #CCE0FF;\n  --ds-background-accent-blue-subtle: #579DFF;\n  --ds-background-accent-blue-bolder: #0C66E4;\n  --ds-background-accent-purple-subtlest: #F3F0FF;\n  --ds-background-accent-purple-subtler: #DFD8FD;\n  --ds-background-accent-purple-subtle: #9F8FEF;\n  --ds-background-accent-purple-bolder: #6E5DC6;\n  --ds-background-accent-magenta-subtlest: #FFECF8;\n  --ds-background-accent-magenta-subtler: #FDD0EC;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-bolder: #AE4787;\n  --ds-background-accent-gray-subtlest: #F1F2F4;\n  --ds-background-accent-gray-subtler: #DCDFE4;\n  --ds-background-accent-gray-subtle: #8590A2;\n  --ds-background-accent-gray-bolder: #626F86;\n  --ds-background-disabled: #091E4208;\n  --ds-background-input: #FFFFFF;\n  --ds-background-input-hovered: #F7F8F9;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #091E420F;\n  --ds-background-neutral-hovered: #091E4224;\n  --ds-background-neutral-pressed: #091E424F;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #091E420F;\n  --ds-background-neutral-subtle-pressed: #091E4224;\n  --ds-background-neutral-bold: #44546F;\n  --ds-background-neutral-bold-hovered: #2C3E5D;\n  --ds-background-neutral-bold-pressed: #172B4D;\n  --ds-background-selected: #E9F2FF;\n  --ds-background-selected-hovered: #CCE0FF;\n  --ds-background-selected-pressed: #85B8FF;\n  --ds-background-selected-bold: #0C66E4;\n  --ds-background-selected-bold-hovered: #0055CC;\n  --ds-background-selected-bold-pressed: #09326C;\n  --ds-background-brand-subtlest: #E9F2FF;\n  --ds-background-brand-subtlest-hovered: #CCE0FF;\n  --ds-background-brand-subtlest-pressed: #85B8FF;\n  --ds-background-brand-bold: #0C66E4;\n  --ds-background-brand-bold-hovered: #0055CC;\n  --ds-background-brand-bold-pressed: #09326C;\n  --ds-background-brand-boldest: #092957;\n  --ds-background-brand-boldest-hovered: #09326C;\n  --ds-background-brand-boldest-pressed: #0055CC;\n  --ds-background-danger: #FFEDEB;\n  --ds-background-danger-hovered: #FFD2CC;\n  --ds-background-danger-pressed: #FF9C8F;\n  --ds-background-danger-bold: #CA3521;\n  --ds-background-danger-bold-hovered: #AE2A19;\n  --ds-background-danger-bold-pressed: #601E16;\n  --ds-background-warning: #FFF7D6;\n  --ds-background-warning-hovered: #F8E6A0;\n  --ds-background-warning-pressed: #F5CD47;\n  --ds-background-warning-bold: #E2B203;\n  --ds-background-warning-bold-hovered: #CF9F02;\n  --ds-background-warning-bold-pressed: #B38600;\n  --ds-background-success: #DFFCF0;\n  --ds-background-success-hovered: #BAF3DB;\n  --ds-background-success-pressed: #7EE2B8;\n  --ds-background-success-bold: #1F845A;\n  --ds-background-success-bold-hovered: #216E4E;\n  --ds-background-success-bold-pressed: #164B35;\n  --ds-background-discovery: #F3F0FF;\n  --ds-background-discovery-hovered: #DFD8FD;\n  --ds-background-discovery-pressed: #B8ACF6;\n  --ds-background-discovery-bold: #6E5DC6;\n  --ds-background-discovery-bold-hovered: #5E4DB2;\n  --ds-background-discovery-bold-pressed: #352C63;\n  --ds-background-information: #E9F2FF;\n  --ds-background-information-hovered: #CCE0FF;\n  --ds-background-information-pressed: #85B8FF;\n  --ds-background-information-bold: #0C66E4;\n  --ds-background-information-bold-hovered: #0055CC;\n  --ds-background-information-bold-pressed: #09326C;\n  --ds-blanket: #091E427D;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #091E420F;\n  --ds-skeleton-subtle: #091E4208;\n  --ds-chart-categorical-1: #1D9AAA;\n  --ds-chart-categorical-1-hovered: #1D7F8C;\n  --ds-chart-categorical-2: #5E4DB2;\n  --ds-chart-categorical-2-hovered: #352C63;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #B65C02;\n  --ds-chart-categorical-4: #943D73;\n  --ds-chart-categorical-4-hovered: #50253F;\n  --ds-chart-categorical-5: #09326C;\n  --ds-chart-categorical-5-hovered: #092957;\n  --ds-chart-categorical-6: #8F7EE7;\n  --ds-chart-categorical-6-hovered: #8270DB;\n  --ds-chart-categorical-7: #50253F;\n  --ds-chart-categorical-7-hovered: #421F34;\n  --ds-chart-categorical-8: #974F0C;\n  --ds-chart-categorical-8-hovered: #5F3811;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #8590A2;\n  --ds-chart-neutral-hovered: #758195;\n  --ds-chart-red-bold: #EF5C48;\n  --ds-chart-red-bold-hovered: #E34935;\n  --ds-chart-red-bolder: #E34935;\n  --ds-chart-red-bolder-hovered: #CA3521;\n  --ds-chart-red-boldest: #AE2A19;\n  --ds-chart-red-boldest-hovered: #601E16;\n  --ds-chart-orange-bold: #D97008;\n  --ds-chart-orange-bold-hovered: #B65C02;\n  --ds-chart-orange-bolder: #B65C02;\n  --ds-chart-orange-bolder-hovered: #974F0C;\n  --ds-chart-orange-boldest: #974F0C;\n  --ds-chart-orange-boldest-hovered: #5F3811;\n  --ds-chart-yellow-bold: #B38600;\n  --ds-chart-yellow-bold-hovered: #946F00;\n  --ds-chart-yellow-bolder: #946F00;\n  --ds-chart-yellow-bolder-hovered: #7F5F01;\n  --ds-chart-yellow-boldest: #7F5F01;\n  --ds-chart-yellow-boldest-hovered: #533F04;\n  --ds-chart-green-bold: #22A06B;\n  --ds-chart-green-bold-hovered: #1F845A;\n  --ds-chart-green-bolder: #1F845A;\n  --ds-chart-green-bolder-hovered: #216E4E;\n  --ds-chart-green-boldest: #216E4E;\n  --ds-chart-green-boldest-hovered: #164B35;\n  --ds-chart-teal-bold: #1D9AAA;\n  --ds-chart-teal-bold-hovered: #1D7F8C;\n  --ds-chart-teal-bolder: #1D7F8C;\n  --ds-chart-teal-bolder-hovered: #206B74;\n  --ds-chart-teal-boldest: #206B74;\n  --ds-chart-teal-boldest-hovered: #1D474C;\n  --ds-chart-blue-bold: #388BFF;\n  --ds-chart-blue-bold-hovered: #1D7AFC;\n  --ds-chart-blue-bolder: #1D7AFC;\n  --ds-chart-blue-bolder-hovered: #0C66E4;\n  --ds-chart-blue-boldest: #0055CC;\n  --ds-chart-blue-boldest-hovered: #09326C;\n  --ds-chart-purple-bold: #8F7EE7;\n  --ds-chart-purple-bold-hovered: #8270DB;\n  --ds-chart-purple-bolder: #8270DB;\n  --ds-chart-purple-bolder-hovered: #6E5DC6;\n  --ds-chart-purple-boldest: #5E4DB2;\n  --ds-chart-purple-boldest-hovered: #352C63;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #8590A2;\n  --ds-chart-gray-bold-hovered: #758195;\n  --ds-chart-gray-bolder: #758195;\n  --ds-chart-gray-bolder-hovered: #626F86;\n  --ds-chart-gray-boldest: #44546F;\n  --ds-chart-gray-boldest-hovered: #2C3E5D;\n  --ds-chart-brand: #1D7AFC;\n  --ds-chart-brand-hovered: #0C66E4;\n  --ds-chart-danger: #EF5C48;\n  --ds-chart-danger-hovered: #E34935;\n  --ds-chart-danger-bold: #AE2A19;\n  --ds-chart-danger-bold-hovered: #601E16;\n  --ds-chart-warning: #B38600;\n  --ds-chart-warning-hovered: #946F00;\n  --ds-chart-warning-bold: #7F5F01;\n  --ds-chart-warning-bold-hovered: #533F04;\n  --ds-chart-success: #22A06B;\n  --ds-chart-success-hovered: #1F845A;\n  --ds-chart-success-bold: #216E4E;\n  --ds-chart-success-bold-hovered: #164B35;\n  --ds-chart-discovery: #8F7EE7;\n  --ds-chart-discovery-hovered: #8270DB;\n  --ds-chart-discovery-bold: #5E4DB2;\n  --ds-chart-discovery-bold-hovered: #352C63;\n  --ds-chart-information: #388BFF;\n  --ds-chart-information-hovered: #1D7AFC;\n  --ds-chart-information-bold: #0055CC;\n  --ds-chart-information-bold-hovered: #09326C;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #F1F2F4;\n  --ds-surface-pressed: #DCDFE4;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #F1F2F4;\n  --ds-surface-overlay-pressed: #DCDFE4;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #F1F2F4;\n  --ds-surface-raised-pressed: #DCDFE4;\n  --ds-surface-sunken: #F7F8F9;\n  --ds-shadow-overflow: 0px 0px 8px #091E4229, 0px 0px 1px #091E421F;\n  --ds-shadow-overflow-perimeter: #091e421f;\n  --ds-shadow-overflow-spread: #091e4229;\n  --ds-shadow-overlay: 0px 8px 12px #091E4226, 0px 0px 1px #091E424F;\n  --ds-shadow-raised: 0px 1px 1px #091E4240, 0px 0px 1px #091E424F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
 
   var atlassianLight$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -3898,10 +4553,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::0171fd710aa3b4936cef88004b263fd0>>
+   * @codegen <<SignedSource::e604987b15cfe0a366b3286681388a27>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianDark = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-text: #B6C2CF;\n  --ds-text-accent-lime: #B3DF72;\n  --ds-text-accent-lime-bolder: #D3F1A7;\n  --ds-text-accent-red: #FF9C8F;\n  --ds-text-accent-red-bolder: #FFD2CC;\n  --ds-text-accent-orange: #FEC57B;\n  --ds-text-accent-orange-bolder: #FFE2BD;\n  --ds-text-accent-yellow: #F5CD47;\n  --ds-text-accent-yellow-bolder: #F8E6A0;\n  --ds-text-accent-green: #7EE2B8;\n  --ds-text-accent-green-bolder: #BAF3DB;\n  --ds-text-accent-teal: #8BDBE5;\n  --ds-text-accent-teal-bolder: #C1F0F5;\n  --ds-text-accent-blue: #85B8FF;\n  --ds-text-accent-blue-bolder: #CCE0FF;\n  --ds-text-accent-purple: #B8ACF6;\n  --ds-text-accent-purple-bolder: #DFD8FD;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #9FADBC;\n  --ds-text-accent-gray-bolder: #DEE4EA;\n  --ds-text-disabled: #BFDBF847;\n  --ds-text-inverse: #1D2125;\n  --ds-text-selected: #579DFF;\n  --ds-text-brand: #579DFF;\n  --ds-text-danger: #FF9C8F;\n  --ds-text-warning: #F5CD47;\n  --ds-text-warning-inverse: #1D2125;\n  --ds-text-success: #7EE2B8;\n  --ds-text-discovery: #B8ACF6;\n  --ds-text-information: #85B8FF;\n  --ds-text-subtlest: #8C9BAB;\n  --ds-text-subtle: #9FADBC;\n  --ds-link: #579DFF;\n  --ds-link-pressed: #85B8FF;\n  --ds-icon: #9FADBC;\n  --ds-icon-accent-lime: #82B536;\n  --ds-icon-accent-red: #EF5C48;\n  --ds-icon-accent-orange: #F18D13;\n  --ds-icon-accent-yellow: #CF9F02;\n  --ds-icon-accent-green: #2ABB7F;\n  --ds-icon-accent-teal: #37B4C3;\n  --ds-icon-accent-blue: #388BFF;\n  --ds-icon-accent-purple: #8F7EE7;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #738496;\n  --ds-icon-disabled: #BFDBF847;\n  --ds-icon-inverse: #1D2125;\n  --ds-icon-selected: #579DFF;\n  --ds-icon-brand: #579DFF;\n  --ds-icon-danger: #EF5C48;\n  --ds-icon-warning: #CF9F02;\n  --ds-icon-warning-inverse: #1D2125;\n  --ds-icon-success: #2ABB7F;\n  --ds-icon-discovery: #8F7EE7;\n  --ds-icon-information: #388BFF;\n  --ds-icon-subtle: #8C9BAB;\n  --ds-border: #A6C5E229;\n  --ds-border-accent-lime: #82B536;\n  --ds-border-accent-red: #EF5C48;\n  --ds-border-accent-orange: #F18D13;\n  --ds-border-accent-yellow: #CF9F02;\n  --ds-border-accent-green: #2ABB7F;\n  --ds-border-accent-teal: #37B4C3;\n  --ds-border-accent-blue: #388BFF;\n  --ds-border-accent-purple: #8F7EE7;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #738496;\n  --ds-border-disabled: #A1BDD914;\n  --ds-border-focused: #85B8FF;\n  --ds-border-input: #A6C5E229;\n  --ds-border-inverse: #161A1D;\n  --ds-border-selected: #579DFF;\n  --ds-border-brand: #579DFF;\n  --ds-border-danger: #EF5C48;\n  --ds-border-warning: #CF9F02;\n  --ds-border-success: #2ABB7F;\n  --ds-border-discovery: #8F7EE7;\n  --ds-border-information: #388BFF;\n  --ds-border-bold: #738496;\n  --ds-background-accent-lime-subtlest: #2A3818;\n  --ds-background-accent-lime-subtler: #37471F;\n  --ds-background-accent-lime-subtle: #4C6B1F;\n  --ds-background-accent-lime-bolder: #94C748;\n  --ds-background-accent-red-subtlest: #4F1C16;\n  --ds-background-accent-red-subtler: #601E16;\n  --ds-background-accent-red-subtle: #AE2A19;\n  --ds-background-accent-red-bolder: #F87462;\n  --ds-background-accent-orange-subtlest: #4A2B0F;\n  --ds-background-accent-orange-subtler: #5F3811;\n  --ds-background-accent-orange-subtle: #974F0C;\n  --ds-background-accent-orange-bolder: #FAA53D;\n  --ds-background-accent-yellow-subtlest: #3F3102;\n  --ds-background-accent-yellow-subtler: #533F04;\n  --ds-background-accent-yellow-subtle: #7F5F01;\n  --ds-background-accent-yellow-bolder: #E2B203;\n  --ds-background-accent-green-subtlest: #143C2B;\n  --ds-background-accent-green-subtler: #164B35;\n  --ds-background-accent-green-subtle: #216E4E;\n  --ds-background-accent-green-bolder: #4BCE97;\n  --ds-background-accent-teal-subtlest: #15373B;\n  --ds-background-accent-teal-subtler: #1D474C;\n  --ds-background-accent-teal-subtle: #206B74;\n  --ds-background-accent-teal-bolder: #60C6D2;\n  --ds-background-accent-blue-subtlest: #092957;\n  --ds-background-accent-blue-subtler: #09326C;\n  --ds-background-accent-blue-subtle: #0055CC;\n  --ds-background-accent-blue-bolder: #579DFF;\n  --ds-background-accent-purple-subtlest: #2B2451;\n  --ds-background-accent-purple-subtler: #352C63;\n  --ds-background-accent-purple-subtle: #5E4DB2;\n  --ds-background-accent-purple-bolder: #9F8FEF;\n  --ds-background-accent-magenta-subtlest: #421F34;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #2C333A;\n  --ds-background-accent-gray-subtler: #454F59;\n  --ds-background-accent-gray-subtle: #596773;\n  --ds-background-accent-gray-bolder: #8C9BAB;\n  --ds-background-disabled: #BCD6F00A;\n  --ds-background-input: #22272B;\n  --ds-background-input-hovered: #282E33;\n  --ds-background-input-pressed: #22272B;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #A1BDD914;\n  --ds-background-neutral-hovered: #A6C5E229;\n  --ds-background-neutral-pressed: #BFDBF847;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #A1BDD914;\n  --ds-background-neutral-subtle-pressed: #A6C5E229;\n  --ds-background-neutral-bold: #9FADBC;\n  --ds-background-neutral-bold-hovered: #B6C2CF;\n  --ds-background-neutral-bold-pressed: #C7D1DB;\n  --ds-background-selected: #092957;\n  --ds-background-selected-hovered: #09326C;\n  --ds-background-selected-pressed: #0055CC;\n  --ds-background-selected-bold: #579DFF;\n  --ds-background-selected-bold-hovered: #85B8FF;\n  --ds-background-selected-bold-pressed: #CCE0FF;\n  --ds-background-brand-bold: #579DFF;\n  --ds-background-brand-bold-hovered: #85B8FF;\n  --ds-background-brand-bold-pressed: #CCE0FF;\n  --ds-background-danger: #4F1C16;\n  --ds-background-danger-hovered: #601E16;\n  --ds-background-danger-pressed: #AE2A19;\n  --ds-background-danger-bold: #F87462;\n  --ds-background-danger-bold-hovered: #FF9C8F;\n  --ds-background-danger-bold-pressed: #FFD2CC;\n  --ds-background-warning: #3F3102;\n  --ds-background-warning-hovered: #533F04;\n  --ds-background-warning-pressed: #7F5F01;\n  --ds-background-warning-bold: #E2B203;\n  --ds-background-warning-bold-hovered: #F5CD47;\n  --ds-background-warning-bold-pressed: #F8E6A0;\n  --ds-background-success: #143C2B;\n  --ds-background-success-hovered: #164B35;\n  --ds-background-success-pressed: #216E4E;\n  --ds-background-success-bold: #4BCE97;\n  --ds-background-success-bold-hovered: #7EE2B8;\n  --ds-background-success-bold-pressed: #BAF3DB;\n  --ds-background-discovery: #2B2451;\n  --ds-background-discovery-hovered: #352C63;\n  --ds-background-discovery-pressed: #5E4DB2;\n  --ds-background-discovery-bold: #9F8FEF;\n  --ds-background-discovery-bold-hovered: #B8ACF6;\n  --ds-background-discovery-bold-pressed: #DFD8FD;\n  --ds-background-information: #092957;\n  --ds-background-information-hovered: #09326C;\n  --ds-background-information-pressed: #0055CC;\n  --ds-background-information-bold: #579DFF;\n  --ds-background-information-bold-hovered: #85B8FF;\n  --ds-background-information-bold-pressed: #CCE0FF;\n  --ds-blanket: #10121499;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #A1BDD914;\n  --ds-skeleton-subtle: #BCD6F00A;\n  --ds-chart-categorical-1: #1D9AAA;\n  --ds-chart-categorical-1-hovered: #37B4C3;\n  --ds-chart-categorical-2: #B8ACF6;\n  --ds-chart-categorical-2-hovered: #DFD8FD;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #F18D13;\n  --ds-chart-categorical-4: #F797D2;\n  --ds-chart-categorical-4-hovered: #FDD0EC;\n  --ds-chart-categorical-5: #CCE0FF;\n  --ds-chart-categorical-5-hovered: #E9F2FF;\n  --ds-chart-categorical-6: #8270DB;\n  --ds-chart-categorical-6-hovered: #8F7EE7;\n  --ds-chart-categorical-7: #FDD0EC;\n  --ds-chart-categorical-7-hovered: #FFECF8;\n  --ds-chart-categorical-8: #FEC57B;\n  --ds-chart-categorical-8-hovered: #FFE2BD;\n  --ds-chart-lime-bold: #37B4C3;\n  --ds-chart-lime-bold-hovered: #60C6D2;\n  --ds-chart-lime-bolder: #60C6D2;\n  --ds-chart-lime-bolder-hovered: #8BDBE5;\n  --ds-chart-lime-boldest: #8BDBE5;\n  --ds-chart-lime-boldest-hovered: #C1F0F5;\n  --ds-chart-neutral: #738496;\n  --ds-chart-neutral-hovered: #8C9BAB;\n  --ds-chart-red-bold: #E34935;\n  --ds-chart-red-bold-hovered: #EF5C48;\n  --ds-chart-red-bolder: #EF5C48;\n  --ds-chart-red-bolder-hovered: #F87462;\n  --ds-chart-red-boldest: #FF9C8F;\n  --ds-chart-red-boldest-hovered: #FFD2CC;\n  --ds-chart-orange-bold: #F18D13;\n  --ds-chart-orange-bold-hovered: #FAA53D;\n  --ds-chart-orange-bolder: #FAA53D;\n  --ds-chart-orange-bolder-hovered: #FEC57B;\n  --ds-chart-orange-boldest: #FEC57B;\n  --ds-chart-orange-boldest-hovered: #FFE2BD;\n  --ds-chart-yellow-bold: #CF9F02;\n  --ds-chart-yellow-bold-hovered: #E2B203;\n  --ds-chart-yellow-bolder: #E2B203;\n  --ds-chart-yellow-bolder-hovered: #F5CD47;\n  --ds-chart-yellow-boldest: #F5CD47;\n  --ds-chart-yellow-boldest-hovered: #F8E6A0;\n  --ds-chart-green-bold: #2ABB7F;\n  --ds-chart-green-bold-hovered: #4BCE97;\n  --ds-chart-green-bolder: #4BCE97;\n  --ds-chart-green-bolder-hovered: #7EE2B8;\n  --ds-chart-green-boldest: #7EE2B8;\n  --ds-chart-green-boldest-hovered: #BAF3DB;\n  --ds-chart-teal-bold: #37B4C3;\n  --ds-chart-teal-bold-hovered: #60C6D2;\n  --ds-chart-teal-bolder: #60C6D2;\n  --ds-chart-teal-bolder-hovered: #8BDBE5;\n  --ds-chart-teal-boldest: #8BDBE5;\n  --ds-chart-teal-boldest-hovered: #C1F0F5;\n  --ds-chart-blue-bold: #1D7AFC;\n  --ds-chart-blue-bold-hovered: #388BFF;\n  --ds-chart-blue-bolder: #388BFF;\n  --ds-chart-blue-bolder-hovered: #579DFF;\n  --ds-chart-blue-boldest: #85B8FF;\n  --ds-chart-blue-boldest-hovered: #CCE0FF;\n  --ds-chart-purple-bold: #8270DB;\n  --ds-chart-purple-bold-hovered: #8F7EE7;\n  --ds-chart-purple-bolder: #8F7EE7;\n  --ds-chart-purple-bolder-hovered: #9F8FEF;\n  --ds-chart-purple-boldest: #B8ACF6;\n  --ds-chart-purple-boldest-hovered: #DFD8FD;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #738496;\n  --ds-chart-gray-bold-hovered: #8C9BAB;\n  --ds-chart-gray-bolder: #8C9BAB;\n  --ds-chart-gray-bolder-hovered: #9FADBC;\n  --ds-chart-gray-boldest: #9FADBC;\n  --ds-chart-gray-boldest-hovered: #B6C2CF;\n  --ds-chart-brand: #388BFF;\n  --ds-chart-brand-hovered: #579DFF;\n  --ds-chart-danger: #E34935;\n  --ds-chart-danger-hovered: #EF5C48;\n  --ds-chart-danger-bold: #FF9C8F;\n  --ds-chart-danger-bold-hovered: #FFD2CC;\n  --ds-chart-warning: #CF9F02;\n  --ds-chart-warning-hovered: #E2B203;\n  --ds-chart-warning-bold: #F5CD47;\n  --ds-chart-warning-bold-hovered: #F8E6A0;\n  --ds-chart-success: #2ABB7F;\n  --ds-chart-success-hovered: #4BCE97;\n  --ds-chart-success-bold: #7EE2B8;\n  --ds-chart-success-bold-hovered: #BAF3DB;\n  --ds-chart-discovery: #8270DB;\n  --ds-chart-discovery-hovered: #8F7EE7;\n  --ds-chart-discovery-bold: #B8ACF6;\n  --ds-chart-discovery-bold-hovered: #DFD8FD;\n  --ds-chart-information: #1D7AFC;\n  --ds-chart-information-hovered: #388BFF;\n  --ds-chart-information-bold: #85B8FF;\n  --ds-chart-information-bold-hovered: #CCE0FF;\n  --ds-surface: #1D2125;\n  --ds-surface-hovered: #22272B;\n  --ds-surface-pressed: #282E33;\n  --ds-surface-overlay: #282E33;\n  --ds-surface-overlay-hovered: #2C333A;\n  --ds-surface-overlay-pressed: #38414A;\n  --ds-surface-raised: #22272B;\n  --ds-surface-raised-hovered: #282E33;\n  --ds-surface-raised-pressed: #2C333A;\n  --ds-surface-sunken: #161A1D;\n  --ds-shadow-overflow: 0px 0px 12px #0304048F, 0px 0px 1px #03040480;\n  --ds-shadow-overflow-perimeter: #03040480;\n  --ds-shadow-overflow-spread: #0304048f;\n  --ds-shadow-overlay: inset 0px 0px 0px 1px #BCD6F01F, 0px 8px 12px #0304045C, 0px 0px 1px #03040480;\n  --ds-shadow-raised: inset 0px 0px 0px 1px #00000000, 0px 1px 1px #03040480, 0px 0px 1px #03040480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
+  var atlassianDark = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-text: #B6C2CF;\n  --ds-text-accent-lime: #B3DF72;\n  --ds-text-accent-lime-bolder: #D3F1A7;\n  --ds-text-accent-red: #FF9C8F;\n  --ds-text-accent-red-bolder: #FFD2CC;\n  --ds-text-accent-orange: #FEC57B;\n  --ds-text-accent-orange-bolder: #FFE2BD;\n  --ds-text-accent-yellow: #F5CD47;\n  --ds-text-accent-yellow-bolder: #F8E6A0;\n  --ds-text-accent-green: #7EE2B8;\n  --ds-text-accent-green-bolder: #BAF3DB;\n  --ds-text-accent-teal: #8BDBE5;\n  --ds-text-accent-teal-bolder: #C1F0F5;\n  --ds-text-accent-blue: #85B8FF;\n  --ds-text-accent-blue-bolder: #CCE0FF;\n  --ds-text-accent-purple: #B8ACF6;\n  --ds-text-accent-purple-bolder: #DFD8FD;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #9FADBC;\n  --ds-text-accent-gray-bolder: #DEE4EA;\n  --ds-text-disabled: #BFDBF847;\n  --ds-text-inverse: #1D2125;\n  --ds-text-selected: #579DFF;\n  --ds-text-brand: #579DFF;\n  --ds-text-danger: #FF9C8F;\n  --ds-text-warning: #F5CD47;\n  --ds-text-warning-inverse: #1D2125;\n  --ds-text-success: #7EE2B8;\n  --ds-text-discovery: #B8ACF6;\n  --ds-text-information: #85B8FF;\n  --ds-text-subtlest: #8C9BAB;\n  --ds-text-subtle: #9FADBC;\n  --ds-link: #579DFF;\n  --ds-link-pressed: #85B8FF;\n  --ds-icon: #9FADBC;\n  --ds-icon-accent-lime: #82B536;\n  --ds-icon-accent-red: #EF5C48;\n  --ds-icon-accent-orange: #F18D13;\n  --ds-icon-accent-yellow: #CF9F02;\n  --ds-icon-accent-green: #2ABB7F;\n  --ds-icon-accent-teal: #37B4C3;\n  --ds-icon-accent-blue: #388BFF;\n  --ds-icon-accent-purple: #8F7EE7;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #738496;\n  --ds-icon-disabled: #BFDBF847;\n  --ds-icon-inverse: #1D2125;\n  --ds-icon-selected: #579DFF;\n  --ds-icon-brand: #579DFF;\n  --ds-icon-danger: #EF5C48;\n  --ds-icon-warning: #CF9F02;\n  --ds-icon-warning-inverse: #1D2125;\n  --ds-icon-success: #2ABB7F;\n  --ds-icon-discovery: #8F7EE7;\n  --ds-icon-information: #388BFF;\n  --ds-icon-subtle: #8C9BAB;\n  --ds-border: #A6C5E229;\n  --ds-border-accent-lime: #82B536;\n  --ds-border-accent-red: #EF5C48;\n  --ds-border-accent-orange: #F18D13;\n  --ds-border-accent-yellow: #CF9F02;\n  --ds-border-accent-green: #2ABB7F;\n  --ds-border-accent-teal: #37B4C3;\n  --ds-border-accent-blue: #388BFF;\n  --ds-border-accent-purple: #8F7EE7;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #738496;\n  --ds-border-disabled: #A1BDD914;\n  --ds-border-focused: #85B8FF;\n  --ds-border-input: #A6C5E229;\n  --ds-border-inverse: #161A1D;\n  --ds-border-selected: #579DFF;\n  --ds-border-brand: #579DFF;\n  --ds-border-danger: #EF5C48;\n  --ds-border-warning: #CF9F02;\n  --ds-border-success: #2ABB7F;\n  --ds-border-discovery: #8F7EE7;\n  --ds-border-information: #388BFF;\n  --ds-border-bold: #738496;\n  --ds-background-accent-lime-subtlest: #2A3818;\n  --ds-background-accent-lime-subtler: #37471F;\n  --ds-background-accent-lime-subtle: #4C6B1F;\n  --ds-background-accent-lime-bolder: #94C748;\n  --ds-background-accent-red-subtlest: #4F1C16;\n  --ds-background-accent-red-subtler: #601E16;\n  --ds-background-accent-red-subtle: #AE2A19;\n  --ds-background-accent-red-bolder: #F87462;\n  --ds-background-accent-orange-subtlest: #4A2B0F;\n  --ds-background-accent-orange-subtler: #5F3811;\n  --ds-background-accent-orange-subtle: #974F0C;\n  --ds-background-accent-orange-bolder: #FAA53D;\n  --ds-background-accent-yellow-subtlest: #3F3102;\n  --ds-background-accent-yellow-subtler: #533F04;\n  --ds-background-accent-yellow-subtle: #7F5F01;\n  --ds-background-accent-yellow-bolder: #E2B203;\n  --ds-background-accent-green-subtlest: #143C2B;\n  --ds-background-accent-green-subtler: #164B35;\n  --ds-background-accent-green-subtle: #216E4E;\n  --ds-background-accent-green-bolder: #4BCE97;\n  --ds-background-accent-teal-subtlest: #15373B;\n  --ds-background-accent-teal-subtler: #1D474C;\n  --ds-background-accent-teal-subtle: #206B74;\n  --ds-background-accent-teal-bolder: #60C6D2;\n  --ds-background-accent-blue-subtlest: #092957;\n  --ds-background-accent-blue-subtler: #09326C;\n  --ds-background-accent-blue-subtle: #0055CC;\n  --ds-background-accent-blue-bolder: #579DFF;\n  --ds-background-accent-purple-subtlest: #2B2451;\n  --ds-background-accent-purple-subtler: #352C63;\n  --ds-background-accent-purple-subtle: #5E4DB2;\n  --ds-background-accent-purple-bolder: #9F8FEF;\n  --ds-background-accent-magenta-subtlest: #421F34;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #2C333A;\n  --ds-background-accent-gray-subtler: #454F59;\n  --ds-background-accent-gray-subtle: #596773;\n  --ds-background-accent-gray-bolder: #8C9BAB;\n  --ds-background-disabled: #BCD6F00A;\n  --ds-background-input: #22272B;\n  --ds-background-input-hovered: #282E33;\n  --ds-background-input-pressed: #22272B;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #A1BDD914;\n  --ds-background-neutral-hovered: #A6C5E229;\n  --ds-background-neutral-pressed: #BFDBF847;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #A1BDD914;\n  --ds-background-neutral-subtle-pressed: #A6C5E229;\n  --ds-background-neutral-bold: #9FADBC;\n  --ds-background-neutral-bold-hovered: #B6C2CF;\n  --ds-background-neutral-bold-pressed: #C7D1DB;\n  --ds-background-selected: #092957;\n  --ds-background-selected-hovered: #09326C;\n  --ds-background-selected-pressed: #0055CC;\n  --ds-background-selected-bold: #579DFF;\n  --ds-background-selected-bold-hovered: #85B8FF;\n  --ds-background-selected-bold-pressed: #CCE0FF;\n  --ds-background-brand-subtlest: #092957;\n  --ds-background-brand-subtlest-hovered: #09326C;\n  --ds-background-brand-subtlest-pressed: #0055CC;\n  --ds-background-brand-bold: #579DFF;\n  --ds-background-brand-bold-hovered: #85B8FF;\n  --ds-background-brand-bold-pressed: #CCE0FF;\n  --ds-background-brand-boldest: #E9F2FF;\n  --ds-background-brand-boldest-hovered: #CCE0FF;\n  --ds-background-brand-boldest-pressed: #85B8FF;\n  --ds-background-danger: #4F1C16;\n  --ds-background-danger-hovered: #601E16;\n  --ds-background-danger-pressed: #AE2A19;\n  --ds-background-danger-bold: #F87462;\n  --ds-background-danger-bold-hovered: #FF9C8F;\n  --ds-background-danger-bold-pressed: #FFD2CC;\n  --ds-background-warning: #3F3102;\n  --ds-background-warning-hovered: #533F04;\n  --ds-background-warning-pressed: #7F5F01;\n  --ds-background-warning-bold: #E2B203;\n  --ds-background-warning-bold-hovered: #F5CD47;\n  --ds-background-warning-bold-pressed: #F8E6A0;\n  --ds-background-success: #143C2B;\n  --ds-background-success-hovered: #164B35;\n  --ds-background-success-pressed: #216E4E;\n  --ds-background-success-bold: #4BCE97;\n  --ds-background-success-bold-hovered: #7EE2B8;\n  --ds-background-success-bold-pressed: #BAF3DB;\n  --ds-background-discovery: #2B2451;\n  --ds-background-discovery-hovered: #352C63;\n  --ds-background-discovery-pressed: #5E4DB2;\n  --ds-background-discovery-bold: #9F8FEF;\n  --ds-background-discovery-bold-hovered: #B8ACF6;\n  --ds-background-discovery-bold-pressed: #DFD8FD;\n  --ds-background-information: #092957;\n  --ds-background-information-hovered: #09326C;\n  --ds-background-information-pressed: #0055CC;\n  --ds-background-information-bold: #579DFF;\n  --ds-background-information-bold-hovered: #85B8FF;\n  --ds-background-information-bold-pressed: #CCE0FF;\n  --ds-blanket: #10121499;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #A1BDD914;\n  --ds-skeleton-subtle: #BCD6F00A;\n  --ds-chart-categorical-1: #1D9AAA;\n  --ds-chart-categorical-1-hovered: #37B4C3;\n  --ds-chart-categorical-2: #B8ACF6;\n  --ds-chart-categorical-2-hovered: #DFD8FD;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #F18D13;\n  --ds-chart-categorical-4: #F797D2;\n  --ds-chart-categorical-4-hovered: #FDD0EC;\n  --ds-chart-categorical-5: #CCE0FF;\n  --ds-chart-categorical-5-hovered: #E9F2FF;\n  --ds-chart-categorical-6: #8270DB;\n  --ds-chart-categorical-6-hovered: #8F7EE7;\n  --ds-chart-categorical-7: #FDD0EC;\n  --ds-chart-categorical-7-hovered: #FFECF8;\n  --ds-chart-categorical-8: #FEC57B;\n  --ds-chart-categorical-8-hovered: #FFE2BD;\n  --ds-chart-lime-bold: #82B536;\n  --ds-chart-lime-bold-hovered: #94C748;\n  --ds-chart-lime-bolder: #94C748;\n  --ds-chart-lime-bolder-hovered: #B3DF72;\n  --ds-chart-lime-boldest: #B3DF72;\n  --ds-chart-lime-boldest-hovered: #D3F1A7;\n  --ds-chart-neutral: #738496;\n  --ds-chart-neutral-hovered: #8C9BAB;\n  --ds-chart-red-bold: #E34935;\n  --ds-chart-red-bold-hovered: #EF5C48;\n  --ds-chart-red-bolder: #EF5C48;\n  --ds-chart-red-bolder-hovered: #F87462;\n  --ds-chart-red-boldest: #FF9C8F;\n  --ds-chart-red-boldest-hovered: #FFD2CC;\n  --ds-chart-orange-bold: #F18D13;\n  --ds-chart-orange-bold-hovered: #FAA53D;\n  --ds-chart-orange-bolder: #FAA53D;\n  --ds-chart-orange-bolder-hovered: #FEC57B;\n  --ds-chart-orange-boldest: #FEC57B;\n  --ds-chart-orange-boldest-hovered: #FFE2BD;\n  --ds-chart-yellow-bold: #CF9F02;\n  --ds-chart-yellow-bold-hovered: #E2B203;\n  --ds-chart-yellow-bolder: #E2B203;\n  --ds-chart-yellow-bolder-hovered: #F5CD47;\n  --ds-chart-yellow-boldest: #F5CD47;\n  --ds-chart-yellow-boldest-hovered: #F8E6A0;\n  --ds-chart-green-bold: #2ABB7F;\n  --ds-chart-green-bold-hovered: #4BCE97;\n  --ds-chart-green-bolder: #4BCE97;\n  --ds-chart-green-bolder-hovered: #7EE2B8;\n  --ds-chart-green-boldest: #7EE2B8;\n  --ds-chart-green-boldest-hovered: #BAF3DB;\n  --ds-chart-teal-bold: #37B4C3;\n  --ds-chart-teal-bold-hovered: #60C6D2;\n  --ds-chart-teal-bolder: #60C6D2;\n  --ds-chart-teal-bolder-hovered: #8BDBE5;\n  --ds-chart-teal-boldest: #8BDBE5;\n  --ds-chart-teal-boldest-hovered: #C1F0F5;\n  --ds-chart-blue-bold: #1D7AFC;\n  --ds-chart-blue-bold-hovered: #388BFF;\n  --ds-chart-blue-bolder: #388BFF;\n  --ds-chart-blue-bolder-hovered: #579DFF;\n  --ds-chart-blue-boldest: #85B8FF;\n  --ds-chart-blue-boldest-hovered: #CCE0FF;\n  --ds-chart-purple-bold: #8270DB;\n  --ds-chart-purple-bold-hovered: #8F7EE7;\n  --ds-chart-purple-bolder: #8F7EE7;\n  --ds-chart-purple-bolder-hovered: #9F8FEF;\n  --ds-chart-purple-boldest: #B8ACF6;\n  --ds-chart-purple-boldest-hovered: #DFD8FD;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #738496;\n  --ds-chart-gray-bold-hovered: #8C9BAB;\n  --ds-chart-gray-bolder: #8C9BAB;\n  --ds-chart-gray-bolder-hovered: #9FADBC;\n  --ds-chart-gray-boldest: #9FADBC;\n  --ds-chart-gray-boldest-hovered: #B6C2CF;\n  --ds-chart-brand: #388BFF;\n  --ds-chart-brand-hovered: #579DFF;\n  --ds-chart-danger: #E34935;\n  --ds-chart-danger-hovered: #EF5C48;\n  --ds-chart-danger-bold: #FF9C8F;\n  --ds-chart-danger-bold-hovered: #FFD2CC;\n  --ds-chart-warning: #CF9F02;\n  --ds-chart-warning-hovered: #E2B203;\n  --ds-chart-warning-bold: #F5CD47;\n  --ds-chart-warning-bold-hovered: #F8E6A0;\n  --ds-chart-success: #2ABB7F;\n  --ds-chart-success-hovered: #4BCE97;\n  --ds-chart-success-bold: #7EE2B8;\n  --ds-chart-success-bold-hovered: #BAF3DB;\n  --ds-chart-discovery: #8270DB;\n  --ds-chart-discovery-hovered: #8F7EE7;\n  --ds-chart-discovery-bold: #B8ACF6;\n  --ds-chart-discovery-bold-hovered: #DFD8FD;\n  --ds-chart-information: #1D7AFC;\n  --ds-chart-information-hovered: #388BFF;\n  --ds-chart-information-bold: #85B8FF;\n  --ds-chart-information-bold-hovered: #CCE0FF;\n  --ds-surface: #1D2125;\n  --ds-surface-hovered: #22272B;\n  --ds-surface-pressed: #282E33;\n  --ds-surface-overlay: #282E33;\n  --ds-surface-overlay-hovered: #2C333A;\n  --ds-surface-overlay-pressed: #38414A;\n  --ds-surface-raised: #22272B;\n  --ds-surface-raised-hovered: #282E33;\n  --ds-surface-raised-pressed: #2C333A;\n  --ds-surface-sunken: #161A1D;\n  --ds-shadow-overflow: 0px 0px 12px #0304048F, 0px 0px 1px #03040480;\n  --ds-shadow-overflow-perimeter: #03040480;\n  --ds-shadow-overflow-spread: #0304048f;\n  --ds-shadow-overlay: inset 0px 0px 0px 1px #BCD6F01F, 0px 8px 12px #0304045C, 0px 0px 1px #03040480;\n  --ds-shadow-raised: inset 0px 0px 0px 1px #00000000, 0px 1px 1px #03040480, 0px 0px 1px #03040480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
 
   var atlassianDark$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -3910,10 +4565,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::b26866f21e474d3a67f6b1454ba31352>>
+   * @codegen <<SignedSource::6c33e244168e3fd752767b58505680ca>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianLegacyLight = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:legacy-light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:legacy-light\"] {\n  color-scheme: light;\n  --ds-text: #172B4D;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #DE350B;\n  --ds-text-accent-red-bolder: #BF2600;\n  --ds-text-accent-orange: #F18D13;\n  --ds-text-accent-orange-bolder: #B65C02;\n  --ds-text-accent-yellow: #FF991F;\n  --ds-text-accent-yellow-bolder: #FF8B00;\n  --ds-text-accent-green: #00875A;\n  --ds-text-accent-green-bolder: #006644;\n  --ds-text-accent-teal: #00A3BF;\n  --ds-text-accent-teal-bolder: #008DA6;\n  --ds-text-accent-blue: #0052CC;\n  --ds-text-accent-blue-bolder: #0747A6;\n  --ds-text-accent-purple: #5243AA;\n  --ds-text-accent-purple-bolder: #403294;\n  --ds-text-accent-magenta: #E774BB;\n  --ds-text-accent-magenta-bolder: #DA62AC;\n  --ds-text-accent-gray: #505F79;\n  --ds-text-accent-gray-bolder: #172B4D;\n  --ds-text-disabled: #A5ADBA;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #0052CC;\n  --ds-text-brand: #0065FF;\n  --ds-text-danger: #DE350B;\n  --ds-text-warning: #974F0C;\n  --ds-text-warning-inverse: #172B4D;\n  --ds-text-success: #006644;\n  --ds-text-discovery: #403294;\n  --ds-text-information: #0052CC;\n  --ds-text-subtlest: #7A869A;\n  --ds-text-subtle: #42526E;\n  --ds-link: #0052CC;\n  --ds-link-pressed: #0747A6;\n  --ds-icon: #505F79;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #FF5630;\n  --ds-icon-accent-orange: #D94008;\n  --ds-icon-accent-yellow: #FFAB00;\n  --ds-icon-accent-green: #36B37E;\n  --ds-icon-accent-teal: #00B8D9;\n  --ds-icon-accent-blue: #0065FF;\n  --ds-icon-accent-purple: #6554C0;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #5E6C84;\n  --ds-icon-disabled: #8993A4;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #0052CC;\n  --ds-icon-brand: #0065FF;\n  --ds-icon-danger: #DE350B;\n  --ds-icon-warning: #FFC400;\n  --ds-icon-warning-inverse: #253858;\n  --ds-icon-success: #00875A;\n  --ds-icon-discovery: #8777D9;\n  --ds-icon-information: #0747A6;\n  --ds-icon-subtle: #6B778C;\n  --ds-border: #091e4221;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #FF5630;\n  --ds-border-accent-orange: #D94008;\n  --ds-border-accent-yellow: #FFAB00;\n  --ds-border-accent-green: #36B37E;\n  --ds-border-accent-teal: #00B8D9;\n  --ds-border-accent-blue: #0065FF;\n  --ds-border-accent-purple: #6554C0;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #5E6C84;\n  --ds-border-disabled: #FAFBFC;\n  --ds-border-focused: #4C9AFF;\n  --ds-border-input: #FAFBFC;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #0052CC;\n  --ds-border-brand: #0052CC;\n  --ds-border-danger: #FF5630;\n  --ds-border-warning: #FFC400;\n  --ds-border-success: #00875A;\n  --ds-border-discovery: #998DD9;\n  --ds-border-information: #0065FF;\n  --ds-border-bold: #344563;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #FF8F73;\n  --ds-background-accent-red-subtler: #FF7452;\n  --ds-background-accent-red-subtle: #DE350B;\n  --ds-background-accent-red-bolder: #DE350B;\n  --ds-background-accent-orange-subtlest: #F18D13;\n  --ds-background-accent-orange-subtler: #B65C02;\n  --ds-background-accent-orange-subtle: #5F3811;\n  --ds-background-accent-orange-bolder: #43290F;\n  --ds-background-accent-yellow-subtlest: #FFE380;\n  --ds-background-accent-yellow-subtler: #FFC400;\n  --ds-background-accent-yellow-subtle: #FF991F;\n  --ds-background-accent-yellow-bolder: #FF991F;\n  --ds-background-accent-green-subtlest: #79F2C0;\n  --ds-background-accent-green-subtler: #57D9A3;\n  --ds-background-accent-green-subtle: #00875A;\n  --ds-background-accent-green-bolder: #00875A;\n  --ds-background-accent-teal-subtlest: #79E2F2;\n  --ds-background-accent-teal-subtler: #00C7E6;\n  --ds-background-accent-teal-subtle: #00A3BF;\n  --ds-background-accent-teal-bolder: #00A3BF;\n  --ds-background-accent-blue-subtlest: #4C9AFF;\n  --ds-background-accent-blue-subtler: #2684FF;\n  --ds-background-accent-blue-subtle: #0052CC;\n  --ds-background-accent-blue-bolder: #0052CC;\n  --ds-background-accent-purple-subtlest: #998DD9;\n  --ds-background-accent-purple-subtler: #8777D9;\n  --ds-background-accent-purple-subtle: #5243AA;\n  --ds-background-accent-purple-bolder: #5243AA;\n  --ds-background-accent-magenta-subtlest: #E774BB;\n  --ds-background-accent-magenta-subtler: #E774BB;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #6B778C;\n  --ds-background-accent-gray-subtler: #5E6C84;\n  --ds-background-accent-gray-subtle: #42526E;\n  --ds-background-accent-gray-bolder: #505F79;\n  --ds-background-disabled: #091e4289;\n  --ds-background-input: #FAFBFC;\n  --ds-background-input-hovered: #EBECF0;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #DFE1E6;\n  --ds-background-neutral-hovered: #091e4214;\n  --ds-background-neutral-pressed: #B3D4FF;\n  --ds-background-neutral-subtle: transparent;\n  --ds-background-neutral-subtle-hovered: #091e4214;\n  --ds-background-neutral-subtle-pressed: #B3D4FF;\n  --ds-background-neutral-bold: #42526E;\n  --ds-background-neutral-bold-hovered: #505F79;\n  --ds-background-neutral-bold-pressed: #344563;\n  --ds-background-selected: #DEEBFF;\n  --ds-background-selected-hovered: #B3D4FF;\n  --ds-background-selected-pressed: #4C9AFF;\n  --ds-background-selected-bold: #0052CC;\n  --ds-background-selected-bold-hovered: #2684FF;\n  --ds-background-selected-bold-pressed: #0052CC;\n  --ds-background-brand-bold: #0052CC;\n  --ds-background-brand-bold-hovered: #0065FF;\n  --ds-background-brand-bold-pressed: #0747A6;\n  --ds-background-danger: #FFEBE6;\n  --ds-background-danger-hovered: #FFBDAD;\n  --ds-background-danger-pressed: #FF8F73;\n  --ds-background-danger-bold: #DE350B;\n  --ds-background-danger-bold-hovered: #FF5630;\n  --ds-background-danger-bold-pressed: #BF2600;\n  --ds-background-warning: #FFFAE6;\n  --ds-background-warning-hovered: #FFF0B3;\n  --ds-background-warning-pressed: #FFE380;\n  --ds-background-warning-bold: #FFAB00;\n  --ds-background-warning-bold-hovered: #FFC400;\n  --ds-background-warning-bold-pressed: #FF991F;\n  --ds-background-success: #E3FCEF;\n  --ds-background-success-hovered: #ABF5D1;\n  --ds-background-success-pressed: #79F2C0;\n  --ds-background-success-bold: #00875A;\n  --ds-background-success-bold-hovered: #57D9A3;\n  --ds-background-success-bold-pressed: #00875A;\n  --ds-background-discovery: #EAE6FF;\n  --ds-background-discovery-hovered: #C0B6F2;\n  --ds-background-discovery-pressed: #998DD9;\n  --ds-background-discovery-bold: #5243AA;\n  --ds-background-discovery-bold-hovered: #8777D9;\n  --ds-background-discovery-bold-pressed: #5243AA;\n  --ds-background-information: #DEEBFF;\n  --ds-background-information-hovered: #B3D4FF;\n  --ds-background-information-pressed: #4C9AFF;\n  --ds-background-information-bold: #0052CC;\n  --ds-background-information-bold-hovered: #2684FF;\n  --ds-background-information-bold-pressed: #0052CC;\n  --ds-blanket: #091e4289;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #F4F5F7;\n  --ds-skeleton-subtle: #091e420a;\n  --ds-chart-categorical-1: #00B8D9;\n  --ds-chart-categorical-1-hovered: #00A3BF;\n  --ds-chart-categorical-2: #5243AA;\n  --ds-chart-categorical-2-hovered: #403294;\n  --ds-chart-categorical-3: #D94008;\n  --ds-chart-categorical-3-hovered: #B65C02;\n  --ds-chart-categorical-4: #943D73;\n  --ds-chart-categorical-4-hovered: #50253F;\n  --ds-chart-categorical-5: #0052CC;\n  --ds-chart-categorical-5-hovered: #0747A6;\n  --ds-chart-categorical-6: #5243AA;\n  --ds-chart-categorical-6-hovered: #403294;\n  --ds-chart-categorical-7: #50253F;\n  --ds-chart-categorical-7-hovered: #341829;\n  --ds-chart-categorical-8: #974F0C;\n  --ds-chart-categorical-8-hovered: #5F3811;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #5E6C84;\n  --ds-chart-neutral-hovered: #505F79;\n  --ds-chart-red-bold: #FF5630;\n  --ds-chart-red-bold-hovered: #DE350B;\n  --ds-chart-red-bolder: #DE350B;\n  --ds-chart-red-bolder-hovered: #BF2600;\n  --ds-chart-red-boldest: #BF2600;\n  --ds-chart-red-boldest-hovered: #BF2600;\n  --ds-chart-orange-bold: #D97008;\n  --ds-chart-orange-bold-hovered: #B65C02;\n  --ds-chart-orange-bolder: #B65C02;\n  --ds-chart-orange-bolder-hovered: #974F0C;\n  --ds-chart-orange-boldest: #974F0C;\n  --ds-chart-orange-boldest-hovered: #5F3811;\n  --ds-chart-yellow-bold: #FFAB00;\n  --ds-chart-yellow-bold-hovered: #FF991F;\n  --ds-chart-yellow-bolder: #FF991F;\n  --ds-chart-yellow-bolder-hovered: #FF8B00;\n  --ds-chart-yellow-boldest: #FF8B00;\n  --ds-chart-yellow-boldest-hovered: #FF8B00;\n  --ds-chart-green-bold: #36B37E;\n  --ds-chart-green-bold-hovered: #00875A;\n  --ds-chart-green-bolder: #00875A;\n  --ds-chart-green-bolder-hovered: #006644;\n  --ds-chart-green-boldest: #006644;\n  --ds-chart-green-boldest-hovered: #006644;\n  --ds-chart-teal-bold: #00B8D9;\n  --ds-chart-teal-bold-hovered: #00A3BF;\n  --ds-chart-teal-bolder: #00A3BF;\n  --ds-chart-teal-bolder-hovered: #008DA6;\n  --ds-chart-teal-boldest: #008DA6;\n  --ds-chart-teal-boldest-hovered: #008DA6;\n  --ds-chart-blue-bold: #0065FF;\n  --ds-chart-blue-bold-hovered: #0052CC;\n  --ds-chart-blue-bolder: #0052CC;\n  --ds-chart-blue-bolder-hovered: #0747A6;\n  --ds-chart-blue-boldest: #0747A6;\n  --ds-chart-blue-boldest-hovered: #0747A6;\n  --ds-chart-purple-bold: #6554C0;\n  --ds-chart-purple-bold-hovered: #5243AA;\n  --ds-chart-purple-bolder: #5243AA;\n  --ds-chart-purple-bolder-hovered: #403294;\n  --ds-chart-purple-boldest: #403294;\n  --ds-chart-purple-boldest-hovered: #403294;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #5E6C84;\n  --ds-chart-gray-bold-hovered: #505F79;\n  --ds-chart-gray-bolder: #505F79;\n  --ds-chart-gray-bolder-hovered: #42526E;\n  --ds-chart-gray-boldest: #42526E;\n  --ds-chart-gray-boldest-hovered: #42526E;\n  --ds-chart-brand: #0065FF;\n  --ds-chart-brand-hovered: #0052CC;\n  --ds-chart-danger: #FF5630;\n  --ds-chart-danger-hovered: #DE350B;\n  --ds-chart-danger-bold: #DE350B;\n  --ds-chart-danger-bold-hovered: #BF2600;\n  --ds-chart-warning: #FFAB00;\n  --ds-chart-warning-hovered: #FF991F;\n  --ds-chart-warning-bold: #FF991F;\n  --ds-chart-warning-bold-hovered: #FF8B00;\n  --ds-chart-success: #36B37E;\n  --ds-chart-success-hovered: #00875A;\n  --ds-chart-success-bold: #00875A;\n  --ds-chart-success-bold-hovered: #006644;\n  --ds-chart-discovery: #6554C0;\n  --ds-chart-discovery-hovered: #5243AA;\n  --ds-chart-discovery-bold: #5243AA;\n  --ds-chart-discovery-bold-hovered: #403294;\n  --ds-chart-information: #0065FF;\n  --ds-chart-information-hovered: #0052CC;\n  --ds-chart-information-bold: #0052CC;\n  --ds-chart-information-bold-hovered: #0747A6;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #FAFBFC;\n  --ds-surface-pressed: #F4F5F7;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #FAFBFC;\n  --ds-surface-overlay-pressed: #F4F5F7;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #FAFBFC;\n  --ds-surface-raised-pressed: #F4F5F7;\n  --ds-surface-sunken: #F4F5F7;\n  --ds-shadow-overflow: 0px 0px 8px #091e4229, 0px 0px 1px #091e421F;\n  --ds-shadow-overflow-perimeter: #091e421f;\n  --ds-shadow-overflow-spread: #091e4229;\n  --ds-shadow-overlay: 0px 8px 12px #091e4226, 0px 0px 1px #091e424F;\n  --ds-shadow-raised: 0px 1px 1px #091e4240, 0px 0px 1px #091e424F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
+  var atlassianLegacyLight = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:legacy-light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:legacy-light\"] {\n  color-scheme: light;\n  --ds-text: #172B4D;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #DE350B;\n  --ds-text-accent-red-bolder: #BF2600;\n  --ds-text-accent-orange: #F18D13;\n  --ds-text-accent-orange-bolder: #B65C02;\n  --ds-text-accent-yellow: #FF991F;\n  --ds-text-accent-yellow-bolder: #FF8B00;\n  --ds-text-accent-green: #00875A;\n  --ds-text-accent-green-bolder: #006644;\n  --ds-text-accent-teal: #00A3BF;\n  --ds-text-accent-teal-bolder: #008DA6;\n  --ds-text-accent-blue: #0052CC;\n  --ds-text-accent-blue-bolder: #0747A6;\n  --ds-text-accent-purple: #5243AA;\n  --ds-text-accent-purple-bolder: #403294;\n  --ds-text-accent-magenta: #E774BB;\n  --ds-text-accent-magenta-bolder: #DA62AC;\n  --ds-text-accent-gray: #505F79;\n  --ds-text-accent-gray-bolder: #172B4D;\n  --ds-text-disabled: #A5ADBA;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #0052CC;\n  --ds-text-brand: #0065FF;\n  --ds-text-danger: #DE350B;\n  --ds-text-warning: #974F0C;\n  --ds-text-warning-inverse: #172B4D;\n  --ds-text-success: #006644;\n  --ds-text-discovery: #403294;\n  --ds-text-information: #0052CC;\n  --ds-text-subtlest: #7A869A;\n  --ds-text-subtle: #42526E;\n  --ds-link: #0052CC;\n  --ds-link-pressed: #0747A6;\n  --ds-icon: #505F79;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #FF5630;\n  --ds-icon-accent-orange: #D94008;\n  --ds-icon-accent-yellow: #FFAB00;\n  --ds-icon-accent-green: #36B37E;\n  --ds-icon-accent-teal: #00B8D9;\n  --ds-icon-accent-blue: #0065FF;\n  --ds-icon-accent-purple: #6554C0;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #5E6C84;\n  --ds-icon-disabled: #8993A4;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #0052CC;\n  --ds-icon-brand: #0065FF;\n  --ds-icon-danger: #DE350B;\n  --ds-icon-warning: #FFC400;\n  --ds-icon-warning-inverse: #253858;\n  --ds-icon-success: #00875A;\n  --ds-icon-discovery: #8777D9;\n  --ds-icon-information: #0747A6;\n  --ds-icon-subtle: #6B778C;\n  --ds-border: #091e4221;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #FF5630;\n  --ds-border-accent-orange: #D94008;\n  --ds-border-accent-yellow: #FFAB00;\n  --ds-border-accent-green: #36B37E;\n  --ds-border-accent-teal: #00B8D9;\n  --ds-border-accent-blue: #0065FF;\n  --ds-border-accent-purple: #6554C0;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #5E6C84;\n  --ds-border-disabled: #FAFBFC;\n  --ds-border-focused: #2684FF;\n  --ds-border-input: #FAFBFC;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #0052CC;\n  --ds-border-brand: #0052CC;\n  --ds-border-danger: #FF5630;\n  --ds-border-warning: #FFC400;\n  --ds-border-success: #00875A;\n  --ds-border-discovery: #998DD9;\n  --ds-border-information: #0065FF;\n  --ds-border-bold: #344563;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #FF8F73;\n  --ds-background-accent-red-subtler: #FF7452;\n  --ds-background-accent-red-subtle: #DE350B;\n  --ds-background-accent-red-bolder: #DE350B;\n  --ds-background-accent-orange-subtlest: #F18D13;\n  --ds-background-accent-orange-subtler: #B65C02;\n  --ds-background-accent-orange-subtle: #5F3811;\n  --ds-background-accent-orange-bolder: #43290F;\n  --ds-background-accent-yellow-subtlest: #FFE380;\n  --ds-background-accent-yellow-subtler: #FFC400;\n  --ds-background-accent-yellow-subtle: #FF991F;\n  --ds-background-accent-yellow-bolder: #FF991F;\n  --ds-background-accent-green-subtlest: #79F2C0;\n  --ds-background-accent-green-subtler: #57D9A3;\n  --ds-background-accent-green-subtle: #00875A;\n  --ds-background-accent-green-bolder: #00875A;\n  --ds-background-accent-teal-subtlest: #79E2F2;\n  --ds-background-accent-teal-subtler: #00C7E6;\n  --ds-background-accent-teal-subtle: #00A3BF;\n  --ds-background-accent-teal-bolder: #00A3BF;\n  --ds-background-accent-blue-subtlest: #4C9AFF;\n  --ds-background-accent-blue-subtler: #2684FF;\n  --ds-background-accent-blue-subtle: #0052CC;\n  --ds-background-accent-blue-bolder: #0052CC;\n  --ds-background-accent-purple-subtlest: #998DD9;\n  --ds-background-accent-purple-subtler: #8777D9;\n  --ds-background-accent-purple-subtle: #5243AA;\n  --ds-background-accent-purple-bolder: #5243AA;\n  --ds-background-accent-magenta-subtlest: #E774BB;\n  --ds-background-accent-magenta-subtler: #E774BB;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #6B778C;\n  --ds-background-accent-gray-subtler: #5E6C84;\n  --ds-background-accent-gray-subtle: #42526E;\n  --ds-background-accent-gray-bolder: #505F79;\n  --ds-background-disabled: #091e4289;\n  --ds-background-input: #FAFBFC;\n  --ds-background-input-hovered: #EBECF0;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #DFE1E6;\n  --ds-background-neutral-hovered: #091e4214;\n  --ds-background-neutral-pressed: #B3D4FF;\n  --ds-background-neutral-subtle: transparent;\n  --ds-background-neutral-subtle-hovered: #091e4214;\n  --ds-background-neutral-subtle-pressed: #B3D4FF;\n  --ds-background-neutral-bold: #42526E;\n  --ds-background-neutral-bold-hovered: #505F79;\n  --ds-background-neutral-bold-pressed: #344563;\n  --ds-background-selected: #DEEBFF;\n  --ds-background-selected-hovered: #B3D4FF;\n  --ds-background-selected-pressed: #4C9AFF;\n  --ds-background-selected-bold: #0052CC;\n  --ds-background-selected-bold-hovered: #2684FF;\n  --ds-background-selected-bold-pressed: #0052CC;\n  --ds-background-brand-subtlest: #B3D4FF;\n  --ds-background-brand-subtlest-hovered: #DEEBFF;\n  --ds-background-brand-subtlest-pressed: #4C9AFF;\n  --ds-background-brand-bold: #0052CC;\n  --ds-background-brand-bold-hovered: #0065FF;\n  --ds-background-brand-bold-pressed: #0747A6;\n  --ds-background-brand-boldest: #0747A6;\n  --ds-background-brand-boldest-hovered: #0052CC;\n  --ds-background-brand-boldest-pressed: #0747A6;\n  --ds-background-danger: #FFEBE6;\n  --ds-background-danger-hovered: #FFBDAD;\n  --ds-background-danger-pressed: #FF8F73;\n  --ds-background-danger-bold: #DE350B;\n  --ds-background-danger-bold-hovered: #FF5630;\n  --ds-background-danger-bold-pressed: #BF2600;\n  --ds-background-warning: #FFFAE6;\n  --ds-background-warning-hovered: #FFF0B3;\n  --ds-background-warning-pressed: #FFE380;\n  --ds-background-warning-bold: #FFAB00;\n  --ds-background-warning-bold-hovered: #FFC400;\n  --ds-background-warning-bold-pressed: #FF991F;\n  --ds-background-success: #E3FCEF;\n  --ds-background-success-hovered: #ABF5D1;\n  --ds-background-success-pressed: #79F2C0;\n  --ds-background-success-bold: #00875A;\n  --ds-background-success-bold-hovered: #57D9A3;\n  --ds-background-success-bold-pressed: #00875A;\n  --ds-background-discovery: #EAE6FF;\n  --ds-background-discovery-hovered: #C0B6F2;\n  --ds-background-discovery-pressed: #998DD9;\n  --ds-background-discovery-bold: #5243AA;\n  --ds-background-discovery-bold-hovered: #8777D9;\n  --ds-background-discovery-bold-pressed: #5243AA;\n  --ds-background-information: #DEEBFF;\n  --ds-background-information-hovered: #B3D4FF;\n  --ds-background-information-pressed: #4C9AFF;\n  --ds-background-information-bold: #0052CC;\n  --ds-background-information-bold-hovered: #2684FF;\n  --ds-background-information-bold-pressed: #0052CC;\n  --ds-blanket: #091e4289;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #F4F5F7;\n  --ds-skeleton-subtle: #091e420a;\n  --ds-chart-categorical-1: #00B8D9;\n  --ds-chart-categorical-1-hovered: #00A3BF;\n  --ds-chart-categorical-2: #5243AA;\n  --ds-chart-categorical-2-hovered: #403294;\n  --ds-chart-categorical-3: #D94008;\n  --ds-chart-categorical-3-hovered: #B65C02;\n  --ds-chart-categorical-4: #943D73;\n  --ds-chart-categorical-4-hovered: #50253F;\n  --ds-chart-categorical-5: #0052CC;\n  --ds-chart-categorical-5-hovered: #0747A6;\n  --ds-chart-categorical-6: #5243AA;\n  --ds-chart-categorical-6-hovered: #403294;\n  --ds-chart-categorical-7: #50253F;\n  --ds-chart-categorical-7-hovered: #341829;\n  --ds-chart-categorical-8: #974F0C;\n  --ds-chart-categorical-8-hovered: #5F3811;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #5E6C84;\n  --ds-chart-neutral-hovered: #505F79;\n  --ds-chart-red-bold: #FF5630;\n  --ds-chart-red-bold-hovered: #DE350B;\n  --ds-chart-red-bolder: #DE350B;\n  --ds-chart-red-bolder-hovered: #BF2600;\n  --ds-chart-red-boldest: #BF2600;\n  --ds-chart-red-boldest-hovered: #BF2600;\n  --ds-chart-orange-bold: #D97008;\n  --ds-chart-orange-bold-hovered: #B65C02;\n  --ds-chart-orange-bolder: #B65C02;\n  --ds-chart-orange-bolder-hovered: #974F0C;\n  --ds-chart-orange-boldest: #974F0C;\n  --ds-chart-orange-boldest-hovered: #5F3811;\n  --ds-chart-yellow-bold: #FFAB00;\n  --ds-chart-yellow-bold-hovered: #FF991F;\n  --ds-chart-yellow-bolder: #FF991F;\n  --ds-chart-yellow-bolder-hovered: #FF8B00;\n  --ds-chart-yellow-boldest: #FF8B00;\n  --ds-chart-yellow-boldest-hovered: #FF8B00;\n  --ds-chart-green-bold: #36B37E;\n  --ds-chart-green-bold-hovered: #00875A;\n  --ds-chart-green-bolder: #00875A;\n  --ds-chart-green-bolder-hovered: #006644;\n  --ds-chart-green-boldest: #006644;\n  --ds-chart-green-boldest-hovered: #006644;\n  --ds-chart-teal-bold: #00B8D9;\n  --ds-chart-teal-bold-hovered: #00A3BF;\n  --ds-chart-teal-bolder: #00A3BF;\n  --ds-chart-teal-bolder-hovered: #008DA6;\n  --ds-chart-teal-boldest: #008DA6;\n  --ds-chart-teal-boldest-hovered: #008DA6;\n  --ds-chart-blue-bold: #0065FF;\n  --ds-chart-blue-bold-hovered: #0052CC;\n  --ds-chart-blue-bolder: #0052CC;\n  --ds-chart-blue-bolder-hovered: #0747A6;\n  --ds-chart-blue-boldest: #0747A6;\n  --ds-chart-blue-boldest-hovered: #0747A6;\n  --ds-chart-purple-bold: #6554C0;\n  --ds-chart-purple-bold-hovered: #5243AA;\n  --ds-chart-purple-bolder: #5243AA;\n  --ds-chart-purple-bolder-hovered: #403294;\n  --ds-chart-purple-boldest: #403294;\n  --ds-chart-purple-boldest-hovered: #403294;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #5E6C84;\n  --ds-chart-gray-bold-hovered: #505F79;\n  --ds-chart-gray-bolder: #505F79;\n  --ds-chart-gray-bolder-hovered: #42526E;\n  --ds-chart-gray-boldest: #42526E;\n  --ds-chart-gray-boldest-hovered: #42526E;\n  --ds-chart-brand: #0065FF;\n  --ds-chart-brand-hovered: #0052CC;\n  --ds-chart-danger: #FF5630;\n  --ds-chart-danger-hovered: #DE350B;\n  --ds-chart-danger-bold: #DE350B;\n  --ds-chart-danger-bold-hovered: #BF2600;\n  --ds-chart-warning: #FFAB00;\n  --ds-chart-warning-hovered: #FF991F;\n  --ds-chart-warning-bold: #FF991F;\n  --ds-chart-warning-bold-hovered: #FF8B00;\n  --ds-chart-success: #36B37E;\n  --ds-chart-success-hovered: #00875A;\n  --ds-chart-success-bold: #00875A;\n  --ds-chart-success-bold-hovered: #006644;\n  --ds-chart-discovery: #6554C0;\n  --ds-chart-discovery-hovered: #5243AA;\n  --ds-chart-discovery-bold: #5243AA;\n  --ds-chart-discovery-bold-hovered: #403294;\n  --ds-chart-information: #0065FF;\n  --ds-chart-information-hovered: #0052CC;\n  --ds-chart-information-bold: #0052CC;\n  --ds-chart-information-bold-hovered: #0747A6;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #FAFBFC;\n  --ds-surface-pressed: #F4F5F7;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #FAFBFC;\n  --ds-surface-overlay-pressed: #F4F5F7;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #FAFBFC;\n  --ds-surface-raised-pressed: #F4F5F7;\n  --ds-surface-sunken: #F4F5F7;\n  --ds-shadow-overflow: 0px 0px 8px #091e4229, 0px 0px 1px #091e421F;\n  --ds-shadow-overflow-perimeter: #091e421f;\n  --ds-shadow-overflow-spread: #091e4229;\n  --ds-shadow-overlay: 0px 8px 12px #091e4226, 0px 0px 1px #091e424F;\n  --ds-shadow-raised: 0px 1px 1px #091e4240, 0px 0px 1px #091e424F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
 
   var atlassianLegacyLight$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -3922,10 +4577,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::14cda525a141150d5667a66bc997b8d3>>
+   * @codegen <<SignedSource::1be3f0bcebfb31cee85358d44c955235>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianLegacyDark = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:legacy-dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:legacy-dark\"] {\n  color-scheme: dark;\n  --ds-text: #E6EDFA;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #FF5630;\n  --ds-text-accent-red-bolder: #FF7452;\n  --ds-text-accent-orange: #FEC57B;\n  --ds-text-accent-orange-bolder: #F18D13;\n  --ds-text-accent-yellow: #FFAB00;\n  --ds-text-accent-yellow-bolder: #FFC400;\n  --ds-text-accent-green: #36B37E;\n  --ds-text-accent-green-bolder: #57D9A3;\n  --ds-text-accent-teal: #00B8D9;\n  --ds-text-accent-teal-bolder: #00C7E6;\n  --ds-text-accent-blue: #0065FF;\n  --ds-text-accent-blue-bolder: #2684FF;\n  --ds-text-accent-purple: #6554C0;\n  --ds-text-accent-purple-bolder: #8777D9;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #8C9CB8;\n  --ds-text-accent-gray-bolder: #ABBBD6;\n  --ds-text-disabled: #1B2638;\n  --ds-text-inverse: #0D1424;\n  --ds-text-selected: #0052CC;\n  --ds-text-brand: #0052CC;\n  --ds-text-danger: #FF5630;\n  --ds-text-warning: #172B4D;\n  --ds-text-warning-inverse: #0D1424;\n  --ds-text-success: #36B37E;\n  --ds-text-discovery: #6554C0;\n  --ds-text-information: #0065FF;\n  --ds-text-subtlest: #7988A3;\n  --ds-text-subtle: #9FB0CC;\n  --ds-link: #0052CC;\n  --ds-link-pressed: #0065FF;\n  --ds-icon: #DCE5F5;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #BF2600;\n  --ds-icon-accent-orange: #F18D13;\n  --ds-icon-accent-yellow: #FF8B00;\n  --ds-icon-accent-green: #006644;\n  --ds-icon-accent-teal: #008DA6;\n  --ds-icon-accent-blue: #0747A6;\n  --ds-icon-accent-purple: #403294;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #B8C7E0;\n  --ds-icon-disabled: #0d14245b;\n  --ds-icon-inverse: #202B3D;\n  --ds-icon-selected: #4C9AFF;\n  --ds-icon-brand: #4C9AFF;\n  --ds-icon-danger: #FF8F73;\n  --ds-icon-warning: #FFF0B3;\n  --ds-icon-warning-inverse: #202B3D;\n  --ds-icon-success: #57D9A3;\n  --ds-icon-discovery: #998DD9;\n  --ds-icon-information: #B3D4FF;\n  --ds-icon-subtle: #202B3D;\n  --ds-border: #202B3D;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #BF2600;\n  --ds-border-accent-orange: #F18D13;\n  --ds-border-accent-yellow: #FF8B00;\n  --ds-border-accent-green: #006644;\n  --ds-border-accent-teal: #008DA6;\n  --ds-border-accent-blue: #0747A6;\n  --ds-border-accent-purple: #403294;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #B8C7E0;\n  --ds-border-disabled: #0E1624;\n  --ds-border-focused: #B3D4FF;\n  --ds-border-input: #202B3D;\n  --ds-border-inverse: #0D1424;\n  --ds-border-selected: #0052CC;\n  --ds-border-brand: #0052CC;\n  --ds-border-danger: #DE350B;\n  --ds-border-warning: #FF8B00;\n  --ds-border-success: #006644;\n  --ds-border-discovery: #403294;\n  --ds-border-information: #0747A6;\n  --ds-border-bold: #7988A3;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #BF2600;\n  --ds-background-accent-red-subtler: #DE350B;\n  --ds-background-accent-red-subtle: #FF5630;\n  --ds-background-accent-red-bolder: #FF8F73;\n  --ds-background-accent-orange-subtlest: #43290F;\n  --ds-background-accent-orange-subtler: #5F3811;\n  --ds-background-accent-orange-subtle: #974F0C;\n  --ds-background-accent-orange-bolder: #F18D13;\n  --ds-background-accent-yellow-subtlest: #FF8B00;\n  --ds-background-accent-yellow-subtler: #FF991F;\n  --ds-background-accent-yellow-subtle: #FFAB00;\n  --ds-background-accent-yellow-bolder: #FFE380;\n  --ds-background-accent-green-subtlest: #006644;\n  --ds-background-accent-green-subtler: #00875A;\n  --ds-background-accent-green-subtle: #36B37E;\n  --ds-background-accent-green-bolder: #79F2C0;\n  --ds-background-accent-teal-subtlest: #008DA6;\n  --ds-background-accent-teal-subtler: #00A3BF;\n  --ds-background-accent-teal-subtle: #00B8D9;\n  --ds-background-accent-teal-bolder: #79E2F2;\n  --ds-background-accent-blue-subtlest: #0747A6;\n  --ds-background-accent-blue-subtler: #0052CC;\n  --ds-background-accent-blue-subtle: #0065FF;\n  --ds-background-accent-blue-bolder: #4C9AFF;\n  --ds-background-accent-purple-subtlest: #403294;\n  --ds-background-accent-purple-subtler: #5243AA;\n  --ds-background-accent-purple-subtle: #6554C0;\n  --ds-background-accent-purple-bolder: #998DD9;\n  --ds-background-accent-magenta-subtlest: #341829;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #8C9CB8;\n  --ds-background-accent-gray-subtler: #9FB0CC;\n  --ds-background-accent-gray-subtle: #ABBBD6;\n  --ds-background-accent-gray-bolder: #CED9EB;\n  --ds-background-disabled: #3B475C;\n  --ds-background-input: #0E1624;\n  --ds-background-input-hovered: #1B2638;\n  --ds-background-input-pressed: #0D1424;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #3B475C;\n  --ds-background-neutral-hovered: #313D52;\n  --ds-background-neutral-pressed: #B3D4FF;\n  --ds-background-neutral-subtle: transparent;\n  --ds-background-neutral-subtle-hovered: #313D52;\n  --ds-background-neutral-subtle-pressed: #B3D4FF;\n  --ds-background-neutral-bold: #CED9EB;\n  --ds-background-neutral-bold-hovered: #B8C7E0;\n  --ds-background-neutral-bold-pressed: #DCE5F5;\n  --ds-background-selected: #DEEBFF;\n  --ds-background-selected-hovered: #B3D4FF;\n  --ds-background-selected-pressed: #4C9AFF;\n  --ds-background-selected-bold: #0052CC;\n  --ds-background-selected-bold-hovered: #0065FF;\n  --ds-background-selected-bold-pressed: #0747A6;\n  --ds-background-brand-bold: #0052CC;\n  --ds-background-brand-bold-hovered: #0065FF;\n  --ds-background-brand-bold-pressed: #0747A6;\n  --ds-background-danger: #FFEBE6;\n  --ds-background-danger-hovered: #FFBDAD;\n  --ds-background-danger-pressed: #FF8F73;\n  --ds-background-danger-bold: #FF5630;\n  --ds-background-danger-bold-hovered: #FF7452;\n  --ds-background-danger-bold-pressed: #DE350B;\n  --ds-background-warning: #FFFAE6;\n  --ds-background-warning-hovered: #FFF0B3;\n  --ds-background-warning-pressed: #FFE380;\n  --ds-background-warning-bold: #FFAB00;\n  --ds-background-warning-bold-hovered: #FFC400;\n  --ds-background-warning-bold-pressed: #FF991F;\n  --ds-background-success: #E3FCEF;\n  --ds-background-success-hovered: #ABF5D1;\n  --ds-background-success-pressed: #79F2C0;\n  --ds-background-success-bold: #00875A;\n  --ds-background-success-bold-hovered: #36B37E;\n  --ds-background-success-bold-pressed: #006644;\n  --ds-background-discovery: #EAE6FF;\n  --ds-background-discovery-hovered: #C0B6F2;\n  --ds-background-discovery-pressed: #998DD9;\n  --ds-background-discovery-bold: #5243AA;\n  --ds-background-discovery-bold-hovered: #6554C0;\n  --ds-background-discovery-bold-pressed: #403294;\n  --ds-background-information: #DEEBFF;\n  --ds-background-information-hovered: #B3D4FF;\n  --ds-background-information-pressed: #4C9AFF;\n  --ds-background-information-bold: #0052CC;\n  --ds-background-information-bold-hovered: #0065FF;\n  --ds-background-information-bold-pressed: #0747A6;\n  --ds-blanket: #0d1424a0;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #0d1424f2;\n  --ds-skeleton-subtle: #0d1424f7;\n  --ds-chart-categorical-1: #00B8D9;\n  --ds-chart-categorical-1-hovered: #00C7E6;\n  --ds-chart-categorical-2: #6554C0;\n  --ds-chart-categorical-2-hovered: #8777D9;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #F18D13;\n  --ds-chart-categorical-4: #F797D2;\n  --ds-chart-categorical-4-hovered: #FDD0EC;\n  --ds-chart-categorical-5: #0065FF;\n  --ds-chart-categorical-5-hovered: #2684FF;\n  --ds-chart-categorical-6: #6554C0;\n  --ds-chart-categorical-6-hovered: #8777D9;\n  --ds-chart-categorical-7: #FDD0EC;\n  --ds-chart-categorical-7-hovered: #FFECF8;\n  --ds-chart-categorical-8: #FEC57B;\n  --ds-chart-categorical-8-hovered: #FFE2BD;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #B8C7E0;\n  --ds-chart-neutral-hovered: #ABBBD6;\n  --ds-chart-red-bold: #BF2600;\n  --ds-chart-red-bold-hovered: #DE350B;\n  --ds-chart-red-bolder: #DE350B;\n  --ds-chart-red-bolder-hovered: #FF5630;\n  --ds-chart-red-boldest: #FF5630;\n  --ds-chart-red-boldest-hovered: #FF7452;\n  --ds-chart-orange-bold: #F18D13;\n  --ds-chart-orange-bold-hovered: #FAA53D;\n  --ds-chart-orange-bolder: #FAA53D;\n  --ds-chart-orange-bolder-hovered: #FEC57B;\n  --ds-chart-orange-boldest: #FEC57B;\n  --ds-chart-orange-boldest-hovered: #FFE2BD;\n  --ds-chart-yellow-bold: #FF8B00;\n  --ds-chart-yellow-bold-hovered: #FF991F;\n  --ds-chart-yellow-bolder: #FF991F;\n  --ds-chart-yellow-bolder-hovered: #FFAB00;\n  --ds-chart-yellow-boldest: #FFAB00;\n  --ds-chart-yellow-boldest-hovered: #FFC400;\n  --ds-chart-green-bold: #006644;\n  --ds-chart-green-bold-hovered: #00875A;\n  --ds-chart-green-bolder: #00875A;\n  --ds-chart-green-bolder-hovered: #36B37E;\n  --ds-chart-green-boldest: #36B37E;\n  --ds-chart-green-boldest-hovered: #57D9A3;\n  --ds-chart-teal-bold: #008DA6;\n  --ds-chart-teal-bold-hovered: #00A3BF;\n  --ds-chart-teal-bolder: #00A3BF;\n  --ds-chart-teal-bolder-hovered: #00B8D9;\n  --ds-chart-teal-boldest: #00B8D9;\n  --ds-chart-teal-boldest-hovered: #00C7E6;\n  --ds-chart-blue-bold: #0747A6;\n  --ds-chart-blue-bold-hovered: #0052CC;\n  --ds-chart-blue-bolder: #0052CC;\n  --ds-chart-blue-bolder-hovered: #0065FF;\n  --ds-chart-blue-boldest: #0065FF;\n  --ds-chart-blue-boldest-hovered: #2684FF;\n  --ds-chart-purple-bold: #403294;\n  --ds-chart-purple-bold-hovered: #5243AA;\n  --ds-chart-purple-bolder: #5243AA;\n  --ds-chart-purple-bolder-hovered: #6554C0;\n  --ds-chart-purple-boldest: #6554C0;\n  --ds-chart-purple-boldest-hovered: #8777D9;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #B8C7E0;\n  --ds-chart-gray-bold-hovered: #CED9EB;\n  --ds-chart-gray-bolder: #CED9EB;\n  --ds-chart-gray-bolder-hovered: #DCE5F5;\n  --ds-chart-gray-boldest: #DCE5F5;\n  --ds-chart-gray-boldest-hovered: #E6EDFA;\n  --ds-chart-brand: #0052CC;\n  --ds-chart-brand-hovered: #0065FF;\n  --ds-chart-danger: #DE350B;\n  --ds-chart-danger-hovered: #FF5630;\n  --ds-chart-danger-bold: #FF5630;\n  --ds-chart-danger-bold-hovered: #FF7452;\n  --ds-chart-warning: #FF991F;\n  --ds-chart-warning-hovered: #FFAB00;\n  --ds-chart-warning-bold: #FFAB00;\n  --ds-chart-warning-bold-hovered: #FFC400;\n  --ds-chart-success: #00875A;\n  --ds-chart-success-hovered: #36B37E;\n  --ds-chart-success-bold: #36B37E;\n  --ds-chart-success-bold-hovered: #57D9A3;\n  --ds-chart-discovery: #5243AA;\n  --ds-chart-discovery-hovered: #6554C0;\n  --ds-chart-discovery-bold: #6554C0;\n  --ds-chart-discovery-bold-hovered: #8777D9;\n  --ds-chart-information: #0052CC;\n  --ds-chart-information-hovered: #0065FF;\n  --ds-chart-information-bold: #0065FF;\n  --ds-chart-information-bold-hovered: #2684FF;\n  --ds-surface: #1B2638;\n  --ds-surface-hovered: #202B3D;\n  --ds-surface-pressed: #283447;\n  --ds-surface-overlay: #7988A3;\n  --ds-surface-overlay-hovered: #8C9CB8;\n  --ds-surface-overlay-pressed: #9FB0CC;\n  --ds-surface-raised: #455166;\n  --ds-surface-raised-hovered: #56637A;\n  --ds-surface-raised-pressed: #67758F;\n  --ds-surface-sunken: #67758F;\n  --ds-shadow-overflow: 0px 0px 12px #0304048F, 0px 0px 1px #03040480;\n  --ds-shadow-overflow-perimeter: #03040480;\n  --ds-shadow-overflow-spread: #0304048f;\n  --ds-shadow-overlay: inset 0px 0px 0px 1px #0d14240A, 0px 8px 12px #0d14245C, 0px 0px 1px #0d142480;\n  --ds-shadow-raised: inset 0px 0px 0px 1px #00000000, 0px 1px 1px #0d142480, 0px 0px 1px #0d142480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
+  var atlassianLegacyDark = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:legacy-dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:legacy-dark\"] {\n  color-scheme: dark;\n  --ds-text: #E6EDFA;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #FF5630;\n  --ds-text-accent-red-bolder: #FF7452;\n  --ds-text-accent-orange: #FEC57B;\n  --ds-text-accent-orange-bolder: #F18D13;\n  --ds-text-accent-yellow: #FFAB00;\n  --ds-text-accent-yellow-bolder: #FFC400;\n  --ds-text-accent-green: #36B37E;\n  --ds-text-accent-green-bolder: #57D9A3;\n  --ds-text-accent-teal: #00B8D9;\n  --ds-text-accent-teal-bolder: #00C7E6;\n  --ds-text-accent-blue: #0065FF;\n  --ds-text-accent-blue-bolder: #2684FF;\n  --ds-text-accent-purple: #6554C0;\n  --ds-text-accent-purple-bolder: #8777D9;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #8C9CB8;\n  --ds-text-accent-gray-bolder: #ABBBD6;\n  --ds-text-disabled: #1B2638;\n  --ds-text-inverse: #0D1424;\n  --ds-text-selected: #0052CC;\n  --ds-text-brand: #0052CC;\n  --ds-text-danger: #FF5630;\n  --ds-text-warning: #172B4D;\n  --ds-text-warning-inverse: #0D1424;\n  --ds-text-success: #36B37E;\n  --ds-text-discovery: #6554C0;\n  --ds-text-information: #0065FF;\n  --ds-text-subtlest: #7988A3;\n  --ds-text-subtle: #9FB0CC;\n  --ds-link: #0052CC;\n  --ds-link-pressed: #0065FF;\n  --ds-icon: #DCE5F5;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #BF2600;\n  --ds-icon-accent-orange: #F18D13;\n  --ds-icon-accent-yellow: #FF8B00;\n  --ds-icon-accent-green: #006644;\n  --ds-icon-accent-teal: #008DA6;\n  --ds-icon-accent-blue: #0747A6;\n  --ds-icon-accent-purple: #403294;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #B8C7E0;\n  --ds-icon-disabled: #0d14245b;\n  --ds-icon-inverse: #202B3D;\n  --ds-icon-selected: #4C9AFF;\n  --ds-icon-brand: #4C9AFF;\n  --ds-icon-danger: #FF8F73;\n  --ds-icon-warning: #FFF0B3;\n  --ds-icon-warning-inverse: #202B3D;\n  --ds-icon-success: #57D9A3;\n  --ds-icon-discovery: #998DD9;\n  --ds-icon-information: #B3D4FF;\n  --ds-icon-subtle: #202B3D;\n  --ds-border: #202B3D;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #BF2600;\n  --ds-border-accent-orange: #F18D13;\n  --ds-border-accent-yellow: #FF8B00;\n  --ds-border-accent-green: #006644;\n  --ds-border-accent-teal: #008DA6;\n  --ds-border-accent-blue: #0747A6;\n  --ds-border-accent-purple: #403294;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #B8C7E0;\n  --ds-border-disabled: #0E1624;\n  --ds-border-focused: #B3D4FF;\n  --ds-border-input: #202B3D;\n  --ds-border-inverse: #0D1424;\n  --ds-border-selected: #0052CC;\n  --ds-border-brand: #0052CC;\n  --ds-border-danger: #DE350B;\n  --ds-border-warning: #FF8B00;\n  --ds-border-success: #006644;\n  --ds-border-discovery: #403294;\n  --ds-border-information: #0747A6;\n  --ds-border-bold: #7988A3;\n  --ds-background-accent-lime-subtlest: #EEFBDA;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-red-subtlest: #BF2600;\n  --ds-background-accent-red-subtler: #DE350B;\n  --ds-background-accent-red-subtle: #FF5630;\n  --ds-background-accent-red-bolder: #FF8F73;\n  --ds-background-accent-orange-subtlest: #43290F;\n  --ds-background-accent-orange-subtler: #5F3811;\n  --ds-background-accent-orange-subtle: #974F0C;\n  --ds-background-accent-orange-bolder: #F18D13;\n  --ds-background-accent-yellow-subtlest: #FF8B00;\n  --ds-background-accent-yellow-subtler: #FF991F;\n  --ds-background-accent-yellow-subtle: #FFAB00;\n  --ds-background-accent-yellow-bolder: #FFE380;\n  --ds-background-accent-green-subtlest: #006644;\n  --ds-background-accent-green-subtler: #00875A;\n  --ds-background-accent-green-subtle: #36B37E;\n  --ds-background-accent-green-bolder: #79F2C0;\n  --ds-background-accent-teal-subtlest: #008DA6;\n  --ds-background-accent-teal-subtler: #00A3BF;\n  --ds-background-accent-teal-subtle: #00B8D9;\n  --ds-background-accent-teal-bolder: #79E2F2;\n  --ds-background-accent-blue-subtlest: #0747A6;\n  --ds-background-accent-blue-subtler: #0052CC;\n  --ds-background-accent-blue-subtle: #0065FF;\n  --ds-background-accent-blue-bolder: #4C9AFF;\n  --ds-background-accent-purple-subtlest: #403294;\n  --ds-background-accent-purple-subtler: #5243AA;\n  --ds-background-accent-purple-subtle: #6554C0;\n  --ds-background-accent-purple-bolder: #998DD9;\n  --ds-background-accent-magenta-subtlest: #341829;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-gray-subtlest: #8C9CB8;\n  --ds-background-accent-gray-subtler: #9FB0CC;\n  --ds-background-accent-gray-subtle: #ABBBD6;\n  --ds-background-accent-gray-bolder: #CED9EB;\n  --ds-background-disabled: #3B475C;\n  --ds-background-input: #0E1624;\n  --ds-background-input-hovered: #1B2638;\n  --ds-background-input-pressed: #0D1424;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #3B475C;\n  --ds-background-neutral-hovered: #313D52;\n  --ds-background-neutral-pressed: #B3D4FF;\n  --ds-background-neutral-subtle: transparent;\n  --ds-background-neutral-subtle-hovered: #313D52;\n  --ds-background-neutral-subtle-pressed: #B3D4FF;\n  --ds-background-neutral-bold: #CED9EB;\n  --ds-background-neutral-bold-hovered: #B8C7E0;\n  --ds-background-neutral-bold-pressed: #DCE5F5;\n  --ds-background-selected: #DEEBFF;\n  --ds-background-selected-hovered: #B3D4FF;\n  --ds-background-selected-pressed: #4C9AFF;\n  --ds-background-selected-bold: #0052CC;\n  --ds-background-selected-bold-hovered: #0065FF;\n  --ds-background-selected-bold-pressed: #0747A6;\n  --ds-background-brand-subtlest: #0747A6;\n  --ds-background-brand-subtlest-hovered: #0052CC;\n  --ds-background-brand-subtlest-pressed: #0747A6;\n  --ds-background-brand-bold: #0052CC;\n  --ds-background-brand-bold-hovered: #0065FF;\n  --ds-background-brand-bold-pressed: #0747A6;\n  --ds-background-brand-boldest: #B3D4FF;\n  --ds-background-brand-boldest-hovered: #DEEBFF;\n  --ds-background-brand-boldest-pressed: #4C9AFF;\n  --ds-background-danger: #FFEBE6;\n  --ds-background-danger-hovered: #FFBDAD;\n  --ds-background-danger-pressed: #FF8F73;\n  --ds-background-danger-bold: #FF5630;\n  --ds-background-danger-bold-hovered: #FF7452;\n  --ds-background-danger-bold-pressed: #DE350B;\n  --ds-background-warning: #FFFAE6;\n  --ds-background-warning-hovered: #FFF0B3;\n  --ds-background-warning-pressed: #FFE380;\n  --ds-background-warning-bold: #FFAB00;\n  --ds-background-warning-bold-hovered: #FFC400;\n  --ds-background-warning-bold-pressed: #FF991F;\n  --ds-background-success: #E3FCEF;\n  --ds-background-success-hovered: #ABF5D1;\n  --ds-background-success-pressed: #79F2C0;\n  --ds-background-success-bold: #00875A;\n  --ds-background-success-bold-hovered: #36B37E;\n  --ds-background-success-bold-pressed: #006644;\n  --ds-background-discovery: #EAE6FF;\n  --ds-background-discovery-hovered: #C0B6F2;\n  --ds-background-discovery-pressed: #998DD9;\n  --ds-background-discovery-bold: #5243AA;\n  --ds-background-discovery-bold-hovered: #6554C0;\n  --ds-background-discovery-bold-pressed: #403294;\n  --ds-background-information: #DEEBFF;\n  --ds-background-information-hovered: #B3D4FF;\n  --ds-background-information-pressed: #4C9AFF;\n  --ds-background-information-bold: #0052CC;\n  --ds-background-information-bold-hovered: #0065FF;\n  --ds-background-information-bold-pressed: #0747A6;\n  --ds-blanket: #0d1424a0;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #0d1424f2;\n  --ds-skeleton-subtle: #0d1424f7;\n  --ds-chart-categorical-1: #00B8D9;\n  --ds-chart-categorical-1-hovered: #00C7E6;\n  --ds-chart-categorical-2: #6554C0;\n  --ds-chart-categorical-2-hovered: #8777D9;\n  --ds-chart-categorical-3: #D97008;\n  --ds-chart-categorical-3-hovered: #F18D13;\n  --ds-chart-categorical-4: #F797D2;\n  --ds-chart-categorical-4-hovered: #FDD0EC;\n  --ds-chart-categorical-5: #0065FF;\n  --ds-chart-categorical-5-hovered: #2684FF;\n  --ds-chart-categorical-6: #6554C0;\n  --ds-chart-categorical-6-hovered: #8777D9;\n  --ds-chart-categorical-7: #FDD0EC;\n  --ds-chart-categorical-7-hovered: #FFECF8;\n  --ds-chart-categorical-8: #FEC57B;\n  --ds-chart-categorical-8-hovered: #FFE2BD;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #B8C7E0;\n  --ds-chart-neutral-hovered: #ABBBD6;\n  --ds-chart-red-bold: #BF2600;\n  --ds-chart-red-bold-hovered: #DE350B;\n  --ds-chart-red-bolder: #DE350B;\n  --ds-chart-red-bolder-hovered: #FF5630;\n  --ds-chart-red-boldest: #FF5630;\n  --ds-chart-red-boldest-hovered: #FF7452;\n  --ds-chart-orange-bold: #F18D13;\n  --ds-chart-orange-bold-hovered: #FAA53D;\n  --ds-chart-orange-bolder: #FAA53D;\n  --ds-chart-orange-bolder-hovered: #FEC57B;\n  --ds-chart-orange-boldest: #FEC57B;\n  --ds-chart-orange-boldest-hovered: #FFE2BD;\n  --ds-chart-yellow-bold: #FF8B00;\n  --ds-chart-yellow-bold-hovered: #FF991F;\n  --ds-chart-yellow-bolder: #FF991F;\n  --ds-chart-yellow-bolder-hovered: #FFAB00;\n  --ds-chart-yellow-boldest: #FFAB00;\n  --ds-chart-yellow-boldest-hovered: #FFC400;\n  --ds-chart-green-bold: #006644;\n  --ds-chart-green-bold-hovered: #00875A;\n  --ds-chart-green-bolder: #00875A;\n  --ds-chart-green-bolder-hovered: #36B37E;\n  --ds-chart-green-boldest: #36B37E;\n  --ds-chart-green-boldest-hovered: #57D9A3;\n  --ds-chart-teal-bold: #008DA6;\n  --ds-chart-teal-bold-hovered: #00A3BF;\n  --ds-chart-teal-bolder: #00A3BF;\n  --ds-chart-teal-bolder-hovered: #00B8D9;\n  --ds-chart-teal-boldest: #00B8D9;\n  --ds-chart-teal-boldest-hovered: #00C7E6;\n  --ds-chart-blue-bold: #0747A6;\n  --ds-chart-blue-bold-hovered: #0052CC;\n  --ds-chart-blue-bolder: #0052CC;\n  --ds-chart-blue-bolder-hovered: #0065FF;\n  --ds-chart-blue-boldest: #0065FF;\n  --ds-chart-blue-boldest-hovered: #2684FF;\n  --ds-chart-purple-bold: #403294;\n  --ds-chart-purple-bold-hovered: #5243AA;\n  --ds-chart-purple-bolder: #5243AA;\n  --ds-chart-purple-bolder-hovered: #6554C0;\n  --ds-chart-purple-boldest: #6554C0;\n  --ds-chart-purple-boldest-hovered: #8777D9;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #B8C7E0;\n  --ds-chart-gray-bold-hovered: #CED9EB;\n  --ds-chart-gray-bolder: #CED9EB;\n  --ds-chart-gray-bolder-hovered: #DCE5F5;\n  --ds-chart-gray-boldest: #DCE5F5;\n  --ds-chart-gray-boldest-hovered: #E6EDFA;\n  --ds-chart-brand: #0052CC;\n  --ds-chart-brand-hovered: #0065FF;\n  --ds-chart-danger: #DE350B;\n  --ds-chart-danger-hovered: #FF5630;\n  --ds-chart-danger-bold: #FF5630;\n  --ds-chart-danger-bold-hovered: #FF7452;\n  --ds-chart-warning: #FF991F;\n  --ds-chart-warning-hovered: #FFAB00;\n  --ds-chart-warning-bold: #FFAB00;\n  --ds-chart-warning-bold-hovered: #FFC400;\n  --ds-chart-success: #00875A;\n  --ds-chart-success-hovered: #36B37E;\n  --ds-chart-success-bold: #36B37E;\n  --ds-chart-success-bold-hovered: #57D9A3;\n  --ds-chart-discovery: #5243AA;\n  --ds-chart-discovery-hovered: #6554C0;\n  --ds-chart-discovery-bold: #6554C0;\n  --ds-chart-discovery-bold-hovered: #8777D9;\n  --ds-chart-information: #0052CC;\n  --ds-chart-information-hovered: #0065FF;\n  --ds-chart-information-bold: #0065FF;\n  --ds-chart-information-bold-hovered: #2684FF;\n  --ds-surface: #1B2638;\n  --ds-surface-hovered: #202B3D;\n  --ds-surface-pressed: #283447;\n  --ds-surface-overlay: #7988A3;\n  --ds-surface-overlay-hovered: #8C9CB8;\n  --ds-surface-overlay-pressed: #9FB0CC;\n  --ds-surface-raised: #455166;\n  --ds-surface-raised-hovered: #56637A;\n  --ds-surface-raised-pressed: #67758F;\n  --ds-surface-sunken: #67758F;\n  --ds-shadow-overflow: 0px 0px 12px #0304048F, 0px 0px 1px #03040480;\n  --ds-shadow-overflow-perimeter: #03040480;\n  --ds-shadow-overflow-spread: #0304048f;\n  --ds-shadow-overlay: inset 0px 0px 0px 1px #0d14240A, 0px 8px 12px #0d14245C, 0px 0px 1px #0d142480;\n  --ds-shadow-raised: inset 0px 0px 0px 1px #00000000, 0px 1px 1px #0d142480, 0px 0px 1px #0d142480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n}\n";
 
   var atlassianLegacyDark$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -3958,10 +4613,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::861a4448ac467155c8290f2b211e99c5>>
+   * @codegen <<SignedSource::57c7e229053412965e492af01b042778>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianShape = "\nhtml[data-theme~=\"shape:shape\"] {\n  --ds-border-radius-050: 0.125rem;\n  --ds-border-radius: 0.25rem;\n  --ds-border-radius-100: 0.25rem;\n  --ds-border-radius-200: 0.5rem;\n  --ds-border-radius-300: 0.75rem;\n  --ds-border-radius-400: 1rem;\n  --ds-border-radius-circle: 2002rem;\n  --ds-border-width: 0.0625rem;\n  --ds-border-width-0: 0rem;\n  --ds-border-width-050: 0.0625rem;\n  --ds-border-width-100: 0.125rem;\n}\n";
+  var atlassianShape = "\nhtml[data-theme~=\"shape:shape\"] {\n  --ds-border-radius-050: 0.125rem;\n  --ds-border-radius: 0.25rem;\n  --ds-border-radius-100: 0.25rem;\n  --ds-border-radius-200: 0.5rem;\n  --ds-border-radius-300: 0.75rem;\n  --ds-border-radius-400: 1rem;\n  --ds-border-radius-circle: 2002rem;\n  --ds-border-width: 0.0625rem;\n  --ds-border-width-0: 0rem;\n  --ds-border-width-indicator: 0.1875rem;\n  --ds-border-width-outline: 0.125rem;\n}\n";
 
   var atlassianShape$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -3982,14 +4637,1953 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::b255ff03ae4f781bb3016003a111bed0>>
+   * @codegen <<SignedSource::cadad94754b78a066c340ab42eca9721>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianDarkNewInputBorder = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-border-input: #596773;\n}\n";
+  var atlassianDarkNewInputBorder = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-border-input: #738496;\n}\n";
 
   var atlassianDarkNewInputBorder$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
     'default': atlassianDarkNewInputBorder
+  });
+
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   *
+   * Token names mapped to their values, used for contrast checking when generating custom themes
+   *
+   * @codegen <<SignedSource::2d922d82772ca155fb2fe7b5c63dc69a>>
+   * @codegenCommand yarn build tokens
+   */
+  var tokenValues$1 = {
+    'color.text.brand': '#579DFF',
+    'elevation.surface.overlay': '#282E33',
+    'color.text.selected': '#579DFF',
+    'color.background.selected': '#092957',
+    'color.border.brand': '#579DFF',
+    'color.chart.brand': '#388BFF',
+    'color.text.inverse': '#1D2125'
+  };
+  var rawTokensDark = tokenValues$1;
+
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   *
+   * Token names mapped to their values, used for contrast checking when generating custom themes
+   *
+   * @codegen <<SignedSource::068e846d4121ab9afc08e7a1f99dbb5e>>
+   * @codegenCommand yarn build tokens
+   */
+  var tokenValues = {
+    'color.text.brand': '#0C66E4',
+    'elevation.surface.sunken': '#F7F8F9',
+    'color.text.selected': '#0C66E4',
+    'color.background.selected': '#E9F2FF',
+    'color.border.brand': '#0C66E4',
+    'color.chart.brand': '#1D7AFC',
+    'color.text.inverse': '#FFFFFF'
+  };
+  var tokenValuesLight = tokenValues;
+
+  var additionalChecks = [{
+    foreground: 'color.text.brand',
+    backgroundLight: 'elevation.surface.sunken',
+    backgroundDark: 'elevation.surface.overlay',
+    desiredContrast: 4.5,
+    updatedTokens: [
+    // In light mode: darken the following tokens by one base token
+    // In dark mode: lighten the following tokens by one base token
+    'color.text.brand', 'color.text.selected', 'color.link', 'color.link.pressed', 'color.icon.brand', 'color.icon.selected']
+  }, {
+    foreground: 'color.text.selected',
+    backgroundLight: 'color.background.selected',
+    backgroundDark: 'color.background.selected',
+    desiredContrast: 4.5,
+    // In light mode: darken the following tokens by one base token
+    // In dark mode: lighten the following tokens by one base token
+    updatedTokens: ['color.text.selected', 'color.icon.selected']
+  }, {
+    foreground: 'color.border.brand',
+    backgroundLight: 'elevation.surface.sunken',
+    backgroundDark: 'elevation.surface.overlay',
+    desiredContrast: 3,
+    // In light mode: darken the following tokens by one base token
+    // In dark mode: lighten the following tokens by one base toke
+    updatedTokens: ['color.border.brand', 'color.border.selected']
+  }, {
+    foreground: 'color.chart.brand',
+    backgroundLight: 'elevation.surface.sunken',
+    backgroundDark: 'elevation.surface.overlay',
+    desiredContrast: 3,
+    // In light mode: darken the following tokens by one base token
+    // In dark mode: lighten the following tokens by one base token
+    updatedTokens: ['color.chart.brand', 'color.chart.brand.hovered']
+  }];
+  var getColorFromTokenRaw = function getColorFromTokenRaw(tokenName, mode) {
+    return mode === 'light' ? tokenValuesLight[tokenName] : rawTokensDark[tokenName];
+  };
+  var additionalContrastChecker = function additionalContrastChecker(_ref) {
+    var customThemeTokenMap = _ref.customThemeTokenMap,
+      mode = _ref.mode,
+      themeRamp = _ref.themeRamp;
+    var updatedCustomThemeTokenMap = {};
+    var brandTokens = Object.keys(customThemeTokenMap);
+    additionalChecks.forEach(function (pairing) {
+      var backgroundLight = pairing.backgroundLight,
+        backgroundDark = pairing.backgroundDark,
+        foreground = pairing.foreground,
+        desiredContrast = pairing.desiredContrast,
+        updatedTokens = pairing.updatedTokens;
+      var background = mode === 'light' ? backgroundLight : backgroundDark;
+      var foregroundColor = brandTokens.includes(foreground) ? themeRamp[customThemeTokenMap[foreground]] : getColorFromTokenRaw(foreground, mode);
+      var backgroundColor = brandTokens.includes(background) ? themeRamp[customThemeTokenMap[background]] : getColorFromTokenRaw(background, mode);
+      var contrast = getContrastRatio(foregroundColor, backgroundColor);
+      if (contrast <= desiredContrast) {
+        updatedTokens.forEach(function (token) {
+          var rampValue = customThemeTokenMap[token];
+          updatedCustomThemeTokenMap[token] = mode === 'light' ? rampValue + 1 : rampValue - 1;
+        });
+      }
+    });
+    return updatedCustomThemeTokenMap;
+  };
+
+  /**
+   * Below lines are copied from @material/material-color-utilities.
+   * Do not modify it.
+   */
+
+  /**
+   * @license
+   * Copyright 2021 Google LLC
+   *
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *      http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+
+  // This file is automatically generated. Do not modify it.
+
+  /**
+   * Utility methods for mathematical operations.
+   */
+
+  /**
+   * The signum function.
+   *
+   * @return 1 if num > 0, -1 if num < 0, and 0 if num = 0
+   */
+  function signum(num) {
+    if (num < 0) {
+      return -1;
+    } else if (num === 0) {
+      return 0;
+    } else {
+      return 1;
+    }
+  }
+
+  /**
+   * The linear interpolation function.
+   *
+   * @return start if amount = 0 and stop if amount = 1
+   */
+  function lerp(start, stop, amount) {
+    return (1.0 - amount) * start + amount * stop;
+  }
+
+  /**
+   * Clamps an integer between two integers.
+   *
+   * @return input when min <= input <= max, and either min or max
+   * otherwise.
+   */
+  function clampInt(min, max, input) {
+    if (input < min) {
+      return min;
+    } else if (input > max) {
+      return max;
+    }
+    return input;
+  }
+
+  /**
+   * Clamps an integer between two floating-point numbers.
+   *
+   * @return input when min <= input <= max, and either min or max
+   * otherwise.
+   */
+  function clampDouble(min, max, input) {
+    if (input < min) {
+      return min;
+    } else if (input > max) {
+      return max;
+    }
+    return input;
+  }
+
+  /**
+   * Sanitizes a degree measure as a floating-point number.
+   *
+   * @return a degree measure between 0.0 (inclusive) and 360.0
+   * (exclusive).
+   */
+  function sanitizeDegreesDouble(degrees) {
+    degrees = degrees % 360.0;
+    if (degrees < 0) {
+      degrees = degrees + 360.0;
+    }
+    return degrees;
+  }
+
+  /**
+   * Multiplies a 1x3 row vector with a 3x3 matrix.
+   */
+  function matrixMultiply(row, matrix) {
+    var a = row[0] * matrix[0][0] + row[1] * matrix[0][1] + row[2] * matrix[0][2];
+    var b = row[0] * matrix[1][0] + row[1] * matrix[1][1] + row[2] * matrix[1][2];
+    var c = row[0] * matrix[2][0] + row[1] * matrix[2][1] + row[2] * matrix[2][2];
+    return [a, b, c];
+  }
+
+  /**
+   * Below lines are copied from @material/material-color-utilities.
+   * Do not modify it.
+   */
+
+  /**
+   * Color science utilities.
+   *
+   * Utility methods for color science constants and color space
+   * conversions that aren't HCT or CAM16.
+   */
+
+  var SRGB_TO_XYZ = [[0.41233895, 0.35762064, 0.18051042], [0.2126, 0.7152, 0.0722], [0.01932141, 0.11916382, 0.95034478]];
+  var XYZ_TO_SRGB = [[3.2413774792388685, -1.5376652402851851, -0.49885366846268053], [-0.9691452513005321, 1.8758853451067872, 0.04156585616912061], [0.05562093689691305, -0.20395524564742123, 1.0571799111220335]];
+  var WHITE_POINT_D65 = [95.047, 100.0, 108.883];
+
+  /**
+   * Converts a color from RGB components to ARGB format.
+   */
+  function argbFromRgb(red, green, blue) {
+    return (255 << 24 | (red & 255) << 16 | (green & 255) << 8 | blue & 255) >>> 0;
+  }
+
+  /**
+   * Converts a color from linear RGB components to ARGB format.
+   */
+  function argbFromLinrgb(linrgb) {
+    var r = delinearized(linrgb[0]);
+    var g = delinearized(linrgb[1]);
+    var b = delinearized(linrgb[2]);
+    return argbFromRgb(r, g, b);
+  }
+
+  /**
+   * Returns the alpha component of a color in ARGB format.
+   */
+  function alphaFromArgb(argb) {
+    return argb >> 24 & 255;
+  }
+
+  /**
+   * Returns the red component of a color in ARGB format.
+   */
+  function redFromArgb(argb) {
+    return argb >> 16 & 255;
+  }
+
+  /**
+   * Returns the green component of a color in ARGB format.
+   */
+  function greenFromArgb(argb) {
+    return argb >> 8 & 255;
+  }
+
+  /**
+   * Returns the blue component of a color in ARGB format.
+   */
+  function blueFromArgb(argb) {
+    return argb & 255;
+  }
+
+  /**
+   * Converts a color from ARGB to XYZ.
+   */
+  function argbFromXyz(x, y, z) {
+    var matrix = XYZ_TO_SRGB;
+    var linearR = matrix[0][0] * x + matrix[0][1] * y + matrix[0][2] * z;
+    var linearG = matrix[1][0] * x + matrix[1][1] * y + matrix[1][2] * z;
+    var linearB = matrix[2][0] * x + matrix[2][1] * y + matrix[2][2] * z;
+    var r = delinearized(linearR);
+    var g = delinearized(linearG);
+    var b = delinearized(linearB);
+    return argbFromRgb(r, g, b);
+  }
+
+  /**
+   * Converts a color from XYZ to ARGB.
+   */
+  function xyzFromArgb(argb) {
+    var r = linearized(redFromArgb(argb));
+    var g = linearized(greenFromArgb(argb));
+    var b = linearized(blueFromArgb(argb));
+    return matrixMultiply([r, g, b], SRGB_TO_XYZ);
+  }
+
+  /**
+   * Converts an L* value to an ARGB representation.
+   *
+   * @param lstar L* in L*a*b*
+   * @return ARGB representation of grayscale color with lightness
+   * matching L*
+   */
+  function argbFromLstar(lstar) {
+    var y = yFromLstar(lstar);
+    var component = delinearized(y);
+    return argbFromRgb(component, component, component);
+  }
+
+  /**
+   * Computes the L* value of a color in ARGB representation.
+   *
+   * @param argb ARGB representation of a color
+   * @return L*, from L*a*b*, coordinate of the color
+   */
+  function lstarFromArgb(argb) {
+    var y = xyzFromArgb(argb)[1];
+    return 116.0 * labF(y / 100.0) - 16.0;
+  }
+
+  /**
+   * Converts an L* value to a Y value.
+   *
+   * L* in L*a*b* and Y in XYZ measure the same quantity, luminance.
+   *
+   * L* measures perceptual luminance, a linear scale. Y in XYZ
+   * measures relative luminance, a logarithmic scale.
+   *
+   * @param lstar L* in L*a*b*
+   * @return Y in XYZ
+   */
+  function yFromLstar(lstar) {
+    return 100.0 * labInvf((lstar + 16.0) / 116.0);
+  }
+
+  /**
+   * Converts a Y value to an L* value.
+   *
+   * L* in L*a*b* and Y in XYZ measure the same quantity, luminance.
+   *
+   * L* measures perceptual luminance, a linear scale. Y in XYZ
+   * measures relative luminance, a logarithmic scale.
+   *
+   * @param y Y in XYZ
+   * @return L* in L*a*b*
+   */
+  function lstarFromY(y) {
+    return labF(y / 100.0) * 116.0 - 16.0;
+  }
+
+  /**
+   * Linearizes an RGB component.
+   *
+   * @param rgbComponent 0 <= rgb_component <= 255, represents R/G/B
+   * channel
+   * @return 0.0 <= output <= 100.0, color channel converted to
+   * linear RGB space
+   */
+  function linearized(rgbComponent) {
+    var normalized = rgbComponent / 255.0;
+    if (normalized <= 0.040449936) {
+      return normalized / 12.92 * 100.0;
+    } else {
+      return Math.pow((normalized + 0.055) / 1.055, 2.4) * 100.0;
+    }
+  }
+
+  /**
+   * Delinearizes an RGB component.
+   *
+   * @param rgbComponent 0.0 <= rgb_component <= 100.0, represents
+   * linear R/G/B channel
+   * @return 0 <= output <= 255, color channel converted to regular
+   * RGB space
+   */
+  function delinearized(rgbComponent) {
+    var normalized = rgbComponent / 100.0;
+    var delinearized = 0.0;
+    if (normalized <= 0.0031308) {
+      delinearized = normalized * 12.92;
+    } else {
+      delinearized = 1.055 * Math.pow(normalized, 1.0 / 2.4) - 0.055;
+    }
+    return clampInt(0, 255, Math.round(delinearized * 255.0));
+  }
+
+  /**
+   * Returns the standard white point; white on a sunny day.
+   *
+   * @return The white point
+   */
+  function whitePointD65() {
+    return WHITE_POINT_D65;
+  }
+
+  /**
+   * RGBA component
+   *
+   * @param r Red value should be between 0-255
+   * @param g Green value should be between 0-255
+   * @param b Blue value should be between 0-255
+   * @param a Alpha value should be between 0-255
+   */
+
+  /**
+   * Return RGBA from a given int32 color
+   *
+   * @param argb ARGB representation of a int32 color.
+   * @return RGBA representation of a int32 color.
+   */
+  function rgbaFromArgb(argb) {
+    var r = redFromArgb(argb);
+    var g = greenFromArgb(argb);
+    var b = blueFromArgb(argb);
+    var a = alphaFromArgb(argb);
+    return {
+      r: r,
+      g: g,
+      b: b,
+      a: a
+    };
+  }
+
+  /**
+   * Return int32 color from a given RGBA component
+   *
+   * @param rgba RGBA representation of a int32 color.
+   * @returns ARGB representation of a int32 color.
+   */
+  function argbFromRgba(_ref) {
+    var r = _ref.r,
+      g = _ref.g,
+      b = _ref.b,
+      a = _ref.a;
+    var rValue = clampComponent(r);
+    var gValue = clampComponent(g);
+    var bValue = clampComponent(b);
+    var aValue = clampComponent(a);
+    return aValue << 24 | rValue << 16 | gValue << 8 | bValue;
+  }
+  function clampComponent(value) {
+    if (value < 0) {
+      return 0;
+    }
+    if (value > 255) {
+      return 255;
+    }
+    return value;
+  }
+  function labF(t) {
+    var e = 216.0 / 24389.0;
+    var kappa = 24389.0 / 27.0;
+    if (t > e) {
+      return Math.pow(t, 1.0 / 3.0);
+    } else {
+      return (kappa * t + 16) / 116;
+    }
+  }
+  function labInvf(ft) {
+    var e = 216.0 / 24389.0;
+    var kappa = 24389.0 / 27.0;
+    var ft3 = ft * ft * ft;
+    if (ft3 > e) {
+      return ft3;
+    } else {
+      return (116 * ft - 16) / kappa;
+    }
+  }
+
+  /**
+   * A color system built using CAM16 hue and chroma, and L* from
+   * L*a*b*.
+   *
+   * Using L* creates a link between the color system, contrast, and thus
+   * accessibility. Contrast ratio depends on relative luminance, or Y in the XYZ
+   * color space. L*, or perceptual luminance can be calculated from Y.
+   *
+   * Unlike Y, L* is linear to human perception, allowing trivial creation of
+   * accurate color tones.
+   *
+   * Unlike contrast ratio, measuring contrast in L* is linear, and simple to
+   * calculate. A difference of 40 in HCT tone guarantees a contrast ratio >= 3.0,
+   * and a difference of 50 guarantees a contrast ratio >= 4.5.
+   */
+
+  /**
+   * HCT, hue, chroma, and tone. A color system that provides a perceptually
+   * accurate color measurement system that can also accurately render what colors
+   * will appear as in different lighting environments.
+   */
+  var Hct = /*#__PURE__*/function () {
+    function Hct(argb) {
+      _classCallCheck(this, Hct);
+      this.argb = argb;
+      var cam = Cam16.fromInt(argb);
+      this.internalHue = cam.hue;
+      this.internalChroma = cam.chroma;
+      this.internalTone = lstarFromArgb(argb);
+      this.argb = argb;
+    }
+    _createClass(Hct, [{
+      key: "toInt",
+      value: function toInt() {
+        return this.argb;
+      }
+
+      /**
+       * A number, in degrees, representing ex. red, orange, yellow, etc.
+       * Ranges from 0 <= hue < 360.
+       */
+    }, {
+      key: "hue",
+      get: function get() {
+        return this.internalHue;
+      }
+
+      /**
+       * @param newHue 0 <= newHue < 360; invalid values are corrected.
+       * Chroma may decrease because chroma has a different maximum for any given
+       * hue and tone.
+       */,
+      set: function set(newHue) {
+        this.setInternalState(HctSolver.solveToInt(newHue, this.internalChroma, this.internalTone));
+      }
+    }, {
+      key: "chroma",
+      get: function get() {
+        return this.internalChroma;
+      }
+
+      /**
+       * @param newChroma 0 <= newChroma < ?
+       * Chroma may decrease because chroma has a different maximum for any given
+       * hue and tone.
+       */,
+      set: function set(newChroma) {
+        this.setInternalState(HctSolver.solveToInt(this.internalHue, newChroma, this.internalTone));
+      }
+
+      /**
+       * Lightness. Ranges from 0 to 100.
+       */
+    }, {
+      key: "tone",
+      get: function get() {
+        return this.internalTone;
+      }
+
+      /**
+       * @param newTone 0 <= newTone <= 100; invalid valids are corrected.
+       * Chroma may decrease because chroma has a different maximum for any given
+       * hue and tone.
+       */,
+      set: function set(newTone) {
+        this.setInternalState(HctSolver.solveToInt(this.internalHue, this.internalChroma, newTone));
+      }
+    }, {
+      key: "setInternalState",
+      value: function setInternalState(argb) {
+        var cam = Cam16.fromInt(argb);
+        this.internalHue = cam.hue;
+        this.internalChroma = cam.chroma;
+        this.internalTone = lstarFromArgb(argb);
+        this.argb = argb;
+      }
+
+      /**
+       * Translates a color into different [ViewingConditions].
+       *
+       * Colors change appearance. They look different with lights on versus off,
+       * the same color, as in hex code, on white looks different when on black.
+       * This is called color relativity, most famously explicated by Josef Albers
+       * in Interaction of Color.
+       *
+       * In color science, color appearance models can account for this and
+       * calculate the appearance of a color in different settings. HCT is based on
+       * CAM16, a color appearance model, and uses it to make these calculations.
+       *
+       * See [ViewingConditions.make] for parameters affecting color appearance.
+       */
+    }, {
+      key: "inViewingConditions",
+      value: function inViewingConditions(vc) {
+        // 1. Use CAM16 to find XYZ coordinates of color in specified VC.
+        var cam = Cam16.fromInt(this.toInt());
+        var viewedInVc = cam.xyzInViewingConditions(vc);
+
+        // 2. Create CAM16 of those XYZ coordinates in default VC.
+        var recastInVc = Cam16.fromXyzInViewingConditions(viewedInVc[0], viewedInVc[1], viewedInVc[2], ViewingConditions.make());
+
+        // 3. Create HCT from:
+        // - CAM16 using default VC with XYZ coordinates in specified VC.
+        // - L* converted from Y in XYZ coordinates in specified VC.
+        var recastHct = Hct.from(recastInVc.hue, recastInVc.chroma, lstarFromY(viewedInVc[1]));
+        return recastHct;
+      }
+    }], [{
+      key: "from",
+      value:
+      /**
+       * @param hue 0 <= hue < 360; invalid values are corrected.
+       * @param chroma 0 <= chroma < ?; Informally, colorfulness. The color
+       *     returned may be lower than the requested chroma. Chroma has a different
+       *     maximum for any given hue and tone.
+       * @param tone 0 <= tone <= 100; invalid values are corrected.
+       * @return HCT representation of a color in default viewing conditions.
+       */
+
+      function from(hue, chroma, tone) {
+        return new Hct(HctSolver.solveToInt(hue, chroma, tone));
+      }
+
+      /**
+       * @param argb ARGB representation of a color.
+       * @return HCT representation of a color in default viewing conditions
+       */
+    }, {
+      key: "fromInt",
+      value: function fromInt(argb) {
+        return new Hct(argb);
+      }
+    }]);
+    return Hct;
+  }();
+
+  /**
+   * CAM16, a color appearance model. Colors are not just defined by their hex
+   * code, but rather, a hex code and viewing conditions.
+   *
+   * CAM16 instances also have coordinates in the CAM16-UCS space, called J*, a*,
+   * b*, or jstar, astar, bstar in code. CAM16-UCS is included in the CAM16
+   * specification, and should be used when measuring distances between colors.
+   *
+   * In traditional color spaces, a color can be identified solely by the
+   * observer's measurement of the color. Color appearance models such as CAM16
+   * also use information about the environment where the color was
+   * observed, known as the viewing conditions.
+   *
+   * For example, white under the traditional assumption of a midday sun white
+   * point is accurately measured as a slightly chromatic blue by CAM16. (roughly,
+   * hue 203, chroma 3, lightness 100)
+   */
+  var Cam16 = /*#__PURE__*/function () {
+    /**
+     * All of the CAM16 dimensions can be calculated from 3 of the dimensions, in
+     * the following combinations:
+     *      -  {j or q} and {c, m, or s} and hue
+     *      - jstar, astar, bstar
+     * Prefer using a static method that constructs from 3 of those dimensions.
+     * This constructor is intended for those methods to use to return all
+     * possible dimensions.
+     *
+     * @param hue
+     * @param chroma informally, colorfulness / color intensity. like saturation
+     *     in HSL, except perceptually accurate.
+     * @param j lightness
+     * @param q brightness; ratio of lightness to white point's lightness
+     * @param m colorfulness
+     * @param s saturation; ratio of chroma to white point's chroma
+     * @param jstar CAM16-UCS J coordinate
+     * @param astar CAM16-UCS a coordinate
+     * @param bstar CAM16-UCS b coordinate
+     */
+    function Cam16(hue, chroma, j, q, m, s, jstar, astar, bstar) {
+      _classCallCheck(this, Cam16);
+      this.hue = hue;
+      this.chroma = chroma;
+      this.j = j;
+      this.q = q;
+      this.m = m;
+      this.s = s;
+      this.jstar = jstar;
+      this.astar = astar;
+      this.bstar = bstar;
+    }
+
+    /**
+     * CAM16 instances also have coordinates in the CAM16-UCS space, called J*,
+     * a*, b*, or jstar, astar, bstar in code. CAM16-UCS is included in the CAM16
+     * specification, and is used to measure distances between colors.
+     */
+    _createClass(Cam16, [{
+      key: "distance",
+      value: function distance(other) {
+        var dJ = this.jstar - other.jstar;
+        var dA = this.astar - other.astar;
+        var dB = this.bstar - other.bstar;
+        var dEPrime = Math.sqrt(dJ * dJ + dA * dA + dB * dB);
+        var dE = 1.41 * Math.pow(dEPrime, 0.63);
+        return dE;
+      }
+
+      /**
+       * @param argb ARGB representation of a color.
+       * @return CAM16 color, assuming the color was viewed in default viewing
+       *     conditions.
+       */
+    }, {
+      key: "toInt",
+      value:
+      /**
+       *  @return ARGB representation of color, assuming the color was viewed in
+       *     default viewing conditions, which are near-identical to the default
+       *     viewing conditions for sRGB.
+       */
+      function toInt() {
+        return this.viewed(ViewingConditions.DEFAULT);
+      }
+
+      /**
+       * @param viewingConditions Information about the environment where the color
+       *     will be viewed.
+       * @return ARGB representation of color
+       */
+    }, {
+      key: "viewed",
+      value: function viewed(viewingConditions) {
+        var alpha = this.chroma === 0.0 || this.j === 0.0 ? 0.0 : this.chroma / Math.sqrt(this.j / 100.0);
+        var t = Math.pow(alpha / Math.pow(1.64 - Math.pow(0.29, viewingConditions.n), 0.73), 1.0 / 0.9);
+        var hRad = this.hue * Math.PI / 180.0;
+        var eHue = 0.25 * (Math.cos(hRad + 2.0) + 3.8);
+        var ac = viewingConditions.aw * Math.pow(this.j / 100.0, 1.0 / viewingConditions.c / viewingConditions.z);
+        var p1 = eHue * (50000.0 / 13.0) * viewingConditions.nc * viewingConditions.ncb;
+        var p2 = ac / viewingConditions.nbb;
+        var hSin = Math.sin(hRad);
+        var hCos = Math.cos(hRad);
+        var gamma = 23.0 * (p2 + 0.305) * t / (23.0 * p1 + 11.0 * t * hCos + 108.0 * t * hSin);
+        var a = gamma * hCos;
+        var b = gamma * hSin;
+        var rA = (460.0 * p2 + 451.0 * a + 288.0 * b) / 1403.0;
+        var gA = (460.0 * p2 - 891.0 * a - 261.0 * b) / 1403.0;
+        var bA = (460.0 * p2 - 220.0 * a - 6300.0 * b) / 1403.0;
+        var rCBase = Math.max(0, 27.13 * Math.abs(rA) / (400.0 - Math.abs(rA)));
+        var rC = signum(rA) * (100.0 / viewingConditions.fl) * Math.pow(rCBase, 1.0 / 0.42);
+        var gCBase = Math.max(0, 27.13 * Math.abs(gA) / (400.0 - Math.abs(gA)));
+        var gC = signum(gA) * (100.0 / viewingConditions.fl) * Math.pow(gCBase, 1.0 / 0.42);
+        var bCBase = Math.max(0, 27.13 * Math.abs(bA) / (400.0 - Math.abs(bA)));
+        var bC = signum(bA) * (100.0 / viewingConditions.fl) * Math.pow(bCBase, 1.0 / 0.42);
+        var rF = rC / viewingConditions.rgbD[0];
+        var gF = gC / viewingConditions.rgbD[1];
+        var bF = bC / viewingConditions.rgbD[2];
+        var x = 1.86206786 * rF - 1.01125463 * gF + 0.14918677 * bF;
+        var y = 0.38752654 * rF + 0.62144744 * gF - 0.00897398 * bF;
+        var z = -0.0158415 * rF - 0.03412294 * gF + 1.04996444 * bF;
+        var argb = argbFromXyz(x, y, z);
+        return argb;
+      }
+
+      /// Given color expressed in XYZ and viewed in [viewingConditions], convert to
+      /// CAM16.
+    }, {
+      key: "xyzInViewingConditions",
+      value:
+      /// XYZ representation of CAM16 seen in [viewingConditions].
+      function xyzInViewingConditions(viewingConditions) {
+        var alpha = this.chroma === 0.0 || this.j === 0.0 ? 0.0 : this.chroma / Math.sqrt(this.j / 100.0);
+        var t = Math.pow(alpha / Math.pow(1.64 - Math.pow(0.29, viewingConditions.n), 0.73), 1.0 / 0.9);
+        var hRad = this.hue * Math.PI / 180.0;
+        var eHue = 0.25 * (Math.cos(hRad + 2.0) + 3.8);
+        var ac = viewingConditions.aw * Math.pow(this.j / 100.0, 1.0 / viewingConditions.c / viewingConditions.z);
+        var p1 = eHue * (50000.0 / 13.0) * viewingConditions.nc * viewingConditions.ncb;
+        var p2 = ac / viewingConditions.nbb;
+        var hSin = Math.sin(hRad);
+        var hCos = Math.cos(hRad);
+        var gamma = 23.0 * (p2 + 0.305) * t / (23.0 * p1 + 11 * t * hCos + 108.0 * t * hSin);
+        var a = gamma * hCos;
+        var b = gamma * hSin;
+        var rA = (460.0 * p2 + 451.0 * a + 288.0 * b) / 1403.0;
+        var gA = (460.0 * p2 - 891.0 * a - 261.0 * b) / 1403.0;
+        var bA = (460.0 * p2 - 220.0 * a - 6300.0 * b) / 1403.0;
+        var rCBase = Math.max(0, 27.13 * Math.abs(rA) / (400.0 - Math.abs(rA)));
+        var rC = signum(rA) * (100.0 / viewingConditions.fl) * Math.pow(rCBase, 1.0 / 0.42);
+        var gCBase = Math.max(0, 27.13 * Math.abs(gA) / (400.0 - Math.abs(gA)));
+        var gC = signum(gA) * (100.0 / viewingConditions.fl) * Math.pow(gCBase, 1.0 / 0.42);
+        var bCBase = Math.max(0, 27.13 * Math.abs(bA) / (400.0 - Math.abs(bA)));
+        var bC = signum(bA) * (100.0 / viewingConditions.fl) * Math.pow(bCBase, 1.0 / 0.42);
+        var rF = rC / viewingConditions.rgbD[0];
+        var gF = gC / viewingConditions.rgbD[1];
+        var bF = bC / viewingConditions.rgbD[2];
+        var x = 1.86206786 * rF - 1.01125463 * gF + 0.14918677 * bF;
+        var y = 0.38752654 * rF + 0.62144744 * gF - 0.00897398 * bF;
+        var z = -0.0158415 * rF - 0.03412294 * gF + 1.04996444 * bF;
+        return [x, y, z];
+      }
+    }], [{
+      key: "fromInt",
+      value: function fromInt(argb) {
+        return Cam16.fromIntInViewingConditions(argb, ViewingConditions.DEFAULT);
+      }
+
+      /**
+       * @param argb ARGB representation of a color.
+       * @param viewingConditions Information about the environment where the color
+       *     was observed.
+       * @return CAM16 color.
+       */
+    }, {
+      key: "fromIntInViewingConditions",
+      value: function fromIntInViewingConditions(argb, viewingConditions) {
+        var red = (argb & 0x00ff0000) >> 16;
+        var green = (argb & 0x0000ff00) >> 8;
+        var blue = argb & 0x000000ff;
+        var redL = linearized(red);
+        var greenL = linearized(green);
+        var blueL = linearized(blue);
+        var x = 0.41233895 * redL + 0.35762064 * greenL + 0.18051042 * blueL;
+        var y = 0.2126 * redL + 0.7152 * greenL + 0.0722 * blueL;
+        var z = 0.01932141 * redL + 0.11916382 * greenL + 0.95034478 * blueL;
+        var rC = 0.401288 * x + 0.650173 * y - 0.051461 * z;
+        var gC = -0.250268 * x + 1.204414 * y + 0.045854 * z;
+        var bC = -0.002079 * x + 0.048952 * y + 0.953127 * z;
+        var rD = viewingConditions.rgbD[0] * rC;
+        var gD = viewingConditions.rgbD[1] * gC;
+        var bD = viewingConditions.rgbD[2] * bC;
+        var rAF = Math.pow(viewingConditions.fl * Math.abs(rD) / 100.0, 0.42);
+        var gAF = Math.pow(viewingConditions.fl * Math.abs(gD) / 100.0, 0.42);
+        var bAF = Math.pow(viewingConditions.fl * Math.abs(bD) / 100.0, 0.42);
+        var rA = signum(rD) * 400.0 * rAF / (rAF + 27.13);
+        var gA = signum(gD) * 400.0 * gAF / (gAF + 27.13);
+        var bA = signum(bD) * 400.0 * bAF / (bAF + 27.13);
+        var a = (11.0 * rA + -12.0 * gA + bA) / 11.0;
+        var b = (rA + gA - 2.0 * bA) / 9.0;
+        var u = (20.0 * rA + 20.0 * gA + 21.0 * bA) / 20.0;
+        var p2 = (40.0 * rA + 20.0 * gA + bA) / 20.0;
+        var atan2 = Math.atan2(b, a);
+        var atanDegrees = atan2 * 180.0 / Math.PI;
+        var hue = atanDegrees < 0 ? atanDegrees + 360.0 : atanDegrees >= 360 ? atanDegrees - 360.0 : atanDegrees;
+        var hueRadians = hue * Math.PI / 180.0;
+        var ac = p2 * viewingConditions.nbb;
+        var j = 100.0 * Math.pow(ac / viewingConditions.aw, viewingConditions.c * viewingConditions.z);
+        var q = 4.0 / viewingConditions.c * Math.sqrt(j / 100.0) * (viewingConditions.aw + 4.0) * viewingConditions.fLRoot;
+        var huePrime = hue < 20.14 ? hue + 360 : hue;
+        var eHue = 0.25 * (Math.cos(huePrime * Math.PI / 180.0 + 2.0) + 3.8);
+        var p1 = 50000.0 / 13.0 * eHue * viewingConditions.nc * viewingConditions.ncb;
+        var t = p1 * Math.sqrt(a * a + b * b) / (u + 0.305);
+        var alpha = Math.pow(t, 0.9) * Math.pow(1.64 - Math.pow(0.29, viewingConditions.n), 0.73);
+        var c = alpha * Math.sqrt(j / 100.0);
+        var m = c * viewingConditions.fLRoot;
+        var s = 50.0 * Math.sqrt(alpha * viewingConditions.c / (viewingConditions.aw + 4.0));
+        var jstar = (1.0 + 100.0 * 0.007) * j / (1.0 + 0.007 * j);
+        var mstar = 1.0 / 0.0228 * Math.log(1.0 + 0.0228 * m);
+        var astar = mstar * Math.cos(hueRadians);
+        var bstar = mstar * Math.sin(hueRadians);
+        return new Cam16(hue, c, j, q, m, s, jstar, astar, bstar);
+      }
+
+      /**
+       * @param j CAM16 lightness
+       * @param c CAM16 chroma
+       * @param h CAM16 hue
+       */
+    }, {
+      key: "fromJch",
+      value: function fromJch(j, c, h) {
+        return Cam16.fromJchInViewingConditions(j, c, h, ViewingConditions.DEFAULT);
+      }
+
+      /**
+       * @param j CAM16 lightness
+       * @param c CAM16 chroma
+       * @param h CAM16 hue
+       * @param viewingConditions Information about the environment where the color
+       *     was observed.
+       */
+    }, {
+      key: "fromJchInViewingConditions",
+      value: function fromJchInViewingConditions(j, c, h, viewingConditions) {
+        var q = 4.0 / viewingConditions.c * Math.sqrt(j / 100.0) * (viewingConditions.aw + 4.0) * viewingConditions.fLRoot;
+        var m = c * viewingConditions.fLRoot;
+        var alpha = c / Math.sqrt(j / 100.0);
+        var s = 50.0 * Math.sqrt(alpha * viewingConditions.c / (viewingConditions.aw + 4.0));
+        var hueRadians = h * Math.PI / 180.0;
+        var jstar = (1.0 + 100.0 * 0.007) * j / (1.0 + 0.007 * j);
+        var mstar = 1.0 / 0.0228 * Math.log(1.0 + 0.0228 * m);
+        var astar = mstar * Math.cos(hueRadians);
+        var bstar = mstar * Math.sin(hueRadians);
+        return new Cam16(h, c, j, q, m, s, jstar, astar, bstar);
+      }
+
+      /**
+       * @param jstar CAM16-UCS lightness.
+       * @param astar CAM16-UCS a dimension. Like a* in L*a*b*, it is a Cartesian
+       *     coordinate on the Y axis.
+       * @param bstar CAM16-UCS b dimension. Like a* in L*a*b*, it is a Cartesian
+       *     coordinate on the X axis.
+       */
+    }, {
+      key: "fromUcs",
+      value: function fromUcs(jstar, astar, bstar) {
+        return Cam16.fromUcsInViewingConditions(jstar, astar, bstar, ViewingConditions.DEFAULT);
+      }
+
+      /**
+       * @param jstar CAM16-UCS lightness.
+       * @param astar CAM16-UCS a dimension. Like a* in L*a*b*, it is a Cartesian
+       *     coordinate on the Y axis.
+       * @param bstar CAM16-UCS b dimension. Like a* in L*a*b*, it is a Cartesian
+       *     coordinate on the X axis.
+       * @param viewingConditions Information about the environment where the color
+       *     was observed.
+       */
+    }, {
+      key: "fromUcsInViewingConditions",
+      value: function fromUcsInViewingConditions(jstar, astar, bstar, viewingConditions) {
+        var a = astar;
+        var b = bstar;
+        var m = Math.sqrt(a * a + b * b);
+        var M = (Math.exp(m * 0.0228) - 1.0) / 0.0228;
+        var c = M / viewingConditions.fLRoot;
+        var h = Math.atan2(b, a) * (180.0 / Math.PI);
+        if (h < 0.0) {
+          h += 360.0;
+        }
+        var j = jstar / (1 - (jstar - 100) * 0.007);
+        return Cam16.fromJchInViewingConditions(j, c, h, viewingConditions);
+      }
+    }, {
+      key: "fromXyzInViewingConditions",
+      value: function fromXyzInViewingConditions(x, y, z, viewingConditions) {
+        // Transform XYZ to 'cone'/'rgb' responses
+
+        var rC = 0.401288 * x + 0.650173 * y - 0.051461 * z;
+        var gC = -0.250268 * x + 1.204414 * y + 0.045854 * z;
+        var bC = -0.002079 * x + 0.048952 * y + 0.953127 * z;
+
+        // Discount illuminant
+        var rD = viewingConditions.rgbD[0] * rC;
+        var gD = viewingConditions.rgbD[1] * gC;
+        var bD = viewingConditions.rgbD[2] * bC;
+
+        // chromatic adaptation
+        var rAF = Math.pow(viewingConditions.fl * Math.abs(rD) / 100.0, 0.42);
+        var gAF = Math.pow(viewingConditions.fl * Math.abs(gD) / 100.0, 0.42);
+        var bAF = Math.pow(viewingConditions.fl * Math.abs(bD) / 100.0, 0.42);
+        var rA = signum(rD) * 400.0 * rAF / (rAF + 27.13);
+        var gA = signum(gD) * 400.0 * gAF / (gAF + 27.13);
+        var bA = signum(bD) * 400.0 * bAF / (bAF + 27.13);
+
+        // redness-greenness
+        var a = (11.0 * rA + -12.0 * gA + bA) / 11.0;
+        // yellowness-blueness
+        var b = (rA + gA - 2.0 * bA) / 9.0;
+
+        // auxiliary components
+        var u = (20.0 * rA + 20.0 * gA + 21.0 * bA) / 20.0;
+        var p2 = (40.0 * rA + 20.0 * gA + bA) / 20.0;
+
+        // hue
+        var atan2 = Math.atan2(b, a);
+        var atanDegrees = atan2 * 180.0 / Math.PI;
+        var hue = atanDegrees < 0 ? atanDegrees + 360.0 : atanDegrees >= 360 ? atanDegrees - 360 : atanDegrees;
+        var hueRadians = hue * Math.PI / 180.0;
+
+        // achromatic response to color
+        var ac = p2 * viewingConditions.nbb;
+
+        // CAM16 lightness and brightness
+        var J = 100.0 * Math.pow(ac / viewingConditions.aw, viewingConditions.c * viewingConditions.z);
+        var Q = 4.0 / viewingConditions.c * Math.sqrt(J / 100.0) * (viewingConditions.aw + 4.0) * viewingConditions.fLRoot;
+        var huePrime = hue < 20.14 ? hue + 360 : hue;
+        var eHue = 1.0 / 4.0 * (Math.cos(huePrime * Math.PI / 180.0 + 2.0) + 3.8);
+        var p1 = 50000.0 / 13.0 * eHue * viewingConditions.nc * viewingConditions.ncb;
+        var t = p1 * Math.sqrt(a * a + b * b) / (u + 0.305);
+        var alpha = Math.pow(t, 0.9) * Math.pow(1.64 - Math.pow(0.29, viewingConditions.n), 0.73);
+        // CAM16 chroma, colorfulness, chroma
+        var C = alpha * Math.sqrt(J / 100.0);
+        var M = C * viewingConditions.fLRoot;
+        var s = 50.0 * Math.sqrt(alpha * viewingConditions.c / (viewingConditions.aw + 4.0));
+
+        // CAM16-UCS components
+        var jstar = (1.0 + 100.0 * 0.007) * J / (1.0 + 0.007 * J);
+        var mstar = Math.log(1.0 + 0.0228 * M) / 0.0228;
+        var astar = mstar * Math.cos(hueRadians);
+        var bstar = mstar * Math.sin(hueRadians);
+        return new Cam16(hue, C, J, Q, M, s, jstar, astar, bstar);
+      }
+    }]);
+    return Cam16;
+  }(); // This file is automatically generated. Do not modify it.
+  // material_color_utilities is designed to have a consistent API across
+  // platforms and modular components that can be moved around easily. Using a
+  // class as a namespace facilitates this.
+  //
+  // tslint:disable:class-as-namespace
+  /**
+   * A class that solves the HCT equation.
+   */
+  var HctSolver = /*#__PURE__*/function () {
+    function HctSolver() {
+      _classCallCheck(this, HctSolver);
+    }
+    _createClass(HctSolver, null, [{
+      key: "sanitizeRadians",
+      value:
+      /**
+       * Sanitizes a small enough angle in radians.
+       *
+       * @param angle An angle in radians; must not deviate too much
+       * from 0.
+       * @return A coterminal angle between 0 and 2pi.
+       */
+      function sanitizeRadians(angle) {
+        return (angle + Math.PI * 8) % (Math.PI * 2);
+      }
+
+      /**
+       * Delinearizes an RGB component, returning a floating-point
+       * number.
+       *
+       * @param rgbComponent 0.0 <= rgb_component <= 100.0, represents
+       * linear R/G/B channel
+       * @return 0.0 <= output <= 255.0, color channel converted to
+       * regular RGB space
+       */
+    }, {
+      key: "trueDelinearized",
+      value: function trueDelinearized(rgbComponent) {
+        var normalized = rgbComponent / 100.0;
+        var delinearized = 0.0;
+        if (normalized <= 0.0031308) {
+          delinearized = normalized * 12.92;
+        } else {
+          delinearized = 1.055 * Math.pow(normalized, 1.0 / 2.4) - 0.055;
+        }
+        return delinearized * 255.0;
+      }
+    }, {
+      key: "chromaticAdaptation",
+      value: function chromaticAdaptation(component) {
+        var af = Math.pow(Math.abs(component), 0.42);
+        return signum(component) * 400.0 * af / (af + 27.13);
+      }
+
+      /**
+       * Returns the hue of a linear RGB color in CAM16.
+       *
+       * @param linrgb The linear RGB coordinates of a color.
+       * @return The hue of the color in CAM16, in radians.
+       */
+    }, {
+      key: "hueOf",
+      value: function hueOf(linrgb) {
+        var scaledDiscount = matrixMultiply(linrgb, HctSolver.SCALED_DISCOUNT_FROM_LINRGB);
+        var rA = HctSolver.chromaticAdaptation(scaledDiscount[0]);
+        var gA = HctSolver.chromaticAdaptation(scaledDiscount[1]);
+        var bA = HctSolver.chromaticAdaptation(scaledDiscount[2]);
+        // redness-greenness
+        var a = (11.0 * rA + -12.0 * gA + bA) / 11.0;
+        // yellowness-blueness
+        var b = (rA + gA - 2.0 * bA) / 9.0;
+        return Math.atan2(b, a);
+      }
+    }, {
+      key: "areInCyclicOrder",
+      value: function areInCyclicOrder(a, b, c) {
+        var deltaAB = HctSolver.sanitizeRadians(b - a);
+        var deltaAC = HctSolver.sanitizeRadians(c - a);
+        return deltaAB < deltaAC;
+      }
+
+      /**
+       * Solves the lerp equation.
+       *
+       * @param source The starting number.
+       * @param mid The number in the middle.
+       * @param target The ending number.
+       * @return A number t such that lerp(source, target, t) = mid.
+       */
+    }, {
+      key: "intercept",
+      value: function intercept(source, mid, target) {
+        return (mid - source) / (target - source);
+      }
+    }, {
+      key: "lerpPoint",
+      value: function lerpPoint(source, t, target) {
+        return [source[0] + (target[0] - source[0]) * t, source[1] + (target[1] - source[1]) * t, source[2] + (target[2] - source[2]) * t];
+      }
+
+      /**
+       * Intersects a segment with a plane.
+       *
+       * @param source The coordinates of point A.
+       * @param coordinate The R-, G-, or B-coordinate of the plane.
+       * @param target The coordinates of point B.
+       * @param axis The axis the plane is perpendicular with. (0: R, 1:
+       * G, 2: B)
+       * @return The intersection point of the segment AB with the plane
+       * R=coordinate, G=coordinate, or B=coordinate
+       */
+    }, {
+      key: "setCoordinate",
+      value: function setCoordinate(source, coordinate, target, axis) {
+        var t = HctSolver.intercept(source[axis], coordinate, target[axis]);
+        return HctSolver.lerpPoint(source, t, target);
+      }
+    }, {
+      key: "isBounded",
+      value: function isBounded(x) {
+        return 0.0 <= x && x <= 100.0;
+      }
+
+      /**
+       * Returns the nth possible vertex of the polygonal intersection.
+       *
+       * @param y The Y value of the plane.
+       * @param n The zero-based index of the point. 0 <= n <= 11.
+       * @return The nth possible vertex of the polygonal intersection
+       * of the y plane and the RGB cube, in linear RGB coordinates, if
+       * it exists. If this possible vertex lies outside of the cube,
+       * [-1.0, -1.0, -1.0] is returned.
+       */
+    }, {
+      key: "nthVertex",
+      value: function nthVertex(y, n) {
+        var kR = HctSolver.Y_FROM_LINRGB[0];
+        var kG = HctSolver.Y_FROM_LINRGB[1];
+        var kB = HctSolver.Y_FROM_LINRGB[2];
+        var coordA = n % 4 <= 1 ? 0.0 : 100.0;
+        var coordB = n % 2 === 0 ? 0.0 : 100.0;
+        if (n < 4) {
+          var g = coordA;
+          var b = coordB;
+          var r = (y - g * kG - b * kB) / kR;
+          if (HctSolver.isBounded(r)) {
+            return [r, g, b];
+          } else {
+            return [-1.0, -1.0, -1.0];
+          }
+        } else if (n < 8) {
+          var _b = coordA;
+          var _r = coordB;
+          var _g = (y - _r * kR - _b * kB) / kG;
+          if (HctSolver.isBounded(_g)) {
+            return [_r, _g, _b];
+          } else {
+            return [-1.0, -1.0, -1.0];
+          }
+        } else {
+          var _r2 = coordA;
+          var _g2 = coordB;
+          var _b2 = (y - _r2 * kR - _g2 * kG) / kB;
+          if (HctSolver.isBounded(_b2)) {
+            return [_r2, _g2, _b2];
+          } else {
+            return [-1.0, -1.0, -1.0];
+          }
+        }
+      }
+
+      /**
+       * Finds the segment containing the desired color.
+       *
+       * @param y The Y value of the color.
+       * @param targetHue The hue of the color.
+       * @return A list of two sets of linear RGB coordinates, each
+       * corresponding to an endpoint of the segment containing the
+       * desired color.
+       */
+    }, {
+      key: "bisectToSegment",
+      value: function bisectToSegment(y, targetHue) {
+        var left = [-1.0, -1.0, -1.0];
+        var right = left;
+        var leftHue = 0.0;
+        var rightHue = 0.0;
+        var initialized = false;
+        var uncut = true;
+        for (var _n = 0; _n < 12; _n++) {
+          var mid = HctSolver.nthVertex(y, _n);
+          if (mid[0] < 0) {
+            continue;
+          }
+          var midHue = HctSolver.hueOf(mid);
+          if (!initialized) {
+            left = mid;
+            right = mid;
+            leftHue = midHue;
+            rightHue = midHue;
+            initialized = true;
+            continue;
+          }
+          if (uncut || HctSolver.areInCyclicOrder(leftHue, midHue, rightHue)) {
+            uncut = false;
+            if (HctSolver.areInCyclicOrder(leftHue, targetHue, midHue)) {
+              right = mid;
+              rightHue = midHue;
+            } else {
+              left = mid;
+              leftHue = midHue;
+            }
+          }
+        }
+        return [left, right];
+      }
+    }, {
+      key: "midpoint",
+      value: function midpoint(a, b) {
+        return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+      }
+    }, {
+      key: "criticalPlaneBelow",
+      value: function criticalPlaneBelow(x) {
+        return Math.floor(x - 0.5);
+      }
+    }, {
+      key: "criticalPlaneAbove",
+      value: function criticalPlaneAbove(x) {
+        return Math.ceil(x - 0.5);
+      }
+
+      /**
+       * Finds a color with the given Y and hue on the boundary of the
+       * cube.
+       *
+       * @param y The Y value of the color.
+       * @param targetHue The hue of the color.
+       * @return The desired color, in linear RGB coordinates.
+       */
+    }, {
+      key: "bisectToLimit",
+      value: function bisectToLimit(y, targetHue) {
+        var segment = HctSolver.bisectToSegment(y, targetHue);
+        var left = segment[0];
+        var leftHue = HctSolver.hueOf(left);
+        var right = segment[1];
+        for (var axis = 0; axis < 3; axis++) {
+          if (left[axis] !== right[axis]) {
+            var lPlane = -1;
+            var rPlane = 255;
+            if (left[axis] < right[axis]) {
+              lPlane = HctSolver.criticalPlaneBelow(HctSolver.trueDelinearized(left[axis]));
+              rPlane = HctSolver.criticalPlaneAbove(HctSolver.trueDelinearized(right[axis]));
+            } else {
+              lPlane = HctSolver.criticalPlaneAbove(HctSolver.trueDelinearized(left[axis]));
+              rPlane = HctSolver.criticalPlaneBelow(HctSolver.trueDelinearized(right[axis]));
+            }
+            for (var i = 0; i < 8; i++) {
+              if (Math.abs(rPlane - lPlane) <= 1) {
+                break;
+              } else {
+                var mPlane = Math.floor((lPlane + rPlane) / 2.0);
+                var midPlaneCoordinate = HctSolver.CRITICAL_PLANES[mPlane];
+                var mid = HctSolver.setCoordinate(left, midPlaneCoordinate, right, axis);
+                var midHue = HctSolver.hueOf(mid);
+                if (HctSolver.areInCyclicOrder(leftHue, targetHue, midHue)) {
+                  right = mid;
+                  rPlane = mPlane;
+                } else {
+                  left = mid;
+                  leftHue = midHue;
+                  lPlane = mPlane;
+                }
+              }
+            }
+          }
+        }
+        return HctSolver.midpoint(left, right);
+      }
+    }, {
+      key: "inverseChromaticAdaptation",
+      value: function inverseChromaticAdaptation(adapted) {
+        var adaptedAbs = Math.abs(adapted);
+        var base = Math.max(0, 27.13 * adaptedAbs / (400.0 - adaptedAbs));
+        return signum(adapted) * Math.pow(base, 1.0 / 0.42);
+      }
+
+      /**
+       * Finds a color with the given hue, chroma, and Y.
+       *
+       * @param hueRadians The desired hue in radians.
+       * @param chroma The desired chroma.
+       * @param y The desired Y.
+       * @return The desired color as a hexadecimal integer, if found; 0
+       * otherwise.
+       */
+    }, {
+      key: "findResultByJ",
+      value: function findResultByJ(hueRadians, chroma, y) {
+        // Initial estimate of j.
+        var j = Math.sqrt(y) * 11.0;
+        // ===========================================================
+        // Operations inlined from Cam16 to avoid repeated calculation
+        // ===========================================================
+        var viewingConditions = ViewingConditions.DEFAULT;
+        var tInnerCoeff = 1 / Math.pow(1.64 - Math.pow(0.29, viewingConditions.n), 0.73);
+        var eHue = 0.25 * (Math.cos(hueRadians + 2.0) + 3.8);
+        var p1 = eHue * (50000.0 / 13.0) * viewingConditions.nc * viewingConditions.ncb;
+        var hSin = Math.sin(hueRadians);
+        var hCos = Math.cos(hueRadians);
+        for (var iterationRound = 0; iterationRound < 5; iterationRound++) {
+          // ===========================================================
+          // Operations inlined from Cam16 to avoid repeated calculation
+          // ===========================================================
+          var jNormalized = j / 100.0;
+          var alpha = chroma === 0.0 || j === 0.0 ? 0.0 : chroma / Math.sqrt(jNormalized);
+          var t = Math.pow(alpha * tInnerCoeff, 1.0 / 0.9);
+          var ac = viewingConditions.aw * Math.pow(jNormalized, 1.0 / viewingConditions.c / viewingConditions.z);
+          var p2 = ac / viewingConditions.nbb;
+          var gamma = 23.0 * (p2 + 0.305) * t / (23.0 * p1 + 11 * t * hCos + 108.0 * t * hSin);
+          var a = gamma * hCos;
+          var b = gamma * hSin;
+          var rA = (460.0 * p2 + 451.0 * a + 288.0 * b) / 1403.0;
+          var gA = (460.0 * p2 - 891.0 * a - 261.0 * b) / 1403.0;
+          var bA = (460.0 * p2 - 220.0 * a - 6300.0 * b) / 1403.0;
+          var rCScaled = HctSolver.inverseChromaticAdaptation(rA);
+          var gCScaled = HctSolver.inverseChromaticAdaptation(gA);
+          var bCScaled = HctSolver.inverseChromaticAdaptation(bA);
+          var linrgb = matrixMultiply([rCScaled, gCScaled, bCScaled], HctSolver.LINRGB_FROM_SCALED_DISCOUNT);
+          // ===========================================================
+          // Operations inlined from Cam16 to avoid repeated calculation
+          // ===========================================================
+          if (linrgb[0] < 0 || linrgb[1] < 0 || linrgb[2] < 0) {
+            return 0;
+          }
+          var kR = HctSolver.Y_FROM_LINRGB[0];
+          var kG = HctSolver.Y_FROM_LINRGB[1];
+          var kB = HctSolver.Y_FROM_LINRGB[2];
+          var fnj = kR * linrgb[0] + kG * linrgb[1] + kB * linrgb[2];
+          if (fnj <= 0) {
+            return 0;
+          }
+          if (iterationRound === 4 || Math.abs(fnj - y) < 0.002) {
+            if (linrgb[0] > 100.01 || linrgb[1] > 100.01 || linrgb[2] > 100.01) {
+              return 0;
+            }
+            return argbFromLinrgb(linrgb);
+          }
+          // Iterates with Newton method,
+          // Using 2 * fn(j) / j as the approximation of fn'(j)
+          j = j - (fnj - y) * j / (2 * fnj);
+        }
+        return 0;
+      }
+
+      /**
+       * Finds an sRGB color with the given hue, chroma, and L*, if
+       * possible.
+       *
+       * @param hueDegrees The desired hue, in degrees.
+       * @param chroma The desired chroma.
+       * @param lstar The desired L*.
+       * @return A hexadecimal representing the sRGB color. The color
+       * has sufficiently close hue, chroma, and L* to the desired
+       * values, if possible; otherwise, the hue and L* will be
+       * sufficiently close, and chroma will be maximized.
+       */
+    }, {
+      key: "solveToInt",
+      value: function solveToInt(hueDegrees, chroma, lstar) {
+        if (chroma < 0.0001 || lstar < 0.0001 || lstar > 99.9999) {
+          return argbFromLstar(lstar);
+        }
+        hueDegrees = sanitizeDegreesDouble(hueDegrees);
+        var hueRadians = hueDegrees / 180 * Math.PI;
+        var y = yFromLstar(lstar);
+        var exactAnswer = HctSolver.findResultByJ(hueRadians, chroma, y);
+        if (exactAnswer !== 0) {
+          return exactAnswer;
+        }
+        var linrgb = HctSolver.bisectToLimit(y, hueRadians);
+        return argbFromLinrgb(linrgb);
+      }
+
+      /**
+       * Finds an sRGB color with the given hue, chroma, and L*, if
+       * possible.
+       *
+       * @param hueDegrees The desired hue, in degrees.
+       * @param chroma The desired chroma.
+       * @param lstar The desired L*.
+       * @return An CAM16 object representing the sRGB color. The color
+       * has sufficiently close hue, chroma, and L* to the desired
+       * values, if possible; otherwise, the hue and L* will be
+       * sufficiently close, and chroma will be maximized.
+       */
+    }, {
+      key: "solveToCam",
+      value: function solveToCam(hueDegrees, chroma, lstar) {
+        return Cam16.fromInt(HctSolver.solveToInt(hueDegrees, chroma, lstar));
+      }
+    }]);
+    return HctSolver;
+  }();
+  _defineProperty(HctSolver, "SCALED_DISCOUNT_FROM_LINRGB", [[0.001200833568784504, 0.002389694492170889, 0.0002795742885861124], [0.0005891086651375999, 0.0029785502573438758, 0.0003270666104008398], [0.00010146692491640572, 0.0005364214359186694, 0.0032979401770712076]]);
+  _defineProperty(HctSolver, "LINRGB_FROM_SCALED_DISCOUNT", [[1373.2198709594231, -1100.4251190754821, -7.278681089101213], [-271.815969077903, 559.6580465940733, -32.46047482791194], [1.9622899599665666, -57.173814538844006, 308.7233197812385]]);
+  _defineProperty(HctSolver, "Y_FROM_LINRGB", [0.2126, 0.7152, 0.0722]);
+  _defineProperty(HctSolver, "CRITICAL_PLANES", [0.015176349177441876, 0.045529047532325624, 0.07588174588720938, 0.10623444424209313, 0.13658714259697685, 0.16693984095186062, 0.19729253930674434, 0.2276452376616281, 0.2579979360165119, 0.28835063437139563, 0.3188300904430532, 0.350925934958123, 0.3848314933096426, 0.42057480301049466, 0.458183274052838, 0.4976837250274023, 0.5391024159806381, 0.5824650784040898, 0.6277969426914107, 0.6751227633498623, 0.7244668422128921, 0.775853049866786, 0.829304845476233, 0.8848452951698498, 0.942497089126609, 1.0022825574869039, 1.0642236851973577, 1.1283421258858297, 1.1946592148522128, 1.2631959812511864, 1.3339731595349034, 1.407011200216447, 1.4823302800086415, 1.5599503113873272, 1.6398909516233677, 1.7221716113234105, 1.8068114625156377, 1.8938294463134073, 1.9832442801866852, 2.075074464868551, 2.1693382909216234, 2.2660538449872063, 2.36523901573795, 2.4669114995532007, 2.5710888059345764, 2.6777882626779785, 2.7870270208169257, 2.898822059350997, 3.0131901897720907, 3.1301480604002863, 3.2497121605402226, 3.3718988244681087, 3.4967242352587946, 3.624204428461639, 3.754355295633311, 3.887192587735158, 4.022731918402185, 4.160988767090289, 4.301978482107941, 4.445716283538092, 4.592217266055746, 4.741496401646282, 4.893568542229298, 5.048448422192488, 5.20615066083972, 5.3666897647573375, 5.5300801301023865, 5.696336044816294, 5.865471690767354, 6.037501145825082, 6.212438385869475, 6.390297286737924, 6.571091626112461, 6.7548350853498045, 6.941541251256611, 7.131223617812143, 7.323895587840543, 7.5195704746346665, 7.7182615035334345, 7.919981813454504, 8.124744458384042, 8.332562408825165, 8.543448553206703, 8.757415699253682, 8.974476575321063, 9.194643831691977, 9.417930041841839, 9.644347703669503, 9.873909240696694, 10.106627003236781, 10.342513269534024, 10.58158024687427, 10.8238400726681, 11.069304815507364, 11.317986476196008, 11.569896988756009, 11.825048221409341, 12.083451977536606, 12.345119996613247, 12.610063955123938, 12.878295467455942, 13.149826086772048, 13.42466730586372, 13.702830557985108, 13.984327217668513, 14.269168601521828, 14.55736596900856, 14.848930523210871, 15.143873411576273, 15.44220572664832, 15.743938506781891, 16.04908273684337, 16.35764934889634, 16.66964922287304, 16.985093187232053, 17.30399201960269, 17.62635644741625, 17.95219714852476, 18.281524751807332, 18.614349837764564, 18.95068293910138, 19.290534541298456, 19.633915083172692, 19.98083495742689, 20.331304511189067, 20.685334046541502, 21.042933821039977, 21.404114048223256, 21.76888489811322, 22.137256497705877, 22.50923893145328, 22.884842241736916, 23.264076429332462, 23.6469514538663, 24.033477234264016, 24.42366364919083, 24.817520537484558, 25.21505769858089, 25.61628489293138, 26.021211842414342, 26.429848230738664, 26.842203703840827, 27.258287870275353, 27.678110301598522, 28.10168053274597, 28.529008062403893, 28.96010235337422, 29.39497283293396, 29.83362889318845, 30.276079891419332, 30.722335150426627, 31.172403958865512, 31.62629557157785, 32.08401920991837, 32.54558406207592, 33.010999283389665, 33.4802739966603, 33.953417292456834, 34.430438229418264, 34.911345834551085, 35.39614910352207, 35.88485700094671, 36.37747846067349, 36.87402238606382, 37.37449765026789, 37.87891309649659, 38.38727753828926, 38.89959975977785, 39.41588851594697, 39.93615253289054, 40.460400508064545, 40.98864111053629, 41.520882981230194, 42.05713473317016, 42.597404951718396, 43.141702194811224, 43.6900349931913, 44.24241185063697, 44.798841244188324, 45.35933162437017, 45.92389141541209, 46.49252901546552, 47.065252796817916, 47.64207110610409, 48.22299226451468, 48.808024568002054, 49.3971762874833, 49.9904556690408, 50.587870934119984, 51.189430279724725, 51.79514187861014, 52.40501387947288, 53.0190544071392, 53.637271562750364, 54.259673423945976, 54.88626804504493, 55.517063457223934, 56.15206766869424, 56.79128866487574, 57.43473440856916, 58.08241284012621, 58.734331877617365, 59.39049941699807, 60.05092333227251, 60.715611475655585, 61.38457167773311, 62.057811747619894, 62.7353394731159, 63.417162620860914, 64.10328893648692, 64.79372614476921, 65.48848194977529, 66.18756403501224, 66.89098006357258, 67.59873767827808, 68.31084450182222, 69.02730813691093, 69.74813616640164, 70.47333615344107, 71.20291564160104, 71.93688215501312, 72.67524319850172, 73.41800625771542, 74.16517879925733, 74.9167682708136, 75.67278210128072, 76.43322770089146, 77.1981124613393, 77.96744375590167, 78.74122893956174, 79.51947534912904, 80.30219030335869, 81.08938110306934, 81.88105503125999, 82.67721935322541, 83.4778813166706, 84.28304815182372, 85.09272707154808, 85.90692527145302, 86.72564993000343, 87.54890820862819, 88.3767072518277, 89.2090541872801, 90.04595612594655, 90.88742016217518, 91.73345337380438, 92.58406282226491, 93.43925555268066, 94.29903859396902, 95.16341895893969, 96.03240364439274, 96.9059996312159, 97.78421388448044, 98.6670533535366, 99.55452497210776]);
+  var ViewingConditions = /*#__PURE__*/function () {
+    /**
+     * Parameters are intermediate values of the CAM16 conversion process. Their
+     * names are shorthand for technical color science terminology, this class
+     * would not benefit from documenting them individually. A brief overview
+     * is available in the CAM16 specification, and a complete overview requires
+     * a color science textbook, such as Fairchild's Color Appearance Models.
+     */
+    function ViewingConditions(n, aw, nbb, ncb, c, nc, rgbD, fl, fLRoot, z) {
+      _classCallCheck(this, ViewingConditions);
+      this.n = n;
+      this.aw = aw;
+      this.nbb = nbb;
+      this.ncb = ncb;
+      this.c = c;
+      this.nc = nc;
+      this.rgbD = rgbD;
+      this.fl = fl;
+      this.fLRoot = fLRoot;
+      this.z = z;
+    }
+    _createClass(ViewingConditions, null, [{
+      key: "make",
+      value:
+      /**
+       * Create ViewingConditions from a simple, physically relevant, set of
+       * parameters.
+       *
+       * @param whitePoint White point, measured in the XYZ color space.
+       *     default = D65, or sunny day afternoon
+       * @param adaptingLuminance The luminance of the adapting field. Informally,
+       *     how bright it is in the room where the color is viewed. Can be
+       *     calculated from lux by multiplying lux by 0.0586. default = 11.72,
+       *     or 200 lux.
+       * @param backgroundLstar The lightness of the area surrounding the color.
+       *     measured by L* in L*a*b*. default = 50.0
+       * @param surround A general description of the lighting surrounding the
+       *     color. 0 is pitch dark, like watching a movie in a theater. 1.0 is a
+       *     dimly light room, like watching TV at home at night. 2.0 means there
+       *     is no difference between the lighting on the color and around it.
+       *     default = 2.0
+       * @param discountingIlluminant Whether the eye accounts for the tint of the
+       *     ambient lighting, such as knowing an apple is still red in green light.
+       *     default = false, the eye does not perform this process on
+       *       self-luminous objects like displays.
+       */
+      function make() {
+        var whitePoint = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : whitePointD65();
+        var adaptingLuminance = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 200.0 / Math.PI * yFromLstar(50.0) / 100.0;
+        var backgroundLstar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 50.0;
+        var surround = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 2.0;
+        var discountingIlluminant = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : false;
+        var xyz = whitePoint;
+        var rW = xyz[0] * 0.401288 + xyz[1] * 0.650173 + xyz[2] * -0.051461;
+        var gW = xyz[0] * -0.250268 + xyz[1] * 1.204414 + xyz[2] * 0.045854;
+        var bW = xyz[0] * -0.002079 + xyz[1] * 0.048952 + xyz[2] * 0.953127;
+        var f = 0.8 + surround / 10.0;
+        var c = f >= 0.9 ? lerp(0.59, 0.69, (f - 0.9) * 10.0) : lerp(0.525, 0.59, (f - 0.8) * 10.0);
+        var d = discountingIlluminant ? 1.0 : f * (1.0 - 1.0 / 3.6 * Math.exp((-adaptingLuminance - 42.0) / 92.0));
+        d = d > 1.0 ? 1.0 : d < 0.0 ? 0.0 : d;
+        var nc = f;
+        var rgbD = [d * (100.0 / rW) + 1.0 - d, d * (100.0 / gW) + 1.0 - d, d * (100.0 / bW) + 1.0 - d];
+        var k = 1.0 / (5.0 * adaptingLuminance + 1.0);
+        var k4 = k * k * k * k;
+        var k4F = 1.0 - k4;
+        var fl = k4 * adaptingLuminance + 0.1 * k4F * k4F * Math.cbrt(5.0 * adaptingLuminance);
+        var n = yFromLstar(backgroundLstar) / whitePoint[1];
+        var z = 1.48 + Math.sqrt(n);
+        var nbb = 0.725 / Math.pow(n, 0.2);
+        var ncb = nbb;
+        var rgbAFactors = [Math.pow(fl * rgbD[0] * rW / 100.0, 0.42), Math.pow(fl * rgbD[1] * gW / 100.0, 0.42), Math.pow(fl * rgbD[2] * bW / 100.0, 0.42)];
+        var rgbA = [400.0 * rgbAFactors[0] / (rgbAFactors[0] + 27.13), 400.0 * rgbAFactors[1] / (rgbAFactors[1] + 27.13), 400.0 * rgbAFactors[2] / (rgbAFactors[2] + 27.13)];
+        var aw = (2.0 * rgbA[0] + rgbA[1] + 0.05 * rgbA[2]) * nbb;
+        return new ViewingConditions(n, aw, nbb, ncb, c, nc, rgbD, fl, Math.pow(fl, 0.25), z);
+      }
+    }]);
+    return ViewingConditions;
+  }();
+  /**
+   * sRGB-like viewing conditions.
+   */
+  _defineProperty(ViewingConditions, "DEFAULT", ViewingConditions.make());
+
+  /**
+   * Utility methods for calculating contrast given two colors, or calculating a
+   * color given one color and a contrast ratio.
+   *
+   * Contrast ratio is calculated using XYZ's Y. When linearized to match human
+   * perception, Y becomes HCT's tone and L*a*b*'s' L*. Informally, this is the
+   * lightness of a color.
+   *
+   * Methods refer to tone, T in the the HCT color space.
+   * Tone is equivalent to L* in the L*a*b* color space, or L in the LCH color
+   * space.
+   */
+  var Contrast = /*#__PURE__*/function () {
+    function Contrast() {
+      _classCallCheck(this, Contrast);
+    }
+    _createClass(Contrast, null, [{
+      key: "ratioOfTones",
+      value:
+      /**
+       * Returns a contrast ratio, which ranges from 1 to 21.
+       *
+       * @param toneA Tone between 0 and 100. Values outside will be clamped.
+       * @param toneB Tone between 0 and 100. Values outside will be clamped.
+       */
+      function ratioOfTones(toneA, toneB) {
+        toneA = clampDouble(0.0, 100.0, toneA);
+        toneB = clampDouble(0.0, 100.0, toneB);
+        return Contrast.ratioOfYs(yFromLstar(toneA), yFromLstar(toneB));
+      }
+    }, {
+      key: "ratioOfYs",
+      value: function ratioOfYs(y1, y2) {
+        var lighter = y1 > y2 ? y1 : y2;
+        var darker = lighter === y2 ? y1 : y2;
+        return (lighter + 5.0) / (darker + 5.0);
+      }
+
+      /**
+       * Returns a tone >= tone parameter that ensures ratio parameter.
+       * Return value is between 0 and 100.
+       * Returns -1 if ratio cannot be achieved with tone parameter.
+       *
+       * @param tone Tone return value must contrast with.
+       * Range is 0 to 100. Invalid values will result in -1 being returned.
+       * @param ratio Contrast ratio of return value and tone.
+       * Range is 1 to 21, invalid values have undefined behavior.
+       */
+    }, {
+      key: "lighter",
+      value: function lighter(tone, ratio) {
+        if (tone < 0.0 || tone > 100.0) {
+          return -1.0;
+        }
+        var darkY = yFromLstar(tone);
+        var lightY = ratio * (darkY + 5.0) - 5.0;
+        var realContrast = Contrast.ratioOfYs(lightY, darkY);
+        var delta = Math.abs(realContrast - ratio);
+        if (realContrast < ratio && delta > 0.04) {
+          return -1;
+        }
+
+        // Ensure gamut mapping, which requires a 'range' on tone, will still result
+        // the correct ratio by darkening slightly.
+        var returnValue = lstarFromY(lightY) + 0.4;
+        if (returnValue < 0 || returnValue > 100) {
+          return -1;
+        }
+        return returnValue;
+      }
+
+      /**
+       * Returns a tone <= tone parameter that ensures ratio parameter.
+       * Return value is between 0 and 100.
+       * Returns -1 if ratio cannot be achieved with tone parameter.
+       *
+       * @param tone Tone return value must contrast with.
+       * Range is 0 to 100. Invalid values will result in -1 being returned.
+       * @param ratio Contrast ratio of return value and tone.
+       * Range is 1 to 21, invalid values have undefined behavior.
+       */
+    }, {
+      key: "darker",
+      value: function darker(tone, ratio) {
+        if (tone < 0.0 || tone > 100.0) {
+          return -1.0;
+        }
+        var lightY = yFromLstar(tone);
+        var darkY = (lightY + 5.0) / ratio - 5.0;
+        var realContrast = Contrast.ratioOfYs(lightY, darkY);
+        var delta = Math.abs(realContrast - ratio);
+        if (realContrast < ratio && delta > 0.04) {
+          return -1;
+        }
+
+        // Ensure gamut mapping, which requires a 'range' on tone, will still result
+        // the correct ratio by darkening slightly.
+        var returnValue = lstarFromY(darkY) - 0.4;
+        if (returnValue < 0 || returnValue > 100) {
+          return -1;
+        }
+        return returnValue;
+      }
+
+      /**
+       * Returns a tone >= tone parameter that ensures ratio parameter.
+       * Return value is between 0 and 100.
+       * Returns 100 if ratio cannot be achieved with tone parameter.
+       *
+       * This method is unsafe because the returned value is guaranteed to be in
+       * bounds for tone, i.e. between 0 and 100. However, that value may not reach
+       * the ratio with tone. For example, there is no color lighter than T100.
+       *
+       * @param tone Tone return value must contrast with.
+       * Range is 0 to 100. Invalid values will result in 100 being returned.
+       * @param ratio Desired contrast ratio of return value and tone parameter.
+       * Range is 1 to 21, invalid values have undefined behavior.
+       */
+    }, {
+      key: "lighterUnsafe",
+      value: function lighterUnsafe(tone, ratio) {
+        var lighterSafe = Contrast.lighter(tone, ratio);
+        return lighterSafe < 0.0 ? 100.0 : lighterSafe;
+      }
+
+      /**
+       * Returns a tone >= tone parameter that ensures ratio parameter.
+       * Return value is between 0 and 100.
+       * Returns 100 if ratio cannot be achieved with tone parameter.
+       *
+       * This method is unsafe because the returned value is guaranteed to be in
+       * bounds for tone, i.e. between 0 and 100. However, that value may not reach
+       * the [ratio with [tone]. For example, there is no color darker than T0.
+       *
+       * @param tone Tone return value must contrast with.
+       * Range is 0 to 100. Invalid values will result in 0 being returned.
+       * @param ratio Desired contrast ratio of return value and tone parameter.
+       * Range is 1 to 21, invalid values have undefined behavior.
+       */
+    }, {
+      key: "darkerUnsafe",
+      value: function darkerUnsafe(tone, ratio) {
+        var darkerSafe = Contrast.darker(tone, ratio);
+        return darkerSafe < 0.0 ? 0.0 : darkerSafe;
+      }
+    }]);
+    return Contrast;
+  }();
+
+  function ownKeys(object, enumerableOnly) {
+    var keys = Object.keys(object);
+    if (Object.getOwnPropertySymbols) {
+      var symbols = Object.getOwnPropertySymbols(object);
+      enumerableOnly && (symbols = symbols.filter(function (sym) {
+        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
+      })), keys.push.apply(keys, symbols);
+    }
+    return keys;
+  }
+  function _objectSpread(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = null != arguments[i] ? arguments[i] : {};
+      i % 2 ? ownKeys(Object(source), !0).forEach(function (key) {
+        _defineProperty(target, key, source[key]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) {
+        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
+      });
+    }
+    return target;
+  }
+  var lowLuminanceContrastRatios = [1.12, 1.33, 2.03, 2.73, 3.33, 4.27, 5.2, 6.62, 12.46, 14.25];
+  var highLuminanceContrastRatios = [1.08, 1.24, 1.55, 1.99, 2.45, 3.34, 4.64, 6.1, 10.19, 12.6];
+  var getClosestColorIndex = function getClosestColorIndex(themeRamp, brandColor) {
+    // Iterate over themeRamp and find whichever color is closest to brandColor
+    var closestColorIndex = 0;
+    var closestColorDistance = null;
+    themeRamp.forEach(function (value, index) {
+      var distance = deltaE(hexToRgb(value), hexToRgb(brandColor));
+      if (closestColorDistance === null || distance < closestColorDistance) {
+        closestColorIndex = index;
+        closestColorDistance = distance;
+      }
+    });
+    return closestColorIndex;
+  };
+  var generateColors = function generateColors(brandColor) {
+    // Determine luminance
+    var HSLBrandColorHue = hexToHSL(brandColor)[0];
+    var baseRgb = HSLToRGB(HSLBrandColorHue, 100, 60);
+    var isLowLuminance = relativeLuminanceW3C(baseRgb[0], baseRgb[1], baseRgb[2]) < 0.4;
+    // Choose right palette
+    var themeRatios = isLowLuminance ? lowLuminanceContrastRatios : highLuminanceContrastRatios;
+    var brandRgba = hexToRgbA(brandColor);
+    var hctColor = Hct.fromInt(argbFromRgba({
+      r: brandRgba[0],
+      g: brandRgba[1],
+      b: brandRgba[2],
+      a: brandRgba[3]
+    }));
+    var themeRamp = themeRatios.map(function (contrast) {
+      var rgbaColor = rgbaFromArgb(Hct.from(hctColor.hue, hctColor.chroma, Contrast.darker(100, contrast) + 0.25 // Material's utils provide an offset
+      ).toInt());
+      return rgbToHex(rgbaColor.r, rgbaColor.g, rgbaColor.b);
+    });
+    var closestColorIndex = getClosestColorIndex(themeRamp, brandColor);
+
+    // Replace closet color with brandColor
+    var updatedThemeRamp = _toConsumableArray(themeRamp);
+    updatedThemeRamp[closestColorIndex] = brandColor;
+    return updatedThemeRamp;
+  };
+
+  /**
+   * Return the interaction tokens for a color, given its ramp position and the number of
+   * needed interaction states. Use higher-indexed colors (i.e. darker colors) if possible;
+   * if there's not enough room to shift up for the required number of interaction tokens,
+   * it goes as far as it can, then returns lighter colors lower down the ramp instead.
+   *
+   * Returns an array of the resulting colors
+   */
+  function getInteractionStates(rampPosition, number, colors) {
+    var result = [];
+    for (var i = 1; i <= number; i++) {
+      if (rampPosition + i < colors.length) {
+        result.push(rampPosition + i);
+      } else {
+        result.push(rampPosition - (i - (colors.length - 1 - rampPosition)));
+      }
+    }
+    return result;
+  }
+  var generateTokenMap = function generateTokenMap(brandColor, mode, themeRamp) {
+    var colors = themeRamp || generateColors(brandColor);
+    var closestColorIndex = getClosestColorIndex(colors, brandColor);
+    var customThemeTokenMapLight = {};
+    var customThemeTokenMapDark = {};
+    var inputContrast = getContrastRatio(brandColor, '#FFFFFF');
+    // Branch based on brandColor's contrast against white
+    if (inputContrast >= 4.5) {
+      /**
+       * Generate interaction tokens for
+       * - color.background.brand.bold
+       * - color.background.selected.bold
+       */
+      var _getInteractionStates = getInteractionStates(closestColorIndex, 2, colors),
+        _getInteractionStates2 = _slicedToArray(_getInteractionStates, 2),
+        brandBoldSelectedHoveredIndex = _getInteractionStates2[0],
+        brandBoldSelectedPressedIndex = _getInteractionStates2[1];
+
+      /**
+       * Generate interaction token for color.link:
+       * If inputted color replaces X1000
+       * - Pressed = X900
+       *
+       * If inputted color replaces X700-X900
+       * - Shift one 1 step darker
+       */
+      var _getInteractionStates3 = getInteractionStates(closestColorIndex, 1, colors),
+        _getInteractionStates4 = _slicedToArray(_getInteractionStates3, 1),
+        linkPressed = _getInteractionStates4[0];
+      customThemeTokenMapLight = {
+        'color.text.brand': closestColorIndex,
+        'color.icon.brand': closestColorIndex,
+        'color.background.brand.subtlest': 0,
+        'color.background.brand.subtlest.hovered': 1,
+        'color.background.brand.subtlest.pressed': 2,
+        'color.background.brand.bold': closestColorIndex,
+        'color.background.brand.bold.hovered': brandBoldSelectedHoveredIndex,
+        'color.background.brand.bold.pressed': brandBoldSelectedPressedIndex,
+        'color.background.brand.boldest': 9,
+        'color.background.brand.boldest.hovered': 8,
+        'color.background.brand.boldest.pressed': 7,
+        'color.border.brand': closestColorIndex,
+        'color.text.selected': closestColorIndex,
+        'color.icon.selected': closestColorIndex,
+        'color.background.selected.bold': closestColorIndex,
+        'color.background.selected.bold.hovered': brandBoldSelectedHoveredIndex,
+        'color.background.selected.bold.pressed': brandBoldSelectedPressedIndex,
+        'color.border.selected': closestColorIndex,
+        'color.link': closestColorIndex,
+        'color.link.pressed': linkPressed,
+        'color.chart.brand': 5,
+        'color.chart.brand.hovered': 6,
+        'color.background.selected': 0,
+        'color.background.selected.hovered': 1,
+        'color.background.selected.pressed': 2
+      };
+    } else {
+      customThemeTokenMapLight = {
+        'color.background.brand.subtlest': 0,
+        'color.background.brand.subtlest.hovered': 1,
+        'color.background.brand.subtlest.pressed': 2,
+        'color.background.brand.bold': 6,
+        'color.background.brand.bold.hovered': 7,
+        'color.background.brand.bold.pressed': 8,
+        'color.background.brand.boldest': 9,
+        'color.background.brand.boldest.hovered': 8,
+        'color.background.brand.boldest.pressed': 7,
+        'color.border.brand': 6,
+        'color.background.selected.bold': 6,
+        'color.background.selected.bold.hovered': 7,
+        'color.background.selected.bold.pressed': 8,
+        'color.text.brand': 6,
+        'color.icon.brand': 6,
+        'color.chart.brand': 5,
+        'color.chart.brand.hovered': 6,
+        'color.text.selected': 6,
+        'color.icon.selected': 6,
+        'color.border.selected': 6,
+        'color.background.selected': 0,
+        'color.background.selected.hovered': 1,
+        'color.background.selected.pressed': 2,
+        'color.link': 6,
+        'color.link.pressed': 7
+      };
+    }
+    if (mode === 'light') {
+      return {
+        light: customThemeTokenMapLight
+      };
+    }
+
+    /**
+     * Generate dark mode values using rule of symmetry
+     */
+    Object.entries(customThemeTokenMapLight).forEach(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        key = _ref2[0],
+        value = _ref2[1];
+      customThemeTokenMapDark[key] = 9 - value;
+    });
+
+    /**
+     * If the input brand color < 4.5, and it meets 4.5 contrast again inverse text color
+     * in dark mode, shift color.background.brand.bold to the brand color
+     */
+    if (inputContrast < 4.5) {
+      var inverseTextColor = rawTokensDark['color.text.inverse'];
+      if (getContrastRatio(inverseTextColor, brandColor) >= 4.5 && closestColorIndex >= 2) {
+        customThemeTokenMapDark['color.background.brand.bold'] = closestColorIndex;
+        customThemeTokenMapDark['color.background.brand.bold.hovered'] = closestColorIndex - 1;
+        customThemeTokenMapDark['color.background.brand.bold.pressed'] = closestColorIndex - 2;
+      }
+    }
+    if (mode === 'dark') {
+      return {
+        dark: customThemeTokenMapDark
+      };
+    }
+    return {
+      light: customThemeTokenMapLight,
+      dark: customThemeTokenMapDark
+    };
+  };
+  var generateTokenMapWithContrastCheck = function generateTokenMapWithContrastCheck(brandColor, mode, themeRamp) {
+    var colors = themeRamp || generateColors(brandColor);
+    var tokenMaps = generateTokenMap(brandColor, mode, colors);
+    var result = {};
+    Object.entries(tokenMaps).forEach(function (_ref3) {
+      var _ref4 = _slicedToArray(_ref3, 2),
+        mode = _ref4[0],
+        map = _ref4[1];
+      if (mode === 'light' || mode === 'dark') {
+        result[mode] = _objectSpread(_objectSpread({}, map), additionalContrastChecker({
+          customThemeTokenMap: map,
+          mode: mode,
+          themeRamp: colors
+        }));
+      }
+    });
+    return result;
+  };
+
+  var CUSTOM_STYLE_ELEMENTS_SIZE_THRESHOLD = 10;
+  /**
+   *
+   * @param themeSchema The schema of available themes
+   * @returns a string with the CSS for the custom theme
+   */
+  /**
+   * Takes a color mode and custom branding options, and returns an array of objects for use in applying custom styles to the document head.
+   * Only supplies the color themes necessary for initial render, based on the current themeState. I.e. if in light mode, dark mode themes are not returned.
+   *
+   * @param {Object<string, string>} themeState The themes and color mode that should be applied.
+   * @param {string} themeState.colorMode Determines which color theme is applied
+   * @param {Object} themeState.UNSAFE_themeOptions The custom branding options to be used for custom theme generation
+   *
+   * @returns A Promise of an object array, containing theme IDs, data-attributes to attach to the theme, and the theme CSS.
+   * If an error is encountered while loading themes, the themes array will be empty.
+   */
+  function getCustomThemeStyles(_x) {
+    return _getCustomThemeStyles.apply(this, arguments);
+  }
+  function _getCustomThemeStyles() {
+    _getCustomThemeStyles = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(themeState) {
+      var _themeState$UNSAFE_th;
+      var brandColor, mode, optionString, uniqueId, themeRamp, themes, tokenMaps;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            brandColor = themeState === null || themeState === void 0 ? void 0 : (_themeState$UNSAFE_th = themeState.UNSAFE_themeOptions) === null || _themeState$UNSAFE_th === void 0 ? void 0 : _themeState$UNSAFE_th.brandColor;
+            mode = (themeState === null || themeState === void 0 ? void 0 : themeState.colorMode) || themeStateDefaults['colorMode'];
+            optionString = JSON.stringify(themeState === null || themeState === void 0 ? void 0 : themeState.UNSAFE_themeOptions);
+            uniqueId = hash(optionString);
+            themeRamp = generateColors(brandColor); // outputs object to generate to CSS from
+            themes = [];
+            tokenMaps = generateTokenMapWithContrastCheck(brandColor, mode, themeRamp);
+            if ((mode === 'light' || mode === 'auto') && tokenMaps.light) {
+              // Light mode theming
+              themes.push({
+                id: 'light',
+                attrs: {
+                  'data-theme': 'light',
+                  'data-custom-theme': uniqueId
+                },
+                css: "\nhtml[".concat(CUSTOM_THEME_ATTRIBUTE, "=\"").concat(uniqueId, "\"][").concat(COLOR_MODE_ATTRIBUTE, "=\"light\"][data-theme~=\"light:light\"] {\n  /* Branded tokens */\n    ").concat(reduceTokenMap(tokenMaps.light, themeRamp), "\n}")
+              });
+            }
+            if ((mode === 'dark' || mode === 'auto') && tokenMaps.dark) {
+              // Dark mode theming
+              themes.push({
+                id: 'dark',
+                attrs: {
+                  'data-theme': 'dark',
+                  'data-custom-theme': uniqueId
+                },
+                css: "\nhtml[".concat(CUSTOM_THEME_ATTRIBUTE, "=\"").concat(uniqueId, "\"][").concat(COLOR_MODE_ATTRIBUTE, "=\"dark\"][data-theme~=\"dark:dark\"] {\n  /* Branded tokens */\n    ").concat(reduceTokenMap(tokenMaps.dark, themeRamp), "\n}")
+              });
+            }
+            return _context.abrupt("return", themes);
+          case 10:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return _getCustomThemeStyles.apply(this, arguments);
+  }
+  function loadAndAppendCustomThemeCss(_x2) {
+    return _loadAndAppendCustomThemeCss.apply(this, arguments);
+  }
+  function _loadAndAppendCustomThemeCss() {
+    _loadAndAppendCustomThemeCss = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(themeState) {
+      return regenerator.wrap(function _callee2$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            getCustomThemeStyles(themeState).then(function (themes) {
+              limitSizeOfCustomStyleElements(CUSTOM_STYLE_ELEMENTS_SIZE_THRESHOLD);
+              themes.map(function (theme) {
+                var styleTag = document.createElement('style');
+                document.head.appendChild(styleTag);
+                styleTag.dataset.theme = theme.attrs['data-theme'];
+                styleTag.dataset.customTheme = theme.attrs['data-custom-theme'];
+                styleTag.textContent = theme.css;
+              });
+            });
+          case 1:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2);
+    }));
+    return _loadAndAppendCustomThemeCss.apply(this, arguments);
+  }
+
+  var customTheme = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    CUSTOM_STYLE_ELEMENTS_SIZE_THRESHOLD: CUSTOM_STYLE_ELEMENTS_SIZE_THRESHOLD,
+    getCustomThemeStyles: getCustomThemeStyles,
+    loadAndAppendCustomThemeCss: loadAndAppendCustomThemeCss
   });
 
   return combined;
