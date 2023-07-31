@@ -7,6 +7,10 @@ const getTokensFirstFF = () =>
   getBooleanFeatureFlag('connect-tokens-first-jira_f1ufl') ||
   getBooleanFeatureFlag('com.atlassian.connect.connect.tokensfirst_3dg08');
 
+const getTokensCodesplittingFF = () =>
+  getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
+  getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
+
 const ThemingModule = {
   /**
    * An array containing extension ID's for each app that has enabled theming.
@@ -19,7 +23,8 @@ const ThemingModule = {
    */
   themeObserver: new ThemeMutationObserver((newTheme) => {
     const featureFlags = {
-      isTokensFirstEnabled: getTokensFirstFF()
+      isTokensFirstEnabled: getTokensFirstFF(),
+      isTokensCodesplittingEnabled: getTokensCodesplittingFF()
     };
 
     // Using the module name here because `this` would be undefined.
@@ -49,6 +54,7 @@ const ThemingModule = {
     const initialTheme = getGlobalTheme();
     const featureFlags = {
       isTokensFirstEnabled: getTokensFirstFF(),
+      isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
     };
 
     // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
