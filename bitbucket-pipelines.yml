@@ -6,8 +6,7 @@ pipelines:
         - step:
             name: Publish to NPM
             script:
-              - npm set //packages.atlassian.com/:always-auth=true
-              - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
+              - npm set //packages.atlassian.com/:_authToken=$NPM_PUBLISH_TOKEN
               - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN
               - TOKEN=`curl -s -S -f -X POST -u "${BUILDBOT_KEY}:${BUILDBOT_SECRET}" https://bitbucket.org/site/oauth2/access_token -d grant_type=client_credentials | python -c "import sys, json; print json.load(sys.stdin)['access_token']"`
               - git remote set-url origin https://x-token-auth:${TOKEN}@bitbucket.org/${BITBUCKET_REPO_OWNER}/${BITBUCKET_REPO_SLUG}.git
@@ -25,8 +24,8 @@ pipelines:
         - step:
             name: Test
             script:
-                - npm set //packages.atlassian.com/:always-auth=true
-                - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
+                - npm set //packages.atlassian.com/:_authToken=$NPM_PUBLISH_TOKEN
+                - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN
                 - npm ci # prepublish/build also runs at this stage
                 - >-
                   if git diff --exit-code dist; then
