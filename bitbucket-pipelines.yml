@@ -1,4 +1,4 @@
-image: node:16
+image: node:18
 
 pipelines:
     branches:
@@ -28,13 +28,13 @@ pipelines:
                 - npm set //packages.atlassian.com/:always-auth=true
                 - npm set //packages.atlassian.com/:authToken=$NPM_PUBLISH_TOKEN
                 - npm ci # prepublish/build also runs at this stage
-                - >- 
+                - >-
                   if git diff --exit-code dist; then
-                    echo "Up to date!" 
-                  else 
+                    echo "Up to date!"
+                  else
                     echo "You have unbuilt dist changes that need to be committed."
-                    echo "Please \"npm run build\" and commit the changes."; 
-                    exit 1; 
+                    echo "Please \"npm run build\" and commit the changes.";
+                    exit 1;
                   fi
                 - npm run bundlesize:all
                 - npm run test-sl
