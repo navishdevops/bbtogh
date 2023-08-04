@@ -13,7 +13,7 @@ pipelines:
               - git config user.name "${BUILDBOT_NAME}"
               - npm version patch --no-git-tag-version
               - npm ci # prepublish/build also runs at this stage
-              - npm run test-sl
+              - NODE_OPTIONS=--openssl-legacy-provider npm run test-sl
               - npm publish --loglevel silly
               - PACKAGE_VERSION=$(node -p "require('./package.json').version") && git add . && git commit -m "$PACKAGE_VERSION release [skip ci]"
               - git push origin master
@@ -34,4 +34,4 @@ pipelines:
                     exit 1;
                   fi
                 - npm run bundlesize:all
-                - npm run test-sl
+                - NODE_OPTIONS=--openssl-legacy-provider npm run test-sl
