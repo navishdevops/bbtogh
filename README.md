@@ -159,7 +159,7 @@ define('ac/analytics', () => {
 Requirements
 ------------
 
-- Node LTS (currently v8.x)
+- Node LTS (refer to `.nvmrc`)
 - NPM
 
 Installation
