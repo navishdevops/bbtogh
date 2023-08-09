@@ -4724,7 +4724,7 @@
 
   function getAccessNarrowingSpaceContext(extension) {
     var _AJS, _AJS$Meta;
-    if (getBooleanFeatureFlag('com.atlassian.connect.resolve-dialog-spacekey') && extension != null && extension.options && (_AJS = AJS) != null && (_AJS$Meta = _AJS.Meta) != null && _AJS$Meta.get) {
+    if (extension != null && extension.options && (_AJS = AJS) != null && (_AJS$Meta = _AJS.Meta) != null && _AJS$Meta.get) {
       var productContext = _extends({}, extension.options.productContext || {});
       if (AJS.Meta.get('space-key')) {
         productContext['an.spaceKey'] = AJS.Meta.get('space-key');

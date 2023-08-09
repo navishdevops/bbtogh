@@ -1,7 +1,5 @@
-import getBooleanFeatureFlag from './feature-flag';
-
 export function getAccessNarrowingSpaceContext(extension) {
-  if (getBooleanFeatureFlag('com.atlassian.connect.resolve-dialog-spacekey') && extension?.options && AJS?.Meta?.get) {
+  if (extension?.options && AJS?.Meta?.get) {
     const productContext = {
       ...(extension.options.productContext || {})
     };
