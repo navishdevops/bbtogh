@@ -255,10 +255,7 @@ please contact the Atlassian Connect team to ensure you understand the process y
     * Include your issue key and a short description.
 3. Push your changes.
 4. Create a pull request against this repository.
-5. If your changes will affect the functionality of the Connect plugin,
-[create a feature branch on bamboo](https://ecosystem-bamboo.internal.atlassian.com/chain/admin/config/configureBranches.action?buildKey=CONNECT-CF)
-and make sure the build is green against your ACJS branch. To make the build use your ACJS branch,
-set the `maven.parameters` bamboo variable to `-Datlassian.connect-js.version=your-branch-name`.
+5. If your changes will affect the functionality of the Connect plugin, create a feature branch in the product and make sure the build is green against your ACJS branch by updating the version consumed by the product.
 
 
 Releasing a new version
