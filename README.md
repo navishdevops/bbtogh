@@ -263,15 +263,14 @@ set the `maven.parameters` bamboo variable to `-Datlassian.connect-js.version=yo
 
 Releasing a new version
 ------------------------
-Please ensure you have the latest master, then use:
+This is now done via BitBucket Pipelines on the master branch.
 
-    npm run release
-
-To ensure that the local node_modules are cleaned before releasing
+The `onecloud-build-bot` account executes this step as via the OAuth method described by [these Bitbucket instructions](
+https://support.atlassian.com/bitbucket-cloud/docs/push-back-to-your-repository/)
 
 
 If you're an Atlassian developer and you wish to release a new version of Atlassian Connect JS for Atlassian products to use,
-follow [this HOWTO](https://hello.atlassian.net/wiki/spaces/ECO/pages/144776697/HOW-TO+Release+ACJS+for+products+to+use).
+follow [this HOWTO](https://hello.atlassian.net/wiki/spaces/ECO/pages/1473343850/HOW-TO+Release+ACJS+for+products).
 
 
 Compatibility
@@ -281,3 +280,5 @@ Atlassian Connect supports the following browsers:
 - Chrome latest stable
 - Firefox latest stable
 - Safari latest stable (on OS X only)
+
+
