@@ -1,5 +1,5 @@
 import AP from 'simple-xdm/combined';
-import { setGlobalTheme } from '@atlaskit/tokens';
+import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 function themeLoader(id) {
   const stylesheetUrl = `https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_${id}.css`;
@@ -14,6 +14,17 @@ function themeLoader(id) {
   link.dataset.theme = id;
 
   document.head.appendChild(link);
+}
+
+function appendSurface(surface) {
+  const style = document.createElement('style');
+  style.dataset.surface = '';
+  style.textContent = `
+    :root {
+      ${CURRENT_SURFACE_CSS_VAR}: ${surface};
+    }
+  `;
+  document.head.append(style);
 }
 
 const Theming = {
@@ -35,6 +46,13 @@ const Theming = {
       data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled
         ? themeLoader
         : undefined;
+
+    // Remove existing surface styles
+    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+
+    if (!!data.surface) {
+      appendSurface(data.surface);
+    }
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (data.featureFlags && data.featureFlags.isTokensFirstEnabled){

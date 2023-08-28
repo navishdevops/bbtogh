@@ -3247,49 +3247,48 @@
     host$1.defineModule('_featureFlag', featureFlagModule);
   }
 
+  /**
+   * This file contains the source of truth for themes and all associated meta data.
+   */
+
+  /**
+   * Themes: The internal identifier of a theme.
+   * These ids are what the actual theme files/folders are called.
+   * style-dictionary will attempt to locate these in the file-system.
+   */
+
+  /**
+   * ThemeOverrides: The internal identifier of a theme override. Which are themes that contain
+   * a subset of tokens intended to override an existing theme. These ids are what the actual
+   * theme files/folders are called. style-dictionary will attempt to locate these in the file-system.
+   * Theme overrides are temporary and there may not be any defined at times.
+   */
+
+  /**
+   * Theme kinds: The type of theme.
+   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
+   * In the future other types may be introduced such as typography.
+   */
+
+  /**
+   * Theme modes: The general purpose of a theme.
+   * This attr is used to apply the appropriate system-preference option
+   * It may also be used as a selector for mode-specific overrides such as light/dark images.
+   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
+   */
+  var themeColorModes = ['light', 'dark', 'auto'];
+  /**
+   * Theme ids: The value that will be mounted to the DOM as a data attr
+   * For example: `data-theme="light:light dark:dark spacing:spacing"
+   *
+   * These ids must be kebab case
+   */
+  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape', 'typography-adg3', 'typography-minor3'];
+
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
-
-  function _typeof(obj) {
-    "@babel/helpers - typeof";
-
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
-      return typeof obj;
-    } : function (obj) {
-      return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
-    }, _typeof(obj);
-  }
-
-  function _toPrimitive(input, hint) {
-    if (_typeof(input) !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (_typeof(res) !== "object") return res;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return (hint === "string" ? String : Number)(input);
-  }
-
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return _typeof(key) === "symbol" ? key : String(key);
-  }
-
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
-  }
+  var CSS_PREFIX = 'ds';
+  var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
 
   function _arrayWithHoles(arr) {
     if (Array.isArray(arr)) return arr;
@@ -3346,45 +3345,49 @@
     return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
   }
 
-  /**
-   * This file contains the source of truth for themes and all associated meta data.
-   */
+  function _typeof(obj) {
+    "@babel/helpers - typeof";
 
-  /**
-   * Themes: The internal identifier of a theme.
-   * These ids are what the actual theme files/folders are called.
-   * style-dictionary will attempt to locate these in the file-system.
-   */
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+      return typeof obj;
+    } : function (obj) {
+      return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+    }, _typeof(obj);
+  }
 
-  /**
-   * ThemeOverrides: The internal identifier of a theme override. Which are themes that contain
-   * a subset of tokens intended to override an existing theme. These ids are what the actual
-   * theme files/folders are called. style-dictionary will attempt to locate these in the file-system.
-   * Theme overrides are temporary and there may not be any defined at times.
-   */
+  function _toPrimitive(input, hint) {
+    if (_typeof(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
 
-  /**
-   * Theme kinds: The type of theme.
-   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
-   * In the future other types may be introduced such as typography.
-   */
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof(key) === "symbol" ? key : String(key);
+  }
 
-  /**
-   * Theme modes: The general purpose of a theme.
-   * This attr is used to apply the appropriate system-preference option
-   * It may also be used as a selector for mode-specific overrides such as light/dark images.
-   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
-   */
-  var themeColorModes = ['light', 'dark', 'auto'];
-  /**
-   * Theme ids: The value that will be mounted to the DOM as a data attr
-   * For example: `data-theme="light:light dark:dark spacing:spacing"
-   *
-   * These ids must be kebab case
-   */
-  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape'];
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
+  }
 
   var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
+  var customThemeOptions = 'UNSAFE_themeOptions';
   var isThemeKind = function isThemeKind(themeKind) {
     return themeKinds.find(function (kind) {
       return kind === themeKind;
@@ -3412,7 +3415,7 @@
    */
   var themeStringToObject = function themeStringToObject(themeState) {
     return themeState.split(' ').map(function (theme) {
-      return theme.split(':');
+      return theme.split(/:([\s\S]*)/);
     }).reduce(function (themeObject, _ref) {
       var _ref2 = _slicedToArray(_ref, 2),
         kind = _ref2[0],
@@ -3424,30 +3427,36 @@
         // @ts-expect-error FIXME - this is a valid ts error
         themeObject[kind] = id;
       }
+      if (kind === customThemeOptions) {
+        try {
+          themeObject[customThemeOptions] = JSON.parse(id);
+        } catch (e) {
+        }
+      }
       return themeObject;
     }, {});
   };
 
-  function ownKeys(object, enumerableOnly) {
-    var keys = Object.keys(object);
+  function ownKeys(e, r) {
+    var t = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
-      var symbols = Object.getOwnPropertySymbols(object);
-      enumerableOnly && (symbols = symbols.filter(function (sym) {
-        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
-      })), keys.push.apply(keys, symbols);
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
     }
-    return keys;
+    return t;
   }
-  function _objectSpread(target) {
-    for (var i = 1; i < arguments.length; i++) {
-      var source = null != arguments[i] ? arguments[i] : {};
-      i % 2 ? ownKeys(Object(source), !0).forEach(function (key) {
-        _defineProperty(target, key, source[key]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) {
-        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
+  function _objectSpread(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
       });
     }
-    return target;
+    return e;
   }
   var isThemeColorMode = function isThemeColorMode(colorMode) {
     return themeColorModes.find(function (mode) {
@@ -3465,6 +3474,7 @@
       colorMode: colorMode
     });
   };
+  var getGlobalTheme$1 = getGlobalTheme;
 
   function _classCallCheck(instance, Constructor) {
     if (!(instance instanceof Constructor)) {
@@ -3516,7 +3526,7 @@
         var _this = this;
         if (!this.observer) {
           this.observer = new MutationObserver(function () {
-            _this.callback(getGlobalTheme());
+            _this.callback(getGlobalTheme$1());
           });
         }
         this.observer.observe(document.documentElement, {
@@ -3586,7 +3596,7 @@
    * @returns {string}
    */
   function addColorModeToUrl(urlString) {
-    var _getGlobalTheme = getGlobalTheme(),
+    var _getGlobalTheme = getGlobalTheme$1(),
       colorMode = _getGlobalTheme.colorMode;
     var url = new URL(urlString, document.baseURI);
     if (colorMode) {
@@ -6507,6 +6517,13 @@
   var getTokensCodesplittingFF = function getTokensCodesplittingFF() {
     return getBooleanFeatureFlag('connect-codesplitting_1tqgw') || getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
   };
+  var getSurfaceValue = function getSurfaceValue(extension_id) {
+    var iframe = document.getElementById(extension_id);
+    if (!iframe) {
+      return;
+    }
+    return getComputedStyle(iframe).getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+  };
   var ThemingModule = {
     /**
      * An array containing extension ID's for each app that has enabled theming.
@@ -6526,11 +6543,13 @@
       // Using the module name here because `this` would be undefined.
       if (ThemingModule.extensionIds.length) {
         ThemingModule.extensionIds.forEach(function (id) {
+          var surface = getSurfaceValue(id);
           host$1.broadcast('theme_changed', {
             id: id
           }, {
             newTheme: newTheme,
-            featureFlags: featureFlags
+            featureFlags: featureFlags,
+            surface: surface
           });
         });
       }
@@ -6548,7 +6567,8 @@
       if (!extension_id) {
         return;
       }
-      var initialTheme = getGlobalTheme();
+      var initialTheme = getGlobalTheme$1();
+      var surface = getSurfaceValue(extension_id);
       var featureFlags = {
         isTokensFirstEnabled: getTokensFirstFF(),
         isTokensCodesplittingEnabled: getTokensCodesplittingFF()
@@ -6562,7 +6582,8 @@
         id: extension_id
       }, {
         initialTheme: initialTheme,
-        featureFlags: featureFlags
+        featureFlags: featureFlags,
+        surface: surface
       });
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);
