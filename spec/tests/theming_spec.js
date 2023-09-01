@@ -111,7 +111,14 @@ describe('theming module', () => {
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback._context.extension_id },
-          { newTheme, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false } }
+          {
+            newTheme,
+            featureFlags: {
+              isTokensFirstEnabled: false,
+              isTokensCodesplittingEnabled: false,
+            },
+            surface: undefined,
+          }
         );
         done();
       });
@@ -139,12 +146,12 @@ describe('theming module', () => {
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback1._context.extension_id },
-          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false } }
+          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false }, surface: undefined }
         );
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback2._context.extension_id },
-          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false } }
+          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false }, surface: undefined }
         );
         done();
       });
@@ -380,6 +387,10 @@ describe('theming module', () => {
           newTheme: darkTheme,
           surface: 'green',
         });
+
+        const element = document.querySelectorAll('style[data-surface]');
+        expect(element.length).toEqual(1);
+        expect(element[0].innerHTML).toContain('green');
 
         done();
       });

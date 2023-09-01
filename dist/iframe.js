@@ -4368,7 +4368,7 @@ var AP = (function () {
   function appendSurface(surface) {
     var style = document.createElement('style');
     style.dataset.surface = '';
-    style.textContent = "\n    :root {\n      " + CURRENT_SURFACE_CSS_VAR + ": " + surface + ";\n    }\n  ";
+    style.textContent = "\n    html[data-color-mode][data-theme] {\n      " + CURRENT_SURFACE_CSS_VAR + ": " + surface + ";\n    }\n  ";
     document.head.append(style);
   }
   var Theming = {
@@ -4402,34 +4402,37 @@ var AP = (function () {
             case 2:
               // There will always be either an `initialTheme` or `newTheme`.
               newTheme = data.initialTheme || data.newTheme;
-              themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined; // Remove existing surface styles
+              themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
+              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
+                _context2.next = 12;
+                break;
+              }
+              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled)) {
+                _context2.next = 9;
+                break;
+              }
+              _context2.next = 8;
+              return setGlobalTheme$1({
+                colorMode: 'light'
+              }, themeLoadingStrategy);
+            case 8:
+              return _context2.abrupt("return");
+            case 9:
+              document.documentElement.removeAttribute('data-theme');
+              document.documentElement.removeAttribute('data-color-mode');
+              return _context2.abrupt("return");
+            case 12:
+              _context2.next = 14;
+              return setGlobalTheme$1(newTheme, themeLoadingStrategy);
+            case 14:
+              // Remove existing surface styles
               document.querySelectorAll('style[data-surface]').forEach(function (e) {
                 return e.remove();
               });
               if (!!data.surface) {
+                // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-              if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 14;
-                break;
-              }
-              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled)) {
-                _context2.next = 11;
-                break;
-              }
-              _context2.next = 10;
-              return setGlobalTheme$1({
-                colorMode: 'light'
-              }, themeLoadingStrategy);
-            case 10:
-              return _context2.abrupt("return");
-            case 11:
-              document.documentElement.removeAttribute('data-theme');
-              document.documentElement.removeAttribute('data-color-mode');
-              return _context2.abrupt("return");
-            case 14:
-              _context2.next = 16;
-              return setGlobalTheme$1(newTheme, themeLoadingStrategy);
             case 16:
             case "end":
               return _context2.stop();

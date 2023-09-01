@@ -1,5 +1,5 @@
 import simpleXDM from 'simple-xdm/host';
-import { getGlobalTheme, getTokenValue, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';

@@ -20,7 +20,7 @@ function appendSurface(surface) {
   const style = document.createElement('style');
   style.dataset.surface = '';
   style.textContent = `
-    :root {
+    html[data-color-mode][data-theme] {
       ${CURRENT_SURFACE_CSS_VAR}: ${surface};
     }
   `;
@@ -47,13 +47,6 @@ const Theming = {
         ? themeLoader
         : undefined;
 
-    // Remove existing surface styles
-    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
-
-    if (!!data.surface) {
-      appendSurface(data.surface);
-    }
-
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (data.featureFlags && data.featureFlags.isTokensFirstEnabled){
         await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
@@ -66,6 +59,13 @@ const Theming = {
     }
 
     await setGlobalTheme(newTheme, themeLoadingStrategy);
+
+    // Remove existing surface styles
+    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+    if (!!data.surface) {
+      // Surface styles must be applied after themes for specificity.
+      appendSurface(data.surface);
+    }
   },
 
   initializeThemeListeners() {
