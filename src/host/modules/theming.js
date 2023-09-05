@@ -1,5 +1,6 @@
 import simpleXDM from 'simple-xdm/host';
-import { getGlobalTheme, ThemeMutationObserver } from '@atlaskit/tokens';
+import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 
@@ -10,6 +11,15 @@ const getTokensFirstFF = () =>
 const getTokensCodesplittingFF = () =>
   getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
   getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
+
+const getSurfaceValue = (extension_id) => {
+  const iframe = document.getElementById(extension_id);
+  if (!iframe) {
+    return;
+  }
+
+  return getComputedStyle(iframe).getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+};
 
 const ThemingModule = {
   /**
@@ -30,7 +40,12 @@ const ThemingModule = {
     // Using the module name here because `this` would be undefined.
     if (ThemingModule.extensionIds.length) {
       ThemingModule.extensionIds.forEach((id) => {
-        simpleXDM.broadcast('theme_changed', { id }, { newTheme, featureFlags });
+        const surface = getSurfaceValue(id);
+        simpleXDM.broadcast(
+          'theme_changed',
+          { id },
+          { newTheme, featureFlags, surface }
+        );
       });
     }
   }),
@@ -52,6 +67,7 @@ const ThemingModule = {
     }
 
     const initialTheme = getGlobalTheme();
+    const surface = getSurfaceValue(extension_id);
     const featureFlags = {
       isTokensFirstEnabled: getTokensFirstFF(),
       isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
@@ -64,7 +80,7 @@ const ThemingModule = {
     simpleXDM.broadcast(
       'theme_initialized',
       { id: extension_id },
-      { initialTheme, featureFlags }
+      { initialTheme, featureFlags, surface }
     );
 
     if (!this.extensionIds.includes(extension_id)) {

@@ -308,4 +308,5 @@ html[data-color-mode="dark"][data-theme~="dark:legacy-dark"] {
   --ds-opacity-disabled: 0.4;
   --ds-opacity-loading: 0.2;
   --ds-UNSAFE-transparent: transparent;
+  --ds-elevation-surface-current: #1B2638;
 }

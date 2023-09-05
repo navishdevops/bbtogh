@@ -28,6 +28,9 @@ describe('theming module', () => {
   beforeEach(() => {
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
+    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+    document.querySelectorAll('style[data-theme]').forEach((e) => e.remove());
+    document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
     ThemingHost.extensionIds = [];
   });
 
@@ -50,7 +53,7 @@ describe('theming module', () => {
       expect(spy).toHaveBeenCalledWith(
         'theme_initialized',
         { id: fakeCallback._context.extension_id },
-        { initialTheme, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false } }
+        { initialTheme, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false }, surface: undefined }
       );
     });
 
@@ -108,7 +111,14 @@ describe('theming module', () => {
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback._context.extension_id },
-          { newTheme, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false } }
+          {
+            newTheme,
+            featureFlags: {
+              isTokensFirstEnabled: false,
+              isTokensCodesplittingEnabled: false,
+            },
+            surface: undefined,
+          }
         );
         done();
       });
@@ -136,12 +146,12 @@ describe('theming module', () => {
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback1._context.extension_id },
-          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false } }
+          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false }, surface: undefined }
         );
         expect(spy).toHaveBeenCalledWith(
           'theme_changed',
           { id: fakeCallback2._context.extension_id },
-          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false } }
+          { newTheme, featureFlags: { isTokensCodesplittingEnabled: false, isTokensFirstEnabled: false }, surface: undefined }
         );
         done();
       });
@@ -338,6 +348,100 @@ describe('theming module', () => {
 
         done();
       });
-    })
+    });
+
+    describe('Surface detection', () => {
+      it('should apply supplied surface color', async (done) => {
+        await ThemingPlugin.onThemeInitialized({ initialTheme: lightTheme, surface: 'red' });
+
+        const element = document.querySelectorAll('style[data-surface]');
+        expect(element.length).toEqual(1);
+        expect(element[0].innerHTML).toContain('red');
+        done();
+      });
+
+      it('should not apply supplied surface color if omitted', async (done) => {
+        await ThemingPlugin.onThemeInitialized({ initialTheme: lightTheme });
+
+        expect(document.querySelectorAll('style[data-surface]').length).toEqual(0);
+        done();
+      });
+
+      it('should not apply supplied surface color if undefined', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: lightTheme,
+          surface: undefined,
+        });
+        expect(document.querySelectorAll('style[data-surface]').length).toEqual(0);
+        done();
+      });
+
+      it('should apply supplied surface color on theme change', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: lightTheme,
+          surface: undefined,
+        });
+        expect(document.querySelectorAll('style[data-surface]').length).toEqual(0);
+
+        await ThemingPlugin.onThemeChanged({
+          newTheme: darkTheme,
+          surface: 'green',
+        });
+
+        const element = document.querySelectorAll('style[data-surface]');
+        expect(element.length).toEqual(1);
+        expect(element[0].innerHTML).toContain('green');
+
+        done();
+      });
+
+      it('should apply supplied surface color on theme change', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: lightTheme,
+          surface: '#fff',
+        });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(1);
+          expect(element[0].innerHTML).toContain('#fff');
+        }
+
+        await ThemingPlugin.onThemeChanged({
+          newTheme: darkTheme,
+          surface: '#000',
+        });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(1);
+          expect(element[0].innerHTML).toContain('#000');
+        }
+
+        done();
+      });
+
+      it('should remove surface color when theming is disabled', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: lightTheme,
+          surface: '#fff',
+        });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(1);
+          expect(element[0].innerHTML).toContain('#fff');
+        }
+
+        await ThemingPlugin.onThemeChanged({ newTheme: darkTheme });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(0);
+        }
+
+        done();
+      });
+    });
   });
 });
