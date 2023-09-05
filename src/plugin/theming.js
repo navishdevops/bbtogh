@@ -29,9 +29,11 @@ function appendSurface(surface) {
 
 const Theming = {
   isThemingEnabled: false,
+  forceNoCleanup: false,
 
   async onThemeInitialized(data) {
     Theming.isThemingEnabled = true;
+    Theming.forceNoCleanup = data.forceNoCleanup || false;
     await Theming.onThemeChanged(data);
   },
 
@@ -48,8 +50,18 @@ const Theming = {
         : undefined;
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
-      if (data.featureFlags && data.featureFlags.isTokensFirstEnabled){
-        await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
+      if (
+        (data.featureFlags && data.featureFlags.isTokensFirstEnabled) ||
+        Theming.forceNoCleanup
+      ) {
+        // If themes haven't been mounted before, mount the default prefs
+        if (!document.documentElement.hasAttribute('data-theme')) {
+          await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
+          return;
+        }
+
+        // else enable light mode
+        document.documentElement.setAttribute('data-color-mode', 'light');
         return;
       }
 

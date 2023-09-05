@@ -4604,15 +4604,17 @@ var AP = (function () {
   }
   var Theming = {
     isThemingEnabled: false,
+    forceNoCleanup: false,
     onThemeInitialized: function onThemeInitialized(data) {
       return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee() {
         return regenerator.wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               Theming.isThemingEnabled = true;
-              _context.next = 3;
+              Theming.forceNoCleanup = data.forceNoCleanup || false;
+              _context.next = 4;
               return Theming.onThemeChanged(data);
-            case 3:
+            case 4:
             case "end":
               return _context.stop();
           }
@@ -4638,7 +4640,7 @@ var AP = (function () {
                 _context2.next = 12;
                 break;
               }
-              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled)) {
+              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled || Theming.forceNoCleanup)) {
                 _context2.next = 9;
                 break;
               }

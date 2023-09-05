@@ -47,7 +47,29 @@ describe('theming module', () => {
         'light:light dark:dark spacing:spacing typography:typography';
       document.documentElement.setAttribute('data-color-mode', 'dark');
 
-      ThemingHost.initializeTheming(fakeCallback);
+      ThemingHost.initializeTheming(false, fakeCallback);
+
+      expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
+
+      const initialTheme = darkTheme;
+
+      expect(spy).toHaveBeenCalledWith(
+        'theme_initialized',
+        { id: fakeCallback._context.extension_id },
+        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false }, surface: undefined }
+      );
+    });
+
+    it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
+      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const spy = spyOn(host, 'broadcast');
+      const fakeCallback = getFakeCallback();
+
+      document.documentElement.dataset.theme =
+            'light:light dark:dark typography:typography';
+      document.documentElement.setAttribute('data-color-mode', 'dark');
+
+      ThemingHost.initializeTheming(true, fakeCallback);
 
       expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
 
@@ -58,6 +80,8 @@ describe('theming module', () => {
         { id: fakeCallback._context.extension_id },
         {
           initialTheme,
+          forceNoCleanup: true,
+          surface: undefined,
           featureFlags: {
             isTokensFirstEnabled: false,
             isTokensCodesplittingEnabled: false,
@@ -302,6 +326,40 @@ describe('theming module', () => {
       done();
     });
 
+    describe('Force no clean-up', () => {
+      it('should set default themes on the DOM when theming is disabled by default', async (done) => {
+        const initialTheme = {};
+
+        await ThemingPlugin.onThemeInitialized({ initialTheme, forceNoCleanup: true });
+
+        expect(document.documentElement.dataset.theme).toBe('dark:dark light:light');
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+        done();
+      });
+
+      it('should set default themes on the DOM when theming is disabled', async (done) => {
+        const initialTheme = lightTheme;
+
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme,
+          forceNoCleanup: true,
+        });
+
+        expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+        const newTheme = {};
+
+        await ThemingPlugin.onThemeChanged({ newTheme });
+
+        expect(document.documentElement.dataset.theme).toBe('dark:dark light:light typography:typography');
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
+
+        done();
+      });
+    });
+
     describe('Feature flag: isTokensFirstEnabled', () => {
       it('should set default themes on the DOM when theming is disabled by default', async (done) => {
         const initialTheme = {};
@@ -344,11 +402,9 @@ describe('theming module', () => {
         });
 
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light typography:typography spacing:spacing'
         );
-        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
-          'light'
-        );
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe('light');
 
         done();
       });

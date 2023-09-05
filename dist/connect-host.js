@@ -6569,7 +6569,8 @@
      * This event causes the plugin to react when the host's theme changes.
      */
     initializeTheming: function initializeTheming() {
-      var callback = Util.last(arguments);
+      var callback = arguments.length === 1 ? arguments[0] : arguments[1];
+      var forceNoCleanup = arguments.length === 1 ? false : arguments[0];
       if (!callback || !callback._context || !callback._context.extension_id) {
         return;
       }
@@ -6593,7 +6594,8 @@
       }, {
         initialTheme: initialTheme,
         featureFlags: featureFlags,
-        surface: surface
+        surface: surface,
+        forceNoCleanup: forceNoCleanup
       });
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);
