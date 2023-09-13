@@ -27,6 +27,10 @@ function appendSurface(surface) {
   document.head.append(style);
 }
 
+function removeSurface() {
+  document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+}
+
 const Theming = {
   isThemingEnabled: false,
   forceNoCleanup: false,
@@ -42,8 +46,8 @@ const Theming = {
       return;
     }
 
-    // There will always be either an `initialTheme` or `newTheme`.
     const newTheme = data.initialTheme || data.newTheme;
+
     const themeLoadingStrategy =
       data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled
         ? themeLoader
@@ -54,17 +58,13 @@ const Theming = {
         (data.featureFlags && data.featureFlags.isTokensFirstEnabled) ||
         Theming.forceNoCleanup
       ) {
-        // If themes haven't been mounted before, mount the default prefs
-        if (!document.documentElement.hasAttribute('data-theme')) {
-          await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
-          return;
-        }
-
-        // else enable light mode
-        document.documentElement.setAttribute('data-color-mode', 'light');
+        await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
+        removeSurface();
+        appendSurface('#fff');
         return;
       }
 
+      removeSurface();
       document.documentElement.removeAttribute('data-theme');
       document.documentElement.removeAttribute('data-color-mode');
       return;
@@ -72,8 +72,8 @@ const Theming = {
 
     await setGlobalTheme(newTheme, themeLoadingStrategy);
 
-    // Remove existing surface styles
-    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+    // Remove existing surface styles.
+    removeSurface();
     if (!!data.surface) {
       // Surface styles must be applied after themes for specificity.
       appendSurface(data.surface);
@@ -89,7 +89,7 @@ const Theming = {
       theme_initialized: Theming.onThemeInitialized,
       theme_changed: Theming.onThemeChanged,
     });
-  }
-}
+  },
+};
 
 export default Theming;

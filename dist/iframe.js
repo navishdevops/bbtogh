@@ -4602,6 +4602,11 @@ var AP = (function () {
     style.textContent = "\n    html[data-color-mode][data-theme] {\n      " + CURRENT_SURFACE_CSS_VAR + ": " + surface + ";\n    }\n  ";
     document.head.append(style);
   }
+  function removeSurface() {
+    document.querySelectorAll('style[data-surface]').forEach(function (e) {
+      return e.remove();
+    });
+  }
   var Theming = {
     isThemingEnabled: false,
     forceNoCleanup: false,
@@ -4633,15 +4638,14 @@ var AP = (function () {
               }
               return _context2.abrupt("return");
             case 2:
-              // There will always be either an `initialTheme` or `newTheme`.
               newTheme = data.initialTheme || data.newTheme;
               themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 12;
+                _context2.next = 15;
                 break;
               }
               if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled || Theming.forceNoCleanup)) {
-                _context2.next = 9;
+                _context2.next = 11;
                 break;
               }
               _context2.next = 8;
@@ -4649,24 +4653,25 @@ var AP = (function () {
                 colorMode: 'light'
               }, themeLoadingStrategy);
             case 8:
+              removeSurface();
+              appendSurface('#fff');
               return _context2.abrupt("return");
-            case 9:
+            case 11:
+              removeSurface();
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 12:
-              _context2.next = 14;
+            case 15:
+              _context2.next = 17;
               return setGlobalTheme$1(newTheme, themeLoadingStrategy);
-            case 14:
-              // Remove existing surface styles
-              document.querySelectorAll('style[data-surface]').forEach(function (e) {
-                return e.remove();
-              });
+            case 17:
+              // Remove existing surface styles.
+              removeSurface();
               if (!!data.surface) {
                 // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-            case 16:
+            case 19:
             case "end":
               return _context2.stop();
           }
