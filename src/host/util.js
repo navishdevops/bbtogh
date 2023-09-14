@@ -72,6 +72,18 @@ function isSupported(domElem, attr, value, defaultValue) {
   }
 }
 
+function getProduct(contextPath) {
+  if (contextPath === '/wiki') {
+    return 'Confluence';
+  }
+
+  if (contextPath === '') {
+    return 'Jira';
+  }
+
+  return '';
+}
+
 export default {
   escapeSelector,
   stringToDimension,
@@ -81,5 +93,6 @@ export default {
   pick,
   debounce,
   isSupported,
-  extend: Object.assign
+  extend: Object.assign,
+  getProduct,
 };

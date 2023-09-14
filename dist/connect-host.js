@@ -1969,6 +1969,15 @@
       return defaultValue;
     }
   }
+  function getProduct(contextPath) {
+    if (contextPath === '/wiki') {
+      return 'Confluence';
+    }
+    if (contextPath === '') {
+      return 'Jira';
+    }
+    return '';
+  }
   var Util = {
     escapeSelector: escapeSelector,
     stringToDimension: stringToDimension,
@@ -1978,7 +1987,8 @@
     pick: pick,
     debounce: debounce$1,
     isSupported: isSupported,
-    extend: Object.assign
+    extend: Object.assign,
+    getProduct: getProduct
   };
 
   var events = {
@@ -6595,8 +6605,13 @@
   var page = {
     setTitle: function setTitle(title, callback) {
       callback = Util.last(arguments);
-      if (callback._context.extension.options && callback._context.extension.options.isFullPage) {
-        document.title = title;
+      if (!callback._context.extension.options) {
+        return;
+      }
+      var contextPath = callback._context.extension.contextPath;
+      var productSuffix = ' - ' + Util.getProduct(contextPath);
+      if (callback._context.extension.options.isFullPage) {
+        document.title = title + productSuffix;
       }
     }
   };
