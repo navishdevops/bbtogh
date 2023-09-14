@@ -6592,6 +6592,15 @@
     }
   };
 
+  var page = {
+    setTitle: function setTitle(title, callback) {
+      callback = Util.last(arguments);
+      if (callback._context.extension.options && callback._context.extension.options.isFullPage) {
+        document.title = title;
+      }
+    }
+  };
+
   var WebItem = /*#__PURE__*/function () {
     function WebItem() {
       this._webitems = {};
@@ -6981,6 +6990,7 @@
   host$1.defineModule('dropdown', dropdown);
   host$1.defineModule('host', host);
   host$1.defineModule('theming', ThemingModule);
+  host$1.defineModule('page', page);
   EventDispatcher$1.register('module-define-custom', function (data) {
     host$1.defineModule(data.name, data.methods);
   });
