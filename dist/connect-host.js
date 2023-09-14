@@ -6608,7 +6608,7 @@
       if (!callback._context.extension.options) {
         return;
       }
-      var contextPath = callback._context.extension.contextPath;
+      var contextPath = callback._context.extension.options.contextPath;
       var productSuffix = ' - ' + Util.getProduct(contextPath);
       if (callback._context.extension.options.isFullPage) {
         document.title = title + productSuffix;

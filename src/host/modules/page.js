@@ -8,7 +8,7 @@ export default {
       return;
     }
 
-    const contextPath = callback._context.extension.contextPath;
+    const contextPath = callback._context.extension.options.contextPath;
 
     const productSuffix = ' - ' + util.getProduct(contextPath);
 
