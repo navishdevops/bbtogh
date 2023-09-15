@@ -1969,12 +1969,12 @@
       return defaultValue;
     }
   }
-  function getProduct(contextPath) {
-    if (contextPath === '/wiki') {
-      return 'Confluence';
-    }
-    if (contextPath === '') {
+  function guessProductFromModuleDefined(connectHost) {
+    if (connectHost.isModuleDefined('jira')) {
       return 'Jira';
+    }
+    if (connectHost.isModuleDefined('confluence')) {
+      return 'Confluence';
     }
     return '';
   }
@@ -1988,7 +1988,7 @@
     debounce: debounce$1,
     isSupported: isSupported,
     extend: Object.assign,
-    getProduct: getProduct
+    guessProductFromModuleDefined: guessProductFromModuleDefined
   };
 
   var events = {
@@ -6605,12 +6605,8 @@
   var page = {
     setTitle: function setTitle(title, callback) {
       callback = Util.last(arguments);
-      if (!callback._context.extension.options) {
-        return;
-      }
-      var contextPath = callback._context.extension.options.contextPath;
-      var productSuffix = ' - ' + Util.getProduct(contextPath);
-      if (callback._context.extension.options.isFullPage) {
+      var productSuffix = " - " + Util.guessProductFromModuleDefined(connectHost);
+      if (callback._context.extension.options && callback._context.extension.options.isFullPage) {
         document.title = title + productSuffix;
       }
     }

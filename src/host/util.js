@@ -72,13 +72,13 @@ function isSupported(domElem, attr, value, defaultValue) {
   }
 }
 
-function getProduct(contextPath) {
-  if (contextPath === '/wiki') {
-    return 'Confluence';
+function guessProductFromModuleDefined(connectHost) {
+  if (connectHost.isModuleDefined('jira')) {
+    return 'Jira';
   }
 
-  if (contextPath === '') {
-    return 'Jira';
+  if (connectHost.isModuleDefined('confluence')) {
+    return 'Confluence';
   }
 
   return '';
@@ -94,5 +94,5 @@ export default {
   debounce,
   isSupported,
   extend: Object.assign,
-  getProduct,
+  guessProductFromModuleDefined,
 };
