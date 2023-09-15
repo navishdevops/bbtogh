@@ -5,7 +5,7 @@ export default {
     callback = util.last(arguments);
 
     const productSuffix =
-      ' - ' + util.guessProductFromModuleDefined(connectHost);
+      ' - ' + util.guessProductFromModuleDefined(window.connectHost);
 
     if (
       callback._context.extension.options &&

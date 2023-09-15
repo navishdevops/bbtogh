@@ -6605,7 +6605,7 @@
   var page = {
     setTitle: function setTitle(title, callback) {
       callback = Util.last(arguments);
-      var productSuffix = ' - ' + Util.guessProductFromModuleDefined(connectHost);
+      var productSuffix = ' - ' + Util.guessProductFromModuleDefined(window.connectHost);
       if (callback._context.extension.options && callback._context.extension.options.isFullPage) {
         document.title = title + productSuffix;
       }
