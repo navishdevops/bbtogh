@@ -72,6 +72,18 @@ function isSupported(domElem, attr, value, defaultValue) {
   }
 }
 
+function guessProductFromModuleDefined(connectHost) {
+  if (connectHost.isModuleDefined('jira')) {
+    return 'Jira';
+  }
+
+  if (connectHost.isModuleDefined('confluence')) {
+    return 'Confluence';
+  }
+
+  return '';
+}
+
 export default {
   escapeSelector,
   stringToDimension,
@@ -81,5 +93,6 @@ export default {
   pick,
   debounce,
   isSupported,
-  extend: Object.assign
+  extend: Object.assign,
+  guessProductFromModuleDefined,
 };

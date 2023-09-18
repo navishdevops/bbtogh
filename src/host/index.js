@@ -12,6 +12,7 @@ import scrollPosition from './modules/scroll-position';
 import dropdown from './modules/dropdown';
 import host from './modules/host';
 import theming from './modules/theming';
+import page from './modules/page';
 import HostApi from './host-api';
 import InlineDialogWebItemComponent from './components/inline_dialog_webitem';
 import DialogWebItemComponent from './components/dialog_webitem';
@@ -46,6 +47,7 @@ simpleXDM.defineModule('scrollPosition', scrollPosition);
 simpleXDM.defineModule('dropdown', dropdown);
 simpleXDM.defineModule('host', host);
 simpleXDM.defineModule('theming', theming);
+simpleXDM.defineModule('page', page);
 
 EventDispatcher.register('module-define-custom', function (data) {
   simpleXDM.defineModule(data.name, data.methods);

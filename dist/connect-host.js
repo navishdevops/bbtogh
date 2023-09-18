@@ -1969,6 +1969,15 @@
       return defaultValue;
     }
   }
+  function guessProductFromModuleDefined(connectHost) {
+    if (connectHost.isModuleDefined('jira')) {
+      return 'Jira';
+    }
+    if (connectHost.isModuleDefined('confluence')) {
+      return 'Confluence';
+    }
+    return '';
+  }
   var Util = {
     escapeSelector: escapeSelector,
     stringToDimension: stringToDimension,
@@ -1978,7 +1987,8 @@
     pick: pick,
     debounce: debounce$1,
     isSupported: isSupported,
-    extend: Object.assign
+    extend: Object.assign,
+    guessProductFromModuleDefined: guessProductFromModuleDefined
   };
 
   var events = {
@@ -6592,6 +6602,16 @@
     }
   };
 
+  var page = {
+    setTitle: function setTitle(title, callback) {
+      callback = Util.last(arguments);
+      if (callback._context.extension.options && callback._context.extension.options.isFullPage) {
+        var productSuffix = ' - ' + Util.guessProductFromModuleDefined(window.connectHost);
+        document.title = title + productSuffix;
+      }
+    }
+  };
+
   var WebItem = /*#__PURE__*/function () {
     function WebItem() {
       this._webitems = {};
@@ -6981,6 +7001,7 @@
   host$1.defineModule('dropdown', dropdown);
   host$1.defineModule('host', host);
   host$1.defineModule('theming', ThemingModule);
+  host$1.defineModule('page', page);
   EventDispatcher$1.register('module-define-custom', function (data) {
     host$1.defineModule(data.name, data.methods);
   });
