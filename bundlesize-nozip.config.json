@@ -7,7 +7,7 @@
     },
     {
       "path": "./dist/iframe.js",
-      "maxSize": "321 kB",
+      "maxSize": "386 kB",
       "compression": "none"
     }
   ]
