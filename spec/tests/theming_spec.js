@@ -6,6 +6,7 @@ import ThemingPlugin from '../../src/plugin/theming';
 const lightTheme = {
   dark: 'dark',
   light: 'light',
+  spacing: 'spacing',
   typography: 'typography',
   colorMode: 'light',
 };
@@ -13,6 +14,7 @@ const lightTheme = {
 const darkTheme = {
   dark: 'dark',
   light: 'light',
+  spacing: 'spacing',
   typography: 'typography',
   colorMode: 'dark',
 };
