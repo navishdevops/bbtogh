@@ -54,7 +54,7 @@ const ThemingModule = {
    * This event causes the plugin to react when the host's theme changes.
    */
   initializeTheming() {
-    const callback = arguments.length === 1 ? arguments[0] : arguments[1];
+    const callback = util.last(arguments);
     const forceNoCleanup = arguments.length === 1 ? false : arguments[0];
 
     if (!callback || !callback._context || !callback._context.extension_id) {
