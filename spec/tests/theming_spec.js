@@ -47,7 +47,29 @@ describe('theming module', () => {
         'light:light dark:dark spacing:spacing typography:typography';
       document.documentElement.setAttribute('data-color-mode', 'dark');
 
-      ThemingHost.initializeTheming(fakeCallback);
+      ThemingHost.initializeTheming(false, fakeCallback);
+
+      expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
+
+      const initialTheme = darkTheme;
+
+      expect(spy).toHaveBeenCalledWith(
+        'theme_initialized',
+        { id: fakeCallback._context.extension_id },
+        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false }, surface: undefined }
+      );
+    });
+
+    it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
+      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const spy = spyOn(host, 'broadcast');
+      const fakeCallback = getFakeCallback();
+
+      document.documentElement.dataset.theme =
+            'light:light dark:dark spacing:spacing typography:typography';
+      document.documentElement.setAttribute('data-color-mode', 'dark');
+
+      ThemingHost.initializeTheming(true, fakeCallback);
 
       expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
 
@@ -58,6 +80,8 @@ describe('theming module', () => {
         { id: fakeCallback._context.extension_id },
         {
           initialTheme,
+          forceNoCleanup: true,
+          surface: undefined,
           featureFlags: {
             isTokensFirstEnabled: false,
             isTokensCodesplittingEnabled: false,
@@ -302,6 +326,52 @@ describe('theming module', () => {
       done();
     });
 
+    describe('Force no clean-up', () => {
+      it('should set default themes on the DOM when theming is disabled by default', async (done) => {
+        const initialTheme = {};
+
+        await ThemingPlugin.onThemeInitialized({ initialTheme, forceNoCleanup: true });
+
+        expect(document.documentElement.dataset.theme).toBe(
+          'dark:dark light:light spacing:spacing'
+        );
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
+          'light'
+        );
+
+        done();
+      });
+
+      it('should set default themes on the DOM when theming is disabled', async (done) => {
+        const initialTheme = lightTheme;
+
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme,
+          forceNoCleanup: true,
+        });
+
+        expect(document.documentElement.dataset.theme).toBe(
+          'dark:dark light:light spacing:spacing typography:typography'
+        );
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
+          'light'
+        );
+
+        const newTheme = {};
+
+        await ThemingPlugin.onThemeChanged({ newTheme });
+
+        expect(document.documentElement.dataset.theme).toBe(
+          'dark:dark light:light spacing:spacing'
+        );
+        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
+          'light'
+        );
+
+        done();
+      });
+    });
+
     describe('Feature flag: isTokensFirstEnabled', () => {
       it('should set default themes on the DOM when theming is disabled by default', async (done) => {
         const initialTheme = {};
@@ -460,6 +530,44 @@ describe('theming module', () => {
         const element = document.querySelectorAll('style[data-surface]');
         expect(element.length).toEqual(1);
         expect(element[0].innerHTML).toContain('red');
+        done();
+      });
+
+      it('should apply white surface color when forceNoCleanup is true', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: undefined,
+          surface: undefined,
+          forceNoCleanup: true,
+        });
+
+        const element = document.querySelectorAll('style[data-surface]');
+        expect(element.length).toEqual(1);
+        expect(element[0].innerHTML).toContain('#fff');
+        done();
+      });
+
+      it('should remove surface color on clean up', async (done) => {
+        await ThemingPlugin.onThemeInitialized({
+          initialTheme: lightTheme,
+          surface: '#fff',
+        });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(1);
+          expect(element[0].innerHTML).toContain('#fff');
+        }
+
+        await ThemingPlugin.onThemeChanged({
+          newTheme: undefined,
+          surface: undefined,
+        });
+
+        {
+          const element = document.querySelectorAll('style[data-surface]');
+          expect(element.length).toEqual(0);
+        }
+
         done();
       });
 

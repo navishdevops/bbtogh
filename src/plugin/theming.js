@@ -27,11 +27,17 @@ function appendSurface(surface) {
   document.head.append(style);
 }
 
+function removeSurface() {
+  document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+}
+
 const Theming = {
   isThemingEnabled: false,
+  forceNoCleanup: false,
 
   async onThemeInitialized(data) {
     Theming.isThemingEnabled = true;
+    Theming.forceNoCleanup = data.forceNoCleanup || false;
     await Theming.onThemeChanged(data);
   },
 
@@ -40,19 +46,25 @@ const Theming = {
       return;
     }
 
-    // There will always be either an `initialTheme` or `newTheme`.
     const newTheme = data.initialTheme || data.newTheme;
+
     const themeLoadingStrategy =
       data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled
         ? themeLoader
         : undefined;
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
-      if (data.featureFlags && data.featureFlags.isTokensFirstEnabled){
+      if (
+        (data.featureFlags && data.featureFlags.isTokensFirstEnabled) ||
+        Theming.forceNoCleanup
+      ) {
         await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
+        removeSurface();
+        appendSurface('#fff');
         return;
       }
 
+      removeSurface();
       document.documentElement.removeAttribute('data-theme');
       document.documentElement.removeAttribute('data-color-mode');
       return;
@@ -60,8 +72,8 @@ const Theming = {
 
     await setGlobalTheme(newTheme, themeLoadingStrategy);
 
-    // Remove existing surface styles
-    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+    // Remove existing surface styles.
+    removeSurface();
     if (!!data.surface) {
       // Surface styles must be applied after themes for specificity.
       appendSurface(data.surface);
@@ -77,7 +89,7 @@ const Theming = {
       theme_initialized: Theming.onThemeInitialized,
       theme_changed: Theming.onThemeChanged,
     });
-  }
-}
+  },
+};
 
 export default Theming;

@@ -6570,6 +6570,7 @@
      */
     initializeTheming: function initializeTheming() {
       var callback = Util.last(arguments);
+      var forceNoCleanup = arguments.length === 1 ? false : arguments[0];
       if (!callback || !callback._context || !callback._context.extension_id) {
         return;
       }
@@ -6593,7 +6594,8 @@
       }, {
         initialTheme: initialTheme,
         featureFlags: featureFlags,
-        surface: surface
+        surface: surface,
+        forceNoCleanup: forceNoCleanup
       });
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);
