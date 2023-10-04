@@ -3257,301 +3257,6 @@
     host$1.defineModule('_featureFlag', featureFlagModule);
   }
 
-  /**
-   * This file contains the source of truth for themes and all associated meta data.
-   */
-
-  /**
-   * Themes: The internal identifier of a theme.
-   * These ids are what the actual theme files/folders are called.
-   * style-dictionary will attempt to locate these in the file-system.
-   */
-
-  /**
-   * ThemeOverrides: The internal identifier of a theme override. Which are themes that contain
-   * a subset of tokens intended to override an existing theme. These ids are what the actual
-   * theme files/folders are called. style-dictionary will attempt to locate these in the file-system.
-   * Theme overrides are temporary and there may not be any defined at times.
-   */
-
-  /**
-   * Theme kinds: The type of theme.
-   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
-   * In the future other types may be introduced such as typography.
-   */
-
-  /**
-   * Theme modes: The general purpose of a theme.
-   * This attr is used to apply the appropriate system-preference option
-   * It may also be used as a selector for mode-specific overrides such as light/dark images.
-   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
-   */
-  var themeColorModes = ['light', 'dark', 'auto'];
-  /**
-   * Theme ids: The value that will be mounted to the DOM as a data attr
-   * For example: `data-theme="light:light dark:dark spacing:spacing"
-   *
-   * These ids must be kebab case
-   */
-  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape', 'typography-adg3', 'typography-minor3'];
-
-  var THEME_DATA_ATTRIBUTE = 'data-theme';
-  var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
-  var CSS_PREFIX = 'ds';
-  var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
-
-  function _arrayWithHoles(arr) {
-    if (Array.isArray(arr)) return arr;
-  }
-
-  function _iterableToArrayLimit(arr, i) {
-    var _i = null == arr ? null : "undefined" != typeof Symbol && arr[Symbol.iterator] || arr["@@iterator"];
-    if (null != _i) {
-      var _s,
-        _e,
-        _x,
-        _r,
-        _arr = [],
-        _n = !0,
-        _d = !1;
-      try {
-        if (_x = (_i = _i.call(arr)).next, 0 === i) {
-          if (Object(_i) !== _i) return;
-          _n = !1;
-        } else for (; !(_n = (_s = _x.call(_i)).done) && (_arr.push(_s.value), _arr.length !== i); _n = !0);
-      } catch (err) {
-        _d = !0, _e = err;
-      } finally {
-        try {
-          if (!_n && null != _i["return"] && (_r = _i["return"](), Object(_r) !== _r)) return;
-        } finally {
-          if (_d) throw _e;
-        }
-      }
-      return _arr;
-    }
-  }
-
-  function _arrayLikeToArray(arr, len) {
-    if (len == null || len > arr.length) len = arr.length;
-    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
-    return arr2;
-  }
-
-  function _unsupportedIterableToArray(o, minLen) {
-    if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-    var n = Object.prototype.toString.call(o).slice(8, -1);
-    if (n === "Object" && o.constructor) n = o.constructor.name;
-    if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
-  }
-
-  function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-
-  function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
-  }
-
-  function _typeof(obj) {
-    "@babel/helpers - typeof";
-
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
-      return typeof obj;
-    } : function (obj) {
-      return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
-    }, _typeof(obj);
-  }
-
-  function _toPrimitive(input, hint) {
-    if (_typeof(input) !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (_typeof(res) !== "object") return res;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return (hint === "string" ? String : Number)(input);
-  }
-
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return _typeof(key) === "symbol" ? key : String(key);
-  }
-
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
-  }
-
-  var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
-  var customThemeOptions = 'UNSAFE_themeOptions';
-  var isThemeKind = function isThemeKind(themeKind) {
-    return themeKinds.find(function (kind) {
-      return kind === themeKind;
-    }) !== undefined;
-  };
-  var isThemeIds = function isThemeIds(themeId) {
-    return themeIds.find(function (id) {
-      return id === themeId;
-    }) !== undefined;
-  };
-  var isColorMode = function isColorMode(modeId) {
-    return ['light', 'dark', 'auto'].includes(modeId);
-  };
-  /**
-   * Converts a string that is formatted for the `data-theme` HTML attribute
-   * to an object that can be passed to `setGlobalTheme`.
-   *
-   * @param {string} themes The themes that should be applied.
-   *
-   * @example
-   * ```
-   * themeStringToObject('dark:dark light:legacy-light spacing:spacing');
-   * // returns { dark: 'dark', light: 'legacy-light', spacing: 'spacing' }
-   * ```
-   */
-  var themeStringToObject = function themeStringToObject(themeState) {
-    return themeState.split(' ').map(function (theme) {
-      return theme.split(/:([\s\S]*)/);
-    }).reduce(function (themeObject, _ref) {
-      var _ref2 = _slicedToArray(_ref, 2),
-        kind = _ref2[0],
-        id = _ref2[1];
-      if (kind === 'colorMode' && isColorMode(id)) {
-        themeObject[kind] = id;
-      }
-      if (isThemeKind(kind) && isThemeIds(id)) {
-        // @ts-expect-error FIXME - this is a valid ts error
-        themeObject[kind] = id;
-      }
-      if (kind === customThemeOptions) {
-        try {
-          themeObject[customThemeOptions] = JSON.parse(id);
-        } catch (e) {
-        }
-      }
-      return themeObject;
-    }, {});
-  };
-
-  function _classCallCheck(instance, Constructor) {
-    if (!(instance instanceof Constructor)) {
-      throw new TypeError("Cannot call a class as a function");
-    }
-  }
-
-  function _defineProperties(target, props) {
-    for (var i = 0; i < props.length; i++) {
-      var descriptor = props[i];
-      descriptor.enumerable = descriptor.enumerable || false;
-      descriptor.configurable = true;
-      if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-    }
-  }
-  function _createClass(Constructor, protoProps, staticProps) {
-    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-    if (staticProps) _defineProperties(Constructor, staticProps);
-    Object.defineProperty(Constructor, "prototype", {
-      writable: false
-    });
-    return Constructor;
-  }
-
-  function ownKeys(e, r) {
-    var t = Object.keys(e);
-    if (Object.getOwnPropertySymbols) {
-      var o = Object.getOwnPropertySymbols(e);
-      r && (o = o.filter(function (r) {
-        return Object.getOwnPropertyDescriptor(e, r).enumerable;
-      })), t.push.apply(t, o);
-    }
-    return t;
-  }
-  function _objectSpread(e) {
-    for (var r = 1; r < arguments.length; r++) {
-      var t = null != arguments[r] ? arguments[r] : {};
-      r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
-        _defineProperty(e, r, t[r]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
-        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
-      });
-    }
-    return e;
-  }
-  var isThemeColorMode = function isThemeColorMode(colorMode) {
-    return themeColorModes.find(function (mode) {
-      return mode === colorMode;
-    }) !== undefined;
-  };
-  var getGlobalTheme = function getGlobalTheme() {
-    if (typeof document === 'undefined') {
-      return {};
-    }
-    var element = document.documentElement;
-    var colorMode = element.getAttribute(COLOR_MODE_ATTRIBUTE) || '';
-    var theme = element.getAttribute(THEME_DATA_ATTRIBUTE) || '';
-    return _objectSpread(_objectSpread({}, themeStringToObject(theme)), isThemeColorMode(colorMode) && {
-      colorMode: colorMode
-    });
-  };
-  var getGlobalTheme$1 = getGlobalTheme;
-
-  /**
-   * A MutationObserver which watches the `<html>` element for changes to the theme.
-   *
-   * In React, use the {@link useThemeObserver `useThemeObserver`} hook instead.
-   *
-   * @param {function} callback - A callback function which fires when the theme changes.
-   *
-   * @example
-   * ```
-   * const observer = new ThemeMutationObserver((theme) => {});
-   * observer.observe();
-   * ```
-   */
-  var ThemeMutationObserver = /*#__PURE__*/function () {
-    function ThemeMutationObserver(callback) {
-      _classCallCheck(this, ThemeMutationObserver);
-      _defineProperty(this, "observer", null);
-      _defineProperty(this, "mediaObserver", null);
-      this.callback = callback;
-    }
-    _createClass(ThemeMutationObserver, [{
-      key: "observe",
-      value: function observe() {
-        var _this = this;
-        if (!this.observer) {
-          this.observer = new MutationObserver(function () {
-            _this.callback(getGlobalTheme$1());
-          });
-        }
-        this.observer.observe(document.documentElement, {
-          attributeFilter: [THEME_DATA_ATTRIBUTE, COLOR_MODE_ATTRIBUTE]
-        });
-      }
-    }, {
-      key: "disconnect",
-      value: function disconnect() {
-        this.observer && this.observer.disconnect();
-      }
-    }]);
-    return ThemeMutationObserver;
-  }();
-
   // nowhere better to put this. Wires an extension for oldschool and new enviroments
   function createSimpleXdmExtension(extension) {
     var extensionConfig = extensionConfigSanitizer(extension);
@@ -3580,14 +3285,10 @@
     };
   }
   function extensionConfigSanitizer(extension) {
-    var url = extension.url;
-    if (getBooleanFeatureFlag('platform.design-system-team.color-mode-in-acjs-url') || getBooleanFeatureFlag('confluence.platform.design-system-team.color-mode-in-acjs-url')) {
-      url = addColorModeToUrl(extension.url);
-    }
     return {
       addon_key: extension.addon_key,
       key: extension.key,
-      url: url,
+      url: extension.url,
       options: extension.options
     };
   }
@@ -3596,23 +3297,6 @@
       definePerformanceModule();
     }
     defineFeatureFlagModule();
-  }
-
-  /**
-   * Takes a URL and appends the active color mode to it as a query parameter called `initialColorMode`.
-   *
-   * This can be used to apply styles to extensions immediately so as to avoid a flash of unstyled content.
-   * @param {string} urlString
-   * @returns {string}
-   */
-  function addColorModeToUrl(urlString) {
-    var _getGlobalTheme = getGlobalTheme$1(),
-      colorMode = _getGlobalTheme.colorMode;
-    var url = new URL(urlString, document.baseURI);
-    if (colorMode) {
-      url.searchParams.set('initialColorMode', colorMode);
-    }
-    return url.toString();
   }
   var simpleXdmUtils = {
     createSimpleXdmExtension: createSimpleXdmExtension,
@@ -6520,6 +6204,301 @@
       return;
     }, 'AP.host.getSelectedText()')
   };
+
+  /**
+   * This file contains the source of truth for themes and all associated meta data.
+   */
+
+  /**
+   * Themes: The internal identifier of a theme.
+   * These ids are what the actual theme files/folders are called.
+   * style-dictionary will attempt to locate these in the file-system.
+   */
+
+  /**
+   * ThemeOverrides: The internal identifier of a theme override. Which are themes that contain
+   * a subset of tokens intended to override an existing theme. These ids are what the actual
+   * theme files/folders are called. style-dictionary will attempt to locate these in the file-system.
+   * Theme overrides are temporary and there may not be any defined at times.
+   */
+
+  /**
+   * Theme kinds: The type of theme.
+   * Some themes are entirely focused on Color, whilst others are purely focused on spacing.
+   * In the future other types may be introduced such as typography.
+   */
+
+  /**
+   * Theme modes: The general purpose of a theme.
+   * This attr is used to apply the appropriate system-preference option
+   * It may also be used as a selector for mode-specific overrides such as light/dark images.
+   * The idea is there may exist many color themes, but every theme must either fit into light or dark.
+   */
+  var themeColorModes = ['light', 'dark', 'auto'];
+  /**
+   * Theme ids: The value that will be mounted to the DOM as a data attr
+   * For example: `data-theme="light:light dark:dark spacing:spacing"
+   *
+   * These ids must be kebab case
+   */
+  var themeIds = ['light', 'dark', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape', 'typography-adg3', 'typography-minor3'];
+
+  var THEME_DATA_ATTRIBUTE = 'data-theme';
+  var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
+  var CSS_PREFIX = 'ds';
+  var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
+
+  function _arrayWithHoles(arr) {
+    if (Array.isArray(arr)) return arr;
+  }
+
+  function _iterableToArrayLimit(arr, i) {
+    var _i = null == arr ? null : "undefined" != typeof Symbol && arr[Symbol.iterator] || arr["@@iterator"];
+    if (null != _i) {
+      var _s,
+        _e,
+        _x,
+        _r,
+        _arr = [],
+        _n = !0,
+        _d = !1;
+      try {
+        if (_x = (_i = _i.call(arr)).next, 0 === i) {
+          if (Object(_i) !== _i) return;
+          _n = !1;
+        } else for (; !(_n = (_s = _x.call(_i)).done) && (_arr.push(_s.value), _arr.length !== i); _n = !0);
+      } catch (err) {
+        _d = !0, _e = err;
+      } finally {
+        try {
+          if (!_n && null != _i["return"] && (_r = _i["return"](), Object(_r) !== _r)) return;
+        } finally {
+          if (_d) throw _e;
+        }
+      }
+      return _arr;
+    }
+  }
+
+  function _arrayLikeToArray(arr, len) {
+    if (len == null || len > arr.length) len = arr.length;
+    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+    return arr2;
+  }
+
+  function _unsupportedIterableToArray(o, minLen) {
+    if (!o) return;
+    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+    var n = Object.prototype.toString.call(o).slice(8, -1);
+    if (n === "Object" && o.constructor) n = o.constructor.name;
+    if (n === "Map" || n === "Set") return Array.from(o);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+  }
+
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+
+  function _slicedToArray(arr, i) {
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
+  }
+
+  function _typeof(obj) {
+    "@babel/helpers - typeof";
+
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (obj) {
+      return typeof obj;
+    } : function (obj) {
+      return obj && "function" == typeof Symbol && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+    }, _typeof(obj);
+  }
+
+  function _toPrimitive(input, hint) {
+    if (_typeof(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
+
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof(key) === "symbol" ? key : String(key);
+  }
+
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
+  }
+
+  var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
+  var customThemeOptions = 'UNSAFE_themeOptions';
+  var isThemeKind = function isThemeKind(themeKind) {
+    return themeKinds.find(function (kind) {
+      return kind === themeKind;
+    }) !== undefined;
+  };
+  var isThemeIds = function isThemeIds(themeId) {
+    return themeIds.find(function (id) {
+      return id === themeId;
+    }) !== undefined;
+  };
+  var isColorMode = function isColorMode(modeId) {
+    return ['light', 'dark', 'auto'].includes(modeId);
+  };
+  /**
+   * Converts a string that is formatted for the `data-theme` HTML attribute
+   * to an object that can be passed to `setGlobalTheme`.
+   *
+   * @param {string} themes The themes that should be applied.
+   *
+   * @example
+   * ```
+   * themeStringToObject('dark:dark light:legacy-light spacing:spacing');
+   * // returns { dark: 'dark', light: 'legacy-light', spacing: 'spacing' }
+   * ```
+   */
+  var themeStringToObject = function themeStringToObject(themeState) {
+    return themeState.split(' ').map(function (theme) {
+      return theme.split(/:([\s\S]*)/);
+    }).reduce(function (themeObject, _ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        kind = _ref2[0],
+        id = _ref2[1];
+      if (kind === 'colorMode' && isColorMode(id)) {
+        themeObject[kind] = id;
+      }
+      if (isThemeKind(kind) && isThemeIds(id)) {
+        // @ts-expect-error FIXME - this is a valid ts error
+        themeObject[kind] = id;
+      }
+      if (kind === customThemeOptions) {
+        try {
+          themeObject[customThemeOptions] = JSON.parse(id);
+        } catch (e) {
+        }
+      }
+      return themeObject;
+    }, {});
+  };
+
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+
+  function ownKeys(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var isThemeColorMode = function isThemeColorMode(colorMode) {
+    return themeColorModes.find(function (mode) {
+      return mode === colorMode;
+    }) !== undefined;
+  };
+  var getGlobalTheme = function getGlobalTheme() {
+    if (typeof document === 'undefined') {
+      return {};
+    }
+    var element = document.documentElement;
+    var colorMode = element.getAttribute(COLOR_MODE_ATTRIBUTE) || '';
+    var theme = element.getAttribute(THEME_DATA_ATTRIBUTE) || '';
+    return _objectSpread(_objectSpread({}, themeStringToObject(theme)), isThemeColorMode(colorMode) && {
+      colorMode: colorMode
+    });
+  };
+  var getGlobalTheme$1 = getGlobalTheme;
+
+  /**
+   * A MutationObserver which watches the `<html>` element for changes to the theme.
+   *
+   * In React, use the {@link useThemeObserver `useThemeObserver`} hook instead.
+   *
+   * @param {function} callback - A callback function which fires when the theme changes.
+   *
+   * @example
+   * ```
+   * const observer = new ThemeMutationObserver((theme) => {});
+   * observer.observe();
+   * ```
+   */
+  var ThemeMutationObserver = /*#__PURE__*/function () {
+    function ThemeMutationObserver(callback) {
+      _classCallCheck(this, ThemeMutationObserver);
+      _defineProperty(this, "observer", null);
+      _defineProperty(this, "mediaObserver", null);
+      this.callback = callback;
+    }
+    _createClass(ThemeMutationObserver, [{
+      key: "observe",
+      value: function observe() {
+        var _this = this;
+        if (!this.observer) {
+          this.observer = new MutationObserver(function () {
+            _this.callback(getGlobalTheme$1());
+          });
+        }
+        this.observer.observe(document.documentElement, {
+          attributeFilter: [THEME_DATA_ATTRIBUTE, COLOR_MODE_ATTRIBUTE]
+        });
+      }
+    }, {
+      key: "disconnect",
+      value: function disconnect() {
+        this.observer && this.observer.disconnect();
+      }
+    }]);
+    return ThemeMutationObserver;
+  }();
 
   var getTokensFirstFF = function getTokensFirstFF() {
     return getBooleanFeatureFlag('connect-tokens-first-jira_f1ufl') || getBooleanFeatureFlag('com.atlassian.connect.connect.tokensfirst_3dg08');
