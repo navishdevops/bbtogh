@@ -17,18 +17,12 @@ function themeLoader(id) {
 }
 
 function appendSurface(surface) {
-  const style = document.createElement('style');
-  style.dataset.surface = '';
-  style.textContent = `
-    html[data-color-mode][data-theme] {
-      ${CURRENT_SURFACE_CSS_VAR}: ${surface};
-    }
-  `;
-  document.head.append(style);
+  document.documentElement.style.removeProperty(CURRENT_SURFACE_CSS_VAR);
+  document.documentElement.style.setProperty(CURRENT_SURFACE_CSS_VAR, surface);
 }
 
 function removeSurface() {
-  document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+  document.documentElement.style.removeProperty(CURRENT_SURFACE_CSS_VAR);
 }
 
 const Theming = {

@@ -4597,15 +4597,11 @@ var AP = (function () {
     document.head.appendChild(link);
   }
   function appendSurface(surface) {
-    var style = document.createElement('style');
-    style.dataset.surface = '';
-    style.textContent = "\n    html[data-color-mode][data-theme] {\n      " + CURRENT_SURFACE_CSS_VAR + ": " + surface + ";\n    }\n  ";
-    document.head.append(style);
+    document.documentElement.style.removeProperty(CURRENT_SURFACE_CSS_VAR);
+    document.documentElement.style.setProperty(CURRENT_SURFACE_CSS_VAR, surface);
   }
   function removeSurface() {
-    document.querySelectorAll('style[data-surface]').forEach(function (e) {
-      return e.remove();
-    });
+    document.documentElement.style.removeProperty(CURRENT_SURFACE_CSS_VAR);
   }
   var Theming = {
     isThemingEnabled: false,

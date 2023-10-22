@@ -2,6 +2,7 @@ import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
 import ThemingHost from '../../src/host/modules/theming';
 import ThemingPlugin from '../../src/plugin/theming';
+import { CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 const lightTheme = {
   dark: 'dark',
@@ -527,9 +528,10 @@ describe('theming module', () => {
           surface: 'red',
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('red');
+        expect(
+          document.documentElement.style.getPropertyValue(CURRENT_SURFACE_CSS_VAR)
+        ).toBe('red');
+
         done();
       });
 
@@ -540,9 +542,9 @@ describe('theming module', () => {
           forceNoCleanup: true,
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('#fff');
+        expect(
+          document.documentElement.style.getPropertyValue(CURRENT_SURFACE_CSS_VAR)
+        ).toBe('#fff');
         done();
       });
 
@@ -552,21 +554,20 @@ describe('theming module', () => {
           surface: '#fff',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(
+          document.documentElement.style.getPropertyValue(CURRENT_SURFACE_CSS_VAR)
+        ).toBe('#fff');
 
         await ThemingPlugin.onThemeChanged({
           newTheme: undefined,
           surface: undefined,
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(0);
-        }
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('');
 
         done();
       });
@@ -574,9 +575,11 @@ describe('theming module', () => {
       it('should not apply supplied surface color if omitted', async (done) => {
         await ThemingPlugin.onThemeInitialized({ initialTheme: lightTheme });
 
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('');
         done();
       });
 
@@ -585,9 +588,11 @@ describe('theming module', () => {
           initialTheme: lightTheme,
           surface: undefined,
         });
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('');
         done();
       });
 
@@ -596,18 +601,22 @@ describe('theming module', () => {
           initialTheme: lightTheme,
           surface: undefined,
         });
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('');
 
         await ThemingPlugin.onThemeChanged({
           newTheme: darkTheme,
           surface: 'green',
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('green');
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('green');
 
         done();
       });
@@ -618,23 +627,22 @@ describe('theming module', () => {
           surface: '#fff',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('#fff');
 
         await ThemingPlugin.onThemeChanged({
           newTheme: darkTheme,
           surface: '#000',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#000');
-        }
-
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('#000');
         done();
       });
 
@@ -644,18 +652,19 @@ describe('theming module', () => {
           surface: '#fff',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('#fff');
 
         await ThemingPlugin.onThemeChanged({ newTheme: darkTheme });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(0);
-        }
+        expect(
+          document.documentElement.style.getPropertyValue(
+            CURRENT_SURFACE_CSS_VAR
+          )
+        ).toBe('');
 
         done();
       });
