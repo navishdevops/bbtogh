@@ -6981,7 +6981,7 @@
    * Add version
    */
   if (!window._AP.version) {
-    window._AP.version = '5.3.112';
+    window._AP.version = '5.3.113';
   }
   host$1.defineModule('messages', messages);
   host$1.defineModule('flag', flag);
