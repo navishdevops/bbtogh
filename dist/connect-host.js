@@ -6608,9 +6608,9 @@
    */
   var page = {
     /**
+     * Sets the title of the document when a full page iframe is loaded.
      * @memberOf module:Page
-     * @name setTitle
-     * @description Sets the title of the document when a full page iframe is loaded.
+     * @method setTitle
      * @param {String} title the title of the document to be set.
      * @example
      * AP.page.setTitle(title)
