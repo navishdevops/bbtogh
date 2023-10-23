@@ -30,7 +30,8 @@ describe('theming module', () => {
   beforeEach(() => {
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
-    document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+    document.documentElement.removeAttribute('data-surface');
+    document.querySelectorAll('link[data-surface]').forEach((e) => e.remove());
     document.querySelectorAll('style[data-theme]').forEach((e) => e.remove());
     document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
     ThemingHost.extensionIds = [];
@@ -433,8 +434,6 @@ describe('theming module', () => {
           featureFlags: { isTokensCodesplittingEnabled: true },
         });
 
-        console.log(document.documentElement.outerHTML);
-
         expect(
           document.querySelectorAll('link[data-theme="light"').length
         ).toEqual(1);
@@ -521,141 +520,121 @@ describe('theming module', () => {
     });
 
     describe('Surface detection', () => {
-      it('should apply supplied surface color', async (done) => {
+      it('should apply supplied surface level', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
-          surface: 'red',
+          surface: 'raised',
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('red');
+        expect(document.querySelector('link[data-surface]')).not.toBeFalsy();
+        expect(document.documentElement.getAttribute('data-surface')).toContain('raised');
         done();
       });
 
-      it('should apply white surface color when forceNoCleanup is true', async (done) => {
+      it('should remove surface level attr when forceNoCleanup is true (but keep styles)', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: undefined,
           surface: undefined,
           forceNoCleanup: true,
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('#fff');
+        expect(document.documentElement.getAttribute('data-surface')).toBeNull();
         done();
       });
 
-      it('should remove surface color on clean up', async (done) => {
+      it('should remove surface level on clean up', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
-          surface: '#fff',
+          surface: 'raised',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(document.querySelector('link[data-surface]')).not.toBeFalsy();
+        expect(document.documentElement.getAttribute('data-surface')).toContain('raised');
 
         await ThemingPlugin.onThemeChanged({
           newTheme: undefined,
           surface: undefined,
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(0);
-        }
+        expect(document.documentElement.getAttribute('data-surface')).toBeNull();
 
         done();
       });
 
-      it('should not apply supplied surface color if omitted', async (done) => {
+      it('should not apply supplied surface level if omitted', async (done) => {
         await ThemingPlugin.onThemeInitialized({ initialTheme: lightTheme });
 
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.getAttribute('data-surface')
+        ).toBeNull();
+        expect(document.querySelector('link[data-surface]')).toBeNull();
         done();
       });
 
-      it('should not apply supplied surface color if undefined', async (done) => {
+      it('should not apply supplied surface level if undefined', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
           surface: undefined,
         });
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.getAttribute('data-surface')
+        ).toBeNull();
+        expect(document.querySelector('link[data-surface]')).toBeNull();
         done();
       });
 
-      it('should apply supplied surface color on theme change', async (done) => {
+      it('should apply supplied surface level on theme change', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
           surface: undefined,
         });
-        expect(document.querySelectorAll('style[data-surface]').length).toEqual(
-          0
-        );
+        expect(
+          document.documentElement.getAttribute('data-surface')
+        ).toBeNull();
+        expect(document.querySelector('link[data-surface]')).toBeNull();
 
         await ThemingPlugin.onThemeChanged({
           newTheme: darkTheme,
-          surface: 'green',
+          surface: 'overlay',
         });
 
-        const element = document.querySelectorAll('style[data-surface]');
-        expect(element.length).toEqual(1);
-        expect(element[0].innerHTML).toContain('green');
+        expect(document.querySelector('link[data-surface]')).not.toBeFalsy();
+        expect(document.documentElement.getAttribute('data-surface')).toContain('overlay');
 
         done();
       });
 
-      it('should apply supplied surface color on theme change', async (done) => {
+      it('should apply supplied surface level on theme change', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
-          surface: '#fff',
+          surface: 'raised',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(document.querySelector('link[data-surface]')).not.toBeFalsy();
+        expect(document.documentElement.getAttribute('data-surface')).toContain('raised');
 
         await ThemingPlugin.onThemeChanged({
           newTheme: darkTheme,
-          surface: '#000',
+          surface: 'overlay',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#000');
-        }
+        expect(document.documentElement.getAttribute('data-surface')).toContain('overlay');
 
         done();
       });
 
-      it('should remove surface color when theming is disabled', async (done) => {
+      it('should remove surface level when theming is disabled', async (done) => {
         await ThemingPlugin.onThemeInitialized({
           initialTheme: lightTheme,
-          surface: '#fff',
+          surface: 'overlay',
         });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(1);
-          expect(element[0].innerHTML).toContain('#fff');
-        }
+        expect(document.querySelector('link[data-surface]')).not.toBeFalsy();
+        expect(document.documentElement.getAttribute('data-surface')).toContain('overlay');
 
         await ThemingPlugin.onThemeChanged({ newTheme: darkTheme });
 
-        {
-          const element = document.querySelectorAll('style[data-surface]');
-          expect(element.length).toEqual(0);
-        }
+        expect(document.documentElement.getAttribute('data-surface')).toBeNull();
 
         done();
       });

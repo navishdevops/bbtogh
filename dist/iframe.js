@@ -3681,8 +3681,6 @@ var AP = (function () {
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
   var CONTRAST_MODE_ATTRIBUTE = 'data-contrast-mode';
   var CUSTOM_THEME_ATTRIBUTE = 'data-custom-theme';
-  var CSS_PREFIX = 'ds';
-  var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
 
   var _ref, _globalThis$process, _globalThis$process$e, _globalThis$process2, _globalThis$process2$;
   // We can't rely on NODE_ENV === 'test' if its value is already configured by the consumer to some other value, so better to use JEST_WORKER_ID
@@ -4853,27 +4851,32 @@ var AP = (function () {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
+  function appendStyle(id, url, attr) {
+    if (attr === void 0) {
+      attr = 'theme';
+    }
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    link.dataset[attr] = id;
+    document.head.appendChild(link);
+  }
   function themeLoader(id) {
     var stylesheetUrl = "https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_" + id + ".css";
     if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
       return;
     }
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = stylesheetUrl;
-    link.dataset.theme = id;
-    document.head.appendChild(link);
+    appendStyle(id, stylesheetUrl);
   }
   function appendSurface(surface) {
-    var style = document.createElement('style');
-    style.dataset.surface = '';
-    style.textContent = "\n    html[data-color-mode][data-theme] {\n      " + CURRENT_SURFACE_CSS_VAR + ": " + surface + ";\n    }\n  ";
-    document.head.append(style);
+    document.documentElement.dataset.surface = surface;
+    if (document.querySelector('link[data-surface]')) {
+      return;
+    }
+    appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
   }
   function removeSurface() {
-    document.querySelectorAll('style[data-surface]').forEach(function (e) {
-      return e.remove();
-    });
+    delete document.documentElement.dataset.surface;
   }
   var Theming = {
     isThemingEnabled: false,
@@ -4909,11 +4912,11 @@ var AP = (function () {
               newTheme = data.initialTheme || data.newTheme;
               themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 15;
+                _context2.next = 14;
                 break;
               }
               if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled || Theming.forceNoCleanup)) {
-                _context2.next = 11;
+                _context2.next = 10;
                 break;
               }
               _context2.next = 8;
@@ -4922,24 +4925,23 @@ var AP = (function () {
               }, themeLoadingStrategy);
             case 8:
               removeSurface();
-              appendSurface('#fff');
               return _context2.abrupt("return");
-            case 11:
+            case 10:
               removeSurface();
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 15:
-              _context2.next = 17;
+            case 14:
+              _context2.next = 16;
               return setGlobalTheme$1(newTheme, themeLoadingStrategy);
-            case 17:
+            case 16:
               // Remove existing surface styles.
               removeSurface();
               if (!!data.surface) {
                 // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-            case 19:
+            case 18:
             case "end":
               return _context2.stop();
           }

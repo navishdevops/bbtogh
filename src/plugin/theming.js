@@ -1,6 +1,15 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
+function appendStyle(id, url, attr = 'theme') {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = url;
+  link.dataset[attr] = id;
+
+  document.head.appendChild(link);
+}
+
 function themeLoader(id) {
   const stylesheetUrl = `https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_${id}.css`;
 
@@ -8,27 +17,21 @@ function themeLoader(id) {
     return;
   }
 
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = stylesheetUrl;
-  link.dataset.theme = id;
-
-  document.head.appendChild(link);
+  appendStyle(id, stylesheetUrl);
 }
 
 function appendSurface(surface) {
-  const style = document.createElement('style');
-  style.dataset.surface = '';
-  style.textContent = `
-    html[data-color-mode][data-theme] {
-      ${CURRENT_SURFACE_CSS_VAR}: ${surface};
-    }
-  `;
-  document.head.append(style);
+  document.documentElement.dataset.surface = surface;
+
+  if (document.querySelector('link[data-surface]')) {
+    return;
+  }
+
+  appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface')
 }
 
 function removeSurface() {
-  document.querySelectorAll('style[data-surface]').forEach((e) => e.remove());
+  delete document.documentElement.dataset.surface;
 }
 
 const Theming = {
@@ -60,7 +63,6 @@ const Theming = {
       ) {
         await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
         removeSurface();
-        appendSurface('#fff');
         return;
       }
 
