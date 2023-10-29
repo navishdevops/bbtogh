@@ -132,6 +132,10 @@ function buildCss(options) {
   options = options || {};
   options.dest = options.dest || 'dist';
 
+  gulp
+    .src('src/css/plugin/surfaces.css')
+    .pipe(gulp.dest(options.dest));
+
   var g = gulp.src('src/css/host/**/*.css')
     .pipe(concat('connect-host.css'))
     .pipe(gulp.dest(options.dest));
@@ -141,6 +145,7 @@ function buildCss(options) {
       .pipe(cleanCSS())
       .pipe(gulp.dest(options.dest));
   }
+
   return g;
 }
 

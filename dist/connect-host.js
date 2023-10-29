@@ -6511,7 +6511,17 @@
     if (!iframe) {
       return;
     }
-    return getComputedStyle(iframe).getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+    var styles = getComputedStyle(iframe);
+    var currentSurface = styles.getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+    var raised = styles.getPropertyValue('--ds-surface-raised');
+    var overlay = styles.getPropertyValue('--ds-surface-overlay');
+    if (currentSurface === raised) {
+      return 'raised';
+    }
+    if (currentSurface === overlay) {
+      return 'overlay';
+    }
+    return;
   };
   var ThemingModule = {
     /**

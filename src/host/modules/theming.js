@@ -18,7 +18,20 @@ const getSurfaceValue = (extension_id) => {
     return;
   }
 
-  return getComputedStyle(iframe).getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+  const styles = getComputedStyle(iframe);
+  const currentSurface = styles.getPropertyValue(CURRENT_SURFACE_CSS_VAR);
+  const raised = styles.getPropertyValue('--ds-surface-raised');
+  const overlay = styles.getPropertyValue('--ds-surface-overlay');
+
+  if (currentSurface === raised) {
+    return 'raised';
+  }
+
+  if (currentSurface === overlay) {
+    return 'overlay';
+  }
+
+  return;
 };
 
 const ThemingModule = {
