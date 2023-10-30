@@ -27,7 +27,7 @@ function appendSurface(surface) {
     return;
   }
 
-  appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface')
+  appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
 }
 
 function removeSurface() {
@@ -57,10 +57,7 @@ const Theming = {
         : undefined;
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
-      if (
-        (data.featureFlags && data.featureFlags.isTokensFirstEnabled) ||
-        Theming.forceNoCleanup
-      ) {
+      if (Theming.forceNoCleanup) {
         await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
         removeSurface();
         return;

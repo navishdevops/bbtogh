@@ -4880,7 +4880,7 @@ var AP = (function () {
                 _context2.next = 14;
                 break;
               }
-              if (!(data.featureFlags && data.featureFlags.isTokensFirstEnabled || Theming.forceNoCleanup)) {
+              if (!Theming.forceNoCleanup) {
                 _context2.next = 10;
                 break;
               }
