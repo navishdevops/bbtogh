@@ -6476,9 +6476,6 @@
     return ThemeMutationObserver;
   }();
 
-  var getTokensFirstFF = function getTokensFirstFF() {
-    return getBooleanFeatureFlag('connect-tokens-first-jira_f1ufl') || getBooleanFeatureFlag('com.atlassian.connect.connect.tokensfirst_3dg08');
-  };
   var getTokensCodesplittingFF = function getTokensCodesplittingFF() {
     return getBooleanFeatureFlag('connect-codesplitting_1tqgw') || getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
   };
@@ -6511,7 +6508,6 @@
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
       var featureFlags = {
-        isTokensFirstEnabled: getTokensFirstFF(),
         isTokensCodesplittingEnabled: getTokensCodesplittingFF()
       };
 
@@ -6546,7 +6542,6 @@
       var initialTheme = getGlobalTheme$1();
       var surface = getSurfaceValue(extension_id);
       var featureFlags = {
-        isTokensFirstEnabled: getTokensFirstFF(),
         isTokensCodesplittingEnabled: getTokensCodesplittingFF()
       };
 

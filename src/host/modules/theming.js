@@ -4,10 +4,6 @@ import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 
-const getTokensFirstFF = () =>
-  getBooleanFeatureFlag('connect-tokens-first-jira_f1ufl') ||
-  getBooleanFeatureFlag('com.atlassian.connect.connect.tokensfirst_3dg08');
-
 const getTokensCodesplittingFF = () =>
   getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
   getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
@@ -46,7 +42,6 @@ const ThemingModule = {
    */
   themeObserver: new ThemeMutationObserver((newTheme) => {
     const featureFlags = {
-      isTokensFirstEnabled: getTokensFirstFF(),
       isTokensCodesplittingEnabled: getTokensCodesplittingFF()
     };
 
@@ -83,7 +78,6 @@ const ThemingModule = {
     const initialTheme = getGlobalTheme();
     const surface = getSurfaceValue(extension_id);
     const featureFlags = {
-      isTokensFirstEnabled: getTokensFirstFF(),
       isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
     };
 

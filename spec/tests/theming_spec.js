@@ -57,7 +57,7 @@ describe('theming module', () => {
       expect(spy).toHaveBeenCalledWith(
         'theme_initialized',
         { id: fakeCallback._context.extension_id },
-        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensFirstEnabled: false, isTokensCodesplittingEnabled: false }, surface: undefined }
+        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
       );
     });
 
@@ -84,7 +84,6 @@ describe('theming module', () => {
           forceNoCleanup: true,
           surface: undefined,
           featureFlags: {
-            isTokensFirstEnabled: false,
             isTokensCodesplittingEnabled: false,
           },
           surface: undefined,
@@ -154,7 +153,6 @@ describe('theming module', () => {
           {
             newTheme,
             featureFlags: {
-              isTokensFirstEnabled: false,
               isTokensCodesplittingEnabled: false,
             },
             surface: undefined,
@@ -192,7 +190,6 @@ describe('theming module', () => {
             newTheme,
             featureFlags: {
               isTokensCodesplittingEnabled: false,
-              isTokensFirstEnabled: false,
             },
             surface: undefined,
           }
@@ -204,7 +201,6 @@ describe('theming module', () => {
             newTheme,
             featureFlags: {
               isTokensCodesplittingEnabled: false,
-              isTokensFirstEnabled: false,
             },
             surface: undefined,
           }
@@ -361,58 +357,6 @@ describe('theming module', () => {
         const newTheme = {};
 
         await ThemingPlugin.onThemeChanged({ newTheme });
-
-        expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
-        );
-        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
-          'light'
-        );
-
-        done();
-      });
-    });
-
-    describe('Feature flag: isTokensFirstEnabled', () => {
-      it('should set default themes on the DOM when theming is disabled by default', async (done) => {
-        const initialTheme = {};
-
-        await ThemingPlugin.onThemeInitialized({
-          initialTheme,
-          featureFlags: { isTokensFirstEnabled: true },
-        });
-
-        expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
-        );
-        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
-          'light'
-        );
-
-        done();
-      });
-
-      it('should set default themes on the DOM when theming is disabled', async (done) => {
-        const initialTheme = lightTheme;
-
-        await ThemingPlugin.onThemeInitialized({
-          initialTheme,
-          featureFlags: { isTokensFirstEnabled: true },
-        });
-
-        expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing typography:typography'
-        );
-        expect(document.documentElement.getAttribute('data-color-mode')).toBe(
-          'light'
-        );
-
-        const newTheme = {};
-
-        await ThemingPlugin.onThemeChanged({
-          newTheme,
-          featureFlags: { isTokensFirstEnabled: true },
-        });
 
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing'
