@@ -1,7 +1,6 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const EVENT_NAME_PREFIX = 'connect.addon.';
 
@@ -19,22 +18,25 @@ const LOADING_TIME_THRESHOLD = 20000;
  */
 const LOADING_TIME_TRIMP_PRECISION = 100;
 
-/**
- * Determines whether a sampled event should be sent based on given rate.
- * @param {int} rate Rate as an integer percentage.
- * @returns {boolean}
- */
-function shouldSampleEvent(rate) {
-  return Math.random() * 100 <= rate
-}
-// Only send 10% of content resolver events
+// Only send 5% of content resolver events
 const CONTENT_RESOLVER_SAMPLE_RATE = 5;
 
+// Only send 1% of invoke method events
+const INVOKE_METHOD_SAMPLE_RATE = 1;
 
 class AnalyticsDispatcher {
 
   constructor() {
     this._addons = {};
+  }
+
+  /**
+   * Determines whether a sampled event should be sent based on given rate.
+   * @param {int} rate Rate as an integer percentage.
+   * @returns {boolean}
+   */
+  _shouldSampleEvent(rate) {
+    return Math.random() * 100 <= rate
   }
 
   _track(name, data) {
@@ -267,8 +269,28 @@ class AnalyticsDispatcher {
     });
   }
 
+  trackGasV3InvokeMethod(extension, module, method) {
+    if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
+      return;
+    }
+    this._trackGasV3('operational', {
+      action: 'invokeMethod',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension['addon_key'],
+      attributes: {
+        module: module,
+        method: method,
+        moduleType: this._getModuleType(extension),
+        moduleKey: extension.key,
+        moduleLocation: this._getModuleLocation(extension),
+        pearApp: this._getPearApp(extension)
+      },
+      source: extension.addon_key
+    });
+  }
+
   trackGasV3ContentResolver(isSuccess, extra) {
-    if (!shouldSampleEvent(CONTENT_RESOLVER_SAMPLE_RATE)) {
+    if (!this._shouldSampleEvent(CONTENT_RESOLVER_SAMPLE_RATE)) {
       return;
     }
     const extension = extra.extension;
@@ -330,6 +352,10 @@ if ($.fn) {
     analytics.trackLoadingStarted(data.extension);
   });
 }
+
+EventDispatcher.register('method-invoked', function (data) {
+  analytics.trackGasV3InvokeMethod(data.extension, data.module, data.fn);
+});
 
 EventDispatcher.register('iframe-bridge-start', function (data) {
   analytics.trackLoadingStarted(data.extension);
