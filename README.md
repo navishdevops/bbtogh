@@ -86,8 +86,12 @@ set the `maven.parameters` bamboo variable to `-Datlassian.connect-js.version=yo
 
 Releasing a new version
 ------------------------
-If you're an Atlassian developer and you wish to release a new version of Atlassian Connect JS for Atlassian products to use,
-follow [this HOWTO](https://extranet.atlassian.com/display/ECO/HOW-TO%3A+Release+ACJS+for+products+to+use).
+
+As this is an old branch, we *do not* want to publish it to the `latest` tag on `npm`. Instead, we want to publish it to a different tag:
+
+```
+npm publish --tag legacy-3.1.x
+```
 
 
 Compatibility
