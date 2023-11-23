@@ -192,7 +192,8 @@ class DialogUtils {
   // such a bad idea! this entire concept needs rewriting in the p2 plugin.
   moduleOptionsFromGlobal(addon_key, key) {
     var defaultOptions = {
-      chrome: true
+      chrome: true,
+      hostFrameOffset: 1
     };
 
     if(window._AP

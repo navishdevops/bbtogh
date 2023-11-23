@@ -2261,7 +2261,8 @@
     ;
     _proto.moduleOptionsFromGlobal = function moduleOptionsFromGlobal(addon_key, key) {
       var defaultOptions = {
-        chrome: true
+        chrome: true,
+        hostFrameOffset: 1
       };
       if (window._AP && window._AP.dialogModules && window._AP.dialogModules[addon_key] && window._AP.dialogModules[addon_key][key]) {
         return Util.extend({}, defaultOptions, window._AP.dialogModules[addon_key][key].options);
