@@ -7,6 +7,9 @@ import AP from 'simple-xdm/combined';
  * Public events that emitted by `emitPublic` are used for cross add-on communication.
  * They can be received by any add-on modules that are currently presented on the page.
  *
+ * This module is currently not supported on mobile. See
+ * <a href='https://jira.atlassian.com/browse/JRACLOUD-79910'>JRACLOUD-79910</a> for more details.
+ *
  * <h3>Basic example</h3>
  * Add-on A:
  * ```
