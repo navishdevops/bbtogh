@@ -5,6 +5,11 @@ pipelines:
       master:
         - step:
             name: Publish to NPM
+            condition:
+              changesets:
+                includePaths:
+                  - "src/**"
+                  - "dist/**"
             script:
               - apt-get update && apt-get install -y jq
               - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN

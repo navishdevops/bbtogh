@@ -1335,7 +1335,7 @@ var AP = (function () {
       _this._eventHandlers = {};
       _this._pendingCallbacks = {};
       _this._keyListeners = [];
-      _this._version = "5.3.121";
+      _this._version = "5.3.122";
       _this._apiTampered = undefined;
       _this._isSubIframe = _this._topHost !== window.parent;
       _this._onConfirmedFns = [];
@@ -2027,6 +2027,9 @@ var AP = (function () {
    * A event emitted by `emit` method will only be received by the modules defined in the same add-on.<br>
    * Public events that emitted by `emitPublic` are used for cross add-on communication.
    * They can be received by any add-on modules that are currently presented on the page.
+   *
+   * This module is currently not supported on mobile. See
+   * <a href='https://jira.atlassian.com/browse/JRACLOUD-79910'>JRACLOUD-79910</a> for more details.
    *
    * <h3>Basic example</h3>
    * Add-on A:
