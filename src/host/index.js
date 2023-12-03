@@ -1,4 +1,3 @@
-import AnalyticsDispatcher from './dispatchers/analytics_dispatcher';
 import EventDispatcher from './dispatchers/event_dispatcher';
 import loadingIndicator from './components/loading_indicator';
 import events from './modules/events';
@@ -56,20 +55,11 @@ EventDispatcher.register('module-define-custom', function (data) {
 simpleXDM.registerRequestNotifier(function (data) {
   var dispatchEvent = () => {
     if (data.type === 'req') {
-      AnalyticsDispatcher.dispatch('bridge.invokemethod', {
-        module: data.module,
-        fn: data.fn,
-        addonKey: data.addon_key,
-        moduleKey: data.key,
-      });
-    } else if (data.type === 'sub') {
-      AnalyticsDispatcher.dispatch('bridge.register-sub', {
-        subAddonKey: data.sub.addon_key,
-        subModuleKey: data.sub.key,
-        addonKey: data.addon_key,
-        moduleKey: data.key,
-        blocked: data.blocked,
-      });
+      const { extension } = simpleXDM.getExtensions(
+        (ext) => ext.extension_id === data.extension_id
+      )[0];
+
+      EventDispatcher.dispatch('method-invoked', { ...data, extension });
     }
   };
 

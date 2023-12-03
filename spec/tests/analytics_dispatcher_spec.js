@@ -240,6 +240,42 @@ describe('Analytics Dispatcher', () => {
     });
   });
 
+  it('on method invoked trigger a gasv3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
+    spyOn(AnalyticsDispatcher, '_trackGasV3');
+    const extension = {
+      addon_key: 'some-addon-key',
+      key: 'some-module-key',
+      options: {
+        moduleType: 'some-module-type',
+        moduleLocation: 'some-module-location',
+        pearApp: 'false',
+      },
+      id: 'some-addon-key__some-module-key_1y28nd',
+    };
+    const module = 'foo';
+    const fn = 'bar';
+    AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn);
+
+    expect(AnalyticsDispatcher._trackGasV3).toHaveBeenCalledWith(
+      'operational',
+      {
+        action: 'invokeMethod',
+        actionSubject: 'connectAddon',
+        actionSubjectId: 'some-addon-key',
+        attributes: {
+          method: 'bar',
+          module: 'foo',
+          moduleKey: 'some-module-key',
+          moduleType: 'some-module-type',
+          moduleLocation: 'some-module-location',
+          pearApp: false,
+        },
+        source: 'some-addon-key',
+      }
+    );
+  });
+
   it('on iframe-bridge-established trigger a gasv3 analytics call', () => {
     spyOn(AnalyticsDispatcher, '_trackGasV3');
     const extension = {
