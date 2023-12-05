@@ -272,7 +272,8 @@ describe('dialog utils', () => {
       }
     };
     const defaults = {
-      chrome: true
+      chrome: true,
+      hostFrameOffset: 1
     };
 
     beforeEach(() => {
