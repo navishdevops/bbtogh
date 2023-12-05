@@ -1,4 +1,4 @@
-import HostApi from 'src/host/host-api';
+import HostApi, { TARGET_SPEC_NO_DIALOGS } from 'src/host/host-api';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
 import eventActions from 'src/host/actions/event_actions';
 import simpleXDM from 'simple-xdm/host';
@@ -214,4 +214,7 @@ describe('Host API', function() {
     expect(spy).toHaveBeenCalled();
   });
 
+  it('exports TARGET_SPEC_NO_DIALOGS', function() {
+    expect(typeof TARGET_SPEC_NO_DIALOGS).toBe('function');
+  });
 });
