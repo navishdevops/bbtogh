@@ -20,6 +20,8 @@ import ExtensionConfigurationOptionsStore from './stores/extension_configuration
 import jwtUtil from './utils/jwt';
 import dialogUtils from './utils/dialog';
 
+export { TARGET_SPEC_NO_DIALOGS } from './actions/event_actions';
+
 class HostApi {
   constructor(){
     this.create = (extension) => {
