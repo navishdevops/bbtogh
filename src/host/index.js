@@ -12,12 +12,15 @@ import dropdown from './modules/dropdown';
 import host from './modules/host';
 import theming from './modules/theming';
 import page from './modules/page';
-import HostApi from './host-api';
+import HostApi, { TARGET_SPEC_NO_DIALOGS } from './host-api';
 import InlineDialogWebItemComponent from './components/inline_dialog_webitem';
 import DialogWebItemComponent from './components/dialog_webitem';
 import DialogExtensionComponent from './components/dialog_extension';
 import simpleXDM from 'simple-xdm/host';
 import getBooleanFeatureFlag from './utils/feature-flag';
+
+export const targetSpecNoDialogs = TARGET_SPEC_NO_DIALOGS;
+
 /**
  * Private namespace for host-side code.
  * @type {*|{}}
