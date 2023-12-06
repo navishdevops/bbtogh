@@ -1,8 +1,8 @@
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-  typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory());
-})(this, (function () { 'use strict';
+  typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
+  typeof define === 'function' && define.amd ? define(['exports'], factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.connectHost = {}));
+})(this, (function (exports) { 'use strict';
 
   function _extends() {
     _extends = Object.assign ? Object.assign.bind() : function (target) {
@@ -1442,6 +1442,10 @@
   var host$1 = new Connect();
 
   var _excluded = ["contextJwt", "url"];
+  var TARGET_SPEC_NO_DIALOGS = function TARGET_SPEC_NO_DIALOGS(registration) {
+    var _registration$extensi;
+    return (registration == null || (_registration$extensi = registration.extension) == null || (_registration$extensi = _registration$extensi.options) == null ? void 0 : _registration$extensi.moduleType) !== 'dialogs';
+  };
   var EventActions = {
     broadcast: function broadcast(type, targetSpec, event) {
       host$1.dispatch(type, targetSpec, event);
@@ -6975,6 +6979,8 @@
   EventDispatcher$1.register('before:webitem-invoked:' + webitem.name, dialogInstance.createIfNotExists);
   WebItemActions.addWebItem(webitem);
 
+  var targetSpecNoDialogs = TARGET_SPEC_NO_DIALOGS;
+
   /**
    * Private namespace for host-side code.
    * @type {*|{}}
@@ -7027,6 +7033,9 @@
   });
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
 
-  return HostApi$1;
+  exports["default"] = HostApi$1;
+  exports.targetSpecNoDialogs = targetSpecNoDialogs;
+
+  Object.defineProperty(exports, '__esModule', { value: true });
 
 }));
