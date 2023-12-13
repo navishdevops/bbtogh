@@ -30,6 +30,40 @@ const getSurfaceValue = (extension_id) => {
   return;
 };
 
+/**
+ * Jira's iOS app applies a dark mode stylesheet hack.
+ * If the app is declaring that it supports dark mode,
+ * we can remove this hack that interferes with our dark mode support.
+ */
+const cleanupDarkModeFix = () => {
+  const darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
+  if (darkModeFix) {
+    darkModeFix.remove();
+  }
+}
+
+/**
+ * In the event the html[data-theme] attributes are not present,
+ * which is the case for the Jira mobile apps,
+ * we can fall back to the color mode from the browser theme, which the apps do set.
+ * @typedef {import("@atlaskit/tokens").ThemeState} ThemeState
+ * @param theme {ThemeState}
+ * @returns {ThemeState}
+ */
+const applyFallbackTheme = (theme) => {
+  const isDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  /**
+   * @type {import("@atlaskit/tokens").ThemeState}
+   */
+  const fallbackTheme = {
+    colorMode: isDark ? 'dark' : 'light',
+    dark: 'dark',
+    light: 'light'
+  }
+  // Any existing attributes from the theme object take priority
+  return Object.assign(fallbackTheme, theme || {})
+}
+
 const ThemingModule = {
   /**
    * An array containing extension ID's for each app that has enabled theming.
@@ -75,7 +109,11 @@ const ThemingModule = {
       return;
     }
 
-    const initialTheme = getGlobalTheme();
+    let initialTheme = getGlobalTheme();
+    if (getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')) {
+      cleanupDarkModeFix();
+      initialTheme = applyFallbackTheme(initialTheme);
+    }
     const surface = getSurfaceValue(extension_id);
     const featureFlags = {
       isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
