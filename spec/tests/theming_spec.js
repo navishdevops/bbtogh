@@ -2,6 +2,7 @@ import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
 import ThemingHost from '../../src/host/modules/theming';
 import ThemingPlugin from '../../src/plugin/theming';
+import {mockFeatureFlag, resetFeatureFlags} from '../mocks/mock_feature_flag';
 
 const lightTheme = {
   dark: 'dark',
@@ -26,8 +27,15 @@ function getFakeCallback(extensionId) {
   return fakeCallback;
 }
 
+function mockMatchMedia(matches) {
+  spyOn(window, 'matchMedia').and.returnValue({
+    matches,
+  });
+}
+
 describe('theming module', () => {
   beforeEach(() => {
+    mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
     document.documentElement.removeAttribute('data-surface');
@@ -36,6 +44,10 @@ describe('theming module', () => {
     document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
     ThemingHost.extensionIds = [];
   });
+
+  afterEach(() => {
+    resetFeatureFlags()
+  })
 
   describe('host', () => {
     it('should fetch theme and broadcast theme_initialized when initializeTheming is called with an extension ID', () => {
@@ -60,6 +72,31 @@ describe('theming module', () => {
         { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
       );
     });
+
+    it('should fetch theme from prefers-color-scheme when theme attribute is not set', () => {
+      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const spy = spyOn(host, 'broadcast');
+      const fakeCallback = getFakeCallback();
+
+      mockMatchMedia(true);
+
+      ThemingHost.initializeTheming(false, fakeCallback);
+
+      expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
+
+      const { colorMode, light, dark } = darkTheme;
+      const initialTheme = {
+        colorMode,
+        light,
+        dark
+      };
+
+      expect(spy).toHaveBeenCalledWith(
+        'theme_initialized',
+        { id: fakeCallback._context.extension_id },
+        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
+      );
+    })
 
     it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
       const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
@@ -86,7 +123,6 @@ describe('theming module', () => {
           featureFlags: {
             isTokensCodesplittingEnabled: false,
           },
-          surface: undefined,
         }
       );
     });
