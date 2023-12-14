@@ -20,9 +20,9 @@ import ExtensionConfigurationOptionsStore from './stores/extension_configuration
 import jwtUtil from './utils/jwt';
 import dialogUtils from './utils/dialog';
 
-export { TARGET_SPEC_NO_DIALOGS } from './actions/event_actions';
-
 class HostApi {
+  targetSpecNoDialogs = EventActions.targetSpecNoDialogs;
+
   constructor(){
     this.create = (extension) => {
       return IframeCreate(simpleXdmUtils.extensionConfigSanitizer(extension));
