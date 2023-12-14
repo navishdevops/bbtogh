@@ -6511,6 +6511,17 @@
   var getTokensCodesplittingFF = function getTokensCodesplittingFF() {
     return getBooleanFeatureFlag('connect-codesplitting_1tqgw') || getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
   };
+  var getPrefersColorSchemeFF = function getPrefersColorSchemeFF() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
+  };
+  var getPluginFeatureFlags = function getPluginFeatureFlags() {
+    return {
+      isTokensCodesplittingEnabled: getTokensCodesplittingFF()
+    };
+  };
+  var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {
+    return window.matchMedia('(prefers-color-scheme: dark)');
+  };
   var getSurfaceValue = function getSurfaceValue(extension_id) {
     var iframe = document.getElementById(extension_id);
     if (!iframe) {
@@ -6526,7 +6537,6 @@
     if (currentSurface === overlay) {
       return 'overlay';
     }
-    return;
   };
 
   /**
@@ -6535,10 +6545,13 @@
    * we can remove this hack that interferes with our dark mode support.
    */
   var cleanupDarkModeFix = function cleanupDarkModeFix() {
-    var darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
-    if (darkModeFix) {
-      darkModeFix.remove();
-    }
+    // Wait a bit to ensure the dark mode stylesheet has been applied.
+    setTimeout(function () {
+      var darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
+      if (darkModeFix) {
+        darkModeFix.remove();
+      }
+    }, 1000);
   };
 
   /**
@@ -6550,7 +6563,7 @@
    * @returns {ThemeState}
    */
   var applyFallbackTheme = function applyFallbackTheme(theme) {
-    var isDark = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var isDark = getColorSchemeDarkQuery().matches;
     /**
      * @type {import("@atlaskit/tokens").ThemeState}
      */
@@ -6570,13 +6583,27 @@
     extensionIds: [],
     /**
      * Observer that will only trigger on changes to data-theme on the root html element.
-     * Dispatches the new theme to the plugin when the theme changes.
+     * Dispatches the new theme to all plugins when the theme changes.
      */
     themeObserver: new ThemeMutationObserver(function (newTheme) {
-      var featureFlags = {
-        isTokensCodesplittingEnabled: getTokensCodesplittingFF()
-      };
-
+      ThemingModule.broadcastThemeChange(newTheme);
+    }),
+    /**
+     * Observes changes to the browser's color scheme.
+     * Dispatches the new theme to all plugins when the theme changes.
+     */
+    observeColorScheme: function observeColorScheme() {
+      getColorSchemeDarkQuery().addEventListener('change', function () {
+        var newTheme = applyFallbackTheme(getGlobalTheme$1());
+        ThemingModule.broadcastThemeChange(newTheme);
+      });
+    },
+    /**
+     * Broadcasts the new theme to all plugins.
+     * @param newTheme {ThemeState}
+     */
+    broadcastThemeChange: function broadcastThemeChange(newTheme) {
+      var featureFlags = getPluginFeatureFlags();
       // Using the module name here because `this` would be undefined.
       if (ThemingModule.extensionIds.length) {
         ThemingModule.extensionIds.forEach(function (id) {
@@ -6590,7 +6617,7 @@
           });
         });
       }
-    }),
+    },
     /**
      * Starts observing theme changes and dispatches the `theme_initialized` event to the plugin.
      * This event causes the plugin to react when the host's theme changes.
@@ -6606,14 +6633,12 @@
         return;
       }
       var initialTheme = getGlobalTheme$1();
-      if (getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')) {
+      if (getPrefersColorSchemeFF()) {
         cleanupDarkModeFix();
         initialTheme = applyFallbackTheme(initialTheme);
       }
       var surface = getSurfaceValue(extension_id);
-      var featureFlags = {
-        isTokensCodesplittingEnabled: getTokensCodesplittingFF()
-      };
+      var featureFlags = getPluginFeatureFlags();
 
       // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
@@ -6630,6 +6655,9 @@
       if (!this.extensionIds.includes(extension_id)) {
         this.extensionIds.push(extension_id);
         this.themeObserver.observe(document.documentElement);
+        if (getPrefersColorSchemeFF()) {
+          this.observeColorScheme();
+        }
       }
     }
   };

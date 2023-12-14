@@ -28,9 +28,18 @@ function getFakeCallback(extensionId) {
 }
 
 function mockMatchMedia(matches) {
+  let callback;
   spyOn(window, 'matchMedia').and.returnValue({
     matches,
+    addEventListener: (eventName, handler) => {
+      if (eventName === 'change') {
+        callback = handler;
+      }
+    },
   });
+  return {
+    triggerChange: () => callback(),
+  }
 }
 
 describe('theming module', () => {
@@ -42,10 +51,12 @@ describe('theming module', () => {
     document.querySelectorAll('link[data-surface]').forEach((e) => e.remove());
     document.querySelectorAll('style[data-theme]').forEach((e) => e.remove());
     document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
+    document.querySelectorAll('#atlassian-connect-dark-mode-fix').forEach((e) => e.remove());
     ThemingHost.extensionIds = [];
   });
 
   afterEach(() => {
+    jasmine.clock().uninstall();
     resetFeatureFlags()
   })
 
@@ -77,7 +88,6 @@ describe('theming module', () => {
       const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
       const fakeCallback = getFakeCallback();
-
       mockMatchMedia(true);
 
       ThemingHost.initializeTheming(false, fakeCallback);
@@ -96,6 +106,53 @@ describe('theming module', () => {
         { id: fakeCallback._context.extension_id },
         { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
       );
+    });
+
+    it('should broadcast theme_changed when the prefers-color-scheme changes in the host and an extension has enabled theming', (done) => {
+      const fakeCallback = getFakeCallback();
+      const { triggerChange } = mockMatchMedia(true);
+
+      ThemingHost.initializeTheming(fakeCallback);
+
+      // Create after initializeTheming, so we don't measure the initial theme
+      const spy = spyOn(host, 'broadcast');
+
+      const { colorMode, light, dark } = darkTheme;
+      const newTheme = {
+        colorMode,
+        light,
+        dark
+      };
+
+      triggerChange();
+
+      setTimeout(() => {
+        expect(spy).toHaveBeenCalledWith(
+          'theme_changed',
+          { id: fakeCallback._context.extension_id },
+          {
+            newTheme,
+            featureFlags: {
+              isTokensCodesplittingEnabled: false,
+            },
+            surface: undefined,
+          }
+        );
+        done();
+      });
+    });
+
+    it('should remove dark mode fix', () => {
+      jasmine.clock().install()
+      const darkModeFix = document.createElement('style');
+      darkModeFix.id = 'atlassian-connect-dark-mode-fix';
+      document.documentElement.appendChild(darkModeFix);
+
+      ThemingHost.initializeTheming(getFakeCallback());
+
+      jasmine.clock().tick(2000);
+
+      expect(document.querySelector('#atlassian-connect-dark-mode-fix')).toBeNull();
     })
 
     it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
@@ -415,7 +472,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -436,7 +493,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -453,7 +510,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="dark"').length
+          document.querySelectorAll('link[data-theme="dark"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -474,7 +531,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
