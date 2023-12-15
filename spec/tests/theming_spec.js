@@ -1,7 +1,8 @@
 import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
-import ThemingHost from '../../src/host/modules/theming';
+import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
 import ThemingPlugin from '../../src/plugin/theming';
+import {mockFeatureFlag, resetFeatureFlags} from '../mocks/mock_feature_flag';
 
 const lightTheme = {
   dark: 'dark',
@@ -26,20 +27,41 @@ function getFakeCallback(extensionId) {
   return fakeCallback;
 }
 
+function mockMatchMedia(matches) {
+  let callback;
+  spyOn(window, 'matchMedia').and.returnValue({
+    matches,
+    addEventListener: (eventName, handler) => {
+      if (eventName === 'change') {
+        callback = handler;
+      }
+    },
+  });
+  return {
+    triggerChange: () => callback(),
+  }
+}
+
 describe('theming module', () => {
   beforeEach(() => {
+    mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
     document.documentElement.removeAttribute('data-surface');
     document.querySelectorAll('link[data-surface]').forEach((e) => e.remove());
     document.querySelectorAll('style[data-theme]').forEach((e) => e.remove());
     document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
-    ThemingHost.extensionIds = [];
+    document.querySelectorAll('#atlassian-connect-dark-mode-fix').forEach((e) => e.remove());
+    ThemingModuleState.extensionIds = [];
   });
+
+  afterEach(() => {
+    resetFeatureFlags()
+  })
 
   describe('host', () => {
     it('should fetch theme and broadcast theme_initialized when initializeTheming is called with an extension ID', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
 
       const fakeCallback = getFakeCallback();
@@ -61,8 +83,76 @@ describe('theming module', () => {
       );
     });
 
+    it('should fetch theme from prefers-color-scheme when theme attribute is not set', () => {
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
+      const spy = spyOn(host, 'broadcast');
+      const fakeCallback = getFakeCallback();
+      mockMatchMedia(true);
+
+      ThemingHost.initializeTheming(false, fakeCallback);
+
+      expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
+
+      const { colorMode, light, dark } = darkTheme;
+      const initialTheme = {
+        colorMode,
+        light,
+        dark
+      };
+
+      expect(spy).toHaveBeenCalledWith(
+        'theme_initialized',
+        { id: fakeCallback._context.extension_id },
+        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
+      );
+    });
+
+    it('should broadcast theme_changed when the prefers-color-scheme changes in the host and an extension has enabled theming', (done) => {
+      const fakeCallback = getFakeCallback();
+      const { triggerChange } = mockMatchMedia(true);
+
+      ThemingHost.initializeTheming(fakeCallback);
+
+      // Create after initializeTheming, so we don't measure the initial theme
+      const spy = spyOn(host, 'broadcast');
+
+      const { colorMode, light, dark } = darkTheme;
+      const newTheme = {
+        colorMode,
+        light,
+        dark
+      };
+
+      triggerChange();
+
+      setTimeout(() => {
+        expect(spy).toHaveBeenCalledWith(
+          'theme_changed',
+          { id: fakeCallback._context.extension_id },
+          {
+            newTheme,
+            featureFlags: {
+              isTokensCodesplittingEnabled: false,
+            },
+            surface: undefined,
+          }
+        );
+        done();
+      });
+    });
+
+    it('should remove dark mode fix', () => {
+      const darkModeFix = document.createElement('style');
+      darkModeFix.id = 'atlassian-connect-dark-mode-fix';
+      document.documentElement.appendChild(darkModeFix);
+
+      ThemingHost._finishedInitTheming();
+
+      expect(document.querySelector('#atlassian-connect-dark-mode-fix')).toBeNull();
+    })
+
     it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
       const fakeCallback = getFakeCallback();
 
@@ -86,13 +176,12 @@ describe('theming module', () => {
           featureFlags: {
             isTokensCodesplittingEnabled: false,
           },
-          surface: undefined,
         }
       );
     });
 
     it('should broadcast theme_initialized when initializeTheming is called more than once', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
 
       const fakeCallback = getFakeCallback();
@@ -107,7 +196,7 @@ describe('theming module', () => {
       // Should only observe once even though initializeTheming was called twice for the same ID
       expect(observerSpy).toHaveBeenCalledTimes(1);
       // Should only add the ID to the array once
-      expect(ThemingHost.extensionIds.length).toBe(1);
+      expect(ThemingModuleState.extensionIds.length).toBe(1);
       // Should still broadcast the event twice
       expect(spy).toHaveBeenCalledTimes(2);
     });
@@ -379,7 +468,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -400,7 +489,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -417,7 +506,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="dark"').length
+          document.querySelectorAll('link[data-theme="dark"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'
@@ -438,7 +527,7 @@ describe('theming module', () => {
         });
 
         expect(
-          document.querySelectorAll('link[data-theme="light"').length
+          document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
           'dark:dark light:light spacing:spacing typography:typography'

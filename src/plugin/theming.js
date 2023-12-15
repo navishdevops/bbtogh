@@ -42,6 +42,9 @@ const Theming = {
     Theming.isThemingEnabled = true;
     Theming.forceNoCleanup = data.forceNoCleanup || false;
     await Theming.onThemeChanged(data);
+    if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
+      window.AP.theming._finishedInitTheming();
+    }
   },
 
   async onThemeChanged(data) {
