@@ -2,9 +2,8 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import SimpleXDM from 'simple-xdm/host';
 import SimpleXDMUtil from 'simple-xdm/src/common/util';
 
-export const TARGET_SPEC_NO_DIALOGS = registration => registration?.extension?.options?.moduleType !== 'dialogs';
-
 export default {
+  targetSpecNoDialogs: (registration) => registration?.extension?.options?.moduleType !== 'dialogs',
   broadcast: function(type, targetSpec, event){
     SimpleXDM.dispatch(type, targetSpec, event);
     EventDispatcher.dispatch('event-dispatch', {

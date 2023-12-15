@@ -2,7 +2,9 @@ import AP from 'simple-xdm/plugin';
 AP._data.origin = '*'; // prevent AP._registerOnUnload() from failing
 
 import Events from 'src/plugin/events';
-import { TARGET_SPEC_NO_DIALOGS } from 'src/host/actions/event_actions';
+import EventActions from 'src/host/actions/event_actions';
+
+const targetSpecNoDialogs = EventActions.targetSpecNoDialogs;
 
 describe('Plugin events shim', function(){
   var events = new Events();
@@ -50,7 +52,7 @@ describe('Plugin events shim', function(){
     expect(events._events[eventName]).toEqual(undefined);
   });
 
-  it('TARGET_SPEC_NO_DIALOGS filters events from dialog modules', function(){
+  it('targetSpecNoDialogs filters events from dialog modules', function(){
     const registration = {
       extension: {
         options: {
@@ -58,10 +60,10 @@ describe('Plugin events shim', function(){
         },
       },
     };
-    expect(TARGET_SPEC_NO_DIALOGS(registration)).toEqual(false);
+    expect(targetSpecNoDialogs(registration)).toEqual(false);
   });
 
-  it('TARGET_SPEC_NO_DIALOGS does not filter events from non-dialog modules', function(){
+  it('targetSpecNoDialogs does not filter events from non-dialog modules', function(){
     const registration = {
       extension: {
         options: {
@@ -69,7 +71,7 @@ describe('Plugin events shim', function(){
         },
       },
     };
-    expect(TARGET_SPEC_NO_DIALOGS(registration)).toEqual(true);
+    expect(targetSpecNoDialogs(registration)).toEqual(true);
   });
 
 });
