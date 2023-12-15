@@ -1,6 +1,6 @@
 import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
-import ThemingHost from '../../src/host/modules/theming';
+import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
 import ThemingPlugin from '../../src/plugin/theming';
 import {mockFeatureFlag, resetFeatureFlags} from '../mocks/mock_feature_flag';
 
@@ -52,17 +52,16 @@ describe('theming module', () => {
     document.querySelectorAll('style[data-theme]').forEach((e) => e.remove());
     document.querySelectorAll('link[data-theme]').forEach((e) => e.remove());
     document.querySelectorAll('#atlassian-connect-dark-mode-fix').forEach((e) => e.remove());
-    ThemingHost.extensionIds = [];
+    ThemingModuleState.extensionIds = [];
   });
 
   afterEach(() => {
-    jasmine.clock().uninstall();
     resetFeatureFlags()
   })
 
   describe('host', () => {
     it('should fetch theme and broadcast theme_initialized when initializeTheming is called with an extension ID', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
 
       const fakeCallback = getFakeCallback();
@@ -85,7 +84,7 @@ describe('theming module', () => {
     });
 
     it('should fetch theme from prefers-color-scheme when theme attribute is not set', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
       const fakeCallback = getFakeCallback();
       mockMatchMedia(true);
@@ -143,20 +142,17 @@ describe('theming module', () => {
     });
 
     it('should remove dark mode fix', () => {
-      jasmine.clock().install()
       const darkModeFix = document.createElement('style');
       darkModeFix.id = 'atlassian-connect-dark-mode-fix';
       document.documentElement.appendChild(darkModeFix);
 
-      ThemingHost.initializeTheming(getFakeCallback());
-
-      jasmine.clock().tick(2000);
+      ThemingHost._finishedInitTheming();
 
       expect(document.querySelector('#atlassian-connect-dark-mode-fix')).toBeNull();
     })
 
     it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
       const fakeCallback = getFakeCallback();
 
@@ -185,7 +181,7 @@ describe('theming module', () => {
     });
 
     it('should broadcast theme_initialized when initializeTheming is called more than once', () => {
-      const observerSpy = spyOn(ThemingHost.themeObserver, 'observe');
+      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
       const spy = spyOn(host, 'broadcast');
 
       const fakeCallback = getFakeCallback();
@@ -200,7 +196,7 @@ describe('theming module', () => {
       // Should only observe once even though initializeTheming was called twice for the same ID
       expect(observerSpy).toHaveBeenCalledTimes(1);
       // Should only add the ID to the array once
-      expect(ThemingHost.extensionIds.length).toBe(1);
+      expect(ThemingModuleState.extensionIds.length).toBe(1);
       // Should still broadcast the event twice
       expect(spy).toHaveBeenCalledTimes(2);
     });

@@ -42,13 +42,10 @@ const getSurfaceValue = (extension_id) => {
  * we can remove this hack that interferes with our dark mode support.
  */
 const cleanupDarkModeFix = () => {
-  // Wait a bit to ensure the dark mode stylesheet has been applied.
-  setTimeout(() => {
-    const darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
-    if (darkModeFix) {
-      darkModeFix.remove();
-    }
-  }, 1000);
+  const darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
+  if (darkModeFix) {
+    darkModeFix.remove();
+  }
 }
 
 /**
@@ -73,7 +70,37 @@ const applyFallbackTheme = (theme) => {
   return Object.assign(fallbackTheme, theme || {})
 }
 
-const ThemingModule = {
+/**
+ * Observes changes to the browser's color scheme.
+ * Dispatches the new theme to all plugins when the theme changes.
+ */
+function observeColorScheme() {
+  getColorSchemeDarkQuery().addEventListener('change', () => {
+    const newTheme = applyFallbackTheme(getGlobalTheme());
+    broadcastThemeChange(newTheme);
+  });
+}
+
+/**
+ * Broadcasts the new theme to all plugins.
+ * @param newTheme {ThemeState}
+ */
+function broadcastThemeChange(newTheme) {
+  const featureFlags = getPluginFeatureFlags();
+  if (ThemingModuleState.extensionIds.length) {
+    ThemingModuleState.extensionIds.forEach((id) => {
+      const surface = getSurfaceValue(id);
+      simpleXDM.broadcast(
+        'theme_changed',
+        { id },
+        { newTheme, featureFlags, surface }
+      );
+    });
+  }
+}
+
+// Exported only for testing
+export const ThemingModuleState = {
   /**
    * An array containing extension ID's for each app that has enabled theming.
    * Theme change events are only sent to apps listed in this array.
@@ -84,36 +111,12 @@ const ThemingModule = {
    * Dispatches the new theme to all plugins when the theme changes.
    */
   themeObserver: new ThemeMutationObserver((newTheme) => {
-    ThemingModule.broadcastThemeChange(newTheme);
-  }),
-  /**
-   * Observes changes to the browser's color scheme.
-   * Dispatches the new theme to all plugins when the theme changes.
-   */
-  observeColorScheme() {
-    getColorSchemeDarkQuery().addEventListener('change', () => {
-      const newTheme = applyFallbackTheme(getGlobalTheme());
-      ThemingModule.broadcastThemeChange(newTheme);
-    });
-  },
-  /**
-   * Broadcasts the new theme to all plugins.
-   * @param newTheme {ThemeState}
-   */
-  broadcastThemeChange(newTheme) {
-    const featureFlags = getPluginFeatureFlags();
-    // Using the module name here because `this` would be undefined.
-    if (ThemingModule.extensionIds.length) {
-      ThemingModule.extensionIds.forEach((id) => {
-        const surface = getSurfaceValue(id);
-        simpleXDM.broadcast(
-          'theme_changed',
-          { id },
-          { newTheme, featureFlags, surface }
-        );
-      });
-    }
-  },
+    broadcastThemeChange(newTheme);
+  })
+}
+
+// Only functions that make up the public ACJS theming API should be exported on this object.
+const ThemingModule = {
   /**
    * Starts observing theme changes and dispatches the `theme_initialized` event to the plugin.
    * This event causes the plugin to react when the host's theme changes.
@@ -134,7 +137,6 @@ const ThemingModule = {
 
     let initialTheme = getGlobalTheme();
     if (getPrefersColorSchemeFF()) {
-      cleanupDarkModeFix();
       initialTheme = applyFallbackTheme(initialTheme);
     }
     const surface = getSurfaceValue(extension_id);
@@ -150,14 +152,25 @@ const ThemingModule = {
       { initialTheme, featureFlags, surface, forceNoCleanup }
     );
 
-    if (!this.extensionIds.includes(extension_id)) {
-      this.extensionIds.push(extension_id);
-      this.themeObserver.observe(document.documentElement);
+    if (!ThemingModuleState.extensionIds.includes(extension_id)) {
+      ThemingModuleState.extensionIds.push(extension_id);
+      ThemingModuleState.themeObserver.observe(document.documentElement);
       if (getPrefersColorSchemeFF()) {
-        this.observeColorScheme();
+        observeColorScheme();
       }
     }
   },
+  /**
+   * This has to be part of the API so the plugin can notify us when theme loading is finished.
+   * The underscore indicates it should not be called by apps directly.
+   * @private
+   */
+  _finishedInitTheming() {
+    if (getPrefersColorSchemeFF()) {
+      // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
+      cleanupDarkModeFix();
+    }
+  }
 };
 
 export default ThemingModule;

@@ -4859,6 +4859,10 @@ var AP = (function () {
               _context.next = 4;
               return Theming.onThemeChanged(data);
             case 4:
+              if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
+                window.AP.theming._finishedInitTheming();
+              }
+            case 5:
             case "end":
               return _context.stop();
           }
