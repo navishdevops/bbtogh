@@ -6767,7 +6767,45 @@
         WebItemActions.webitemInvoked(webitem, event, extension);
       };
       $(function () {
-        $('body').on(onTriggers, webitem.selector, webitem._on);
+        if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
+          var attachHandlers = function attachHandlers(node) {
+            $(node).on(onTriggers, webitem._on);
+          };
+          // First, add handlers for any nodes already in the document
+          document.querySelectorAll(webitem.selector).forEach(function (node) {
+            attachHandlers(node);
+          });
+          // Next, set up a MutationObserver to add handlers for any nodes added to the document later
+          var observer = new MutationObserver(function (mutationsList, observer) {
+            mutationsList.forEach(function (mutation) {
+              if (mutation.type !== 'childList') {
+                return;
+              }
+              mutation.addedNodes.forEach(function (node) {
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                  return;
+                }
+                if (node.matches(webitem.selector)) {
+                  // The element is being added directly
+                  attachHandlers(node);
+                } else {
+                  // We need to check children of the added node as well, because a whole subtree can be added at once
+                  node.querySelectorAll(webitem.selector).forEach(function (childNode) {
+                    attachHandlers(childNode);
+                  });
+                }
+              });
+            });
+          });
+          // Start observing the target node for configured mutations
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true
+          });
+        } else {
+          // Add a delegated handler to the body
+          $('body').on(onTriggers, webitem.selector, webitem._on);
+        }
         $('head').append("<style type=\"text/css\">" + webitem.selector + ".ap-link-webitem {pointer-events: auto;}</style>");
       });
     };
