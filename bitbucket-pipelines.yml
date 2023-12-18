@@ -39,5 +39,5 @@ pipelines:
                     echo "Please \"npm run build\" and commit the changes.";
                     exit 1;
                   fi
-                - npm run bundlesize:all
+                - npm run bundlesize
                 - NODE_OPTIONS=--openssl-legacy-provider npm run test-sl
