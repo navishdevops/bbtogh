@@ -15,8 +15,6 @@
     "build": "npx gulp",
     "dev:build": "npx yalc publish --push",
     "bundlesize": "bundlesize --config=bundlesize.config.json",
-    "bundlesize:all": "npm run bundlesize; npm run bundlesize:nozip",
-    "bundlesize:nozip": "bundlesize --config=bundlesize-nozip.config.json",
     "depcheck": "depcheck --config=.depcheckrc.json",
     "karma": "karma start spec/config/karma.conf.js",
     "karma-ci": "npm run karma -- --single-run",
