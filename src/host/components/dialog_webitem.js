@@ -4,6 +4,7 @@ import WebItemUtils from '../utils/webitem';
 import DialogExtensionActions from '../actions/dialog_extension_actions';
 import $ from '../dollar';
 import Util from '../util';
+import {Flags} from '../utils/feature-flag';
 
 const ITEM_NAME = 'dialog';
 const SELECTOR = '.ap-dialog';
@@ -31,7 +32,12 @@ class DialogWebItem {
   }
 
   triggered(data) {
-    var $target = $(data.event.currentTarget);
+    let $target;
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      $target = data.$target;
+    } else {
+      $target = $(data.event.currentTarget);
+    }
     var webitemId = $target.data(WEBITEM_UID_KEY);
     var dialogOptions = this._dialogOptions(data.extension.options);
     dialogOptions.id = webitemId;
@@ -39,7 +45,12 @@ class DialogWebItem {
   }
 
   createIfNotExists(data) {
-    var $target = $(data.event.currentTarget);
+    let $target;
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      $target = data.$target;
+    } else {
+      $target = $(data.event.currentTarget);
+    }
     var uid = $target.data(WEBITEM_UID_KEY);
 
     if(!uid) {

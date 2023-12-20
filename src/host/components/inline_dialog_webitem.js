@@ -10,6 +10,7 @@ import IframeCreate from '../iframe-create';
 import Util from '../util';
 import urlUtils from '../utils/url';
 import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
+import {Flags} from '../utils/feature-flag';
 
 const ITEM_NAME = 'inline-dialog';
 const SELECTOR = '.ap-inline-dialog';
@@ -44,10 +45,16 @@ export class InlineDialogWebItem {
 
   triggered(data) {
     // don't trigger on hover, when hover is not specified.
-    if(data.event.type !== 'click' && !data.extension.options.onHover){
+    const eventType = Flags.imperativeTriggerForDialogWebItems() ? data.eventType : data.event.type;
+    if(eventType !== 'click' && !data.extension.options.onHover){
       return;
     }
-    var $target = $(data.event.currentTarget);
+    let $target;
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      $target = data.$target;
+    } else {
+      $target = $(data.event.currentTarget);
+    }
     var webitemId = $target.data(WEBITEM_UID_KEY);
 
     var $inlineDialog = this._createInlineDialog({
@@ -102,7 +109,12 @@ export class InlineDialogWebItem {
   }
 
   createIfNotExists(data) {
-    var $target = $(data.event.currentTarget);
+    let $target;
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      $target = data.$target
+    } else {
+      $target = $(data.event.currentTarget);
+    }
     var uid = $target.data(WEBITEM_UID_KEY);
 
     if(!uid) {

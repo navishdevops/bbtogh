@@ -1,5 +1,6 @@
 import qs from 'query-string';
 import Util from '../util';
+import {Flags} from './feature-flag';
 
 function sanitizeTriggers(triggers) {
   var onTriggers;
@@ -56,8 +57,12 @@ function getModuleOptionsForWebitem(type, $target){
 }
 
 //gets the connect config from the encoded webitem target (via the url)
+// eslint-disable-next-line complexity
 function getConfigFromTarget($target){
-  var url = $target.attr('href');
+  let url = $target.attr('href')
+  if (Flags.imperativeTriggerForDialogWebItems()) {
+    url = url || $target.attr('data-href');
+  }
   var convertedOptions = {};
   var iframeData;
   // adg3 has classes outside of a tag so look for href inside the a
@@ -89,7 +94,7 @@ function getConfigFromTarget($target){
 
       // Old URL format detected. Falling back to old functionality
       var fullKey = getFullKey($target);
-      var type = $target.hasClass('ap-inline-dialog') ? 'inlineDialog' : 'dialog';
+      var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
       var options = getModuleOptionsForWebitem(type, $target);
       if(!options && window._AP && window._AP[type + 'Options']) {
         options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -112,11 +117,15 @@ function getConfigFromTarget($target){
   return convertedOptions;
 }
 
+export function isElementInlineDialog($target) {
+  return $target.hasClass('ap-inline-dialog');
+}
+
 // LEGACY - method for handling webitem options for p2
 function getOptionsForWebItem($target) {
   var fullKey = getFullKey($target);
 
-  var type = $target.hasClass('ap-inline-dialog') ? 'inlineDialog' : 'dialog';
+  var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
   var options = getModuleOptionsForWebitem(type, $target);
   if(!options && window._AP && window._AP[type + 'Options']) {
     options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};

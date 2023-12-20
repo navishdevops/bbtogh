@@ -3203,9 +3203,13 @@
   function isSetBlockDisplayFlagEnabled() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
   }
+  function imperativeTriggerForDialogWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-imperative-trigger-for-acjs-dialog-webitems');
+  }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
+    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
+    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
   };
 
   var performanceModuleDefined = false;
@@ -3664,8 +3668,12 @@
   }
 
   //gets the connect config from the encoded webitem target (via the url)
+  // eslint-disable-next-line complexity
   function getConfigFromTarget($target) {
     var url = $target.attr('href');
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      url = url || $target.attr('data-href');
+    }
     var convertedOptions = {};
     var iframeData;
     // adg3 has classes outside of a tag so look for href inside the a
@@ -3696,7 +3704,7 @@
 
         // Old URL format detected. Falling back to old functionality
         var fullKey = getFullKey($target);
-        var type = $target.hasClass('ap-inline-dialog') ? 'inlineDialog' : 'dialog';
+        var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
         var options = getModuleOptionsForWebitem(type, $target);
         if (!options && window._AP && window._AP[type + 'Options']) {
           options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -3717,11 +3725,14 @@
     }
     return convertedOptions;
   }
+  function isElementInlineDialog($target) {
+    return $target.hasClass('ap-inline-dialog');
+  }
 
   // LEGACY - method for handling webitem options for p2
   function getOptionsForWebItem($target) {
     var fullKey = getFullKey($target);
-    var type = $target.hasClass('ap-inline-dialog') ? 'inlineDialog' : 'dialog';
+    var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
     var options = getModuleOptionsForWebitem(type, $target);
     if (!options && window._AP && window._AP[type + 'Options']) {
       options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -3806,10 +3817,202 @@
   }();
   var acjsFrameworkAdaptor = new ACJSFrameworkAdaptor();
 
+  var WebItemActions = {
+    addWebItem: function addWebItem(potentialWebItem) {
+      var webitem;
+      var existing = webItemInstance.getWebItemsBySelector(potentialWebItem.selector);
+      if (existing) {
+        return false;
+      } else {
+        webitem = webItemInstance.setWebItem(potentialWebItem);
+        EventDispatcher$1.dispatch('webitem-added', {
+          webitem: webitem
+        });
+      }
+    },
+    webitemInvoked: function webitemInvoked(webitem, event, extension) {
+      EventDispatcher$1.dispatch('webitem-invoked:' + webitem.name, {
+        webitem: webitem,
+        event: event,
+        extension: extension
+      });
+    },
+    /**
+     * @param {boolean} isInlineDialog
+     * @param {Object} data
+     */
+    webItemInvokedNew: function webItemInvokedNew(isInlineDialog, data) {
+      var eventName = isInlineDialog ? 'inline-dialog' : 'dialog';
+      EventDispatcher$1.dispatch('webitem-invoked:' + eventName, data);
+    }
+  };
+
+  var WebItem = /*#__PURE__*/function () {
+    function WebItem() {
+      this._webitems = {};
+      this._contentResolver = function noop() {};
+    }
+    var _proto = WebItem.prototype;
+    _proto.setContentResolver = function setContentResolver(resolver) {
+      this._contentResolver = resolver;
+    };
+    _proto.requestContent = function requestContent(extension) {
+      if (extension.addon_key && extension.key) {
+        return this._contentResolver.call(null, Util.extend({
+          classifier: 'json'
+        }, extension));
+      }
+    }
+    // originally i had this written nicely with Object.values but
+    // ie11 didn't like it and i couldn't find a nice pollyfill
+    ;
+    _proto.getWebItemsBySelector = function getWebItemsBySelector(selector) {
+      var _this = this;
+      var returnVal;
+      Object.getOwnPropertyNames(this._webitems).some(function (key) {
+        var obj = _this._webitems[key];
+        if (obj.selector) {
+          if (obj.selector.trim() === selector.trim()) {
+            returnVal = obj;
+            return true;
+          }
+        }
+        return false;
+      });
+      return returnVal;
+    };
+    _proto.setWebItem = function setWebItem(potentialWebItem) {
+      return this._webitems[potentialWebItem.name] = {
+        name: potentialWebItem.name,
+        selector: potentialWebItem.selector,
+        triggers: potentialWebItem.triggers
+      };
+    };
+    _proto._removeTriggers = function _removeTriggers(webitem) {
+      var _this2 = this;
+      var onTriggers = WebItemUtils.sanitizeTriggers(webitem.triggers);
+      $(function () {
+        $('body').off(onTriggers, webitem.selector, _this2._webitems[webitem.name]._on);
+      });
+      delete this._webitems[webitem.name]._on;
+    };
+    _proto._addTriggers = function _addTriggers(webitem) {
+      var onTriggers = WebItemUtils.sanitizeTriggers(webitem.triggers);
+      /**
+       * @param event {Event}
+       */
+      webitem._on = function (event) {
+        if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
+          return;
+        }
+        event.preventDefault();
+        var $target = $(event.target).closest(webitem.selector);
+        var target = $target.get(0);
+        triggerWebItem(target, event.type, event, webitem);
+      };
+      $(function () {
+        if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
+          var attachHandlers = function attachHandlers(node) {
+            $(node).on(onTriggers, webitem._on);
+          };
+          // First, add handlers for any nodes already in the document
+          document.querySelectorAll(webitem.selector).forEach(function (node) {
+            attachHandlers(node);
+          });
+          // Next, set up a MutationObserver to add handlers for any nodes added to the document later
+          var observer = new MutationObserver(function (mutationsList, observer) {
+            mutationsList.forEach(function (mutation) {
+              if (mutation.type !== 'childList') {
+                return;
+              }
+              mutation.addedNodes.forEach(function (node) {
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                  return;
+                }
+                if (node.matches(webitem.selector)) {
+                  // The element is being added directly
+                  attachHandlers(node);
+                } else {
+                  // We need to check children of the added node as well, because a whole subtree can be added at once
+                  node.querySelectorAll(webitem.selector).forEach(function (childNode) {
+                    attachHandlers(childNode);
+                  });
+                }
+              });
+            });
+          });
+          // Start observing the target node for configured mutations
+          observer.observe(document.body, {
+            childList: true,
+            subtree: true
+          });
+        } else {
+          // Add a delegated handler to the body
+          $('body').on(onTriggers, webitem.selector, webitem._on);
+        }
+        $('head').append("<style type=\"text/css\">" + webitem.selector + ".ap-link-webitem {pointer-events: auto;}</style>");
+      });
+    };
+    return WebItem;
+  }();
+  /**
+   *
+   * @param target {Element} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+   * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+   * @param [event] {Event}  Legacy, only if triggered by a browser event
+   * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
+   */
+  function triggerWebItem(target, eventType, event, webitem) {
+    eventType = eventType || 'click';
+    var $target = $(target);
+    var convertedOptions = WebItemUtils.getConfigFromTarget($target);
+    var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
+    var extension = {
+      addon_key: WebItemUtils.getExtensionKey($target),
+      key: WebItemUtils.getKey($target),
+      options: WebItemUtils.getOptionsForWebItem($target),
+      url: extensionUrl
+    };
+    if (extension.addon_key === 'com.addonengine.analytics' && !HostApi$1.isModuleDefined('analytics')) {
+      console.log("ACJS-1164 Dropping event " + eventType + " for plugin " + extension.addon_key + " until AP.analytics loads...");
+      return;
+    }
+    if (Flags.imperativeTriggerForDialogWebItems()) {
+      var isInlineDialog = isElementInlineDialog($target);
+      WebItemActions.webItemInvokedNew(isInlineDialog, {
+        $target: $target,
+        eventType: eventType,
+        extension: extension
+      });
+    } else {
+      WebItemActions.webitemInvoked(webitem, event, extension);
+    }
+  }
+  var webItemInstance = new WebItem();
+  EventDispatcher$1.register('webitem-added', function (data) {
+    webItemInstance._addTriggers(data.webitem);
+  });
+  EventDispatcher$1.register('content-resolver-register-by-extension', function (data) {
+    webItemInstance.setContentResolver(data.callback);
+  });
+  document.addEventListener('aui-responsive-menu-item-created', function (e) {
+    var oldWebItem = e.detail.originalItem.querySelector('a[class*="ap-"]');
+    if (oldWebItem) {
+      var newWebItem = e.detail.newItem.querySelector('a');
+      var classList = [].slice.call(oldWebItem.classList);
+      classList.forEach(function (cls) {
+        if (/^ap-/.test(cls)) {
+          newWebItem.classList.add(cls);
+        }
+      });
+    }
+  });
+
   var HostApi = /*#__PURE__*/function () {
     function HostApi() {
       var _this = this;
       this.targetSpecNoDialogs = EventActions.targetSpecNoDialogs;
+      this.triggerWebItem = triggerWebItem;
       this.create = function (extension) {
         return create(simpleXdmUtils.extensionConfigSanitizer(extension));
       };
@@ -6698,161 +6901,6 @@
     }
   };
 
-  var WebItem = /*#__PURE__*/function () {
-    function WebItem() {
-      this._webitems = {};
-      this._contentResolver = function noop() {};
-    }
-    var _proto = WebItem.prototype;
-    _proto.setContentResolver = function setContentResolver(resolver) {
-      this._contentResolver = resolver;
-    };
-    _proto.requestContent = function requestContent(extension) {
-      if (extension.addon_key && extension.key) {
-        return this._contentResolver.call(null, Util.extend({
-          classifier: 'json'
-        }, extension));
-      }
-    }
-    // originally i had this written nicely with Object.values but
-    // ie11 didn't like it and i couldn't find a nice pollyfill
-    ;
-    _proto.getWebItemsBySelector = function getWebItemsBySelector(selector) {
-      var _this = this;
-      var returnVal;
-      Object.getOwnPropertyNames(this._webitems).some(function (key) {
-        var obj = _this._webitems[key];
-        if (obj.selector) {
-          if (obj.selector.trim() === selector.trim()) {
-            returnVal = obj;
-            return true;
-          }
-        }
-        return false;
-      });
-      return returnVal;
-    };
-    _proto.setWebItem = function setWebItem(potentialWebItem) {
-      return this._webitems[potentialWebItem.name] = {
-        name: potentialWebItem.name,
-        selector: potentialWebItem.selector,
-        triggers: potentialWebItem.triggers
-      };
-    };
-    _proto._removeTriggers = function _removeTriggers(webitem) {
-      var _this2 = this;
-      var onTriggers = WebItemUtils.sanitizeTriggers(webitem.triggers);
-      $(function () {
-        $('body').off(onTriggers, webitem.selector, _this2._webitems[webitem.name]._on);
-      });
-      delete this._webitems[webitem.name]._on;
-    };
-    _proto._addTriggers = function _addTriggers(webitem) {
-      var onTriggers = WebItemUtils.sanitizeTriggers(webitem.triggers);
-      webitem._on = function (event) {
-        event.preventDefault();
-        var $target = $(event.target).closest(webitem.selector);
-        var convertedOptions = WebItemUtils.getConfigFromTarget($target);
-        var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
-        var extension = {
-          addon_key: WebItemUtils.getExtensionKey($target),
-          key: WebItemUtils.getKey($target),
-          options: WebItemUtils.getOptionsForWebItem($target),
-          url: extensionUrl
-        };
-        if (extension.addon_key === 'com.addonengine.analytics' && !HostApi$1.isModuleDefined('analytics')) {
-          console.log("ACJS-1164 Dropping event " + event.type + " for plugin " + extension.addon_key + " until AP.analytics loads...");
-          return;
-        }
-        WebItemActions.webitemInvoked(webitem, event, extension);
-      };
-      $(function () {
-        if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
-          var attachHandlers = function attachHandlers(node) {
-            $(node).on(onTriggers, webitem._on);
-          };
-          // First, add handlers for any nodes already in the document
-          document.querySelectorAll(webitem.selector).forEach(function (node) {
-            attachHandlers(node);
-          });
-          // Next, set up a MutationObserver to add handlers for any nodes added to the document later
-          var observer = new MutationObserver(function (mutationsList, observer) {
-            mutationsList.forEach(function (mutation) {
-              if (mutation.type !== 'childList') {
-                return;
-              }
-              mutation.addedNodes.forEach(function (node) {
-                if (node.nodeType !== Node.ELEMENT_NODE) {
-                  return;
-                }
-                if (node.matches(webitem.selector)) {
-                  // The element is being added directly
-                  attachHandlers(node);
-                } else {
-                  // We need to check children of the added node as well, because a whole subtree can be added at once
-                  node.querySelectorAll(webitem.selector).forEach(function (childNode) {
-                    attachHandlers(childNode);
-                  });
-                }
-              });
-            });
-          });
-          // Start observing the target node for configured mutations
-          observer.observe(document.body, {
-            childList: true,
-            subtree: true
-          });
-        } else {
-          // Add a delegated handler to the body
-          $('body').on(onTriggers, webitem.selector, webitem._on);
-        }
-        $('head').append("<style type=\"text/css\">" + webitem.selector + ".ap-link-webitem {pointer-events: auto;}</style>");
-      });
-    };
-    return WebItem;
-  }();
-  var webItemInstance = new WebItem();
-  EventDispatcher$1.register('webitem-added', function (data) {
-    webItemInstance._addTriggers(data.webitem);
-  });
-  EventDispatcher$1.register('content-resolver-register-by-extension', function (data) {
-    webItemInstance.setContentResolver(data.callback);
-  });
-  document.addEventListener('aui-responsive-menu-item-created', function (e) {
-    var oldWebItem = e.detail.originalItem.querySelector('a[class*="ap-"]');
-    if (oldWebItem) {
-      var newWebItem = e.detail.newItem.querySelector('a');
-      var classList = [].slice.call(oldWebItem.classList);
-      classList.forEach(function (cls) {
-        if (/^ap-/.test(cls)) {
-          newWebItem.classList.add(cls);
-        }
-      });
-    }
-  });
-
-  var WebItemActions = {
-    addWebItem: function addWebItem(potentialWebItem) {
-      var webitem;
-      var existing = webItemInstance.getWebItemsBySelector(potentialWebItem.selector);
-      if (existing) {
-        return false;
-      } else {
-        webitem = webItemInstance.setWebItem(potentialWebItem);
-        EventDispatcher$1.dispatch('webitem-added', {
-          webitem: webitem
-        });
-      }
-    },
-    webitemInvoked: function webitemInvoked(webitem, event, extension) {
-      EventDispatcher$1.dispatch('webitem-invoked:' + webitem.name, {
-        webitem: webitem,
-        event: event,
-        extension: extension
-      });
-    }
-  };
-
   var InlineDialogWebItemActions = {
     addExtension: function addExtension(data) {
       EventDispatcher$1.dispatch('inline-dialog-extension', {
@@ -6974,10 +7022,16 @@
     };
     _proto.triggered = function triggered(data) {
       // don't trigger on hover, when hover is not specified.
-      if (data.event.type !== 'click' && !data.extension.options.onHover) {
+      var eventType = Flags.imperativeTriggerForDialogWebItems() ? data.eventType : data.event.type;
+      if (eventType !== 'click' && !data.extension.options.onHover) {
         return;
       }
-      var $target = $(data.event.currentTarget);
+      var $target;
+      if (Flags.imperativeTriggerForDialogWebItems()) {
+        $target = data.$target;
+      } else {
+        $target = $(data.event.currentTarget);
+      }
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
       var $inlineDialog = this._createInlineDialog({
         id: webitemId,
@@ -7026,7 +7080,12 @@
       data.$el.empty().append(addon);
     };
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target = $(data.event.currentTarget);
+      var $target;
+      if (Flags.imperativeTriggerForDialogWebItems()) {
+        $target = data.$target;
+      } else {
+        $target = $(data.event.currentTarget);
+      }
       var uid = $target.data(WEBITEM_UID_KEY$1);
       if (!uid) {
         uid = WebItemUtils.uniqueId();
@@ -7074,14 +7133,24 @@
       return Util.extend({}, DEFAULT_WEBITEM_OPTIONS, options || {});
     };
     _proto.triggered = function triggered(data) {
-      var $target = $(data.event.currentTarget);
+      var $target;
+      if (Flags.imperativeTriggerForDialogWebItems()) {
+        $target = data.$target;
+      } else {
+        $target = $(data.event.currentTarget);
+      }
       var webitemId = $target.data(WEBITEM_UID_KEY);
       var dialogOptions = this._dialogOptions(data.extension.options);
       dialogOptions.id = webitemId;
       DialogExtensionActions.open(data.extension, dialogOptions);
     };
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target = $(data.event.currentTarget);
+      var $target;
+      if (Flags.imperativeTriggerForDialogWebItems()) {
+        $target = data.$target;
+      } else {
+        $target = $(data.event.currentTarget);
+      }
       var uid = $target.data(WEBITEM_UID_KEY);
       if (!uid) {
         uid = WebItemUtils.uniqueId();
