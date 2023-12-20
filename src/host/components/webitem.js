@@ -129,7 +129,7 @@ export function triggerWebItem(
   // ACJS would only listen for events on these specific classes.
   // However, this function could be called for any webItem, even if it is not a dialog.
   // In that case, we should just do nothing and let the default link behaviour occur.
-  if (!isDialogWebItem(target)) {
+  if (!isDialogWebItem(Array.from(target.classList))) {
     return;
   }
   _triggerWebItem($target, eventType);
@@ -138,11 +138,11 @@ export function triggerWebItem(
 /**
  * We export this function so that consumers can check if Connect will handle the event.
  * If so, they can prevent the default behaviour.
- * @param {Element} target
+ * @param {string|string[]|null} classes
  * @returns {boolean}
  */
-export function isDialogWebItem(target) {
-  return isDialogTrigger(target) || isInlineDialogTrigger(target);
+export function isDialogWebItem(classes) {
+  return isDialogTrigger(classes) || isInlineDialogTrigger(classes);
 }
 
 /**

@@ -122,23 +122,23 @@ function getConfigFromTarget($target){
  * @returns {boolean}
  */
 export function $isInlineDialogTrigger($target) {
-  return isInlineDialogTrigger($target.get(0));
+  return $target.hasClass('ap-inline-dialog')
 }
 
 /**
- * @param {Element} target
+ * @param {string|string[]|null} classes
  * @returns {boolean}
  */
-export function isInlineDialogTrigger(target) {
-  return target.classList.contains('ap-inline-dialog')
+export function isInlineDialogTrigger(classes) {
+  return classes ? classes.includes('ap-inline-dialog') : false
 }
 
 /**
- * @param {Element} target
+ * @param {string|string[]|null} classes
  * @returns {boolean}
  */
-export function isDialogTrigger(target) {
-  return target.classList.contains('ap-dialog')
+export function isDialogTrigger(classes) {
+  return classes ? classes.includes('ap-dialog') : false
 }
 
 // LEGACY - method for handling webitem options for p2

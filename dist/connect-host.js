@@ -3731,23 +3731,23 @@
    * @returns {boolean}
    */
   function $isInlineDialogTrigger($target) {
-    return isInlineDialogTrigger($target.get(0));
+    return $target.hasClass('ap-inline-dialog');
   }
 
   /**
-   * @param {Element} target
+   * @param {string|string[]|null} classes
    * @returns {boolean}
    */
-  function isInlineDialogTrigger(target) {
-    return target.classList.contains('ap-inline-dialog');
+  function isInlineDialogTrigger(classes) {
+    return classes ? classes.includes('ap-inline-dialog') : false;
   }
 
   /**
-   * @param {Element} target
+   * @param {string|string[]|null} classes
    * @returns {boolean}
    */
-  function isDialogTrigger(target) {
-    return target.classList.contains('ap-dialog');
+  function isDialogTrigger(classes) {
+    return classes ? classes.includes('ap-dialog') : false;
   }
 
   // LEGACY - method for handling webitem options for p2
@@ -3992,7 +3992,7 @@
     // ACJS would only listen for events on these specific classes.
     // However, this function could be called for any webItem, even if it is not a dialog.
     // In that case, we should just do nothing and let the default link behaviour occur.
-    if (!isDialogWebItem(target)) {
+    if (!isDialogWebItem(Array.from(target.classList))) {
       return;
     }
     _triggerWebItem($target, eventType);
@@ -4001,11 +4001,11 @@
   /**
    * We export this function so that consumers can check if Connect will handle the event.
    * If so, they can prevent the default behaviour.
-   * @param {Element} target
+   * @param {string|string[]|null} classes
    * @returns {boolean}
    */
-  function isDialogWebItem(target) {
-    return isDialogTrigger(target) || isInlineDialogTrigger(target);
+  function isDialogWebItem(classes) {
+    return isDialogTrigger(classes) || isInlineDialogTrigger(classes);
   }
 
   /**
