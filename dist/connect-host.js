@@ -3704,7 +3704,7 @@
 
         // Old URL format detected. Falling back to old functionality
         var fullKey = getFullKey($target);
-        var type = isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
+        var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
         var options = getModuleOptionsForWebitem(type, $target);
         if (!options && window._AP && window._AP[type + 'Options']) {
           options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -3725,17 +3725,35 @@
     }
     return convertedOptions;
   }
-  function isInlineDialogTrigger($target) {
-    return $target.hasClass('ap-inline-dialog');
+
+  /**
+   * @param {jQuery} $target
+   * @returns {boolean}
+   */
+  function $isInlineDialogTrigger($target) {
+    return isInlineDialogTrigger($target.get(0));
   }
-  function isDialogTrigger($target) {
-    return $target.hasClass('ap-dialog');
+
+  /**
+   * @param {Element} target
+   * @returns {boolean}
+   */
+  function isInlineDialogTrigger(target) {
+    return target.classList.contains('ap-inline-dialog');
+  }
+
+  /**
+   * @param {Element} target
+   * @returns {boolean}
+   */
+  function isDialogTrigger(target) {
+    return target.classList.contains('ap-dialog');
   }
 
   // LEGACY - method for handling webitem options for p2
   function getOptionsForWebItem($target) {
     var fullKey = getFullKey($target);
-    var type = isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
+    var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
     var options = getModuleOptionsForWebitem(type, $target);
     if (!options && window._AP && window._AP[type + 'Options']) {
       options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -3911,8 +3929,11 @@
         if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
           return;
         }
-        event.preventDefault();
         var $target = $(event.target).closest(webitem.selector);
+        if (Flags.imperativeTriggerForDialogWebItems() && typeof $target.attr('data-ap-ignore') !== 'undefined') {
+          return;
+        }
+        event.preventDefault();
         _triggerWebItem($target, event.type, event, webitem);
       };
       $(function () {
@@ -3971,10 +3992,20 @@
     // ACJS would only listen for events on these specific classes.
     // However, this function could be called for any webItem, even if it is not a dialog.
     // In that case, we should just do nothing and let the default link behaviour occur.
-    if (!isInlineDialogTrigger($target) && !isDialogTrigger($target)) {
+    if (!isDialogWebItem(target)) {
       return;
     }
     _triggerWebItem($target, eventType);
+  }
+
+  /**
+   * We export this function so that consumers can check if Connect will handle the event.
+   * If so, they can prevent the default behaviour.
+   * @param {Element} target
+   * @returns {boolean}
+   */
+  function isDialogWebItem(target) {
+    return isDialogTrigger(target) || isInlineDialogTrigger(target);
   }
 
   /**
@@ -3998,7 +4029,7 @@
       return;
     }
     if (Flags.imperativeTriggerForDialogWebItems()) {
-      var isInlineDialog = isInlineDialogTrigger($target);
+      var isInlineDialog = $isInlineDialogTrigger($target);
       WebItemActions.webItemInvokedNew(isInlineDialog, {
         $target: $target,
         eventType: eventType,
@@ -4033,6 +4064,7 @@
       var _this = this;
       this.targetSpecNoDialogs = EventActions.targetSpecNoDialogs;
       this.triggerWebItem = triggerWebItem;
+      this.isDialogWebItem = isDialogWebItem;
       this.create = function (extension) {
         return create(simpleXdmUtils.extensionConfigSanitizer(extension));
       };

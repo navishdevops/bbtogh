@@ -1,7 +1,7 @@
 import $ from '../dollar';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemActions from '../actions/webitem_actions';
-import WebItemUtils, {isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
+import WebItemUtils, {isDialogTrigger, $isInlineDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
 import getBooleanFeatureFlag, {Flags} from '../utils/feature-flag';
@@ -65,8 +65,11 @@ class WebItem {
       if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
         return;
       }
-      event.preventDefault();
       const $target = $(event.target).closest(webitem.selector);
+      if (Flags.imperativeTriggerForDialogWebItems() && typeof $target.attr('data-ap-ignore') !== 'undefined') {
+        return;
+      }
+      event.preventDefault();
       _triggerWebItem($target, event.type, event, webitem);
     };
     $(() => {
@@ -126,10 +129,20 @@ export function triggerWebItem(
   // ACJS would only listen for events on these specific classes.
   // However, this function could be called for any webItem, even if it is not a dialog.
   // In that case, we should just do nothing and let the default link behaviour occur.
-  if (!isInlineDialogTrigger($target) && !isDialogTrigger($target)) {
+  if (!isDialogWebItem(target)) {
     return;
   }
   _triggerWebItem($target, eventType);
+}
+
+/**
+ * We export this function so that consumers can check if Connect will handle the event.
+ * If so, they can prevent the default behaviour.
+ * @param {Element} target
+ * @returns {boolean}
+ */
+export function isDialogWebItem(target) {
+  return isDialogTrigger(target) || isInlineDialogTrigger(target);
 }
 
 /**
@@ -159,7 +172,7 @@ function _triggerWebItem(
     return;
   }
   if (Flags.imperativeTriggerForDialogWebItems()) {
-    const isInlineDialog = isInlineDialogTrigger($target);
+    const isInlineDialog = $isInlineDialogTrigger($target);
     WebItemActions.webItemInvokedNew(isInlineDialog, {
       $target,
       eventType,
