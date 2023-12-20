@@ -19,9 +19,11 @@ import UrlUtils from './utils/url';
 import ExtensionConfigurationOptionsStore from './stores/extension_configuration_options_store';
 import jwtUtil from './utils/jwt';
 import dialogUtils from './utils/dialog';
+import {triggerWebItem} from './components/webitem';
 
 class HostApi {
   targetSpecNoDialogs = EventActions.targetSpecNoDialogs;
+  triggerWebItem = triggerWebItem;
 
   constructor(){
     this.create = (extension) => {

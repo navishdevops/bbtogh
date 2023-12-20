@@ -1,10 +1,10 @@
 import $ from '../dollar';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemActions from '../actions/webitem_actions';
-import WebItemUtils from '../utils/webitem';
+import WebItemUtils, {isElementInlineDialog} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
-import getBooleanFeatureFlag from '../utils/feature-flag';
+import getBooleanFeatureFlag, {Flags} from '../utils/feature-flag';
 
 class WebItem {
 
@@ -58,23 +58,17 @@ class WebItem {
 
   _addTriggers (webitem) {
     var onTriggers = WebItemUtils.sanitizeTriggers(webitem.triggers);
+    /**
+     * @param event {Event}
+     */
     webitem._on = (event) => {
-      event.preventDefault();
-      var $target = $(event.target).closest(webitem.selector);
-      var convertedOptions = WebItemUtils.getConfigFromTarget($target);
-      var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
-      var extension = {
-        addon_key: WebItemUtils.getExtensionKey($target),
-        key: WebItemUtils.getKey($target),
-        options: WebItemUtils.getOptionsForWebItem($target),
-        url: extensionUrl
-      };
-
-      if (extension.addon_key === 'com.addonengine.analytics' && !HostApi.isModuleDefined('analytics')) {
-        console.log(`ACJS-1164 Dropping event ${event.type} for plugin ${extension.addon_key} until AP.analytics loads...`);
+      if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
         return;
       }
-      WebItemActions.webitemInvoked(webitem, event, extension);
+      event.preventDefault();
+      const $target = $(event.target).closest(webitem.selector);
+      const target = $target.get(0);
+      triggerWebItem(target, event.type, event, webitem);
     };
     $(() => {
       if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
@@ -117,6 +111,46 @@ class WebItem {
     });
   }
 
+}
+
+/**
+ *
+ * @param target {Element} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+ * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+ * @param [event] {Event}  Legacy, only if triggered by a browser event
+ * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
+ */
+export function triggerWebItem(
+  target,
+  eventType,
+  event,
+  webitem
+) {
+  eventType = eventType || 'click';
+  const $target = $(target);
+  const convertedOptions = WebItemUtils.getConfigFromTarget($target);
+  const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
+  const extension = {
+    addon_key: WebItemUtils.getExtensionKey($target),
+    key: WebItemUtils.getKey($target),
+    options: WebItemUtils.getOptionsForWebItem($target),
+    url: extensionUrl
+  };
+
+  if (extension.addon_key === 'com.addonengine.analytics' && !HostApi.isModuleDefined('analytics')) {
+    console.log(`ACJS-1164 Dropping event ${eventType} for plugin ${extension.addon_key} until AP.analytics loads...`);
+    return;
+  }
+  if (Flags.imperativeTriggerForDialogWebItems()) {
+    const isInlineDialog = isElementInlineDialog($target);
+    WebItemActions.webItemInvokedNew(isInlineDialog, {
+      $target,
+      eventType,
+      extension,
+    })
+  } else {
+    WebItemActions.webitemInvoked(webitem, event, extension);
+  }
 }
 
 var webItemInstance = new WebItem();
