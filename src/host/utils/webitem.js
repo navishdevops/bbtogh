@@ -94,7 +94,7 @@ function getConfigFromTarget($target){
 
       // Old URL format detected. Falling back to old functionality
       var fullKey = getFullKey($target);
-      var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
+      var type = isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
       var options = getModuleOptionsForWebitem(type, $target);
       if(!options && window._AP && window._AP[type + 'Options']) {
         options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
@@ -117,15 +117,19 @@ function getConfigFromTarget($target){
   return convertedOptions;
 }
 
-export function isElementInlineDialog($target) {
+export function isInlineDialogTrigger($target) {
   return $target.hasClass('ap-inline-dialog');
+}
+
+export function isDialogTrigger($target) {
+  return $target.hasClass('ap-dialog');
 }
 
 // LEGACY - method for handling webitem options for p2
 function getOptionsForWebItem($target) {
   var fullKey = getFullKey($target);
 
-  var type = isElementInlineDialog($target) ? 'inlineDialog' : 'dialog';
+  var type = isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
   var options = getModuleOptionsForWebitem(type, $target);
   if(!options && window._AP && window._AP[type + 'Options']) {
     options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};

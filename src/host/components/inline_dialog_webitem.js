@@ -42,7 +42,9 @@ export class InlineDialogWebItem {
     return $inlineDialog;
   }
 
-
+  /**
+   * @param {WebItemInvokedEventData} data
+   */
   triggered(data) {
     // don't trigger on hover, when hover is not specified.
     const eventType = Flags.imperativeTriggerForDialogWebItems() ? data.eventType : data.event.type;
@@ -108,6 +110,9 @@ export class InlineDialogWebItem {
     data.$el.empty().append(addon);
   }
 
+  /**
+   * @param {WebItemInvokedEventData} data
+   */
   createIfNotExists(data) {
     let $target;
     if (Flags.imperativeTriggerForDialogWebItems()) {
