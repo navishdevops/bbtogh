@@ -1,7 +1,7 @@
 import $ from '../dollar';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemActions from '../actions/webitem_actions';
-import WebItemUtils, {isElementInlineDialog} from '../utils/webitem';
+import WebItemUtils, {isDialogTrigger, $isInlineDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
 import getBooleanFeatureFlag, {Flags} from '../utils/feature-flag';
@@ -65,10 +65,12 @@ class WebItem {
       if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
         return;
       }
-      event.preventDefault();
       const $target = $(event.target).closest(webitem.selector);
-      const target = $target.get(0);
-      triggerWebItem(target, event.type, event, webitem);
+      if (Flags.imperativeTriggerForDialogWebItems() && typeof $target.attr('data-ap-ignore') !== 'undefined') {
+        return;
+      }
+      event.preventDefault();
+      _triggerWebItem($target, event.type, event, webitem);
     };
     $(() => {
       if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
@@ -114,20 +116,48 @@ class WebItem {
 }
 
 /**
- *
  * @param target {Element} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+ * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+ */
+export function triggerWebItem(
+  target,
+  eventType
+) {
+  eventType = eventType || 'click';
+  const $target = $(target);
+
+  // ACJS would only listen for events on these specific classes.
+  // However, this function could be called for any webItem, even if it is not a dialog.
+  // In that case, we should just do nothing and let the default link behaviour occur.
+  if (!isDialogWebItem(Array.from(target.classList))) {
+    return;
+  }
+  _triggerWebItem($target, eventType);
+}
+
+/**
+ * We export this function so that consumers can check if Connect will handle the event.
+ * If so, they can prevent the default behaviour.
+ * @param {string|string[]|null} classes
+ * @returns {boolean}
+ */
+export function isDialogWebItem(classes) {
+  return isDialogTrigger(classes) || isInlineDialogTrigger(classes);
+}
+
+/**
+ * @private
+ * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
  * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
  * @param [event] {Event}  Legacy, only if triggered by a browser event
  * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
  */
-export function triggerWebItem(
-  target,
+function _triggerWebItem(
+  $target,
   eventType,
   event,
   webitem
 ) {
-  eventType = eventType || 'click';
-  const $target = $(target);
   const convertedOptions = WebItemUtils.getConfigFromTarget($target);
   const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
   const extension = {
@@ -142,7 +172,7 @@ export function triggerWebItem(
     return;
   }
   if (Flags.imperativeTriggerForDialogWebItems()) {
-    const isInlineDialog = isElementInlineDialog($target);
+    const isInlineDialog = $isInlineDialogTrigger($target);
     WebItemActions.webItemInvokedNew(isInlineDialog, {
       $target,
       eventType,

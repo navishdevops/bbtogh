@@ -31,6 +31,9 @@ class DialogWebItem {
     return Util.extend({}, DEFAULT_WEBITEM_OPTIONS, options || {});
   }
 
+  /**
+   * @param {WebItemInvokedEventData} data
+   */
   triggered(data) {
     let $target;
     if (Flags.imperativeTriggerForDialogWebItems()) {
@@ -44,6 +47,9 @@ class DialogWebItem {
     DialogExtensionActions.open(data.extension, dialogOptions);
   }
 
+  /**
+   * @param {WebItemInvokedEventData} data
+   */
   createIfNotExists(data) {
     let $target;
     if (Flags.imperativeTriggerForDialogWebItems()) {

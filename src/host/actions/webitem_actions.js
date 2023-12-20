@@ -1,6 +1,9 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemComponent from '../components/webitem';
 
+/**
+ * @typedef {{$target: jQuery, eventType: 'click' | 'mouseenter', extension: Object}} WebItemInvokedEventData
+ */
 export default {
   addWebItem: (potentialWebItem) => {
     let webitem;
@@ -20,7 +23,7 @@ export default {
   },
   /**
    * @param {boolean} isInlineDialog
-   * @param {Object} data
+   * @param {WebItemInvokedEventData} data
    */
   webItemInvokedNew: (isInlineDialog, data) => {
     const eventName = isInlineDialog ? 'inline-dialog' : 'dialog'
