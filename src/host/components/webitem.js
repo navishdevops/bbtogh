@@ -6,6 +6,7 @@ import Util from '../util';
 import HostApi from '../host-api';
 import getBooleanFeatureFlag, {Flags} from '../utils/feature-flag';
 
+const addedTriggersSet = new WeakSet();
 class WebItem {
 
   constructor() {
@@ -75,6 +76,10 @@ class WebItem {
     $(() => {
       if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
         const attachHandlers = (node) => {
+          if (addedTriggersSet.has(node)) {
+            return;
+          }
+          addedTriggersSet.add(node);
           $(node).on(onTriggers, webitem._on);
         }
         // First, add handlers for any nodes already in the document
