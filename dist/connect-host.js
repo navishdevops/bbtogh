@@ -3871,6 +3871,7 @@
     }
   };
 
+  var addedTriggersSet = new WeakSet();
   var WebItem = /*#__PURE__*/function () {
     function WebItem() {
       this._webitems = {};
@@ -3939,6 +3940,10 @@
       $(function () {
         if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
           var attachHandlers = function attachHandlers(node) {
+            if (addedTriggersSet.has(node)) {
+              return;
+            }
+            addedTriggersSet.add(node);
             $(node).on(onTriggers, webitem._on);
           };
           // First, add handlers for any nodes already in the document
