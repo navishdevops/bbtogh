@@ -8,8 +8,6 @@ const getTokensCodesplittingFF = () =>
   getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
   getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
 
-const getPrefersColorSchemeFF = () => getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
-
 const getPluginFeatureFlags = () => ({
   isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
 })
@@ -135,10 +133,7 @@ const ThemingModule = {
       return;
     }
 
-    let initialTheme = getGlobalTheme();
-    if (getPrefersColorSchemeFF()) {
-      initialTheme = applyFallbackTheme(initialTheme);
-    }
+    const initialTheme = applyFallbackTheme(getGlobalTheme());
     const surface = getSurfaceValue(extension_id);
     const featureFlags = getPluginFeatureFlags();
 
@@ -155,9 +150,7 @@ const ThemingModule = {
     if (!ThemingModuleState.extensionIds.includes(extension_id)) {
       ThemingModuleState.extensionIds.push(extension_id);
       ThemingModuleState.themeObserver.observe(document.documentElement);
-      if (getPrefersColorSchemeFF()) {
-        observeColorScheme();
-      }
+      observeColorScheme();
     }
   },
   /**
@@ -166,10 +159,8 @@ const ThemingModule = {
    * @private
    */
   _finishedInitTheming() {
-    if (getPrefersColorSchemeFF()) {
-      // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
-      cleanupDarkModeFix();
-    }
+    // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
+    cleanupDarkModeFix();
   }
 };
 
