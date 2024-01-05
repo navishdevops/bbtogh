@@ -2,6 +2,7 @@ import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
 import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
 import ThemingPlugin from '../../src/plugin/theming';
+import {mockFeatureFlag, resetFeatureFlags} from '../mocks/mock_feature_flag';
 
 const lightTheme = {
   dark: 'dark',
@@ -43,6 +44,7 @@ function mockMatchMedia(matches) {
 
 describe('theming module', () => {
   beforeEach(() => {
+    mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
     document.documentElement.removeAttribute('data-surface');
@@ -52,6 +54,10 @@ describe('theming module', () => {
     document.querySelectorAll('#atlassian-connect-dark-mode-fix').forEach((e) => e.remove());
     ThemingModuleState.extensionIds = [];
   });
+
+  afterEach(() => {
+    resetFeatureFlags()
+  })
 
   describe('host', () => {
     it('should fetch theme and broadcast theme_initialized when initializeTheming is called with an extension ID', () => {
