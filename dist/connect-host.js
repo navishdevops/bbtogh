@@ -3634,26 +3634,40 @@
     return 'webitem-' + Math.floor(Math.random() * 1000000000).toString(16);
   }
 
-  // LEGACY: get addon key by webitem for p2
-  function getExtensionKey($target) {
-    var cssClass = $target.attr('class');
+  /** LEGACY: get addon key by webitem for p2
+   * @param {string} cssClass
+   * @returns {string|boolean}
+   */
+  function getExtensionKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-plugin-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
 
-  // LEGACY: get module key by webitem for p2
-  function getKey($target) {
-    var cssClass = $target.attr('class');
+  /**
+   * LEGACY: get module key by webitem for p2
+   * @param {string} cssClass
+   * @returns {string|boolean}
+   */
+  function getKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-module-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
-  function getTargetKey($target) {
-    var cssClass = $target.attr('class');
+
+  /**
+   * @param {string} cssClass
+   * @returns {string|boolean}
+   */
+  function getTargetKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-target-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
-  function getFullKey($target) {
-    return getExtensionKey($target) + '__' + getKey($target);
+
+  /**
+   * @param {string} cssClass
+   * @returns {string}
+   */
+  function getFullKey(cssClass) {
+    return getExtensionKey(cssClass) + '__' + getKey(cssClass);
   }
   function getModuleOptionsByAddonAndModuleKey(type, addonKey, moduleKey) {
     var moduleType = type + 'Modules';
@@ -3661,25 +3675,34 @@
       return Util.extend({}, window._AP[moduleType][addonKey][moduleKey].options);
     }
   }
-  function getModuleOptionsForWebitem(type, $target) {
-    var addon_key = getExtensionKey($target);
-    var targetKey = getTargetKey($target);
+
+  /**
+   * @param {string} type
+   * @param {string} cssClass
+   */
+  function getModuleOptionsForWebitem(type, cssClass) {
+    var addon_key = getExtensionKey(cssClass);
+    var targetKey = getTargetKey(cssClass);
     return getModuleOptionsByAddonAndModuleKey(type, addon_key, targetKey);
   }
-
-  //gets the connect config from the encoded webitem target (via the url)
-  // eslint-disable-next-line complexity
-  function getConfigFromTarget($target) {
+  function getUrlFromTarget($target) {
     var url = $target.attr('href');
-    if (Flags.imperativeTriggerForDialogWebItems()) {
-      url = url || $target.attr('data-href');
-    }
-    var convertedOptions = {};
-    var iframeData;
     // adg3 has classes outside of a tag so look for href inside the a
     if (!url) {
       url = $target.find('a').attr('href');
     }
+    return url;
+  }
+
+  /**
+   * gets the connect config from the encoded webitem target (via the url)
+   * @param {string} url
+   * @param {string} cssClass
+   */
+
+  function getConfigFromProps(url, cssClass) {
+    var convertedOptions = {};
+    var iframeData;
     if (url) {
       var hashIndex = url.indexOf('#');
       if (hashIndex >= 0) {
@@ -3703,9 +3726,9 @@
         // item is clicked.
 
         // Old URL format detected. Falling back to old functionality
-        var fullKey = getFullKey($target);
-        var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
-        var options = getModuleOptionsForWebitem(type, $target);
+        var fullKey = getFullKey(cssClass);
+        var type = isInlineDialogTrigger(cssClass) ? 'inlineDialog' : 'dialog';
+        var options = getModuleOptionsForWebitem(type, cssClass);
         if (!options && window._AP && window._AP[type + 'Options']) {
           options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
         }
@@ -3717,21 +3740,13 @@
         var query = queryString.parse(queryString.extract(url));
         Util.extend(options.productContext, query);
         convertedOptions = {
-          addon_key: getExtensionKey($target),
-          key: getKey($target),
+          addon_key: getExtensionKey(cssClass),
+          key: getKey(cssClass),
           options: options
         };
       }
     }
     return convertedOptions;
-  }
-
-  /**
-   * @param {jQuery} $target
-   * @returns {boolean}
-   */
-  function $isInlineDialogTrigger($target) {
-    return $target.hasClass('ap-inline-dialog');
   }
 
   /**
@@ -3750,11 +3765,15 @@
     return classes ? classes.includes('ap-dialog') : false;
   }
 
-  // LEGACY - method for handling webitem options for p2
-  function getOptionsForWebItem($target) {
-    var fullKey = getFullKey($target);
-    var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
-    var options = getModuleOptionsForWebitem(type, $target);
+  /**
+   * LEGACY - method for handling webitem options for p2
+   * @param {string} href
+   * @param {string} cssClass
+  */
+  function getOptionsForWebItem(href, cssClass) {
+    var fullKey = getFullKey(cssClass);
+    var type = isInlineDialogTrigger(cssClass) ? 'inlineDialog' : 'dialog';
+    var options = getModuleOptionsForWebitem(type, cssClass);
     if (!options && window._AP && window._AP[type + 'Options']) {
       options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
     }
@@ -3766,7 +3785,7 @@
     options.structuredContext = options.structuredContext || {};
     // create product context from url params
 
-    var convertedConfig = getConfigFromTarget($target);
+    var convertedConfig = getConfigFromProps(href, cssClass);
     if (convertedConfig && convertedConfig.options) {
       Util.extend(options.productContext, convertedConfig.options.productContext);
       Util.extend(options.structuredContext, convertedConfig.options.structuredContext);
@@ -3781,7 +3800,8 @@
     getKey: getKey,
     getOptionsForWebItem: getOptionsForWebItem,
     getModuleOptionsByAddonAndModuleKey: getModuleOptionsByAddonAndModuleKey,
-    getConfigFromTarget: getConfigFromTarget
+    getConfigFromProps: getConfigFromProps,
+    getUrlFromTarget: getUrlFromTarget
   };
 
   var ModuleProviders = function ModuleProviders() {
@@ -4015,18 +4035,19 @@
 
   /**
    * @private
-   * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+   * @param href {string}
+   * @param cssClass {string}
    * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
    * @param [event] {Event}  Legacy, only if triggered by a browser event
    * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
    */
-  function _triggerWebItem($target, eventType, event, webitem) {
-    var convertedOptions = WebItemUtils.getConfigFromTarget($target);
+  function _triggerWebItem(href, cssClass, eventType, event, webitem) {
+    var convertedOptions = WebItemUtils.getConfigFromProps(href, cssClass);
     var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
     var extension = {
-      addon_key: WebItemUtils.getExtensionKey($target),
-      key: WebItemUtils.getKey($target),
-      options: WebItemUtils.getOptionsForWebItem($target),
+      addon_key: WebItemUtils.getExtensionKey(cssClass),
+      key: WebItemUtils.getKey(cssClass),
+      options: WebItemUtils.getOptionsForWebItem(cssClass),
       url: extensionUrl
     };
     if (extension.addon_key === 'com.addonengine.analytics' && !HostApi$1.isModuleDefined('analytics')) {
@@ -4034,7 +4055,7 @@
       return;
     }
     if (Flags.imperativeTriggerForDialogWebItems()) {
-      var isInlineDialog = $isInlineDialogTrigger($target);
+      var isInlineDialog = isInlineDialogTrigger(cssClass);
       WebItemActions.webItemInvokedNew(isInlineDialog, {
         $target: $target,
         eventType: eventType,

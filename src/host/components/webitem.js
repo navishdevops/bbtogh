@@ -152,23 +152,25 @@ export function isDialogWebItem(classes) {
 
 /**
  * @private
- * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+ * @param href {string}
+ * @param cssClass {string}
  * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
  * @param [event] {Event}  Legacy, only if triggered by a browser event
  * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
  */
 function _triggerWebItem(
-  $target,
+  href,
+  cssClass,
   eventType,
   event,
   webitem
 ) {
-  const convertedOptions = WebItemUtils.getConfigFromTarget($target);
+  const convertedOptions = WebItemUtils.getConfigFromProps(href, cssClass);
   const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
   const extension = {
-    addon_key: WebItemUtils.getExtensionKey($target),
-    key: WebItemUtils.getKey($target),
-    options: WebItemUtils.getOptionsForWebItem($target),
+    addon_key: WebItemUtils.getExtensionKey(cssClass),
+    key: WebItemUtils.getKey(cssClass),
+    options: WebItemUtils.getOptionsForWebItem(cssClass),
     url: extensionUrl
   };
 
@@ -177,7 +179,7 @@ function _triggerWebItem(
     return;
   }
   if (Flags.imperativeTriggerForDialogWebItems()) {
-    const isInlineDialog = $isInlineDialogTrigger($target);
+    const isInlineDialog = isInlineDialogTrigger(cssClass);
     WebItemActions.webItemInvokedNew(isInlineDialog, {
       $target,
       eventType,

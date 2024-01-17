@@ -25,27 +25,25 @@ describe('webitem utils', () => {
 
   describe('getExtensionKey', () => {
     it('returns false if key is missing from class name', () => {
-      const $target = $('<div class=""></div>');
-      expect(WebItemUtils.getExtensionKey($target)).toBe(false);
+      expect(WebItemUtils.getExtensionKey('')).toBe(false);
     });
 
     it('returns extension key', () => {
       const expectedKey = 'somekey1234';
-      const $target = $(`<div class="ap-plugin-key-${expectedKey}"></div>`);
-      expect(WebItemUtils.getExtensionKey($target)).toBe(expectedKey);
+      const cssClass = `ap-plugin-key-${expectedKey}`
+      expect(WebItemUtils.getExtensionKey(cssClass)).toBe(expectedKey);
     });
   });
 
   describe('getKey', () => {
     it('returns false if key is missing from class name', () => {
-      const $target = $('<div class=""></div>');
-      expect(WebItemUtils.getKey($target)).toBe(false);
+      expect(WebItemUtils.getKey('')).toBe(false);
     });
 
     it('returns module key', () => {
       const expectedKey = 'somekey1234';
-      const $target = $(`<div class="ap-module-key-${expectedKey}"></div>`);
-      expect(WebItemUtils.getKey($target)).toBe(expectedKey);
+      const cssClass = `ap-module-key-${expectedKey}`
+      expect(WebItemUtils.getKey(cssClass)).toBe(expectedKey);
     });
   });
 
@@ -145,7 +143,7 @@ describe('webitem utils', () => {
           id: '10000'
         }
       });
-      const convertedOptions = WebItemUtils.getConfigFromTarget($target);
+      const convertedOptions = WebItemUtils.getConfigFromProps($target);
       expect(convertedOptions.options.productContext['issue.key']).toEqual('FDS-12');
       expect(convertedOptions.options.productContext['project.key']).toEqual('FDS');
       expect(convertedOptions.options.structuredContext.project.key).toEqual('FDS');
