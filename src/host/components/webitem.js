@@ -176,7 +176,7 @@ function _triggerWebItem(
     console.log(`ACJS-1164 Dropping event ${eventType} for plugin ${extension.addon_key} until AP.analytics loads...`);
     return;
   }
-  if (Flags.imperativeTriggerForDialogWebItems()) {
+  if (Flags.imperativeTriggerForDialogWebItems() || !webitem) {
     const isInlineDialog = $isInlineDialogTrigger($target);
     WebItemActions.webItemInvokedNew(isInlineDialog, {
       $target,

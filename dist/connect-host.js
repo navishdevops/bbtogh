@@ -454,7 +454,9 @@
    * This runs on the product side to provide AJS.$ under a _dollar module to provide a consistent interface
    * to code that runs on host and iframe.
    */
-  var $ = window.AJS && window.AJS.$ || function () {};
+  var $ = window.AJS && window.AJS.$ || function () {
+    console.error('[ACJS] jQuery was not loaded before Connect. If in product frontend, make sure to load via a wrapper, eg withConnectHost()');
+  };
 
   var LOADING_INDICATOR_CLASS = 'ap-status-indicator';
   var LOADING_STATUSES = {
@@ -3204,7 +3206,7 @@
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
   }
   function imperativeTriggerForDialogWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-imperative-trigger-for-acjs-dialog-webitems');
+    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
   }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
@@ -4033,7 +4035,7 @@
       console.log("ACJS-1164 Dropping event " + eventType + " for plugin " + extension.addon_key + " until AP.analytics loads...");
       return;
     }
-    if (Flags.imperativeTriggerForDialogWebItems()) {
+    if (Flags.imperativeTriggerForDialogWebItems() || !webitem) {
       var isInlineDialog = $isInlineDialogTrigger($target);
       WebItemActions.webItemInvokedNew(isInlineDialog, {
         $target: $target,
@@ -7083,16 +7085,15 @@
      */;
     _proto.triggered = function triggered(data) {
       // don't trigger on hover, when hover is not specified.
-      var eventType = Flags.imperativeTriggerForDialogWebItems() ? data.eventType : data.event.type;
+      var eventType = data.eventType
+      // Remove when cleaning up imperativeTriggerForDialogWebItems
+      || data.event.type;
       if (eventType !== 'click' && !data.extension.options.onHover) {
         return;
       }
-      var $target;
-      if (Flags.imperativeTriggerForDialogWebItems()) {
-        $target = data.$target;
-      } else {
-        $target = $(data.event.currentTarget);
-      }
+      var $target = data.$target
+      // Remove when cleaning up imperativeTriggerForDialogWebItems
+      || $(data.event.currentTarget);
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
       var $inlineDialog = this._createInlineDialog({
         id: webitemId,
@@ -7145,12 +7146,9 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target;
-      if (Flags.imperativeTriggerForDialogWebItems()) {
-        $target = data.$target;
-      } else {
-        $target = $(data.event.currentTarget);
-      }
+      var $target = data.$target
+      // Remove when cleaning up imperativeTriggerForDialogWebItems
+      || $(data.event.currentTarget);
       var uid = $target.data(WEBITEM_UID_KEY$1);
       if (!uid) {
         uid = WebItemUtils.uniqueId();
@@ -7202,12 +7200,9 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.triggered = function triggered(data) {
-      var $target;
-      if (Flags.imperativeTriggerForDialogWebItems()) {
-        $target = data.$target;
-      } else {
-        $target = $(data.event.currentTarget);
-      }
+      var $target = data.$target
+      // Clean up when cleaning up imperativeTriggerForDialogWebItems
+      || $(data.event.currentTarget);
       var webitemId = $target.data(WEBITEM_UID_KEY);
       var dialogOptions = this._dialogOptions(data.extension.options);
       dialogOptions.id = webitemId;
@@ -7218,12 +7213,9 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target;
-      if (Flags.imperativeTriggerForDialogWebItems()) {
-        $target = data.$target;
-      } else {
-        $target = $(data.event.currentTarget);
-      }
+      var $target = data.$target
+      // Remove when cleaning up imperativeTriggerForDialogWebItems
+      || $(data.event.currentTarget);
       var uid = $target.data(WEBITEM_UID_KEY);
       if (!uid) {
         uid = WebItemUtils.uniqueId();
