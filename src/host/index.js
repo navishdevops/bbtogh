@@ -56,11 +56,16 @@ EventDispatcher.register('module-define-custom', function (data) {
 simpleXDM.registerRequestNotifier(function (data) {
   var dispatchEvent = () => {
     if (data.type === 'req') {
-      const { extension } = simpleXDM.getExtensions(
+      const registeredExtension = simpleXDM.getExtensions(
         (ext) => ext.extension_id === data.extension_id
       )[0];
-
-      EventDispatcher.dispatch('method-invoked', { ...data, extension });
+      if (registeredExtension) {
+        const extension = registeredExtension.extension;
+        EventDispatcher.dispatch('method-invoked', {
+          ...data,
+          extension,
+        });
+      }
     }
   };
 

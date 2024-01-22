@@ -7266,12 +7266,15 @@
   host$1.registerRequestNotifier(function (data) {
     var dispatchEvent = function dispatchEvent() {
       if (data.type === 'req') {
-        var extension = host$1.getExtensions(function (ext) {
+        var registeredExtension = host$1.getExtensions(function (ext) {
           return ext.extension_id === data.extension_id;
-        })[0].extension;
-        EventDispatcher$1.dispatch('method-invoked', _extends({}, data, {
-          extension: extension
-        }));
+        })[0];
+        if (registeredExtension) {
+          var extension = registeredExtension.extension;
+          EventDispatcher$1.dispatch('method-invoked', _extends({}, data, {
+            extension: extension
+          }));
+        }
       }
     };
     if (typeof window.requestIdleCallback === 'function') {
