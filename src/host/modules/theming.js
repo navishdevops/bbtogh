@@ -1,5 +1,5 @@
 import simpleXDM from 'simple-xdm/host';
-import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+import { getGlobalTheme, ThemeMutationObserver } from '@atlaskit/tokens';
 
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';
@@ -15,26 +15,6 @@ const getPluginFeatureFlags = () => ({
 })
 
 const getColorSchemeDarkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
-
-const getSurfaceValue = (extension_id) => {
-  const iframe = document.getElementById(extension_id);
-  if (!iframe) {
-    return;
-  }
-
-  const styles = getComputedStyle(iframe);
-  const currentSurface = styles.getPropertyValue(CURRENT_SURFACE_CSS_VAR);
-  const raised = styles.getPropertyValue('--ds-surface-raised');
-  const overlay = styles.getPropertyValue('--ds-surface-overlay');
-
-  if (currentSurface === raised) {
-    return 'raised';
-  }
-
-  if (currentSurface === overlay) {
-    return 'overlay';
-  }
-};
 
 /**
  * Jira's iOS app applies a dark mode stylesheet hack.
@@ -89,11 +69,10 @@ function broadcastThemeChange(newTheme) {
   const featureFlags = getPluginFeatureFlags();
   if (ThemingModuleState.extensionIds.length) {
     ThemingModuleState.extensionIds.forEach((id) => {
-      const surface = getSurfaceValue(id);
       simpleXDM.broadcast(
         'theme_changed',
         { id },
-        { newTheme, featureFlags, surface }
+        { newTheme, featureFlags }
       );
     });
   }
@@ -139,7 +118,6 @@ const ThemingModule = {
     if (getPrefersColorSchemeFF()) {
       initialTheme = applyFallbackTheme(initialTheme);
     }
-    const surface = getSurfaceValue(extension_id);
     const featureFlags = getPluginFeatureFlags();
 
     // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
@@ -149,7 +127,7 @@ const ThemingModule = {
     simpleXDM.broadcast(
       'theme_initialized',
       { id: extension_id },
-      { initialTheme, featureFlags, surface, forceNoCleanup }
+      { initialTheme, featureFlags, forceNoCleanup }
     );
 
     if (!ThemingModuleState.extensionIds.includes(extension_id)) {

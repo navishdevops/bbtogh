@@ -1,5 +1,5 @@
 import AP from 'simple-xdm/combined';
-import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+import { setGlobalTheme } from '@atlaskit/tokens';
 
 function appendStyle(id, url, attr = 'theme') {
   const link = document.createElement('link');
@@ -18,20 +18,6 @@ function themeLoader(id) {
   }
 
   appendStyle(id, stylesheetUrl);
-}
-
-function appendSurface(surface) {
-  document.documentElement.dataset.surface = surface;
-
-  if (document.querySelector('link[data-surface]')) {
-    return;
-  }
-
-  appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
-}
-
-function removeSurface() {
-  delete document.documentElement.dataset.surface;
 }
 
 const Theming = {
@@ -62,24 +48,15 @@ const Theming = {
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
         await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
-        removeSurface();
         return;
       }
 
-      removeSurface();
       document.documentElement.removeAttribute('data-theme');
       document.documentElement.removeAttribute('data-color-mode');
       return;
     }
 
     await setGlobalTheme(newTheme, themeLoadingStrategy);
-
-    // Remove existing surface styles.
-    removeSurface();
-    if (!!data.surface) {
-      // Surface styles must be applied after themes for specificity.
-      appendSurface(data.surface);
-    }
   },
 
   initializeThemeListeners() {

@@ -4836,16 +4836,6 @@ var AP = (function () {
     }
     appendStyle(id, stylesheetUrl);
   }
-  function appendSurface(surface) {
-    document.documentElement.dataset.surface = surface;
-    if (document.querySelector('link[data-surface]')) {
-      return;
-    }
-    appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
-  }
-  function removeSurface() {
-    delete document.documentElement.dataset.surface;
-  }
   var Theming = {
     isThemingEnabled: false,
     forceNoCleanup: false,
@@ -4884,11 +4874,11 @@ var AP = (function () {
               newTheme = data.initialTheme || data.newTheme;
               themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 14;
+                _context2.next = 12;
                 break;
               }
               if (!Theming.forceNoCleanup) {
-                _context2.next = 10;
+                _context2.next = 9;
                 break;
               }
               _context2.next = 8;
@@ -4896,24 +4886,15 @@ var AP = (function () {
                 colorMode: 'light'
               }, themeLoadingStrategy);
             case 8:
-              removeSurface();
               return _context2.abrupt("return");
-            case 10:
-              removeSurface();
+            case 9:
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 14:
-              _context2.next = 16;
+            case 12:
+              _context2.next = 14;
               return setGlobalTheme$1(newTheme, themeLoadingStrategy);
-            case 16:
-              // Remove existing surface styles.
-              removeSurface();
-              if (!!data.surface) {
-                // Surface styles must be applied after themes for specificity.
-                appendSurface(data.surface);
-              }
-            case 18:
+            case 14:
             case "end":
               return _context2.stop();
           }

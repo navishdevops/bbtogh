@@ -6515,8 +6515,6 @@
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
-  var CSS_PREFIX = 'ds';
-  var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
 
   function _arrayWithHoles(arr) {
     if (Array.isArray(arr)) return arr;
@@ -6784,22 +6782,6 @@
   var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {
     return window.matchMedia('(prefers-color-scheme: dark)');
   };
-  var getSurfaceValue = function getSurfaceValue(extension_id) {
-    var iframe = document.getElementById(extension_id);
-    if (!iframe) {
-      return;
-    }
-    var styles = getComputedStyle(iframe);
-    var currentSurface = styles.getPropertyValue(CURRENT_SURFACE_CSS_VAR);
-    var raised = styles.getPropertyValue('--ds-surface-raised');
-    var overlay = styles.getPropertyValue('--ds-surface-overlay');
-    if (currentSurface === raised) {
-      return 'raised';
-    }
-    if (currentSurface === overlay) {
-      return 'overlay';
-    }
-  };
 
   /**
    * Jira's iOS app applies a dark mode stylesheet hack.
@@ -6854,13 +6836,11 @@
     var featureFlags = getPluginFeatureFlags();
     if (ThemingModuleState.extensionIds.length) {
       ThemingModuleState.extensionIds.forEach(function (id) {
-        var surface = getSurfaceValue(id);
         host$1.broadcast('theme_changed', {
           id: id
         }, {
           newTheme: newTheme,
-          featureFlags: featureFlags,
-          surface: surface
+          featureFlags: featureFlags
         });
       });
     }
@@ -6902,7 +6882,6 @@
       if (getPrefersColorSchemeFF()) {
         initialTheme = applyFallbackTheme(initialTheme);
       }
-      var surface = getSurfaceValue(extension_id);
       var featureFlags = getPluginFeatureFlags();
 
       // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
@@ -6914,7 +6893,6 @@
       }, {
         initialTheme: initialTheme,
         featureFlags: featureFlags,
-        surface: surface,
         forceNoCleanup: forceNoCleanup
       });
       if (!ThemingModuleState.extensionIds.includes(extension_id)) {
