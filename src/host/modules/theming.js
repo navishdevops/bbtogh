@@ -4,9 +4,7 @@ import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '
 import util from '../util';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 
-const getTokensCodesplittingFF = () =>
-  getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
-  getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
+const getTokensCodesplittingFF = () => getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
 
 const getPrefersColorSchemeFF = () => getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
 
