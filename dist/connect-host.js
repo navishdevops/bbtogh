@@ -6771,7 +6771,7 @@
   }();
 
   var getTokensCodesplittingFF = function getTokensCodesplittingFF() {
-    return getBooleanFeatureFlag('connect-codesplitting_1tqgw') || getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
+    return getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
   };
   var getPrefersColorSchemeFF = function getPrefersColorSchemeFF() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
