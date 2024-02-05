@@ -1771,7 +1771,10 @@ var AP = (function () {
       });
     };
     _proto._initResize = function _initResize() {
-      this.resize();
+      var _this8 = this;
+      requestAnimationFrame(function () {
+        return _this8.resize();
+      });
       var autoresize = new AutoResizeAction(this.resize);
       resizeListener.add(util._bind(autoresize, autoresize.triggered));
     };
