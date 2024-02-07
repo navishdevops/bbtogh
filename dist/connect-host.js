@@ -1743,11 +1743,14 @@
    */
   var LOADING_TIME_TRIMP_PRECISION = 100;
 
-  // Only send 5% of content resolver events
-  var CONTENT_RESOLVER_SAMPLE_RATE = 5;
+  // Only send 0.1% of content resolver events
+  var CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 
-  // Only send 1% of invoke method events
-  var INVOKE_METHOD_SAMPLE_RATE = 1;
+  // Only send 0.1% of invoke method events
+  var INVOKE_METHOD_SAMPLE_RATE = 0.1;
+
+  // Only send 0.1% of iframe load events
+  var IFRAME_LOAD_SAMPLE_RATE = 0.1;
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
@@ -1899,6 +1902,9 @@
       });
     };
     _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
       this._trackGasV3('operational', {
         source: extension.addon_key,
         action: 'iframeRendered',
@@ -1958,6 +1964,9 @@
       return extension.options && extension.options.pearApp === 'true';
     };
     _proto.trackGasV3Visible = function trackGasV3Visible(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
       this._trackGasV3('operational', {
         action: 'iframeViewed',
         actionSubject: 'connectAddon',
@@ -2012,6 +2021,9 @@
       });
     };
     _proto.trackGasV3LoadingEnded = function trackGasV3LoadingEnded(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
       var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
       this._trackGasV3('operational', {
         action: 'iframeLoaded',
@@ -2029,6 +2041,9 @@
       });
     };
     _proto.trackGasV3LoadingTimeout = function trackGasV3LoadingTimeout(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
       this._trackGasV3('operational', {
         action: 'iframeTimeout',
         actionSubject: 'connectAddon',

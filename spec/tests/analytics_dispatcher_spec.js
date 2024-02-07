@@ -176,6 +176,7 @@ describe('Analytics Dispatcher', () => {
   });
 
   it('trackIframePerformanceMetrics triggers _analytics.trackIframePerformanceMetrics', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
     spyOn(AnalyticsDispatcher, '_trackGasV3');
     var metrics = {
       domainLookupTime: 111,
@@ -211,6 +212,7 @@ describe('Analytics Dispatcher', () => {
   });
 
   it('on iframe viewed trigger a gasv3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
     spyOn(AnalyticsDispatcher, '_trackGasV3');
     const extension = {
       addon_key: 'some-addon-key',
@@ -277,6 +279,7 @@ describe('Analytics Dispatcher', () => {
   });
 
   it('on iframe-bridge-established trigger a gasv3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
     spyOn(AnalyticsDispatcher, '_trackGasV3');
     const extension = {
       addon_key: 'some-addon-key',
@@ -310,6 +313,7 @@ describe('Analytics Dispatcher', () => {
   });
 
   it('on iframe-bridge-timeout trigger a gasv3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
     spyOn(AnalyticsDispatcher, '_trackGasV3');
     const extension = {
       addon_key: 'some-addon-key',
