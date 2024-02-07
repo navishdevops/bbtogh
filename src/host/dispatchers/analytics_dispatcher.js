@@ -18,11 +18,14 @@ const LOADING_TIME_THRESHOLD = 20000;
  */
 const LOADING_TIME_TRIMP_PRECISION = 100;
 
-// Only send 5% of content resolver events
-const CONTENT_RESOLVER_SAMPLE_RATE = 5;
+// Only send 0.1% of content resolver events
+const CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 
-// Only send 1% of invoke method events
-const INVOKE_METHOD_SAMPLE_RATE = 1;
+// Only send 0.1% of invoke method events
+const INVOKE_METHOD_SAMPLE_RATE = 0.1;
+
+// Only send 0.1% of iframe load events
+const IFRAME_LOAD_SAMPLE_RATE = 0.1;
 
 class AnalyticsDispatcher {
 
@@ -187,6 +190,9 @@ class AnalyticsDispatcher {
   }
 
   trackIframePerformance(metrics, extension) {
+    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      return;
+    }
     this._trackGasV3('operational', {
       source: extension.addon_key,
       action: 'iframeRendered',
@@ -254,6 +260,9 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3Visible (extension) {
+    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      return;
+    }
     this._trackGasV3('operational', {
       action: 'iframeViewed',
       actionSubject: 'connectAddon',
@@ -311,6 +320,9 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3LoadingEnded (extension) {
+    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      return;
+    }
     var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
     this._trackGasV3('operational', {
       action: 'iframeLoaded',
@@ -329,6 +341,9 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3LoadingTimeout (extension) {
+    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      return;
+    }
     this._trackGasV3('operational', {
       action: 'iframeTimeout',
       actionSubject: 'connectAddon',
