@@ -1771,9 +1771,25 @@ var AP = (function () {
       });
     };
     _proto._initResize = function _initResize() {
-      this.resize();
-      var autoresize = new AutoResizeAction(this.resize);
-      resizeListener.add(util._bind(autoresize, autoresize.triggered));
+      var _this8 = this;
+      var flaggedBehaviour = function flaggedBehaviour(flagResult) {
+        if (flagResult) {
+          requestAnimationFrame(function () {
+            return _this8.resize();
+          });
+        } else {
+          _this8.resize();
+        }
+        var autoresize = new AutoResizeAction(_this8.resize);
+        resizeListener.add(util._bind(autoresize, autoresize.triggered));
+      };
+      if (this._featureFlag && this._featureFlag.getBooleanFeatureFlag) {
+        this._featureFlag.getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.delay-initial-resize-with-raf').then(flaggedBehaviour).catch(function () {
+          return flaggedBehaviour(false);
+        });
+      } else {
+        flaggedBehaviour(false);
+      }
     };
     return AP;
   }(PostMessage);
