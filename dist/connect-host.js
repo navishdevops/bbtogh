@@ -1743,6 +1743,15 @@
    */
   var LOADING_TIME_TRIMP_PRECISION = 100;
 
+  /**
+   * @param {number} value
+   * @returns {number}
+   */
+  function bucketLoadingTime(value) {
+    var bucket = value > LOADING_TIME_THRESHOLD ? LOADING_TIME_THRESHOLD : value;
+    return Math.ceil(bucket / LOADING_TIME_TRIMP_PRECISION) * LOADING_TIME_TRIMP_PRECISION;
+  }
+
   // Only send 0.1% of content resolver events
   var CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 
@@ -1811,74 +1820,6 @@
         console.error('ACJS: cannot track loading analytics', this._addons, extension);
       }
     };
-    _proto.trackLoadingEnded = function trackLoadingEnded(extension) {
-      var _this = this;
-      if (this._addons && extension && this._addons[extension.id]) {
-        var href = extension.url;
-        var iframeIsCacheable = href !== undefined && href.indexOf('xdm_e=') === -1;
-        var value = this._time() - this._addons[extension.id].startLoading;
-        var iframeLoadApdex = this.getIframeLoadApdex(value);
-        var api;
-        try {
-          api = Object.keys(JSON.parse(this._addons[extension.id].$el[0].name).api).sort().toString();
-        } catch (e) {
-          api = 'error';
-        }
-        var eventPayload = {
-          addonKey: extension.addon_key,
-          moduleKey: extension.key,
-          moduleType: extension.options ? extension.options.moduleType : undefined,
-          moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-          pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false',
-          iframeLoadMillis: value,
-          iframeLoadApdex: iframeLoadApdex,
-          iframeIsCacheable: iframeIsCacheable,
-          value: value > LOADING_TIME_THRESHOLD ? 'x' : Math.ceil(value / LOADING_TIME_TRIMP_PRECISION),
-          api: api
-        };
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(function () {
-            return _this._track('iframe.performance.load', eventPayload);
-          }, {
-            timeout: 100
-          });
-        } else {
-          this._track('iframe.performance.load', eventPayload);
-        }
-      } else {
-        console.error('ACJS: cannot track loading end analytics', this._addons, extension);
-      }
-    };
-    _proto.getIframeLoadApdex = function getIframeLoadApdex(iframeLoadMilliseconds) {
-      var apdexSatisfiedThresholdMilliseconds = 300;
-      var iframeLoadApdex = iframeLoadMilliseconds <= apdexSatisfiedThresholdMilliseconds ? 1 : iframeLoadMilliseconds <= 4 * apdexSatisfiedThresholdMilliseconds ? 0.5 : 0;
-      return iframeLoadApdex;
-    };
-    _proto.trackLoadingTimeout = function trackLoadingTimeout(extension) {
-      var connectedStatus = window.navigator.onLine;
-      if (typeof connectedStatus !== 'boolean') {
-        connectedStatus = 'not-supported';
-      }
-      this._track('iframe.performance.timeout', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false',
-        connectedStatus: connectedStatus.toString() // convert boolean to string
-      });
-      //track an end event during a timeout so we always have complete start / end data.
-      this.trackLoadingEnded(extension);
-    };
-    _proto.trackLoadingCancel = function trackLoadingCancel(extension) {
-      this._track('iframe.performance.cancel', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false'
-      });
-    };
     _proto.trackUseOfDeprecatedMethod = function trackUseOfDeprecatedMethod(methodUsed, extension) {
       this._track('jsapi.deprecated', {
         addonKey: extension.addon_key,
@@ -1891,14 +1832,6 @@
         addonKey: extension.addon_key,
         moduleKey: extension.key,
         dialogType: dialogType
-      });
-    };
-    _proto.trackVisible = function trackVisible(extension) {
-      this._track('iframe.is_visible', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false'
       });
     };
     _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
@@ -2033,6 +1966,7 @@
           moduleType: this._getModuleType(extension),
           iframeIsCacheable: this._isCacheable(extension),
           iframeLoadMillis: iframeLoadMillis,
+          iframeLoadBucket: bucketLoadingTime(iframeLoadMillis),
           moduleKey: extension.key,
           moduleLocation: this._getModuleLocation(extension),
           pearApp: this._getPearApp(extension)
@@ -2053,7 +1987,8 @@
           iframeIsCacheable: this._isCacheable(extension),
           moduleKey: extension.key,
           moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
+          pearApp: this._getPearApp(extension),
+          connectedStatus: typeof window.navigator.onLine === 'boolean' ? window.navigator.onLine.toString() : 'not-supported'
         },
         source: extension.addon_key
       });
@@ -2073,21 +2008,14 @@
     analytics$1.trackLoadingStarted(data.extension);
   });
   EventDispatcher$1.register('iframe-bridge-established', function (data) {
-    analytics$1.trackLoadingEnded(data.extension);
+    analytics$1.trackGasV3LoadingEnded(data.extension);
     observe$1(document.getElementById(data.extension.id), function () {
       EventDispatcher$1.dispatch('iframe-visible', data.extension);
-      analytics$1.trackVisible(data.extension);
       analytics$1.trackGasV3Visible(data.extension);
     });
   });
-  EventDispatcher$1.register('iframe-bridge-established', function (data) {
-    analytics$1.trackGasV3LoadingEnded(data.extension);
-  });
   EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
-    analytics$1.trackLoadingTimeout(data.extension);
-  });
-  EventDispatcher$1.register('iframe-bridge-cancelled', function (data) {
-    analytics$1.trackLoadingCancel(data.extension);
+    analytics$1.trackGasV3LoadingTimeout(data.extension);
   });
   EventDispatcher$1.register('analytics-deprecated-method-used', function (data) {
     analytics$1.trackUseOfDeprecatedMethod(data.methodUsed, data.extension);
@@ -2105,9 +2033,6 @@
     var success = data.success;
     var extra = data.extra;
     analytics$1.trackGasV3ContentResolver(success, extra);
-  });
-  EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
-    analytics$1.trackGasV3LoadingTimeout(data.extension);
   });
 
   var DialogUtils = /*#__PURE__*/function () {
