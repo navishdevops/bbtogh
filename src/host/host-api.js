@@ -309,6 +309,14 @@ class HostApi {
     }
   }
 
+  onForwardAnalyticsEvent(callback) {
+    var wrapper = function(eventType, eventData) {
+      callback.call({}, eventType, eventData);
+    };
+    callback._wrapper = wrapper.bind(this);
+    EventDispatcher.register('after:analytics-forward-event', callback._wrapper);
+  }
+
 }
 
 export default new HostApi();

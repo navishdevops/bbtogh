@@ -1,6 +1,7 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
+import {isMigrateGasV3AnalyticsEnabled} from '../utils/feature-flag';
 
 const EVENT_NAME_PREFIX = 'connect.addon.';
 
@@ -51,30 +52,29 @@ class AnalyticsDispatcher {
     return Math.random() * 100 <= rate
   }
 
-  _track(name, data) {
-    var w = window;
-    var prefixedName = EVENT_NAME_PREFIX + name;
-    data = data || {};
-    data.version = (w._AP && w._AP.version) ? w._AP.version : undefined;
-    data.userAgent = w.navigator.userAgent;
-    if (!w.AJS) {
-      return false;
+  /**
+   * Track an event via GasV3.
+   *
+   * Warning! Confluence does not use ac/analytics, we have to manually forward it
+   * The legacy way of doing this was using individual hooks for each event. Many existing events have dedicated hooks.
+   * If you are creating a new event, you can use sendExternal=true to avoid the need for a dedicated hook.
+   *
+   * https://stash.atlassian.com/projects/ATLASSIAN/repos/atlassian-frontend-monorepo/browse/confluence/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
+   * @param eventType {string}
+   * @param event {object}
+   * @param sendExternal {boolean}
+   * @private
+   */
+  _trackGasV3(eventType, event, sendExternal) {
+    if (isMigrateGasV3AnalyticsEnabled()) {
+      if (event.attributes) {
+        event.attributes.apVersion = (window._AP && window._AP.version) ? window._AP.version : undefined;
+      }
+      if (sendExternal) {
+        this._forwardGasV3AnalyticsEvent(eventType, event);
+      }
     }
-    if (w.AJS.Analytics) {
-      w.AJS.Analytics.triggerPrivacyPolicySafeEvent(prefixedName, data);
-    } else if (w.AJS.trigger) {
-      // BTF fallback
-      AJS.trigger('analyticsEvent', {
-        name: prefixedName,
-        data: data
-      });
-    } else {
-      return false;
-    }
-    return true;
-  }
 
-  _trackGasV3(eventType, event) {
     try {
       const analyticsCrossProduct = window.require('ac/analytics');
       analyticsCrossProduct.emitGasV3(eventType, event);
@@ -82,10 +82,17 @@ class AnalyticsDispatcher {
       if (!window.Confluence && !window.__karma__) {
         // this is not serious. It usually means the product is doing analytics using another mechanism
         // Confluence no longer uses ac/analytics so we should stop reporting it as an error
-        // @see https://stash.atlassian.com/projects/confcloud/repos/confluence-frontend/browse/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
         console.info('Connect GasV3 catch', e);
       }
     }
+  }
+
+  _trackAndForwardGasV3(eventType, event) {
+    this._trackGasV3(eventType, event, true);
+  }
+
+  _forwardGasV3AnalyticsEvent(eventType, event) {
+    EventDispatcher.dispatch('analytics-forward-event', eventType, event)
   }
 
   _time() {
@@ -101,19 +108,35 @@ class AnalyticsDispatcher {
     }
   }
 
-  trackUseOfDeprecatedMethod(methodUsed, extension) {
-    this._track('jsapi.deprecated', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      methodUsed: methodUsed
-    });
+  trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
+    if (!isMigrateGasV3AnalyticsEnabled()) {
+      return;
+    }
+    this._trackAndForwardGasV3('operational', {
+      action: 'deprecatedMethod',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension.addon_key,
+      attributes: {
+        moduleKey: extension.key,
+        methodUsed: methodUsed
+      },
+      source: extension.addon_key
+    })
   }
 
-  trackMultipleDialogOpening(dialogType, extension) {
-    this._track('jsapi.dialog.multiple', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      dialogType: dialogType
+  trackGasV3MultipleDialogOpening(dialogType, extension) {
+    if (!isMigrateGasV3AnalyticsEnabled()) {
+      return;
+    }
+    this._trackAndForwardGasV3('operational', {
+      action: 'multipleDialogOpened',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension.addon_key,
+      attributes: {
+        moduleKey: extension.key,
+        dialogType: dialogType
+      },
+      source: extension.addon_key
     });
   }
 
@@ -143,11 +166,27 @@ class AnalyticsDispatcher {
   }
 
   dispatch(name, data) {
-    this._track(name, data);
+    this._trackGasV3External(name, data);
   }
 
   trackExternal(name, data) {
-    this._track(name, data);
+    this._trackGasV3External(name, data);
+  }
+
+  _trackGasV3External(name, data) {
+    if (!isMigrateGasV3AnalyticsEnabled()) {
+      return;
+    }
+    this._trackAndForwardGasV3('operational', {
+      action: 'externalEvent',
+      actionSubject: 'connectAddon',
+      actionSubjectId: name,
+      attributes: {
+        eventName: name,
+        ...(typeof data === 'object' ? data : { values: data })
+      },
+      source: 'connectAddon'
+    });
   }
 
   /**
@@ -210,7 +249,7 @@ class AnalyticsDispatcher {
     if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
       return;
     }
-    this._trackGasV3('operational', {
+    this._trackAndForwardGasV3('operational', {
       action: 'invokeMethod',
       actionSubject: 'connectAddon',
       actionSubjectId: extension['addon_key'],
@@ -288,7 +327,6 @@ class AnalyticsDispatcher {
       source: extension.addon_key
     });
   }
-
 }
 
 var analytics = new AnalyticsDispatcher();
@@ -318,7 +356,7 @@ EventDispatcher.register('iframe-bridge-timeout', function (data) {
 });
 
 EventDispatcher.register('analytics-deprecated-method-used', function (data) {
-  analytics.trackUseOfDeprecatedMethod(data.methodUsed, data.extension);
+  analytics.trackGasV3UseOfDeprecatedMethod(data.methodUsed, data.extension);
 });
 EventDispatcher.register('analytics-iframe-performance', function (data) {
   analytics.trackIframePerformance(data.metrics, data.extension);

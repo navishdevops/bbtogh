@@ -221,7 +221,7 @@ class DialogUtils {
       } else {
         trackingDescription = 'connect-multiple';
       }
-      AnalyticsDispatcher.trackMultipleDialogOpening(trackingDescription, dialogExtension);
+      AnalyticsDispatcher.trackGasV3MultipleDialogOpening(trackingDescription, dialogExtension);
     }
   }
 

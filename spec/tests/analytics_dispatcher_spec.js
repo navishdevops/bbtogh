@@ -1,6 +1,7 @@
 import AnalyticsDispatcher from 'src/host/dispatchers/analytics_dispatcher';
 import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
+import {mockFeatureFlag} from '../mocks/mock_feature_flag';
 
 const extension = {
   id: 'xxxewjkd',
@@ -12,6 +13,7 @@ const extension = {
 
 describe('Analytics Dispatcher', () => {
   beforeEach(() => {
+    mockFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics', true)
     window.requestIdleCallback = (callback) => setTimeout(callback);
   });
 
@@ -21,20 +23,24 @@ describe('Analytics Dispatcher', () => {
     expect(AnalyticsDispatcher._addons[extension.id].startLoading).toEqual(jasmine.any(Number));
   });
 
-  it('trackUseOfDeprecatedMethod triggers jsapi.deprecated', () => {
-    spyOn(AnalyticsDispatcher, '_track');
+  it('trackUseOfDeprecatedMethod triggers a gasV3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     var methodUsed = 'someDeprecatedMethodName';
-    AnalyticsDispatcher.trackUseOfDeprecatedMethod(methodUsed, extension);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('jsapi.deprecated', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      methodUsed: methodUsed
+    AnalyticsDispatcher.trackGasV3UseOfDeprecatedMethod(methodUsed, extension);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'deprecatedMethod',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension.addon_key,
+      attributes: {
+        methodUsed: methodUsed,
+        moduleKey: extension.key
+      },
+      source: extension.addon_key
     });
   });
 
-  it('dispatch runs _track', () => {
-    spyOn(AnalyticsDispatcher, '_track');
+  it('dispatch/trackExternal triggers a gasV3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     var eventName = 'event.name';
     var eventValue = {
       addonKey: extension.addon_key,
@@ -42,17 +48,19 @@ describe('Analytics Dispatcher', () => {
       value: 'something'
     };
     AnalyticsDispatcher.dispatch(eventName, eventValue);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith(eventName, eventValue);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'externalEvent',
+      actionSubject: 'connectAddon',
+      actionSubjectId: eventName,
+      attributes: {
+        eventName,
+        addonKey: extension.addon_key,
+        moduleKey: extension.key,
+        value: 'something'
+      },
+      source: 'connectAddon'
+    });
 
-  });
-
-  it('trackExternal triggers _track', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    var analyticsValue = { some: 'value' };
-    var analyticsName = 'aname';
-    AnalyticsDispatcher.trackExternal(analyticsName, analyticsValue);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith(analyticsName, analyticsValue);
   });
 
   it('removes the timeout when the entry is removed from addon store', () => {
@@ -135,7 +143,7 @@ describe('Analytics Dispatcher', () => {
 
   it('on method invoked trigger a gasv3 analytics call', () => {
     spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
-    spyOn(AnalyticsDispatcher, '_trackGasV3');
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     const extension = {
       addon_key: 'some-addon-key',
       key: 'some-module-key',
@@ -150,7 +158,7 @@ describe('Analytics Dispatcher', () => {
     const fn = 'bar';
     AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn);
 
-    expect(AnalyticsDispatcher._trackGasV3).toHaveBeenCalledWith(
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith(
       'operational',
       {
         action: 'invokeMethod',
