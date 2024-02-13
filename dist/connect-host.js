@@ -3223,14 +3223,17 @@
   function imperativeTriggerForDialogWebItems() {
     return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
   }
-  function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-  }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
     isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
     imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
   };
+  function shouldUseMutationObserverWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+  }
+  function isFixInlineDialogEvents() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -3958,7 +3961,7 @@
         _triggerWebItem($target, event.type, event, webitem);
       };
       $(function () {
-        if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
+        if (shouldUseMutationObserverWebItems()) {
           var attachHandlers = function attachHandlers(node) {
             if (addedTriggersSet.has(node)) {
               return;
