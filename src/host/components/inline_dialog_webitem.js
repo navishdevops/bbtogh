@@ -10,7 +10,7 @@ import IframeCreate from '../iframe-create';
 import Util from '../util';
 import urlUtils from '../utils/url';
 import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
-import {Flags} from '../utils/feature-flag';
+import {isFixInlineDialogEvents} from '../utils/feature-flag';
 
 const ITEM_NAME = 'inline-dialog';
 const SELECTOR = '.ap-inline-dialog';
@@ -50,13 +50,26 @@ export class InlineDialogWebItem {
     const eventType = data.eventType
       // Remove when cleaning up imperativeTriggerForDialogWebItems
       || data.event.type;
-    if(eventType !== 'click' && !data.extension.options.onHover){
+    const onHover = data.extension.options.onHover;
+    if (eventType !== 'click' && !onHover) {
       return;
     }
     const $target = data.$target
       // Remove when cleaning up imperativeTriggerForDialogWebItems
       || $(data.event.currentTarget);
     var webitemId = $target.data(WEBITEM_UID_KEY);
+
+    if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
+      if ($target.attr('data-inline-created') === 'true') {
+        // Let AUI handle the click event, otherwise we would destroy and recreate the dialog
+        // This will lead to the dialog being hidden immediately after it was opened
+        return;
+      } else {
+        // We have to handle the first click event to set up the dialog
+        // We set this property to ignore subsequent clicks and let AUI handle them
+        $target.attr('data-inline-created', 'true');
+      }
+    }
 
     var $inlineDialog = this._createInlineDialog({
       id: webitemId,

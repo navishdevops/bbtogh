@@ -3228,6 +3228,12 @@
     isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
     imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
   };
+  function shouldUseMutationObserverWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+  }
+  function isFixInlineDialogEvents() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -3955,7 +3961,7 @@
         _triggerWebItem($target, event.type, event, webitem);
       };
       $(function () {
-        if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
+        if (shouldUseMutationObserverWebItems()) {
           var attachHandlers = function attachHandlers(node) {
             if (addedTriggersSet.has(node)) {
               return;
@@ -7103,13 +7109,25 @@
       var eventType = data.eventType
       // Remove when cleaning up imperativeTriggerForDialogWebItems
       || data.event.type;
-      if (eventType !== 'click' && !data.extension.options.onHover) {
+      var onHover = data.extension.options.onHover;
+      if (eventType !== 'click' && !onHover) {
         return;
       }
       var $target = data.$target
       // Remove when cleaning up imperativeTriggerForDialogWebItems
       || $(data.event.currentTarget);
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
+      if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
+        if ($target.attr('data-inline-created') === 'true') {
+          // Let AUI handle the click event, otherwise we would destroy and recreate the dialog
+          // This will lead to the dialog being hidden immediately after it was opened
+          return;
+        } else {
+          // We have to handle the first click event to set up the dialog
+          // We set this property to ignore subsequent clicks and let AUI handle them
+          $target.attr('data-inline-created', 'true');
+        }
+      }
       var $inlineDialog = this._createInlineDialog({
         id: webitemId,
         extension: data.extension,

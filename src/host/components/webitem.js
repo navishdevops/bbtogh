@@ -4,7 +4,7 @@ import WebItemActions from '../actions/webitem_actions';
 import WebItemUtils, {isDialogTrigger, $isInlineDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
-import getBooleanFeatureFlag, {Flags} from '../utils/feature-flag';
+import {Flags, shouldUseMutationObserverWebItems} from '../utils/feature-flag';
 
 const addedTriggersSet = new WeakSet();
 class WebItem {
@@ -74,7 +74,7 @@ class WebItem {
       _triggerWebItem($target, event.type, event, webitem);
     };
     $(() => {
-      if (getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')) {
+      if (shouldUseMutationObserverWebItems()) {
         const attachHandlers = (node) => {
           if (addedTriggersSet.has(node)) {
             return;
