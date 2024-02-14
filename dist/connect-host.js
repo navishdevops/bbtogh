@@ -1727,7 +1727,60 @@
     }
   });
 
-  var EVENT_NAME_PREFIX = 'connect.addon.';
+  /**
+   *
+   * @param {string} key Key of the meta property to get
+   * @returns {string=}
+   */
+  var getMeta = function getMeta(key) {
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+  };
+
+  /**
+   *
+   * @param {string} flagName Feature flag name
+   * @returns {boolean}
+   */
+  function getBooleanFeatureFlag(flagName) {
+    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
+      return true;
+    }
+    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
+    if (!flagContent) {
+      return false;
+    }
+    var flagJson = {};
+    try {
+      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
+    } catch (err) {
+      return false;
+    }
+    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
+      return false;
+    }
+    return flagJson[flagName].value;
+  }
+  function isSetBlockDisplayFlagEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
+  }
+  function imperativeTriggerForDialogWebItems() {
+    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
+  }
+  var Flags = {
+    getBooleanFeatureFlag: getBooleanFeatureFlag,
+    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
+    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
+  };
+  function isMigrateGasV3AnalyticsEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics');
+  }
+  function shouldUseMutationObserverWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+  }
+  function isFixInlineDialogEvents() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
 
   /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -1742,6 +1795,15 @@
    * @type {int}
    */
   var LOADING_TIME_TRIMP_PRECISION = 100;
+
+  /**
+   * @param {number} value
+   * @returns {number}
+   */
+  function bucketLoadingTime(value) {
+    var bucket = value > LOADING_TIME_THRESHOLD ? LOADING_TIME_THRESHOLD : value;
+    return Math.ceil(bucket / LOADING_TIME_TRIMP_PRECISION) * LOADING_TIME_TRIMP_PRECISION;
+  }
 
   // Only send 0.1% of content resolver events
   var CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
@@ -1764,30 +1826,30 @@
     var _proto = AnalyticsDispatcher.prototype;
     _proto._shouldSampleEvent = function _shouldSampleEvent(rate) {
       return Math.random() * 100 <= rate;
-    };
-    _proto._track = function _track(name, data) {
-      var w = window;
-      var prefixedName = EVENT_NAME_PREFIX + name;
-      data = data || {};
-      data.version = w._AP && w._AP.version ? w._AP.version : undefined;
-      data.userAgent = w.navigator.userAgent;
-      if (!w.AJS) {
-        return false;
+    }
+
+    /**
+     * Track an event via GasV3.
+     *
+     * Warning! Confluence does not use ac/analytics, we have to manually forward it
+     * The legacy way of doing this was using individual hooks for each event. Many existing events have dedicated hooks.
+     * If you are creating a new event, you can use sendExternal=true to avoid the need for a dedicated hook.
+     *
+     * https://stash.atlassian.com/projects/ATLASSIAN/repos/atlassian-frontend-monorepo/browse/confluence/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
+     * @param eventType {string}
+     * @param event {object}
+     * @param sendExternal {boolean}
+     * @private
+     */;
+    _proto._trackGasV3 = function _trackGasV3(eventType, event, sendExternal) {
+      if (isMigrateGasV3AnalyticsEnabled()) {
+        if (event.attributes) {
+          event.attributes.apVersion = window._AP && window._AP.version ? window._AP.version : undefined;
+        }
+        if (sendExternal) {
+          this._forwardGasV3AnalyticsEvent(eventType, event);
+        }
       }
-      if (w.AJS.Analytics) {
-        w.AJS.Analytics.triggerPrivacyPolicySafeEvent(prefixedName, data);
-      } else if (w.AJS.trigger) {
-        // BTF fallback
-        AJS.trigger('analyticsEvent', {
-          name: prefixedName,
-          data: data
-        });
-      } else {
-        return false;
-      }
-      return true;
-    };
-    _proto._trackGasV3 = function _trackGasV3(eventType, event) {
       try {
         var analyticsCrossProduct = window.require('ac/analytics');
         analyticsCrossProduct.emitGasV3(eventType, event);
@@ -1795,10 +1857,15 @@
         if (!window.Confluence && !window.__karma__) {
           // this is not serious. It usually means the product is doing analytics using another mechanism
           // Confluence no longer uses ac/analytics so we should stop reporting it as an error
-          // @see https://stash.atlassian.com/projects/confcloud/repos/confluence-frontend/browse/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
           console.info('Connect GasV3 catch', e);
         }
       }
+    };
+    _proto._trackAndForwardGasV3 = function _trackAndForwardGasV3(eventType, event) {
+      this._trackGasV3(eventType, event, true);
+    };
+    _proto._forwardGasV3AnalyticsEvent = function _forwardGasV3AnalyticsEvent(eventType, event) {
+      EventDispatcher$1.dispatch('analytics-forward-event', eventType, event);
     };
     _proto._time = function _time() {
       return window.performance && window.performance.now ? window.performance.now() : new Date().getTime();
@@ -1811,94 +1878,34 @@
         console.error('ACJS: cannot track loading analytics', this._addons, extension);
       }
     };
-    _proto.trackLoadingEnded = function trackLoadingEnded(extension) {
-      var _this = this;
-      if (this._addons && extension && this._addons[extension.id]) {
-        var href = extension.url;
-        var iframeIsCacheable = href !== undefined && href.indexOf('xdm_e=') === -1;
-        var value = this._time() - this._addons[extension.id].startLoading;
-        var iframeLoadApdex = this.getIframeLoadApdex(value);
-        var api;
-        try {
-          api = Object.keys(JSON.parse(this._addons[extension.id].$el[0].name).api).sort().toString();
-        } catch (e) {
-          api = 'error';
-        }
-        var eventPayload = {
-          addonKey: extension.addon_key,
+    _proto.trackGasV3UseOfDeprecatedMethod = function trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
+      if (!isMigrateGasV3AnalyticsEnabled()) {
+        return;
+      }
+      this._trackAndForwardGasV3('operational', {
+        action: 'deprecatedMethod',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: {
           moduleKey: extension.key,
-          moduleType: extension.options ? extension.options.moduleType : undefined,
-          moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-          pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false',
-          iframeLoadMillis: value,
-          iframeLoadApdex: iframeLoadApdex,
-          iframeIsCacheable: iframeIsCacheable,
-          value: value > LOADING_TIME_THRESHOLD ? 'x' : Math.ceil(value / LOADING_TIME_TRIMP_PRECISION),
-          api: api
-        };
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(function () {
-            return _this._track('iframe.performance.load', eventPayload);
-          }, {
-            timeout: 100
-          });
-        } else {
-          this._track('iframe.performance.load', eventPayload);
-        }
-      } else {
-        console.error('ACJS: cannot track loading end analytics', this._addons, extension);
+          methodUsed: methodUsed
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3MultipleDialogOpening = function trackGasV3MultipleDialogOpening(dialogType, extension) {
+      if (!isMigrateGasV3AnalyticsEnabled()) {
+        return;
       }
-    };
-    _proto.getIframeLoadApdex = function getIframeLoadApdex(iframeLoadMilliseconds) {
-      var apdexSatisfiedThresholdMilliseconds = 300;
-      var iframeLoadApdex = iframeLoadMilliseconds <= apdexSatisfiedThresholdMilliseconds ? 1 : iframeLoadMilliseconds <= 4 * apdexSatisfiedThresholdMilliseconds ? 0.5 : 0;
-      return iframeLoadApdex;
-    };
-    _proto.trackLoadingTimeout = function trackLoadingTimeout(extension) {
-      var connectedStatus = window.navigator.onLine;
-      if (typeof connectedStatus !== 'boolean') {
-        connectedStatus = 'not-supported';
-      }
-      this._track('iframe.performance.timeout', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false',
-        connectedStatus: connectedStatus.toString() // convert boolean to string
-      });
-      //track an end event during a timeout so we always have complete start / end data.
-      this.trackLoadingEnded(extension);
-    };
-    _proto.trackLoadingCancel = function trackLoadingCancel(extension) {
-      this._track('iframe.performance.cancel', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        moduleLocation: extension.options ? extension.options.moduleLocation : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false'
-      });
-    };
-    _proto.trackUseOfDeprecatedMethod = function trackUseOfDeprecatedMethod(methodUsed, extension) {
-      this._track('jsapi.deprecated', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        methodUsed: methodUsed
-      });
-    };
-    _proto.trackMultipleDialogOpening = function trackMultipleDialogOpening(dialogType, extension) {
-      this._track('jsapi.dialog.multiple', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        dialogType: dialogType
-      });
-    };
-    _proto.trackVisible = function trackVisible(extension) {
-      this._track('iframe.is_visible', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleType: extension.options ? extension.options.moduleType : undefined,
-        pearApp: extension.options && extension.options.pearApp === 'true' ? 'true' : 'false'
+      this._trackAndForwardGasV3('operational', {
+        action: 'multipleDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: {
+          moduleKey: extension.key,
+          dialogType: dialogType
+        },
+        source: extension.addon_key
       });
     };
     _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
@@ -1925,10 +1932,26 @@
       });
     };
     _proto.dispatch = function dispatch(name, data) {
-      this._track(name, data);
+      this._trackGasV3External(name, data);
     };
     _proto.trackExternal = function trackExternal(name, data) {
-      this._track(name, data);
+      this._trackGasV3External(name, data);
+    };
+    _proto._trackGasV3External = function _trackGasV3External(name, data) {
+      if (!isMigrateGasV3AnalyticsEnabled()) {
+        return;
+      }
+      this._trackAndForwardGasV3('operational', {
+        action: 'externalEvent',
+        actionSubject: 'connectAddon',
+        actionSubjectId: name,
+        attributes: _extends({
+          eventName: name
+        }, typeof data === 'object' ? data : {
+          values: data
+        }),
+        source: 'connectAddon'
+      });
     }
 
     /**
@@ -1985,7 +2008,7 @@
       if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
         return;
       }
-      this._trackGasV3('operational', {
+      this._trackAndForwardGasV3('operational', {
         action: 'invokeMethod',
         actionSubject: 'connectAddon',
         actionSubjectId: extension['addon_key'],
@@ -2033,6 +2056,7 @@
           moduleType: this._getModuleType(extension),
           iframeIsCacheable: this._isCacheable(extension),
           iframeLoadMillis: iframeLoadMillis,
+          iframeLoadBucket: bucketLoadingTime(iframeLoadMillis),
           moduleKey: extension.key,
           moduleLocation: this._getModuleLocation(extension),
           pearApp: this._getPearApp(extension)
@@ -2053,7 +2077,8 @@
           iframeIsCacheable: this._isCacheable(extension),
           moduleKey: extension.key,
           moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
+          pearApp: this._getPearApp(extension),
+          connectedStatus: typeof window.navigator.onLine === 'boolean' ? window.navigator.onLine.toString() : 'not-supported'
         },
         source: extension.addon_key
       });
@@ -2073,24 +2098,17 @@
     analytics$1.trackLoadingStarted(data.extension);
   });
   EventDispatcher$1.register('iframe-bridge-established', function (data) {
-    analytics$1.trackLoadingEnded(data.extension);
+    analytics$1.trackGasV3LoadingEnded(data.extension);
     observe$1(document.getElementById(data.extension.id), function () {
       EventDispatcher$1.dispatch('iframe-visible', data.extension);
-      analytics$1.trackVisible(data.extension);
       analytics$1.trackGasV3Visible(data.extension);
     });
   });
-  EventDispatcher$1.register('iframe-bridge-established', function (data) {
-    analytics$1.trackGasV3LoadingEnded(data.extension);
-  });
   EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
-    analytics$1.trackLoadingTimeout(data.extension);
-  });
-  EventDispatcher$1.register('iframe-bridge-cancelled', function (data) {
-    analytics$1.trackLoadingCancel(data.extension);
+    analytics$1.trackGasV3LoadingTimeout(data.extension);
   });
   EventDispatcher$1.register('analytics-deprecated-method-used', function (data) {
-    analytics$1.trackUseOfDeprecatedMethod(data.methodUsed, data.extension);
+    analytics$1.trackGasV3UseOfDeprecatedMethod(data.methodUsed, data.extension);
   });
   EventDispatcher$1.register('analytics-iframe-performance', function (data) {
     analytics$1.trackIframePerformance(data.metrics, data.extension);
@@ -2105,9 +2123,6 @@
     var success = data.success;
     var extra = data.extra;
     analytics$1.trackGasV3ContentResolver(success, extra);
-  });
-  EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
-    analytics$1.trackGasV3LoadingTimeout(data.extension);
   });
 
   var DialogUtils = /*#__PURE__*/function () {
@@ -2307,7 +2322,7 @@
         } else {
           trackingDescription = 'connect-multiple';
         }
-        analytics$1.trackMultipleDialogOpening(trackingDescription, dialogExtension);
+        analytics$1.trackGasV3MultipleDialogOpening(trackingDescription, dialogExtension);
       }
     }
 
@@ -3182,58 +3197,6 @@
     return ExtensionConfigurationOptionsStore;
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
-
-  /**
-   *
-   * @param {string} key Key of the meta property to get
-   * @returns {string=}
-   */
-  var getMeta = function getMeta(key) {
-    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
-    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
-  };
-
-  /**
-   *
-   * @param {string} flagName Feature flag name
-   * @returns {boolean}
-   */
-  function getBooleanFeatureFlag(flagName) {
-    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-      return true;
-    }
-    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
-    if (!flagContent) {
-      return false;
-    }
-    var flagJson = {};
-    try {
-      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-    } catch (err) {
-      return false;
-    }
-    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-      return false;
-    }
-    return flagJson[flagName].value;
-  }
-  function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
-  }
-  function imperativeTriggerForDialogWebItems() {
-    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
-  }
-  var Flags = {
-    getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
-    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
-  };
-  function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
-  }
-  function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -4358,6 +4321,13 @@
       } else {
         throw new Error('cannot unregister event dispatch listener without _wrapper reference');
       }
+    };
+    _proto.onForwardAnalyticsEvent = function onForwardAnalyticsEvent(callback) {
+      var wrapper = function wrapper(eventType, eventData) {
+        callback.call({}, eventType, eventData);
+      };
+      callback._wrapper = wrapper.bind(this);
+      EventDispatcher$1.register('after:analytics-forward-event', callback._wrapper);
     };
     return HostApi;
   }();

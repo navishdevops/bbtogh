@@ -1,6 +1,7 @@
 import AnalyticsDispatcher from 'src/host/dispatchers/analytics_dispatcher';
 import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
+import {mockFeatureFlag} from '../mocks/mock_feature_flag';
 
 const extension = {
   id: 'xxxewjkd',
@@ -12,6 +13,7 @@ const extension = {
 
 describe('Analytics Dispatcher', () => {
   beforeEach(() => {
+    mockFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics', true)
     window.requestIdleCallback = (callback) => setTimeout(callback);
   });
 
@@ -20,130 +22,25 @@ describe('Analytics Dispatcher', () => {
     AnalyticsDispatcher.trackLoadingStarted(extension);
     expect(AnalyticsDispatcher._addons[extension.id].startLoading).toEqual(jasmine.any(Number));
   });
-  it('trackLoadingEnded triggers iframe.performance.load', (done) => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingEnded(extension);
 
-    setTimeout(() => {
-      expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-      expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.load', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleLocation: undefined,
-        moduleType: undefined,
-        pearApp: 'false',
-        iframeLoadMillis: jasmine.any(Number),
-        iframeLoadApdex: jasmine.any(Number),
-        iframeIsCacheable: jasmine.any(Boolean),
-        value: jasmine.any(Number),
-        api: jasmine.any(String)
-      });
-      done();
-    })
-  });
-
-  it('trackLoadingCancel triggers iframe.performance.cancel', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingCancel(extension);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.cancel', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      moduleLocation: undefined,
-      moduleType: undefined,
-      pearApp: 'false'
-    });
-  });
-
-  it('trackLoadingEnded triggers iframe.performance.load with pearApp info', (done) => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingEnded({...extension, options: { pearApp: 'true' }});
-
-    setTimeout(() => {
-      expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-      expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.load', {
-        addonKey: extension.addon_key,
-        moduleKey: extension.key,
-        moduleLocation: undefined,
-        moduleType: undefined,
-        pearApp: 'true',
-        iframeLoadMillis: jasmine.any(Number),
-        iframeLoadApdex: jasmine.any(Number),
-        iframeIsCacheable: jasmine.any(Boolean),
-        value: jasmine.any(Number),
-        api: jasmine.any(String)
-      });
-      done();
-    })
-  });
-
-  it('trackLoadingTimeout triggers iframe.performance.timeout with pearApp info', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingTimeout({...extension, options: { pearApp: 'true' }});
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.timeout', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      moduleLocation: undefined,
-      moduleType: undefined,
-      pearApp: 'true',
-      connectedStatus: 'true'
-    });
-  });
-
-  it('trackLoadingTimeout triggers iframe.performance.timeout', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingTimeout(extension);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.timeout', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      moduleLocation: undefined,
-      moduleType: undefined,
-      pearApp: 'false',
-      connectedStatus: 'true'
-    });
-  });
-
-  it('trackLoadingCancel triggers iframe.performance.cancel with pearApp info', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackLoadingCancel({...extension, options: { pearApp: 'true' }});
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.performance.cancel', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      moduleLocation: undefined,
-      moduleType: undefined,
-      pearApp: 'true'
-    });
-  });
-
-  it('trackIsVisible triggers iframe.performance.is_visible with pearApp info', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    AnalyticsDispatcher.trackVisible({...extension, options: { pearApp: 'true' }});
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('iframe.is_visible', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      moduleType: undefined,
-      pearApp: 'true'
-    });
-  });
-
-  it('trackUseOfDeprecatedMethod triggers jsapi.deprecated', () => {
-    spyOn(AnalyticsDispatcher, '_track');
+  it('trackUseOfDeprecatedMethod triggers a gasV3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     var methodUsed = 'someDeprecatedMethodName';
-    AnalyticsDispatcher.trackUseOfDeprecatedMethod(methodUsed, extension);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith('jsapi.deprecated', {
-      addonKey: extension.addon_key,
-      moduleKey: extension.key,
-      methodUsed: methodUsed
+    AnalyticsDispatcher.trackGasV3UseOfDeprecatedMethod(methodUsed, extension);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'deprecatedMethod',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension.addon_key,
+      attributes: {
+        methodUsed: methodUsed,
+        moduleKey: extension.key
+      },
+      source: extension.addon_key
     });
   });
 
-  it('dispatch runs _track', () => {
-    spyOn(AnalyticsDispatcher, '_track');
+  it('dispatch/trackExternal triggers a gasV3 analytics call', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     var eventName = 'event.name';
     var eventValue = {
       addonKey: extension.addon_key,
@@ -151,17 +48,19 @@ describe('Analytics Dispatcher', () => {
       value: 'something'
     };
     AnalyticsDispatcher.dispatch(eventName, eventValue);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith(eventName, eventValue);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'externalEvent',
+      actionSubject: 'connectAddon',
+      actionSubjectId: eventName,
+      attributes: {
+        eventName,
+        addonKey: extension.addon_key,
+        moduleKey: extension.key,
+        value: 'something'
+      },
+      source: 'connectAddon'
+    });
 
-  });
-
-  it('trackExternal triggers _track', () => {
-    spyOn(AnalyticsDispatcher, '_track');
-    var analyticsValue = { some: 'value' };
-    var analyticsName = 'aname';
-    AnalyticsDispatcher.trackExternal(analyticsName, analyticsValue);
-    expect(AnalyticsDispatcher._track).toHaveBeenCalled();
-    expect(AnalyticsDispatcher._track).toHaveBeenCalledWith(analyticsName, analyticsValue);
   });
 
   it('removes the timeout when the entry is removed from addon store', () => {
@@ -244,7 +143,7 @@ describe('Analytics Dispatcher', () => {
 
   it('on method invoked trigger a gasv3 analytics call', () => {
     spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
-    spyOn(AnalyticsDispatcher, '_trackGasV3');
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     const extension = {
       addon_key: 'some-addon-key',
       key: 'some-module-key',
@@ -259,7 +158,7 @@ describe('Analytics Dispatcher', () => {
     const fn = 'bar';
     AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn);
 
-    expect(AnalyticsDispatcher._trackGasV3).toHaveBeenCalledWith(
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith(
       'operational',
       {
         action: 'invokeMethod',
@@ -304,6 +203,7 @@ describe('Analytics Dispatcher', () => {
       attributes: {
         iframeIsCacheable: false,
         iframeLoadMillis: jasmine.any(Number),
+        iframeLoadBucket: jasmine.any(Number),
         moduleType: 'some-module-type',
         moduleKey: 'some-module-key',
         moduleLocation: 'some-module-location',
@@ -338,7 +238,8 @@ describe('Analytics Dispatcher', () => {
         moduleType: 'some-module-type',
         moduleKey: 'some-module-key',
         moduleLocation: 'some-module-location',
-        pearApp: true
+        pearApp: true,
+        connectedStatus: 'true'
       }
     });
   });
