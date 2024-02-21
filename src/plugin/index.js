@@ -7,7 +7,7 @@ import PublicEventsInstance from './public-events';
 import DialogCompat from './dialog';
 import AMD from './amd';
 import Meta from './meta';
-import Theming from './theming';
+import Theming, {loadLegacyTextColorStyles} from './theming';
 import _util from './util';
 import ExtensionConfigurationOptionsStore from './extension_configuration_options_store';
 import analytics from './analytics';
@@ -92,6 +92,8 @@ if (AP._data && AP._data.origin) {
 // Sets up theme-related event listeners but DOES NOT react to them.
 // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.
 Theming.initializeThemeListeners();
+// Also load in the confluence macro body stylesheet
+loadLegacyTextColorStyles()
 
 // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
 ExtensionConfigurationOptionsStore.set(AP._data.options.globalOptions);

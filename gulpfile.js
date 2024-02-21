@@ -4,12 +4,14 @@ const gulp = require('gulp');
 const watch = require('gulp-watch');
 const concat = require('gulp-concat');
 const cleanCSS = require('gulp-clean-css');
+const less = require('gulp-less');
 const merge = require('merge-stream');
 const { argv } = require('yargs');
 const rollup = require('rollup');
 const { babel } = require('@rollup/plugin-babel');
 const commonjs = require('@rollup/plugin-commonjs');
 const { nodeResolve } = require('@rollup/plugin-node-resolve');
+const lessModules = require('rollup-plugin-less-modules');
 const builtins = require('rollup-plugin-node-builtins');
 const replace = require('@rollup/plugin-replace');
 const { visualizer } = require('rollup-plugin-visualizer');
@@ -24,6 +26,9 @@ function build(entryModule, distModule, options) {
   return rollup.rollup({
     input: entryModule,
     plugins: [
+      lessModules({
+        sourcemap: false
+      }),
       {
         name: 'output-theme-css',
         generateBundle: async function (outputOptions, bundle) {
@@ -134,6 +139,11 @@ function buildCss(options) {
 
   gulp
     .src('src/css/plugin/surfaces.css')
+    .pipe(gulp.dest(options.dest));
+
+  gulp
+    .src('src/css/plugin/**/*.less')
+    .pipe(less())
     .pipe(gulp.dest(options.dest));
 
   var g = gulp.src('src/css/host/**/*.css')

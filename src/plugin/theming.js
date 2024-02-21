@@ -1,5 +1,7 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+import confluenceTextColors from '../css/plugin/legacy-text-colors.less'
+import {getBooleanFeatureFlagIframe} from './featureFlag';
 
 function appendStyle(id, url, attr = 'theme') {
   const link = document.createElement('link');
@@ -32,6 +34,39 @@ function appendSurface(surface) {
 
 function removeSurface() {
   delete document.documentElement.dataset.surface;
+}
+
+export async function loadLegacyTextColorStyles() {
+  const isDynamicMacro = window.AP && window.AP._data && window.AP._data.options && window.AP._data.options.moduleType === 'dynamicContentMacros'
+  if (!isDynamicMacro) {
+    return;
+  }
+  if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn')) {
+    loadLegacyTextColorStylesCdn();
+  } else if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cssom')) {
+    loadLegacyTextColorStylesCSSOM();
+  }
+}
+
+export function loadLegacyTextColorStylesCdn() {
+  if (document.querySelector('link[data-legacy-text-colors]')) {
+    return;
+  }
+  appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
+}
+
+export function loadLegacyTextColorStylesCSSOM() {
+  /** @type {string} */
+  const styleSheet = confluenceTextColors;
+  const matches = styleSheet.match(/.+\{\n.+\n}/g)
+  if (!matches) {
+    return;
+  }
+  const sheet = new CSSStyleSheet();
+  matches.forEach((match) => {
+    sheet.insertRule(match);
+  })
+  document.adoptedStyleSheets.push(sheet);
 }
 
 const Theming = {
