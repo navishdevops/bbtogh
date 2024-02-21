@@ -1,36 +1,14 @@
-/* Copied from https://stash.atlassian.com/projects/CONFCLOUD/repos/confluence/browse/confluence-plugins/confluence-bundled-plugins/confluence-web-resources/src/main/resources/includes/css/theming/legacy-text-colors.less */
+/* Copied from https://stash.atlassian.com/projects/CONFCLOUD/repos/confluence/browse/confluence-plugins/confluence-bundled-plugins/confluence-web-resources/src/main/resources/includes/css/theming/legacy-text-colors.less
+ * Removed unneeded *-color-picker classes
+ */
 /* stylelint-disable design-system/ensure-design-token-usage */
 .legacy-text-color(@name, @originalColor, @darkColor) {
   .legacy-color-text-@{name} {
     color: @originalColor;
   }
 
-  .legacy-color-text-@{name}-color-picker {
-    background-color: @originalColor;
-
-    &:hover {
-      background-color: @originalColor !important;
-    }
-
-    &-selected {
-      border: 1px solid @originalColor !important;
-    }
-  }
-
   html[data-color-mode=dark] .legacy-color-text-@{name} {
     color: @darkColor;
-  }
-
-  html[data-color-mode=dark] .legacy-color-text-@{name}-color-picker {
-    background-color: @darkColor;
-
-    &:hover {
-      background-color: @darkColor !important;
-    }
-
-    &-selected {
-      border: 1px solid @darkColor !important;
-    }
   }
 }
 

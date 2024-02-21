@@ -684,7 +684,7 @@ describe('theming module', () => {
     it('should append legacy text colors styles via CSSOM', async (done) => {
       await loadLegacyTextColorStylesCSSOM()
       expect(document.adoptedStyleSheets.length).toBe(1)
-      expect(document.adoptedStyleSheets[0].cssRules.length).toBe(320)
+      expect(document.adoptedStyleSheets[0].cssRules.length).toBe(80)
       done()
     });
     it('should append legacy text colors styles tag', async (done) => {

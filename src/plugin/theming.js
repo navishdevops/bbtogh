@@ -1,6 +1,6 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
-import confluenceTextColors from '../css/plugin/legacy-text-colors.less'
+import legacyTextColors from '../css/plugin/legacy-text-colors.less'
 import {getBooleanFeatureFlagIframe} from './featureFlag';
 
 function appendStyle(id, url, attr = 'theme') {
@@ -56,9 +56,13 @@ export function loadLegacyTextColorStylesCdn() {
 }
 
 export function loadLegacyTextColorStylesCSSOM() {
+  if (!('adoptedStyleSheets' in document)) {
+    // Browser does not support constructable stylesheets
+    return;
+  }
   /** @type {string} */
-  const styleSheet = confluenceTextColors;
-  const matches = styleSheet.match(/.+\{\n.+\n}/g)
+  const rawCss = legacyTextColors;
+  const matches = rawCss.match(/.+\{\n.+\n}/g)
   if (!matches) {
     return;
   }
