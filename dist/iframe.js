@@ -4846,11 +4846,11 @@ var AP = (function () {
       return regenerator.wrap(function _callee$(_context) {
         while (1) switch (_context.prev = _context.next) {
           case 0:
-            if (!(window.AP && window.AP._featureFlag && window.AP._featureFlag.getBooleanFeatureFlag)) {
+            if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
               _context.next = 2;
               break;
             }
-            return _context.abrupt("return", window.AP._featureFlag.getBooleanFeatureFlag(flagName));
+            return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
           case 2:
             return _context.abrupt("return", false);
           case 3:
@@ -4894,37 +4894,35 @@ var AP = (function () {
   }
   function _loadLegacyTextColorStyles() {
     _loadLegacyTextColorStyles = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3() {
-      var isDynamicMacro;
       return regenerator.wrap(function _callee3$(_context3) {
         while (1) switch (_context3.prev = _context3.next) {
           case 0:
-            isDynamicMacro = window.AP && window.AP._data && window.AP._data.options && window.AP._data.options.moduleType === 'dynamicContentMacros';
-            if (isDynamicMacro) {
-              _context3.next = 3;
+            if (!(combined._data.options.moduleType !== 'dynamicContentMacros')) {
+              _context3.next = 2;
               break;
             }
             return _context3.abrupt("return");
-          case 3:
-            _context3.next = 5;
+          case 2:
+            _context3.next = 4;
             return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn');
-          case 5:
+          case 4:
             if (!_context3.sent) {
-              _context3.next = 9;
+              _context3.next = 8;
               break;
             }
             loadLegacyTextColorStylesCdn();
-            _context3.next = 13;
+            _context3.next = 12;
             break;
-          case 9:
-            _context3.next = 11;
+          case 8:
+            _context3.next = 10;
             return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cssom');
-          case 11:
+          case 10:
             if (!_context3.sent) {
-              _context3.next = 13;
+              _context3.next = 12;
               break;
             }
             loadLegacyTextColorStylesCSSOM();
-          case 13:
+          case 12:
           case "end":
             return _context3.stop();
         }

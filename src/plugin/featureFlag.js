@@ -1,7 +1,9 @@
+import AP from 'simple-xdm/combined';
+
 // Helper to get a boolean feature flag in the iframe
 export async function getBooleanFeatureFlagIframe(flagName) {
-  if (window.AP && window.AP._featureFlag && window.AP._featureFlag.getBooleanFeatureFlag) {
-    return window.AP._featureFlag.getBooleanFeatureFlag(flagName);
+  if (AP._featureFlag && AP._featureFlag.getBooleanFeatureFlag) {
+    return AP._featureFlag.getBooleanFeatureFlag(flagName);
   }
   return false;
 }

@@ -37,8 +37,7 @@ function removeSurface() {
 }
 
 export async function loadLegacyTextColorStyles() {
-  const isDynamicMacro = window.AP && window.AP._data && window.AP._data.options && window.AP._data.options.moduleType === 'dynamicContentMacros'
-  if (!isDynamicMacro) {
+  if (AP._data.options.moduleType !== 'dynamicContentMacros') {
     return;
   }
   if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn')) {
