@@ -1598,53 +1598,147 @@
     }
   };
 
+  /**
+   *
+   * @param {string} key Key of the meta property to get
+   * @returns {string=}
+   */
+  var getMeta = function getMeta(key) {
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+  };
+
+  /**
+   *
+   * @param {string} flagName Feature flag name
+   * @returns {boolean}
+   */
+  function getBooleanFeatureFlag(flagName) {
+    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
+      return true;
+    }
+    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
+    if (!flagContent) {
+      return false;
+    }
+    var flagJson = {};
+    try {
+      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
+    } catch (err) {
+      return false;
+    }
+    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
+      return false;
+    }
+    return flagJson[flagName].value;
+  }
+  function isSetBlockDisplayFlagEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
+  }
+  function imperativeTriggerForDialogWebItems() {
+    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
+  }
+  var Flags = {
+    getBooleanFeatureFlag: getBooleanFeatureFlag,
+    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
+    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
+  };
+  function isMigrateGasV3AnalyticsEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics');
+  }
+  function shouldUseMutationObserverWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+  }
+  function isFixInlineDialogEvents() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
+
+  var isGlobalDefined = function isGlobalDefined(globalName) {
+    return typeof window[globalName] !== 'undefined';
+  };
+  var awaitGlobal = function awaitGlobal(globalName, callback, interval) {
+    if (interval === void 0) {
+      interval = 100;
+    }
+    if (getBooleanFeatureFlag('todo')) {
+      if (isGlobalDefined(globalName)) {
+        callback();
+      } else {
+        var intervalFn = setInterval(function () {
+          if (isGlobalDefined(globalName)) {
+            clearInterval(intervalFn);
+            callback();
+          }
+        }, interval);
+      }
+    } else {
+      callback();
+    }
+  };
+
   var DialogExtensionActions = {
     open: function open(extension, options) {
-      EventDispatcher$1.dispatch('dialog-extension-open', {
-        extension: extension,
-        options: options
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-extension-open', {
+          extension: extension,
+          options: options
+        });
       });
     },
     close: function close() {
-      EventDispatcher$1.dispatch('dialog-close-active', {});
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-close-active', {});
+      });
     },
     addUserButton: function addUserButton(options, extension) {
-      EventDispatcher$1.dispatch('dialog-button-add', {
-        button: {
-          text: options.text,
-          identifier: options.identifier,
-          data: {
-            userButton: true
-          }
-        },
-        extension: extension
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-button-add', {
+          button: {
+            text: options.text,
+            identifier: options.identifier,
+            data: {
+              userButton: true
+            }
+          },
+          extension: extension
+        });
       });
     }
   };
 
   var DialogActions = {
     close: function close(data) {
-      EventDispatcher$1.dispatch('dialog-close', {
-        dialog: data.dialog,
-        extension: data.extension,
-        customData: data.customData
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-close', {
+          dialog: data.dialog,
+          extension: data.extension,
+          customData: data.customData
+        });
       });
     },
     closeActive: function closeActive(data) {
-      EventDispatcher$1.dispatch('dialog-close-active', data);
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-close-active', data);
+      });
     },
     clickButton: function clickButton(identifier, $el, extension) {
-      EventDispatcher$1.dispatch('dialog-button-click', {
-        identifier: identifier,
-        $el: $el,
-        extension: extension
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-button-click', {
+          identifier: identifier,
+          $el: $el,
+          extension: extension
+        });
       });
     },
     toggleButton: function toggleButton(data) {
-      EventDispatcher$1.dispatch('dialog-button-toggle', data);
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-button-toggle', data);
+      });
     },
     toggleButtonVisibility: function toggleButtonVisibility(data) {
-      EventDispatcher$1.dispatch('dialog-button-toggle-visibility', data);
+      awaitGlobal('AJS.dialog2', function () {
+        return EventDispatcher$1.dispatch('dialog-button-toggle-visibility', data);
+      });
     }
   };
 
@@ -1726,61 +1820,6 @@
       observe(element);
     }
   });
-
-  /**
-   *
-   * @param {string} key Key of the meta property to get
-   * @returns {string=}
-   */
-  var getMeta = function getMeta(key) {
-    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
-    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
-  };
-
-  /**
-   *
-   * @param {string} flagName Feature flag name
-   * @returns {boolean}
-   */
-  function getBooleanFeatureFlag(flagName) {
-    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-      return true;
-    }
-    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
-    if (!flagContent) {
-      return false;
-    }
-    var flagJson = {};
-    try {
-      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-    } catch (err) {
-      return false;
-    }
-    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-      return false;
-    }
-    return flagJson[flagName].value;
-  }
-  function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
-  }
-  function imperativeTriggerForDialogWebItems() {
-    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
-  }
-  var Flags = {
-    getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
-    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
-  };
-  function isMigrateGasV3AnalyticsEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics');
-  }
-  function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
-  }
-  function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-  }
 
   /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.

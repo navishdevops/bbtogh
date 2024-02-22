@@ -1,17 +1,19 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
+import { awaitGlobal } from '../utils/await-global';
 
 export default {
   open: (extension, options) => {
-    EventDispatcher.dispatch('dialog-extension-open', {
+    awaitGlobal('AJS.dialog2', () => EventDispatcher.dispatch('dialog-extension-open', {
       extension: extension,
       options: options
-    });
+    }));
   },
   close: () => {
-    EventDispatcher.dispatch('dialog-close-active', {});
+    awaitGlobal('AJS.dialog2', () => EventDispatcher.dispatch('dialog-close-active', {
+    }));
   },
   addUserButton: (options, extension) => {
-    EventDispatcher.dispatch('dialog-button-add', {
+    awaitGlobal('AJS.dialog2', () => EventDispatcher.dispatch('dialog-button-add', {
       button: {
         text: options.text,
         identifier: options.identifier,
@@ -20,6 +22,6 @@ export default {
         }
       },
       extension: extension
-    });
+    }));
   }
 };
