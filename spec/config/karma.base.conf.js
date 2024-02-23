@@ -50,13 +50,32 @@ module.exports = function(config) {
             use: {
               loader: 'babel-loader',
               options: {
+                targets: {
+                  'browsers': [
+                    'defaults',
+                    'not dead',
+                    'Chrome 71', // compile public class fields and optional chaining
+                    'last 1 Chrome versions',
+                    'last 1 Firefox versions',
+                    'last 1 Safari versions',
+                    'last 1 Edge versions'
+                  ]
+                },
                 presets: ['@babel/preset-env', {
+                  exclude: ['transform-regenerator'],
                 }],
                 plugins: [
                   ['@babel/plugin-proposal-decorators', { 'legacy': true }],
                 ]
               }
             }
+          },
+          {
+            test: /\.less$/,
+            use: [
+              'raw-loader',
+              'less-loader'
+            ]
           }
         ]
       }

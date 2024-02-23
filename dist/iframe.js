@@ -4835,6 +4835,33 @@ var AP = (function () {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
+  var legacyTextColors = "/* Copied from https://stash.atlassian.com/projects/CONFCLOUD/repos/confluence/browse/confluence-plugins/confluence-bundled-plugins/confluence-web-resources/src/main/resources/includes/css/theming/legacy-text-colors.less\n * Removed unneeded *-color-picker classes\n */\n/* stylelint-disable design-system/ensure-design-token-usage */\n.legacy-color-text-blue3 {\n  color: #172B4D;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue3 {\n  color: #B6C2CF;\n}\n.legacy-color-text-orange1 {\n  color: #993300;\n}\nhtml[data-color-mode=dark] .legacy-color-text-orange1 {\n  color: #EF7B46;\n}\n.legacy-color-text-khaki1 {\n  color: #333300;\n}\nhtml[data-color-mode=dark] .legacy-color-text-khaki1 {\n  color: #CDC991;\n}\n.legacy-color-text-green1 {\n  color: #003300;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green1 {\n  color: #A9DCA0;\n}\n.legacy-color-text-blue1 {\n  color: #003366;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue1 {\n  color: #ABC3FF;\n}\n.legacy-color-text-blue2 {\n  color: #000080;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue2 {\n  color: #F2BFFF;\n}\n.legacy-color-text-purple1 {\n  color: #333399;\n}\nhtml[data-color-mode=dark] .legacy-color-text-purple1 {\n  color: #B3A0FF;\n}\n.legacy-color-text-default {\n  color: #000000;\n}\nhtml[data-color-mode=dark] .legacy-color-text-default {\n  color: #FFFFFF;\n}\n.legacy-color-text-red1 {\n  color: #800000;\n}\nhtml[data-color-mode=dark] .legacy-color-text-red1 {\n  color: #FF8F73;\n}\n.legacy-color-text-orange2 {\n  color: #FF6600;\n}\nhtml[data-color-mode=dark] .legacy-color-text-orange2 {\n  color: #FF944D;\n}\n.legacy-color-text-yellow1 {\n  color: #808000;\n}\nhtml[data-color-mode=dark] .legacy-color-text-yellow1 {\n  color: #949400;\n}\n.legacy-color-text-green2 {\n  color: #008000;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green2 {\n  color: #4A9A4A;\n}\n.legacy-color-text-teal1 {\n  color: #008080;\n}\nhtml[data-color-mode=dark] .legacy-color-text-teal1 {\n  color: #2DA8A8;\n}\n.legacy-color-text-blue4 {\n  color: #0000FF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue4 {\n  color: #8080FF;\n}\n.legacy-color-text-gray1 {\n  color: #666699;\n}\nhtml[data-color-mode=dark] .legacy-color-text-gray1 {\n  color: #9B9BC5;\n}\n.legacy-color-text-gray2 {\n  color: #7A869A;\n}\nhtml[data-color-mode=dark] .legacy-color-text-gray2 {\n  color: #8893A5;\n}\n.legacy-color-text-red2 {\n  color: #FF0000;\n}\nhtml[data-color-mode=dark] .legacy-color-text-red2 {\n  color: #FF3D3D;\n}\n.legacy-color-text-orange3 {\n  color: #FF9900;\n}\nhtml[data-color-mode=dark] .legacy-color-text-orange3 {\n  color: #FFC266;\n}\n.legacy-color-text-green3 {\n  color: #99CC00;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green3 {\n  color: #AACC43;\n}\n.legacy-color-text-green4 {\n  color: #339966;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green4 {\n  color: #53C68C;\n}\n.legacy-color-text-teal2 {\n  color: #33CCCC;\n}\nhtml[data-color-mode=dark] .legacy-color-text-teal2 {\n  color: #8DE2E2;\n}\n.legacy-color-text-blue5 {\n  color: #3366FF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue5 {\n  color: #7094FF;\n}\n.legacy-color-text-pink1 {\n  color: #800080;\n}\nhtml[data-color-mode=dark] .legacy-color-text-pink1 {\n  color: #F380EE;\n}\n.legacy-color-text-gray3 {\n  color: #A5ADBA;\n}\nhtml[data-color-mode=dark] .legacy-color-text-gray3 {\n  color: #A5ADBA;\n}\n.legacy-color-text-pink2 {\n  color: #FF00FF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-pink2 {\n  color: #FF80FF;\n}\n.legacy-color-text-yellow2 {\n  color: #FFCC00;\n}\nhtml[data-color-mode=dark] .legacy-color-text-yellow2 {\n  color: #FFEA94;\n}\n.legacy-color-text-yellow3 {\n  color: #FFFF00;\n}\nhtml[data-color-mode=dark] .legacy-color-text-yellow3 {\n  color: #FFFF6B;\n}\n.legacy-color-text-green5 {\n  color: #00FF00;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green5 {\n  color: #61FF61;\n}\n.legacy-color-text-teal3 {\n  color: #00FFFF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-teal3 {\n  color: #57FFFF;\n}\n.legacy-color-text-blue6 {\n  color: #00CCFF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue6 {\n  color: #57DDFF;\n}\n.legacy-color-text-pink3 {\n  color: #993366;\n}\nhtml[data-color-mode=dark] .legacy-color-text-pink3 {\n  color: #DE73A3;\n}\n.legacy-color-text-gray4 {\n  color: #C1C7D0;\n}\nhtml[data-color-mode=dark] .legacy-color-text-gray4 {\n  color: #C1C7D0;\n}\n.legacy-color-text-pink4 {\n  color: #FF99CC;\n}\nhtml[data-color-mode=dark] .legacy-color-text-pink4 {\n  color: #E5579E;\n}\n.legacy-color-text-tan1 {\n  color: #FFCC99;\n}\nhtml[data-color-mode=dark] .legacy-color-text-tan1 {\n  color: #FFA347;\n}\n.legacy-color-text-yellow4 {\n  color: #FFFF99;\n}\nhtml[data-color-mode=dark] .legacy-color-text-yellow4 {\n  color: #E5E545;\n}\n.legacy-color-text-green6 {\n  color: #CCFFCC;\n}\nhtml[data-color-mode=dark] .legacy-color-text-green6 {\n  color: #61D661;\n}\n.legacy-color-text-teal4 {\n  color: #CCFFFF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-teal4 {\n  color: #8AFFFF;\n}\n.legacy-color-text-blue7 {\n  color: #99CCFF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-blue7 {\n  color: #56ABFF;\n}\n.legacy-color-text-purple2 {\n  color: #CC99FF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-purple2 {\n  color: #BA75FF;\n}\n.legacy-color-text-inverse {\n  color: #FFFFFF;\n}\nhtml[data-color-mode=dark] .legacy-color-text-inverse {\n  color: #000000;\n}\n/* stylelint-enable design-system/ensure-design-token-usage */\n";
+
+  // Helper to get a boolean feature flag in the iframe
+  function getBooleanFeatureFlagIframe(_x) {
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
+  function _getBooleanFeatureFlagIframe() {
+    _getBooleanFeatureFlagIframe = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(flagName) {
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
+              _context.next = 2;
+              break;
+            }
+            return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
+          case 2:
+            return _context.abrupt("return", false);
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
+
   function appendStyle(id, url, attr) {
     if (attr === void 0) {
       attr = 'theme';
@@ -4861,6 +4888,70 @@ var AP = (function () {
   }
   function removeSurface() {
     delete document.documentElement.dataset.surface;
+  }
+  function loadLegacyTextColorStyles() {
+    return _loadLegacyTextColorStyles.apply(this, arguments);
+  }
+  function _loadLegacyTextColorStyles() {
+    _loadLegacyTextColorStyles = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3() {
+      return regenerator.wrap(function _callee3$(_context3) {
+        while (1) switch (_context3.prev = _context3.next) {
+          case 0:
+            if (!(combined._data.options.moduleType !== 'dynamicContentMacros')) {
+              _context3.next = 2;
+              break;
+            }
+            return _context3.abrupt("return");
+          case 2:
+            _context3.next = 4;
+            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn');
+          case 4:
+            if (!_context3.sent) {
+              _context3.next = 8;
+              break;
+            }
+            loadLegacyTextColorStylesCdn();
+            _context3.next = 12;
+            break;
+          case 8:
+            _context3.next = 10;
+            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cssom');
+          case 10:
+            if (!_context3.sent) {
+              _context3.next = 12;
+              break;
+            }
+            loadLegacyTextColorStylesCSSOM();
+          case 12:
+          case "end":
+            return _context3.stop();
+        }
+      }, _callee3);
+    }));
+    return _loadLegacyTextColorStyles.apply(this, arguments);
+  }
+  function loadLegacyTextColorStylesCdn() {
+    if (document.querySelector('link[data-legacy-text-colors]')) {
+      return;
+    }
+    appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
+  }
+  function loadLegacyTextColorStylesCSSOM() {
+    if (!('adoptedStyleSheets' in document)) {
+      // Browser does not support constructable stylesheets
+      return;
+    }
+    /** @type {string} */
+    var rawCss = legacyTextColors;
+    var matches = rawCss.match(/.+\{\n.+\n}/g);
+    if (!matches) {
+      return;
+    }
+    var sheet = new CSSStyleSheet();
+    matches.forEach(function (match) {
+      sheet.insertRule(match);
+    });
+    document.adoptedStyleSheets.push(sheet);
   }
   var Theming = {
     isThemingEnabled: false,
@@ -5091,6 +5182,8 @@ var AP = (function () {
   // Sets up theme-related event listeners but DOES NOT react to them.
   // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.
   Theming.initializeThemeListeners();
+  // Also load in the confluence macro body stylesheet
+  loadLegacyTextColorStyles();
 
   // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
   ExtensionConfigurationOptionsStore$1.set(combined._data.options.globalOptions);

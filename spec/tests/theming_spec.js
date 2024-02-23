@@ -1,8 +1,14 @@
 import host from 'simple-xdm/host';
 import plugin from 'simple-xdm/combined';
 import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
-import ThemingPlugin from '../../src/plugin/theming';
-import {mockFeatureFlag, resetFeatureFlags} from '../mocks/mock_feature_flag';
+import ThemingPlugin, {
+  loadLegacyTextColorStylesCdn,
+  loadLegacyTextColorStylesCSSOM
+} from '../../src/plugin/theming';
+import {
+  mockFeatureFlag,
+  resetFeatureFlags,
+} from '../mocks/mock_feature_flag';
 
 const lightTheme = {
   dark: 'dark',
@@ -673,4 +679,18 @@ describe('theming module', () => {
       });
     });
   });
+
+  describe('legacy text colors', () => {
+    it('should append legacy text colors styles via CSSOM', async (done) => {
+      await loadLegacyTextColorStylesCSSOM()
+      expect(document.adoptedStyleSheets.length).toBe(1)
+      expect(document.adoptedStyleSheets[0].cssRules.length).toBe(80)
+      done()
+    });
+    it('should append legacy text colors styles tag', async (done) => {
+      await loadLegacyTextColorStylesCdn()
+      expect(document.querySelector('link[data-legacy-text-colors]')).toBeTruthy()
+      done()
+    });
+  })
 });
