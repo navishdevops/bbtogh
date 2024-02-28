@@ -3024,7 +3024,7 @@ var AP = (function () {
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'dark', 'dark-increased-contrast', 'legacy-light', 'legacy-dark', 'spacing', 'typography', 'shape', 'typography-adg3', 'typography-minor3'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'dark', 'dark-future', 'dark-increased-contrast', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-minor3'];
 
   /**
    * Theme to use a base. This will create the theme as
@@ -3053,6 +3053,16 @@ var AP = (function () {
         mode: 'light'
       }
     },
+    'atlassian-light-future': {
+      id: 'light-future',
+      displayName: 'Future Light Theme',
+      palette: 'defaultPalette',
+      attributes: {
+        type: 'color',
+        mode: 'light'
+      },
+      override: 'light'
+    },
     'atlassian-light-increased-contrast': {
       id: 'light-increased-contrast',
       displayName: 'Light Theme (increased contrast)',
@@ -3072,6 +3082,16 @@ var AP = (function () {
         type: 'color',
         mode: 'dark'
       }
+    },
+    'atlassian-dark-future': {
+      id: 'dark-future',
+      displayName: 'Future Dark Theme',
+      palette: 'defaultPalette',
+      attributes: {
+        type: 'color',
+        mode: 'dark'
+      },
+      override: 'light'
     },
     'atlassian-dark-increased-contrast': {
       id: 'dark-increased-contrast',
@@ -3146,14 +3166,6 @@ var AP = (function () {
         mode: 'dark'
       }
     },
-    'atlassian-typography': {
-      id: 'typography',
-      displayName: 'Atlassian Typography (Minor Second)',
-      palette: 'typographyPalette',
-      attributes: {
-        type: 'typography'
-      }
-    },
     'atlassian-typography-minor3': {
       id: 'typography-minor3',
       displayName: 'Atlassian Typography (Minor Third)',
@@ -3188,7 +3200,7 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::b8507162c70d82c2e8040cc31a142fdb>>
+   * @codegen <<SignedSource::06f94349afb08cd21b7579d515928d0f>>
    * @codegenCommand yarn build tokens
    */
   var tokens = {
@@ -3615,30 +3627,31 @@ var AP = (function () {
     'space.negative.250': '--ds-space-negative-250',
     'space.negative.300': '--ds-space-negative-300',
     'space.negative.400': '--ds-space-negative-400',
-    'font.body': '--ds-font-body',
-    'font.body.large': '--ds-font-body-large',
-    'font.body.small': '--ds-font-body-small',
-    'font.code': '--ds-font-code',
+    'font.heading.xxlarge': '--ds-font-heading-xxlarge',
+    'font.heading.xlarge': '--ds-font-heading-xlarge',
     'font.heading.large': '--ds-font-heading-large',
     'font.heading.medium': '--ds-font-heading-medium',
     'font.heading.small': '--ds-font-heading-small',
-    'font.heading.xlarge': '--ds-font-heading-xlarge',
     'font.heading.xsmall': '--ds-font-heading-xsmall',
-    'font.heading.xxlarge': '--ds-font-heading-xxlarge',
     'font.heading.xxsmall': '--ds-font-heading-xxsmall',
+    'font.body.large': '--ds-font-body-large',
+    'font.body': '--ds-font-body',
+    'font.body.small': '--ds-font-body-small',
+    'font.ui': '--ds-font-ui',
+    'font.ui.small': '--ds-font-ui-small',
+    'font.code': '--ds-font-code',
     'font.letterSpacing.0': '--ds-font-letterSpacing-0',
     'font.letterSpacing.100': '--ds-font-letterSpacing-100',
     'font.letterSpacing.200': '--ds-font-letterSpacing-200',
     'font.letterSpacing.300': '--ds-font-letterSpacing-300',
     'font.letterSpacing.400': '--ds-font-letterSpacing-400',
-    'font.ui': '--ds-font-ui',
-    'font.ui.small': '--ds-font-ui-small',
     'font.family.body': '--ds-font-family-body',
     'font.family.code': '--ds-font-family-code',
     'font.family.heading': '--ds-font-family-heading',
     'font.family.monospace': '--ds-font-family-monospace',
     'font.family.sans': '--ds-font-family-sans',
-    'font.family.brand': '--ds-font-family-brand',
+    'font.family.brand.body': '--ds-font-family-brand-body',
+    'font.family.brand.heading': '--ds-font-family-brand-heading',
     'font.size.050': '--ds-font-size-050',
     'font.size.075': '--ds-font-size-075',
     'font.size.100': '--ds-font-size-100',
@@ -4240,7 +4253,7 @@ var AP = (function () {
    * This allows users to compose their themes and only use the tokens that are requested.
    * When a new theme is created, the import should automatically be added to the map
    *
-   * @codegen <<SignedSource::a21941d8f8cea58425b92ce9b8bfcd4e>>
+   * @codegen <<SignedSource::6c438d052bfcec2f42bfb917a01beef9>>
    * @codegenCommand yarn build tokens
    */
 
@@ -4248,11 +4261,17 @@ var AP = (function () {
     'light': function light() {
       return Promise.resolve().then(function () { return atlassianLight$1; });
     },
+    'light-future': function lightFuture() {
+      return Promise.resolve().then(function () { return atlassianLightFuture$1; });
+    },
     'light-increased-contrast': function lightIncreasedContrast() {
       return Promise.resolve().then(function () { return atlassianLightIncreasedContrast$1; });
     },
     'dark': function dark() {
       return Promise.resolve().then(function () { return atlassianDark$1; });
+    },
+    'dark-future': function darkFuture() {
+      return Promise.resolve().then(function () { return atlassianDarkFuture$1; });
     },
     'dark-increased-contrast': function darkIncreasedContrast() {
       return Promise.resolve().then(function () { return atlassianDarkIncreasedContrast$1; });
@@ -4277,9 +4296,6 @@ var AP = (function () {
     },
     'dark-new-input-border': function darkNewInputBorder() {
       return Promise.resolve().then(function () { return atlassianDarkNewInputBorder$1; });
-    },
-    'typography': function typography() {
-      return Promise.resolve().then(function () { return atlassianTypography$1; });
     },
     'typography-minor3': function typographyMinor3() {
       return Promise.resolve().then(function () { return atlassianTypographyMinor3$1; });
@@ -4585,14 +4601,17 @@ var AP = (function () {
     return _toConsumableArray(new Set(themePreferences));
   };
   var getThemeOverridePreferences = function getThemeOverridePreferences(themeState) {
-    var colorMode = themeState.colorMode,
-      dark = themeState.dark,
-      light = themeState.light;
+    var colorMode = themeState.colorMode;
     var themeOverridePreferences = [];
-    var themePreferences = colorMode === 'auto' ? [light, dark] : [themeState[colorMode]];
     if (getBooleanFF('platform.design-system-team.border-checkbox_nyoiu')) {
-      themePreferences.includes('light') && themeOverridePreferences.push('light-new-input-border');
-      themePreferences.includes('dark') && themeOverridePreferences.push('dark-new-input-border');
+      if (colorMode === 'auto') {
+        themeOverridePreferences.push('light-new-input-border');
+        themeOverridePreferences.push('dark-new-input-border');
+      } else if (colorMode === 'dark') {
+        themeOverridePreferences.push('dark-new-input-border');
+      } else {
+        themeOverridePreferences.push('light-new-input-border');
+      }
     }
     return _toConsumableArray(new Set(themeOverridePreferences));
   };
@@ -5213,6 +5232,18 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   * @codegen <<SignedSource::b66f003f52ebad6767e95eaeb646085b>>
+   * @codegenCommand yarn build tokens
+   */
+  var atlassianLightFuture = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: light;\n  --ds-background-disabled: #28311B;\n}\n";
+
+  var atlassianLightFuture$1 = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    'default': atlassianLightFuture
+  });
+
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
    * @codegen <<SignedSource::e1c76ed193b3504ba5accb6f1642fb21>>
    * @codegenCommand yarn build tokens
    */
@@ -5233,6 +5264,18 @@ var AP = (function () {
   var atlassianDark$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
     'default': atlassianDark
+  });
+
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   * @codegen <<SignedSource::d075fc63f2fcbc4c48f9221541c1d067>>
+   * @codegenCommand yarn build tokens
+   */
+  var atlassianDarkFuture = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: dark;\n  --ds-background-disabled: #B3DF72;\n}\n";
+
+  var atlassianDarkFuture$1 = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    'default': atlassianDarkFuture
   });
 
   /**
@@ -5285,10 +5328,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::96cc62c830718e9d864db23c2575005d>>
+   * @codegen <<SignedSource::1de010f90e5ac732dc009b925c29101b>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianTypographyAdg3 = "\nhtml[data-theme~=\"typography:typography-adg3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-body: normal 400 0.875rem/1.25rem var(--ds-font-family-body);\n  --ds-font-body-large: normal 400 1rem/1.5rem var(--ds-font-family-body);\n  --ds-font-body-small: normal 400 0.6875rem/1.25rem var(--ds-font-family-body);\n  --ds-font-code: normal 400 0.875em/1 var(--ds-font-family-code);\n  --ds-font-heading-large: normal 500 1.5rem/1.75rem var(--ds-font-family-heading);\n  --ds-font-heading-medium: normal 500 1.25rem/1.5rem var(--ds-font-family-heading);\n  --ds-font-heading-small: normal 600 1rem/1.25rem var(--ds-font-family-heading);\n  --ds-font-heading-xlarge: normal 600 1.8125rem/2rem var(--ds-font-family-heading);\n  --ds-font-heading-xsmall: normal 600 0.875rem/1rem var(--ds-font-family-heading);\n  --ds-font-heading-xxlarge: normal 500 2.1875rem/2.5rem var(--ds-font-family-heading);\n  --ds-font-heading-xxsmall: normal 600 0.75rem/1rem var(--ds-font-family-heading);\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: -0.003em;\n  --ds-font-letterSpacing-200: -0.006em;\n  --ds-font-letterSpacing-300: -0.008em;\n  --ds-font-letterSpacing-400: -0.01em;\n  --ds-font-ui: normal 400 0.875rem/1 var(--ds-font-family-body);\n  --ds-font-ui-small: normal 400 0.6875rem/1 var(--ds-font-family-body);\n  --ds-font-family-body: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-heading: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand: Charlie Sans;\n  --ds-font-size-050: 0.6875rem;\n  --ds-font-size-075: 0.75rem;\n  --ds-font-size-100: 0.875rem;\n  --ds-font-size-200: 1rem;\n  --ds-font-size-300: 1.25rem;\n  --ds-font-size-400: 1.5rem;\n  --ds-font-size-500: 1.8125rem;\n  --ds-font-size-600: 2.1875rem;\n  --ds-font-weight-bold: 700;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-semibold: 600;\n  --ds-font-lineHeight-1: 1;\n  --ds-font-lineHeight-100: 1rem;\n  --ds-font-lineHeight-200: 1.25rem;\n  --ds-font-lineHeight-300: 1.5rem;\n  --ds-font-lineHeight-400: 1.75rem;\n  --ds-font-lineHeight-500: 2rem;\n  --ds-font-lineHeight-600: 2.5rem;\n}\n";
+  var atlassianTypographyAdg3 = "\nhtml[data-theme~=\"typography:typography-adg3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-heading-xxlarge: normal 500 2.1875rem/2.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 600 1.8125rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 500 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 500 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 600 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 600 0.875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 600 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.6875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-ui: normal 500 0.875rem/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-ui-small: normal 400 0.6875rem/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: -0.003em;\n  --ds-font-letterSpacing-200: -0.006em;\n  --ds-font-letterSpacing-300: -0.008em;\n  --ds-font-letterSpacing-400: -0.01em;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-size-050: 0.6875rem;\n  --ds-font-size-075: 0.75rem;\n  --ds-font-size-100: 0.875rem;\n  --ds-font-size-200: 1rem;\n  --ds-font-size-300: 1.25rem;\n  --ds-font-size-400: 1.5rem;\n  --ds-font-size-500: 1.8125rem;\n  --ds-font-size-600: 2.1875rem;\n  --ds-font-weight-bold: 700;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-semibold: 600;\n  --ds-font-lineHeight-1: 1;\n  --ds-font-lineHeight-100: 1rem;\n  --ds-font-lineHeight-200: 1.25rem;\n  --ds-font-lineHeight-300: 1.5rem;\n  --ds-font-lineHeight-400: 1.75rem;\n  --ds-font-lineHeight-500: 2rem;\n  --ds-font-lineHeight-600: 2.5rem;\n}\n";
 
   var atlassianTypographyAdg3$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -5333,22 +5376,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::f49eba45b4716be1be41c0ca5a63069e>>
+   * @codegen <<SignedSource::2cdc39434d015544d9ba355920d474e2>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianTypography = "\nhtml[data-theme~=\"typography:typography\"] {\n  --ds-font-body: normal 400 0.875rem/1.25rem var(--ds-font-family-body);\n  --ds-font-body-large: normal 400 1rem/1.5rem var(--ds-font-family-body);\n  --ds-font-body-small: normal 400 0.75rem/1.25rem var(--ds-font-family-body);\n  --ds-font-code: normal 400 0.875em/1 var(--ds-font-family-code);\n  --ds-font-heading-large: normal 700 1.5rem/1.75rem var(--ds-font-family-heading);\n  --ds-font-heading-medium: normal 700 1.25rem/1.5rem var(--ds-font-family-heading);\n  --ds-font-heading-small: normal 700 1rem/1.25rem var(--ds-font-family-heading);\n  --ds-font-heading-xlarge: normal 700 1.75rem/2rem var(--ds-font-family-heading);\n  --ds-font-heading-xsmall: normal 700 0.875rem/1rem var(--ds-font-family-heading);\n  --ds-font-heading-xxlarge: normal 700 2.25rem/2.5rem var(--ds-font-family-heading);\n  --ds-font-heading-xxsmall: normal 700 0.75rem/1rem var(--ds-font-family-heading);\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: 0;\n  --ds-font-letterSpacing-200: 0;\n  --ds-font-letterSpacing-300: 0;\n  --ds-font-letterSpacing-400: 0;\n  --ds-font-ui: normal 400 0.875rem/1 var(--ds-font-family-body);\n  --ds-font-ui-small: normal 400 0.75rem/1 var(--ds-font-family-body);\n  --ds-font-family-body: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-heading: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand: Charlie Sans;\n}\n";
-
-  var atlassianTypography$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null,
-    'default': atlassianTypography
-  });
-
-  /**
-   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::34678f21a98c243e127e933a3251b36e>>
-   * @codegenCommand yarn build tokens
-   */
-  var atlassianTypographyMinor3 = "\nhtml[data-theme~=\"typography:typography-minor3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-body: normal 400 0.875rem/1.25rem var(--ds-font-family-body);\n  --ds-font-body-large: normal 400 1rem/1.5rem var(--ds-font-family-body);\n  --ds-font-body-small: normal 400 0.75rem/1.25rem var(--ds-font-family-body);\n  --ds-font-code: normal 400 0.875em/1 var(--ds-font-family-code);\n  --ds-font-heading-large: normal 700 1.5rem/1.75rem var(--ds-font-family-heading);\n  --ds-font-heading-medium: normal 700 1.25rem/1.5rem var(--ds-font-family-heading);\n  --ds-font-heading-small: normal 700 1rem/1.25rem var(--ds-font-family-heading);\n  --ds-font-heading-xlarge: normal 700 1.75rem/2rem var(--ds-font-family-heading);\n  --ds-font-heading-xsmall: normal 700 0.875rem/1rem var(--ds-font-family-heading);\n  --ds-font-heading-xxlarge: normal 700 2rem/2.25rem var(--ds-font-family-heading);\n  --ds-font-heading-xxsmall: normal 700 0.75rem/1rem var(--ds-font-family-heading);\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: 0;\n  --ds-font-letterSpacing-200: 0;\n  --ds-font-letterSpacing-300: 0;\n  --ds-font-letterSpacing-400: 0;\n  --ds-font-ui: normal 400 0.875rem/1 var(--ds-font-family-body);\n  --ds-font-ui-small: normal 400 0.75rem/1 var(--ds-font-family-body);\n  --ds-font-family-body: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-heading: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: ui-sans-serif, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand: Charlie Sans;\n  @media not all and (min-width: 64rem) {\n    --ds-font-heading-large: normal 700 1.25rem/1.5rem var(--ds-font-family-heading);\n    --ds-font-heading-medium: normal 700 1rem/1.25rem var(--ds-font-family-heading);\n    --ds-font-heading-xlarge: normal 700 1.5rem/1.75rem var(--ds-font-family-heading);\n    --ds-font-heading-xxlarge: normal 700 1.75rem/2rem var(--ds-font-family-heading);\n  }\n}\n";
+  var atlassianTypographyMinor3 = "\nhtml[data-theme~=\"typography:typography-minor3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-heading-xxlarge: normal 700 2rem/2.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 700 1.75rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 700 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 700 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 700 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 700 0.875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 700 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-ui: normal 500 0.875rem/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-ui-small: normal 400 0.75rem/1 ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: 0;\n  --ds-font-letterSpacing-200: 0;\n  --ds-font-letterSpacing-300: 0;\n  --ds-font-letterSpacing-400: 0;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-weight-bold: 700;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-semibold: 600;\n  @media not all and (min-width: 64rem) {\n    --ds-font-heading-xxlarge: normal 700 1.75rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n    --ds-font-heading-xlarge: normal 700 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n    --ds-font-heading-large: normal 700 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n    --ds-font-heading-medium: normal 700 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  }\n}\n";
 
   var atlassianTypographyMinor3$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
