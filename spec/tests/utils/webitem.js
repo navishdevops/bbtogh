@@ -5,13 +5,13 @@ describe('webitem utils', () => {
     it('sanitizes array', () => {
       const triggers = ['mouseenter', 'click'];
       const expected = 'mouseenter click';
-      expect(WebItemUtils.sanitizeTriggers(triggers));
+      expect(WebItemUtils.sanitizeTriggers(triggers)).toBe(expected);
     });
 
     it('sanitizes string', () => {
       const triggers = '   mouseenter click  ';
       const expected = 'mouseenter click';
-      expect(WebItemUtils.sanitizeTriggers(triggers));
+      expect(WebItemUtils.sanitizeTriggers(triggers)).toBe(expected);
     });
   });
 
@@ -25,27 +25,26 @@ describe('webitem utils', () => {
 
   describe('getExtensionKey', () => {
     it('returns false if key is missing from class name', () => {
-      const $target = $('<div class=""></div>');
-      expect(WebItemUtils.getExtensionKey($target)).toBe(false);
+      expect(WebItemUtils.getExtensionKey('')).toBe(false);
     });
 
     it('returns extension key', () => {
       const expectedKey = 'somekey1234';
-      const $target = $(`<div class="ap-plugin-key-${expectedKey}"></div>`);
-      expect(WebItemUtils.getExtensionKey($target)).toBe(expectedKey);
+      const cssClass = `ap-plugin-key-${expectedKey}`
+      expect(WebItemUtils.getExtensionKey(cssClass)).toBe(expectedKey);
     });
   });
 
   describe('getKey', () => {
     it('returns false if key is missing from class name', () => {
-      const $target = $('<div class=""></div>');
-      expect(WebItemUtils.getKey($target)).toBe(false);
+      const cssClass = ''
+      expect(WebItemUtils.getKey(cssClass)).toBe(false);
     });
 
     it('returns module key', () => {
       const expectedKey = 'somekey1234';
-      const $target = $(`<div class="ap-module-key-${expectedKey}"></div>`);
-      expect(WebItemUtils.getKey($target)).toBe(expectedKey);
+      const cssClass = `ap-module-key-${expectedKey}`
+      expect(WebItemUtils.getKey(cssClass)).toBe(expectedKey);
     });
   });
 
@@ -102,8 +101,9 @@ describe('webitem utils', () => {
     it('returns options of existing dialog webitem', () => {
       const extensionKey = 'addonKey';
       const key = 'moduleKey';
-      const $target = $(`<div class="ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}"></div>`);
-      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target);
+      const $target = $('<div></div>');
+      const cssClass = `ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass);
       expect(optionsForWebItem.someKey).toEqual(dialogOptions.options.someKey);
       expect(optionsForWebItem.productContext).toEqual({});
     });
@@ -111,15 +111,17 @@ describe('webitem utils', () => {
     it('returns options of existing inline dialog webitem', () => {
       const extensionKey = 'addonKey';
       const key = 'moduleKey';
-      const $target = $(`<div class="ap-inline-dialog ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}"></div>`);
-      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target);
+      const $target = $('<div></div>');
+      const cssClass = `ap-inline-dialog ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass);
       expect(optionsForWebItem.someKey).toEqual(inlineDialogOptions.options.someKey);
       expect(optionsForWebItem.productContext).toEqual({});
     });
 
     it('returns empty options when not defined', () => {
-      const $target = $('<div class="ap-inline-dialog ap-module-key-nothing ap-target-key-nothing ap-plugin-key-something"></div>');
-      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target);
+      const $target = $('<div></div>');
+      const cssClass = 'ap-inline-dialog ap-module-key-nothing ap-target-key-nothing ap-plugin-key-something';
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass);
       expect(optionsForWebItem).toEqual({productContext: {}, structuredContext: {}});
     });
 
@@ -131,8 +133,9 @@ describe('webitem utils', () => {
         productCtx:'{"user.key":"admin","project.key":"FDS","key1":"val1","key2":"val2","user.id":"admin","issue.key":"FDS-12","issuetype.id":"10003"}'
       }));
       var urlAnchor = '#' + hashFragment;
-      const $target = $(`<a class="ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}" href=""></a>`).attr('href', urlAnchor);
-      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target);
+      const $target = $('<a href=""></a>').attr('href', urlAnchor);
+      const cssClass = `ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass);
       // from the global options
       expect(optionsForWebItem.productContext['key1']).toEqual('val1');
       expect(optionsForWebItem.productContext['key2']).toEqual('val2');
@@ -145,7 +148,37 @@ describe('webitem utils', () => {
           id: '10000'
         }
       });
-      const convertedOptions = WebItemUtils.getConfigFromTarget($target);
+      const convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass);
+      expect(convertedOptions.options.productContext['issue.key']).toEqual('FDS-12');
+      expect(convertedOptions.options.productContext['project.key']).toEqual('FDS');
+      expect(convertedOptions.options.structuredContext.project.key).toEqual('FDS');
+      expect(convertedOptions.options.structuredContext.project.id).toEqual('10000');
+    });
+
+    it('returns options with product context and explicit URL', () => {
+      const extensionKey = 'addonKey';
+      const key = 'moduleWithCtxKey';
+      var hashFragment = encodeURI(JSON.stringify({
+        structuredContext: '{"project":{"key":"FDS","id":"10000"}}',
+        productCtx:'{"user.key":"admin","project.key":"FDS","key1":"val1","key2":"val2","user.id":"admin","issue.key":"FDS-12","issuetype.id":"10003"}'
+      }));
+      var urlAnchor = '#' + hashFragment;
+      const $target = $('<a href=""></a>');
+      const cssClass = `ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass, urlAnchor);
+      // from the global options
+      expect(optionsForWebItem.productContext['key1']).toEqual('val1');
+      expect(optionsForWebItem.productContext['key2']).toEqual('val2');
+      // from anchor params
+      expect(optionsForWebItem.productContext['user.key']).toEqual('admin');
+      expect(optionsForWebItem.productContext['project.key']).toEqual('FDS');
+      expect(optionsForWebItem.structuredContext).toEqual({
+        project: {
+          key: 'FDS',
+          id: '10000'
+        }
+      });
+      const convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass, urlAnchor);
       expect(convertedOptions.options.productContext['issue.key']).toEqual('FDS-12');
       expect(convertedOptions.options.productContext['project.key']).toEqual('FDS');
       expect(convertedOptions.options.structuredContext.project.key).toEqual('FDS');
@@ -156,8 +189,24 @@ describe('webitem utils', () => {
     it('returns options with product context for URLs without hash fragments', () => {
       const extensionKey = 'addonKey';
       const key = 'moduleWithCtxKey';
-      const $target = $(`<div class="ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}" href="https://some.url.com?key3=val3&key4=val4"></div>`);
-      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target);
+      const $target = $('<a href="https://some.url.com?key3=val3&key4=val4"></a>');
+      const cssClass = `ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass);
+      // from the global options
+      expect(optionsForWebItem.productContext['key1']).toEqual('val1');
+      expect(optionsForWebItem.productContext['key2']).toEqual('val2');
+      // from query params
+      expect(optionsForWebItem.productContext['key3']).toEqual('val3');
+      expect(optionsForWebItem.productContext['key4']).toEqual('val4');
+    });
+
+    it('returns options with product context for explicit URLs without hash fragments', () => {
+      const extensionKey = 'addonKey';
+      const key = 'moduleWithCtxKey';
+      const $target = $('<div></div>');
+      const cssClass = `ap-module-key-${key} ap-target-key-${key} ap-plugin-key-${extensionKey}`;
+      const href = 'https://some.url.com?key3=val3&key4=val4';
+      const optionsForWebItem = WebItemUtils.getOptionsForWebItem($target, cssClass, href);
       // from the global options
       expect(optionsForWebItem.productContext['key1']).toEqual('val1');
       expect(optionsForWebItem.productContext['key2']).toEqual('val2');
