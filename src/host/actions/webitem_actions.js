@@ -18,14 +18,11 @@ export default {
 
   },
 
-  webitemInvoked: (webitem, event, extension) => {
-    EventDispatcher.dispatch('webitem-invoked:' + webitem.name, {webitem, event, extension});
-  },
   /**
    * @param {boolean} isInlineDialog
    * @param {WebItemInvokedEventData} data
    */
-  webItemInvokedNew: (isInlineDialog, data) => {
+  webitemInvoked: (isInlineDialog, data) => {
     const eventName = isInlineDialog ? 'inline-dialog' : 'dialog'
     EventDispatcher.dispatch('webitem-invoked:' + eventName, data);
   }

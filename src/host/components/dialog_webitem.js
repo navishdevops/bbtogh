@@ -35,9 +35,7 @@ class DialogWebItem {
    * @param {WebItemInvokedEventData} data
    */
   triggered(data) {
-    const $target = data.$target
-      // Clean up when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+    const $target = data.$target;
 
     var webitemId = $target.data(WEBITEM_UID_KEY);
     var dialogOptions = this._dialogOptions(data.extension.options);
@@ -49,9 +47,7 @@ class DialogWebItem {
    * @param {WebItemInvokedEventData} data
    */
   createIfNotExists(data) {
-    const $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+    const $target = data.$target;
     var uid = $target.data(WEBITEM_UID_KEY);
 
     if(!uid) {

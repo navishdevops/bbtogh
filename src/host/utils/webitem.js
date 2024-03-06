@@ -59,10 +59,7 @@ function getModuleOptionsForWebitem(type, $target){
 //gets the connect config from the encoded webitem target (via the url)
 // eslint-disable-next-line complexity
 function getConfigFromTarget($target){
-  let url = $target.attr('href')
-  if (Flags.imperativeTriggerForDialogWebItems()) {
-    url = url || $target.attr('data-href');
-  }
+  let url = $target.attr('href');
   var convertedOptions = {};
   var iframeData;
   // adg3 has classes outside of a tag so look for href inside the a
