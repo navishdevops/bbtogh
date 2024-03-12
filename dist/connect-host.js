@@ -1764,13 +1764,9 @@
   function isSetBlockDisplayFlagEnabled() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
   }
-  function imperativeTriggerForDialogWebItems() {
-    return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4');
-  }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled,
-    imperativeTriggerForDialogWebItems: imperativeTriggerForDialogWebItems
+    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
   };
   function isMigrateGasV3AnalyticsEnabled() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics');
@@ -3657,9 +3653,6 @@
   // eslint-disable-next-line complexity
   function getConfigFromTarget($target) {
     var url = $target.attr('href');
-    if (Flags.imperativeTriggerForDialogWebItems()) {
-      url = url || $target.attr('data-href');
-    }
     var convertedOptions = {};
     var iframeData;
     // adg3 has classes outside of a tag so look for href inside the a
@@ -3840,18 +3833,11 @@
         });
       }
     },
-    webitemInvoked: function webitemInvoked(webitem, event, extension) {
-      EventDispatcher$1.dispatch('webitem-invoked:' + webitem.name, {
-        webitem: webitem,
-        event: event,
-        extension: extension
-      });
-    },
     /**
      * @param {boolean} isInlineDialog
      * @param {WebItemInvokedEventData} data
      */
-    webItemInvokedNew: function webItemInvokedNew(isInlineDialog, data) {
+    webitemInvoked: function webitemInvoked(isInlineDialog, data) {
       var eventName = isInlineDialog ? 'inline-dialog' : 'dialog';
       EventDispatcher$1.dispatch('webitem-invoked:' + eventName, data);
     }
@@ -3913,15 +3899,15 @@
        * @param event {Event}
        */
       webitem._on = function (event) {
-        if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
+        if (event.defaultPrevented) {
           return;
         }
         var $target = $(event.target).closest(webitem.selector);
-        if (Flags.imperativeTriggerForDialogWebItems() && typeof $target.attr('data-ap-ignore') !== 'undefined') {
+        if (typeof $target.attr('data-ap-ignore') !== 'undefined') {
           return;
         }
         event.preventDefault();
-        _triggerWebItem($target, event.type, event, webitem);
+        _triggerWebItem($target, event.type);
       };
       $(function () {
         if (shouldUseMutationObserverWebItems()) {
@@ -4003,10 +3989,8 @@
    * @private
    * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
    * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
-   * @param [event] {Event}  Legacy, only if triggered by a browser event
-   * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
    */
-  function _triggerWebItem($target, eventType, event, webitem) {
+  function _triggerWebItem($target, eventType) {
     var convertedOptions = WebItemUtils.getConfigFromTarget($target);
     var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
     var extension = {
@@ -4019,16 +4003,12 @@
       console.log("ACJS-1164 Dropping event " + eventType + " for plugin " + extension.addon_key + " until AP.analytics loads...");
       return;
     }
-    if (Flags.imperativeTriggerForDialogWebItems() || !webitem) {
-      var isInlineDialog = $isInlineDialogTrigger($target);
-      WebItemActions.webItemInvokedNew(isInlineDialog, {
-        $target: $target,
-        eventType: eventType,
-        extension: extension
-      });
-    } else {
-      WebItemActions.webitemInvoked(webitem, event, extension);
-    }
+    var isInlineDialog = $isInlineDialogTrigger($target);
+    WebItemActions.webitemInvoked(isInlineDialog, {
+      $target: $target,
+      eventType: eventType,
+      extension: extension
+    });
   }
   var webItemInstance = new WebItem();
   EventDispatcher$1.register('webitem-added', function (data) {
@@ -7076,16 +7056,12 @@
      */;
     _proto.triggered = function triggered(data) {
       // don't trigger on hover, when hover is not specified.
-      var eventType = data.eventType
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || data.event.type;
+      var eventType = data.eventType;
       var onHover = data.extension.options.onHover;
       if (eventType !== 'click' && !onHover) {
         return;
       }
-      var $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+      var $target = data.$target;
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
       if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
         if ($target.attr('data-inline-created') === 'true') {
@@ -7149,9 +7125,7 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+      var $target = data.$target;
       var uid = $target.data(WEBITEM_UID_KEY$1);
       if (!uid) {
         uid = WebItemUtils.uniqueId();
@@ -7203,9 +7177,7 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.triggered = function triggered(data) {
-      var $target = data.$target
-      // Clean up when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+      var $target = data.$target;
       var webitemId = $target.data(WEBITEM_UID_KEY);
       var dialogOptions = this._dialogOptions(data.extension.options);
       dialogOptions.id = webitemId;
@@ -7216,9 +7188,7 @@
      * @param {WebItemInvokedEventData} data
      */;
     _proto.createIfNotExists = function createIfNotExists(data) {
-      var $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+      var $target = data.$target;
       var uid = $target.data(WEBITEM_UID_KEY);
       if (!uid) {
         uid = WebItemUtils.uniqueId();

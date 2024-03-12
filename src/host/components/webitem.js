@@ -63,15 +63,15 @@ class WebItem {
      * @param event {Event}
      */
     webitem._on = (event) => {
-      if (event.defaultPrevented && Flags.imperativeTriggerForDialogWebItems()) {
+      if (event.defaultPrevented) {
         return;
       }
       const $target = $(event.target).closest(webitem.selector);
-      if (Flags.imperativeTriggerForDialogWebItems() && typeof $target.attr('data-ap-ignore') !== 'undefined') {
+      if (typeof $target.attr('data-ap-ignore') !== 'undefined') {
         return;
       }
       event.preventDefault();
-      _triggerWebItem($target, event.type, event, webitem);
+      _triggerWebItem($target, event.type);
     };
     $(() => {
       if (shouldUseMutationObserverWebItems()) {
@@ -154,14 +154,10 @@ export function isDialogWebItem(classes) {
  * @private
  * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
  * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
- * @param [event] {Event}  Legacy, only if triggered by a browser event
- * @param [webitem] {Object} Legacy, webItem config that triggered the event, only if triggered by a browser event.
  */
 function _triggerWebItem(
   $target,
   eventType,
-  event,
-  webitem
 ) {
   const convertedOptions = WebItemUtils.getConfigFromTarget($target);
   const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
@@ -176,16 +172,12 @@ function _triggerWebItem(
     console.log(`ACJS-1164 Dropping event ${eventType} for plugin ${extension.addon_key} until AP.analytics loads...`);
     return;
   }
-  if (Flags.imperativeTriggerForDialogWebItems() || !webitem) {
-    const isInlineDialog = $isInlineDialogTrigger($target);
-    WebItemActions.webItemInvokedNew(isInlineDialog, {
-      $target,
-      eventType,
-      extension,
-    })
-  } else {
-    WebItemActions.webitemInvoked(webitem, event, extension);
-  }
+  const isInlineDialog = $isInlineDialogTrigger($target);
+  WebItemActions.webitemInvoked(isInlineDialog, {
+    $target,
+    eventType,
+    extension,
+  })
 }
 
 var webItemInstance = new WebItem();

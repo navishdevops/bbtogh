@@ -40,14 +40,10 @@ export default function getBooleanFeatureFlag(flagName) {
 function isSetBlockDisplayFlagEnabled() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display')
 }
-function imperativeTriggerForDialogWebItems() {
-  return getBooleanFeatureFlag('issue.view.use-imperative-trigger-for-acjs-dialog-webitems_ek6c4')
-}
 
 export const Flags = {
   getBooleanFeatureFlag,
-  isSetBlockDisplayFlagEnabled,
-  imperativeTriggerForDialogWebItems
+  isSetBlockDisplayFlagEnabled
 }
 
 export function isMigrateGasV3AnalyticsEnabled() {

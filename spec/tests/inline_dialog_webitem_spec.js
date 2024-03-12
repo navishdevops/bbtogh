@@ -185,7 +185,7 @@ describe('Inline Dialog Webitem', () => {
       spyOn(WebItemActions, 'webitemInvoked');
       $(function(){
         $('.ap-inline-dialog').trigger('click');
-        var extensionObj = WebItemActions.webitemInvoked.calls.first().args[2];
+        var extensionObj = WebItemActions.webitemInvoked.calls.first().args[1].extension;
         expect(extensionObj.options.productContext).toEqual({'b.c': 'd'});
         done();
       });

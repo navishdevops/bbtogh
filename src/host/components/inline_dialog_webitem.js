@@ -47,16 +47,12 @@ export class InlineDialogWebItem {
    */
   triggered(data) {
     // don't trigger on hover, when hover is not specified.
-    const eventType = data.eventType
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || data.event.type;
+    const eventType = data.eventType;
     const onHover = data.extension.options.onHover;
     if (eventType !== 'click' && !onHover) {
       return;
     }
-    const $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+    const $target = data.$target;
     var webitemId = $target.data(WEBITEM_UID_KEY);
 
     if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
@@ -126,9 +122,7 @@ export class InlineDialogWebItem {
    * @param {WebItemInvokedEventData} data
    */
   createIfNotExists(data) {
-    const $target = data.$target
-      // Remove when cleaning up imperativeTriggerForDialogWebItems
-      || $(data.event.currentTarget);
+    const $target = data.$target;
     var uid = $target.data(WEBITEM_UID_KEY);
 
     if(!uid) {
