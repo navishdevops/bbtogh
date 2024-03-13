@@ -66,8 +66,9 @@ class WebItem {
       if (event.defaultPrevented) {
         return;
       }
+      /** @type {JQuery} */
       const $target = $(event.target).closest(webitem.selector);
-      if (typeof $target.attr('data-ap-ignore') !== 'undefined') {
+      if ($target.hasClass('ap-dialog-ignore')) {
         return;
       }
       event.preventDefault();
