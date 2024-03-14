@@ -48,7 +48,6 @@ function mockMatchMedia(matches) {
 
 describe('theming module', () => {
   beforeEach(() => {
-    mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
     document.documentElement.removeAttribute('data-surface');
