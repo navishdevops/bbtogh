@@ -48,7 +48,8 @@ function mockMatchMedia(matches) {
 
 describe('theming module', () => {
   beforeEach(() => {
-    mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
+    // The feature flag 'com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme' is always false and has been removed from use.
+    // Therefore, there is no need to mock it.
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-color-mode');
     document.documentElement.removeAttribute('data-surface');

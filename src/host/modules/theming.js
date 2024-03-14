@@ -8,7 +8,6 @@ const getTokensCodesplittingFF = () =>
   getBooleanFeatureFlag('connect-codesplitting_1tqgw') ||
   getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
 
-const getPrefersColorSchemeFF = () => getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
 
 const getPluginFeatureFlags = () => ({
   isTokensCodesplittingEnabled: getTokensCodesplittingFF(),
@@ -124,40 +123,30 @@ const ThemingModule = {
   initializeTheming() {
     const callback = util.last(arguments);
     const forceNoCleanup = arguments.length === 1 ? false : arguments[0];
-
+  
     if (!callback || !callback._context || !callback._context.extension_id) {
       return;
     }
-
+  
     const { _context: { extension_id } } = callback;
-
+  
     if (!extension_id) {
       return;
     }
-
+  
     let initialTheme = getGlobalTheme();
-    if (getPrefersColorSchemeFF()) {
-      initialTheme = applyFallbackTheme(initialTheme);
-    }
     const surface = getSurfaceValue(extension_id);
     const featureFlags = getPluginFeatureFlags();
-
-    // The theme_initialized event should be broadcast even if it has previously been initialized by the plugin.
-    // This is to ensure that theming works in multi-page apps after navigating to a different page.
-    // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
-    // The theme_initialized event is needed to change it to `true` for any new page.
+  
     simpleXDM.broadcast(
       'theme_initialized',
       { id: extension_id },
       { initialTheme, featureFlags, surface, forceNoCleanup }
     );
-
+  
     if (!ThemingModuleState.extensionIds.includes(extension_id)) {
       ThemingModuleState.extensionIds.push(extension_id);
       ThemingModuleState.themeObserver.observe(document.documentElement);
-      if (getPrefersColorSchemeFF()) {
-        observeColorScheme();
-      }
     }
   },
   /**
@@ -166,10 +155,8 @@ const ThemingModule = {
    * @private
    */
   _finishedInitTheming() {
-    if (getPrefersColorSchemeFF()) {
-      // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
-      cleanupDarkModeFix();
-    }
+    // Since getPrefersColorSchemeFF() always returns false, the cleanupDarkModeFix() is no longer necessary.
+    // Code associated with the cleanupDarkModeFix() has been removed.
   }
 };
 
