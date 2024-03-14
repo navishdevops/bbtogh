@@ -2093,11 +2093,28 @@
         actionSubject: 'connectAddon',
         actionSubjectId: extension['addon_key'],
         attributes: {
-          moduleType: this._getModuleType(extension),
           moduleKey: extension.key,
           moduleLocation: this._getModuleLocation(extension),
           eventType: data.eventType,
           onHoverEnabled: data.onHover
+        },
+        source: extension.addon_key
+      });
+    }
+
+    /**
+     * Track a dialog opened via the legacy event-handler (non-imperative) API
+     */;
+    _proto.trackGasV3LegacyDialogOpened = function trackGasV3LegacyDialogOpened(data) {
+      var extension = data.extension;
+      this._trackAndForwardGasV3('operational', {
+        action: 'legacyDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          parentIds: data.parentIds
         },
         source: extension.addon_key
       });
@@ -2145,6 +2162,9 @@
   });
   EventDispatcher$1.register('analytics-inline-dialog-opened', function (data) {
     analytics$1.trackGasV3InlineDialogOpened(data);
+  });
+  EventDispatcher$1.register('analytics-legacy-dialog-opened', function (data) {
+    analytics$1.trackGasV3LegacyDialogOpened(data);
   });
 
   var DialogUtils = /*#__PURE__*/function () {
@@ -3629,6 +3649,9 @@
     }
   };
 
+  function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (it) return (it = it.call(o)).next.bind(it); if (Array.isArray(o) || (it = _unsupportedIterableToArray$1(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+  function _unsupportedIterableToArray$1(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray$1(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen); }
+  function _arrayLikeToArray$1(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
   function sanitizeTriggers(triggers) {
     var onTriggers;
     if (Array.isArray(triggers)) {
@@ -3797,6 +3820,29 @@
       options.contextJwt = convertedConfig.options.contextJwt;
     }
     return options;
+  }
+
+  /**
+   * @param {HTMLElement} target
+   * @param {string[]} attributeNames
+   * @returns {string[]}
+   */
+  function collectParentElementAttributes(target, attributeNames) {
+    // Collect attributes from parent elements of the webitem
+    var attributes = [];
+    var current = target;
+    var count = 0;
+    while (current && current !== document.body && count++ < 1000) {
+      for (var _iterator = _createForOfIteratorHelperLoose(attributeNames), _step; !(_step = _iterator()).done;) {
+        var attributeName = _step.value;
+        var attribute = current.getAttribute(attributeName);
+        if (attribute) {
+          attributes.push(attribute);
+        }
+      }
+      current = current.parentElement;
+    }
+    return attributes;
   }
   var WebItemUtils = {
     sanitizeTriggers: sanitizeTriggers,
@@ -4021,7 +4067,7 @@
     if (!isDialogWebItem(cssClass) || eventType === 'mouseenter' && !isInlineDialogTrigger(cssClass)) {
       return;
     }
-    _triggerWebItem($target, eventType, cssClass, href);
+    _triggerWebItem($target, eventType, cssClass, href, true);
   }
 
   /**
@@ -4040,9 +4086,11 @@
    * @param {'click' | 'mouseenter'} eventType The trigger type that we want to invoke.
    * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin.
    * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin.
+   * @param {boolean} isModernApi Whether this was triggered via the modern imperative API, used for analytics.
    */
-  function _triggerWebItem($target, eventType, cssClass, href) {
+  function _triggerWebItem($target, eventType, cssClass, href, isModernApi) {
     cssClass = cssClass || $target.attr('class');
+    isModernApi = isModernApi || false;
     var convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass, href);
     var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
     var extension = {
@@ -4056,6 +4104,13 @@
       return;
     }
     var isInlineDialog = isInlineDialogTrigger(cssClass);
+    if (!isModernApi && shouldUseUpgradedDialogAPI()) {
+      EventDispatcher$1.dispatch('analytics-legacy-dialog-opened', {
+        extension: extension,
+        eventType: eventType,
+        parentIds: collectParentElementAttributes($target.get(0), ['data-testid', 'data-component-selector', 'data-fullscreen-id'])
+      });
+    }
     WebItemActions.webitemInvoked(isInlineDialog, {
       $target: $target,
       eventType: eventType,

@@ -1,10 +1,10 @@
 import $ from '../dollar';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemActions from '../actions/webitem_actions';
-import WebItemUtils, {isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
+import WebItemUtils, {collectParentElementAttributes, isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
-import {Flags, shouldUseMutationObserverWebItems} from '../utils/feature-flag';
+import {shouldUseMutationObserverWebItems, shouldUseUpgradedDialogAPI} from '../utils/feature-flag';
 
 const addedTriggersSet = new WeakSet();
 class WebItem {
@@ -143,7 +143,7 @@ export function triggerWebItem(
   if (!isDialogWebItem(cssClass) || (eventType === 'mouseenter' && !isInlineDialogTrigger(cssClass))) {
     return;
   }
-  _triggerWebItem($target, eventType, cssClass, href);
+  _triggerWebItem($target, eventType, cssClass, href, true);
 }
 
 /**
@@ -162,14 +162,17 @@ export function isDialogWebItem(classes) {
  * @param {'click' | 'mouseenter'} eventType The trigger type that we want to invoke.
  * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin.
  * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin.
+ * @param {boolean} isModernApi Whether this was triggered via the modern imperative API, used for analytics.
  */
 function _triggerWebItem(
   $target,
   eventType,
   cssClass,
-  href
+  href,
+  isModernApi
 ) {
   cssClass = cssClass || $target.attr('class');
+  isModernApi = isModernApi || false;
   const convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass, href);
   const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
   const extension = {
@@ -184,6 +187,17 @@ function _triggerWebItem(
     return;
   }
   const isInlineDialog = isInlineDialogTrigger(cssClass);
+  if (!isModernApi && shouldUseUpgradedDialogAPI()) {
+    EventDispatcher.dispatch('analytics-legacy-dialog-opened', {
+      extension,
+      eventType,
+      parentIds: collectParentElementAttributes($target.get(0), [
+        'data-testid',
+        'data-component-selector',
+        'data-fullscreen-id'
+      ]),
+    });
+  }
   WebItemActions.webitemInvoked(isInlineDialog, {
     $target,
     eventType,
