@@ -327,6 +327,26 @@ class AnalyticsDispatcher {
       source: extension.addon_key
     });
   }
+
+  /**
+   * @param {WebItemInvokedEventData} data
+   */
+  trackGasV3InlineDialogOpened(data) {
+    const extension = data.extension;
+    this._trackAndForwardGasV3('operational', {
+      action: 'inlineDialogOpened',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension['addon_key'],
+      attributes: {
+        moduleType: this._getModuleType(extension),
+        moduleKey: extension.key,
+        moduleLocation: this._getModuleLocation(extension),
+        eventType: data.eventType,
+        onHoverEnabled: data.onHover
+      },
+      source: extension.addon_key
+    });
+  }
 }
 
 var analytics = new AnalyticsDispatcher();
@@ -376,7 +396,9 @@ EventDispatcher.register('analytics-content-resolver-track', function (data) {
   analytics.trackGasV3ContentResolver(success, extra);
 });
 
-
+EventDispatcher.register('analytics-inline-dialog-opened', function (data) {
+  analytics.trackGasV3InlineDialogOpened(data);
+});
 
 
 export default analytics;

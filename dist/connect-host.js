@@ -1777,6 +1777,9 @@
   function isFixInlineDialogEvents() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
   }
+  function shouldUseUpgradedDialogAPI() {
+    return getBooleanFeatureFlag('use-upgraded-connect-dialog-api-with-no-dom-classname_vco1x');
+  }
 
   /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -2078,6 +2081,26 @@
         },
         source: extension.addon_key
       });
+    }
+
+    /**
+     * @param {WebItemInvokedEventData} data
+     */;
+    _proto.trackGasV3InlineDialogOpened = function trackGasV3InlineDialogOpened(data) {
+      var extension = data.extension;
+      this._trackAndForwardGasV3('operational', {
+        action: 'inlineDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleType: this._getModuleType(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          eventType: data.eventType,
+          onHoverEnabled: data.onHover
+        },
+        source: extension.addon_key
+      });
     };
     return AnalyticsDispatcher;
   }();
@@ -2119,6 +2142,9 @@
     var success = data.success;
     var extra = data.extra;
     analytics$1.trackGasV3ContentResolver(success, extra);
+  });
+  EventDispatcher$1.register('analytics-inline-dialog-opened', function (data) {
+    analytics$1.trackGasV3InlineDialogOpened(data);
   });
 
   var DialogUtils = /*#__PURE__*/function () {
@@ -3992,7 +4018,7 @@
     // ACJS would only listen for events on these specific classes.
     // However, this function could be called for any webItem, even if it is not a dialog.
     // In that case, we should just do nothing and let the default link behaviour occur.
-    if (!isDialogWebItem(cssClass)) {
+    if (!isDialogWebItem(cssClass) || eventType === 'mouseenter' && !isInlineDialogTrigger(cssClass)) {
       return;
     }
     _triggerWebItem($target, eventType, cssClass, href);
@@ -7025,6 +7051,10 @@
         });
         showInlineDialog();
       }, data.inlineDialogOptions);
+      if (shouldUseUpgradedDialogAPI()) {
+        // Fix zIndex
+        $el.css('z-index', 1000);
+      }
       return $el;
     };
     return InlineDialog;
@@ -7089,6 +7119,13 @@
       }
       var $target = data.$target;
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
+      if (shouldUseUpgradedDialogAPI()) {
+        EventDispatcher$1.dispatch('analytics-inline-dialog-opened', {
+          extension: data.extension,
+          eventType: eventType,
+          onHover: onHover
+        });
+      }
       if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
         if ($target.attr('data-inline-created') === 'true') {
           // Let AUI handle the click event, otherwise we would destroy and recreate the dialog

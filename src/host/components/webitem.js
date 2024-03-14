@@ -140,7 +140,7 @@ export function triggerWebItem(
   // ACJS would only listen for events on these specific classes.
   // However, this function could be called for any webItem, even if it is not a dialog.
   // In that case, we should just do nothing and let the default link behaviour occur.
-  if (!isDialogWebItem(cssClass)) {
+  if (!isDialogWebItem(cssClass) || (eventType === 'mouseenter' && !isInlineDialogTrigger(cssClass))) {
     return;
   }
   _triggerWebItem($target, eventType, cssClass, href);

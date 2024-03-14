@@ -57,3 +57,6 @@ export function shouldUseMutationObserverWebItems() {
 export function isFixInlineDialogEvents() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display')
 }
+export function shouldUseUpgradedDialogAPI() {
+  return getBooleanFeatureFlag('use-upgraded-connect-dialog-api-with-no-dom-classname_vco1x')
+}
