@@ -3616,26 +3616,38 @@
     return 'webitem-' + Math.floor(Math.random() * 1000000000).toString(16);
   }
 
-  // LEGACY: get addon key by webitem for p2
-  function getExtensionKey($target) {
-    var cssClass = $target.attr('class');
+  /**
+   * LEGACY: get addon key by webitem for p2
+   * @param {string} cssClass
+   */
+  function getExtensionKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-plugin-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
 
-  // LEGACY: get module key by webitem for p2
-  function getKey($target) {
-    var cssClass = $target.attr('class');
+  /**
+   * LEGACY: get module key by webitem for p2
+   * @param {string} cssClass
+  */
+  function getKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-module-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
-  function getTargetKey($target) {
-    var cssClass = $target.attr('class');
+
+  /**
+   * @param cssClass
+   */
+  function getTargetKey(cssClass) {
     var m = cssClass ? cssClass.match(/ap-target-key-([^\s]*)/) : null;
     return Array.isArray(m) ? m[1] : false;
   }
-  function getFullKey($target) {
-    return getExtensionKey($target) + '__' + getKey($target);
+
+  /**
+   * @param cssClass
+   * @returns {string}
+   */
+  function getFullKey(cssClass) {
+    return getExtensionKey(cssClass) + '__' + getKey(cssClass);
   }
   function getModuleOptionsByAddonAndModuleKey(type, addonKey, moduleKey) {
     var moduleType = type + 'Modules';
@@ -3643,16 +3655,26 @@
       return Util.extend({}, window._AP[moduleType][addonKey][moduleKey].options);
     }
   }
-  function getModuleOptionsForWebitem(type, $target) {
-    var addon_key = getExtensionKey($target);
-    var targetKey = getTargetKey($target);
+
+  /**
+   * @param {string} type
+   * @param {string} cssClass
+   */
+  function getModuleOptionsForWebitem(type, cssClass) {
+    var addon_key = getExtensionKey(cssClass);
+    var targetKey = getTargetKey(cssClass);
     return getModuleOptionsByAddonAndModuleKey(type, addon_key, targetKey);
   }
 
-  //gets the connect config from the encoded webitem target (via the url)
+  /**
+   * gets the connect config from the encoded webitem target (via the url)
+   * @param {JQuery} $target
+   * @param {string} cssClass
+   * @param {string|undefined} href
+   */
   // eslint-disable-next-line complexity
-  function getConfigFromTarget($target) {
-    var url = $target.attr('href');
+  function getConfigFromTarget($target, cssClass, href) {
+    var url = href || $target.attr('href');
     var convertedOptions = {};
     var iframeData;
     // adg3 has classes outside of a tag so look for href inside the a
@@ -3682,9 +3704,9 @@
         // item is clicked.
 
         // Old URL format detected. Falling back to old functionality
-        var fullKey = getFullKey($target);
-        var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
-        var options = getModuleOptionsForWebitem(type, $target);
+        var fullKey = getFullKey(cssClass);
+        var type = isInlineDialogTrigger(cssClass) ? 'inlineDialog' : 'dialog';
+        var options = getModuleOptionsForWebitem(type, cssClass);
         if (!options && window._AP && window._AP[type + 'Options']) {
           options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
         }
@@ -3696,21 +3718,13 @@
         var query = queryString.parse(queryString.extract(url));
         Util.extend(options.productContext, query);
         convertedOptions = {
-          addon_key: getExtensionKey($target),
-          key: getKey($target),
+          addon_key: getExtensionKey(cssClass),
+          key: getKey(cssClass),
           options: options
         };
       }
     }
     return convertedOptions;
-  }
-
-  /**
-   * @param {jQuery} $target
-   * @returns {boolean}
-   */
-  function $isInlineDialogTrigger($target) {
-    return $target.hasClass('ap-inline-dialog');
   }
 
   /**
@@ -3729,11 +3743,16 @@
     return classes ? classes.includes('ap-dialog') : false;
   }
 
-  // LEGACY - method for handling webitem options for p2
-  function getOptionsForWebItem($target) {
-    var fullKey = getFullKey($target);
-    var type = $isInlineDialogTrigger($target) ? 'inlineDialog' : 'dialog';
-    var options = getModuleOptionsForWebitem(type, $target);
+  /**
+   * LEGACY - method for handling webitem options for p2
+   * @param {JQuery} $target
+   * @param {string} cssClass
+   * @param {string|undefined} href
+   */
+  function getOptionsForWebItem($target, cssClass, href) {
+    var fullKey = getFullKey(cssClass);
+    var type = isInlineDialogTrigger(cssClass) ? 'inlineDialog' : 'dialog';
+    var options = getModuleOptionsForWebitem(type, cssClass);
     if (!options && window._AP && window._AP[type + 'Options']) {
       options = Util.extend({}, window._AP[type + 'Options'][fullKey]) || {};
     }
@@ -3745,7 +3764,7 @@
     options.structuredContext = options.structuredContext || {};
     // create product context from url params
 
-    var convertedConfig = getConfigFromTarget($target);
+    var convertedConfig = getConfigFromTarget($target, cssClass, href);
     if (convertedConfig && convertedConfig.options) {
       Util.extend(options.productContext, convertedConfig.options.productContext);
       Util.extend(options.structuredContext, convertedConfig.options.structuredContext);
@@ -3818,7 +3837,7 @@
   var acjsFrameworkAdaptor = new ACJSFrameworkAdaptor();
 
   /**
-   * @typedef {{$target: jQuery, eventType: 'click' | 'mouseenter', extension: Object}} WebItemInvokedEventData
+   * @typedef {{$target: JQuery, eventType: 'click' | 'mouseenter', extension: Object}} WebItemInvokedEventData
    */
   var WebItemActions = {
     addWebItem: function addWebItem(potentialWebItem) {
@@ -3959,20 +3978,23 @@
     return WebItem;
   }();
   /**
-   * @param target {Element} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
-   * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+   * @param {Element} target  The webItem trigger element, used for relatively positioning the inline dialog popup.
+   * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin. Will be taken from the target if not provided.
+   * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin. Will be taken from the target if not provided.
+   * @param {'click' | 'mouseenter'} [eventType] The trigger type that we want to invoke.
    */
-  function triggerWebItem(target, eventType) {
+  function triggerWebItem(target, cssClass, href, eventType) {
     eventType = eventType || 'click';
     var $target = $(target);
+    cssClass = cssClass || $target.attr('class');
 
     // ACJS would only listen for events on these specific classes.
     // However, this function could be called for any webItem, even if it is not a dialog.
     // In that case, we should just do nothing and let the default link behaviour occur.
-    if (!isDialogWebItem(Array.from(target.classList))) {
+    if (!isDialogWebItem(cssClass)) {
       return;
     }
-    _triggerWebItem($target, eventType);
+    _triggerWebItem($target, eventType, cssClass, href);
   }
 
   /**
@@ -3987,23 +4009,26 @@
 
   /**
    * @private
-   * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
-   * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+   * @param {JQuery} $target The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+   * @param {'click' | 'mouseenter'} eventType The trigger type that we want to invoke.
+   * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin.
+   * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin.
    */
-  function _triggerWebItem($target, eventType) {
-    var convertedOptions = WebItemUtils.getConfigFromTarget($target);
+  function _triggerWebItem($target, eventType, cssClass, href) {
+    cssClass = cssClass || $target.attr('class');
+    var convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass, href);
     var extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
     var extension = {
-      addon_key: WebItemUtils.getExtensionKey($target),
-      key: WebItemUtils.getKey($target),
-      options: WebItemUtils.getOptionsForWebItem($target),
+      addon_key: WebItemUtils.getExtensionKey(cssClass),
+      key: WebItemUtils.getKey(cssClass),
+      options: WebItemUtils.getOptionsForWebItem($target, cssClass, href),
       url: extensionUrl
     };
     if (extension.addon_key === 'com.addonengine.analytics' && !HostApi$1.isModuleDefined('analytics')) {
       console.log("ACJS-1164 Dropping event " + eventType + " for plugin " + extension.addon_key + " until AP.analytics loads...");
       return;
     }
-    var isInlineDialog = $isInlineDialogTrigger($target);
+    var isInlineDialog = isInlineDialogTrigger(cssClass);
     WebItemActions.webitemInvoked(isInlineDialog, {
       $target: $target,
       eventType: eventType,

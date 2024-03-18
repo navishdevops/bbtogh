@@ -1,7 +1,7 @@
 import $ from '../dollar';
 import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemActions from '../actions/webitem_actions';
-import WebItemUtils, {isDialogTrigger, $isInlineDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
+import WebItemUtils, {isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
 import {Flags, shouldUseMutationObserverWebItems} from '../utils/feature-flag';
@@ -121,23 +121,28 @@ class WebItem {
 }
 
 /**
- * @param target {Element} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
- * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+ * @param {Element} target  The webItem trigger element, used for relatively positioning the inline dialog popup.
+ * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin. Will be taken from the target if not provided.
+ * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin. Will be taken from the target if not provided.
+ * @param {'click' | 'mouseenter'} [eventType] The trigger type that we want to invoke.
  */
 export function triggerWebItem(
   target,
-  eventType
+  cssClass,
+  href,
+  eventType,
 ) {
   eventType = eventType || 'click';
   const $target = $(target);
+  cssClass = cssClass || $target.attr('class');
 
   // ACJS would only listen for events on these specific classes.
   // However, this function could be called for any webItem, even if it is not a dialog.
   // In that case, we should just do nothing and let the default link behaviour occur.
-  if (!isDialogWebItem(Array.from(target.classList))) {
+  if (!isDialogWebItem(cssClass)) {
     return;
   }
-  _triggerWebItem($target, eventType);
+  _triggerWebItem($target, eventType, cssClass, href);
 }
 
 /**
@@ -152,19 +157,24 @@ export function isDialogWebItem(classes) {
 
 /**
  * @private
- * @param $target {jQuery} The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
- * @param eventType {'click' | 'mouseenter'} The trigger type that we want to invoke.
+ * @param {JQuery} $target The webItem trigger element. It is expected to have an href or data-href property, and class names representing the trigger type (ap-dialog, ap-inline-dialog, etc).
+ * @param {'click' | 'mouseenter'} eventType The trigger type that we want to invoke.
+ * @param {string|undefined} [cssClass] The webItem's class name as returned by the Connect plugin.
+ * @param {string|undefined} [href] The webItem's href as returned by the Connect plugin.
  */
 function _triggerWebItem(
   $target,
   eventType,
+  cssClass,
+  href
 ) {
-  const convertedOptions = WebItemUtils.getConfigFromTarget($target);
+  cssClass = cssClass || $target.attr('class');
+  const convertedOptions = WebItemUtils.getConfigFromTarget($target, cssClass, href);
   const extensionUrl = convertedOptions && convertedOptions.url ? convertedOptions.url : undefined;
   const extension = {
-    addon_key: WebItemUtils.getExtensionKey($target),
-    key: WebItemUtils.getKey($target),
-    options: WebItemUtils.getOptionsForWebItem($target),
+    addon_key: WebItemUtils.getExtensionKey(cssClass),
+    key: WebItemUtils.getKey(cssClass),
+    options: WebItemUtils.getOptionsForWebItem($target, cssClass, href),
     url: extensionUrl
   };
 
@@ -172,7 +182,7 @@ function _triggerWebItem(
     console.log(`ACJS-1164 Dropping event ${eventType} for plugin ${extension.addon_key} until AP.analytics loads...`);
     return;
   }
-  const isInlineDialog = $isInlineDialogTrigger($target);
+  const isInlineDialog = isInlineDialogTrigger(cssClass);
   WebItemActions.webitemInvoked(isInlineDialog, {
     $target,
     eventType,

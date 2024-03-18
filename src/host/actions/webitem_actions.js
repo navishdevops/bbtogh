@@ -2,7 +2,7 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import WebItemComponent from '../components/webitem';
 
 /**
- * @typedef {{$target: jQuery, eventType: 'click' | 'mouseenter', extension: Object}} WebItemInvokedEventData
+ * @typedef {{$target: JQuery, eventType: 'click' | 'mouseenter', extension: Object}} WebItemInvokedEventData
  */
 export default {
   addWebItem: (potentialWebItem) => {
