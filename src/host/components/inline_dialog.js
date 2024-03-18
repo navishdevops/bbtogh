@@ -2,6 +2,7 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import InlineDialogActions from '../actions/inline_dialog_actions';
 import $ from '../dollar';
 import util from '../util';
+import { shouldUseUpgradedDialogAPI } from '../utils/feature-flag';
 
 class InlineDialog {
 
@@ -70,6 +71,12 @@ class InlineDialog {
       },
       data.inlineDialogOptions
     );
+
+    if (shouldUseUpgradedDialogAPI()) {
+      // Fix zIndex
+      $el.css('z-index', 1000);
+    }
+
     return $el;
   }
 

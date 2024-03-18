@@ -1,6 +1,5 @@
 import qs from 'query-string';
 import Util from '../util';
-import {Flags} from './feature-flag';
 
 function sanitizeTriggers(triggers) {
   var onTriggers;
@@ -182,6 +181,28 @@ function getOptionsForWebItem($target, cssClass, href) {
   return options;
 }
 
+/**
+ * @param {HTMLElement} target
+ * @param {string[]} attributeNames
+ * @returns {string[]}
+ */
+export function collectParentElementAttributes(target, attributeNames) {
+  // Collect attributes from parent elements of the webitem
+  const attributes = [];
+  let current = target
+  let count = 0;
+  while (current && current !== document.body && count++ < 1000) {
+    for (let attributeName of attributeNames) {
+      const attribute = current.getAttribute(attributeName);
+      if (attribute) {
+        attributes.push(attribute);
+      }
+    }
+    current = current.parentElement;
+  }
+  return attributes;
+}
+
 export default {
   sanitizeTriggers,
   uniqueId,
@@ -189,5 +210,5 @@ export default {
   getKey,
   getOptionsForWebItem,
   getModuleOptionsByAddonAndModuleKey,
-  getConfigFromTarget
+  getConfigFromTarget,
 };
