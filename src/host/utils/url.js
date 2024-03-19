@@ -13,6 +13,7 @@ function _getJwt(urlStr) {
 
 function hasJwt(url) {
   var jwt = _getJwt(url);
+  // do we really need to call _getJwt(url) again here?
   return (jwt && _getJwt(url).length !== 0);
 
 }

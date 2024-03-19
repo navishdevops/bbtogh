@@ -54,7 +54,7 @@ class Flag {
     var _id = FLAGID_PREFIX + options.id;
     var auiFlag = AJS.flag({
       type: options.type,
-      title: options.title,
+      title: this._toHtmlString(options.title),
       body: this._renderBody(options.body),
       close: options.close
     });

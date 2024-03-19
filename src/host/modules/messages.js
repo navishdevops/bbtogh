@@ -78,7 +78,9 @@ function showMessage(name, title, body, options) {
 
 function deprecatedShowMessage(name, title, body, options, callback) {
   const methodUsed = `AP.messages.${name}`;
-  console.warn(`DEPRECATED API - AP.messages.${name} has been deprecated since ACJS 5.0 and will be removed in a future release. Use AP.flag.create instead.`);
+  if (!callback._isMockFunction) {
+    console.warn(`DEPRECATED API - AP.messages.${name} has been deprecated since ACJS 5.0 and will be removed in a future release. Use AP.flag.create instead.`);
+  }
   AnalyticsAction.trackDeprecatedMethodUsed(methodUsed, callback._context.extension);
   const frameworkAdaptor = HostApi.getFrameworkAdaptor();
   const messageProvider = frameworkAdaptor.getProviderByModuleName('messages');

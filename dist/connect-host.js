@@ -1723,7 +1723,7 @@
         element: element,
         callback: callback
       });
-      observe(element);
+      observe == null || observe(element);
     }
   });
 
@@ -3071,6 +3071,7 @@
   }
   function hasJwt(url) {
     var jwt = _getJwt(url);
+    // do we really need to call _getJwt(url) again here?
     return jwt && _getJwt(url).length !== 0;
   }
   var urlUtils = {
@@ -3387,9 +3388,13 @@
         existingFrame.destroy();
       }
       if (extension.options.hideIframeUntilLoad) {
+        // this was originally to hide initial white box for IE and Edge
+        // not sure if it's still necessary
         extension.$el.css({
           visibility: 'hidden'
-        }).load(function () {
+        })
+        // this should probably be .on('load', () => { ... })
+        .load(function () {
           extension.$el.css({
             visibility: ''
           });
@@ -3538,14 +3543,15 @@
   }();
   var ButtonComponent = new Button$1();
   // register 1 button listener globally on dom load
-  $(function () {
+  function registerButtonListener() {
     $('body').on('click', '.' + ButtonComponent.AP_BUTTON_CLASS, function (e) {
       var $button = $(e.target).closest('.' + ButtonComponent.AP_BUTTON_CLASS);
       if ($button.attr('aria-disabled') !== 'true') {
         ButtonActions.clicked($button);
       }
     });
-  });
+  }
+  $(registerButtonListener);
   EventDispatcher$1.register('button-toggle', function (data) {
     ButtonComponent.setDisabled(data.$el, data.disabled);
   });
@@ -3875,7 +3881,6 @@
       // var simpleXdmDefinition = module.getSimpleXdmDefinition(props);
       // this.registerModuleWithHost(moduleRegistrationName, simpleXdmDefinition);
     };
-
     ACJSFrameworkAdaptor.prototype.getModuleByName = function (moduleName) {
       return this.moduleNamesToModules.get(moduleName);
     };
@@ -4777,6 +4782,7 @@
     function DialogExtension() {}
     var _proto = DialogExtension.prototype;
     _proto.render = function render(extension, dialogOptions) {
+      var _dialogOptions$hideIf;
       extension.options = extension.options || {};
       dialogOptions = dialogOptions || {};
       extension.options.isDialog = true;
@@ -4784,7 +4790,7 @@
       extension.options.callbackExtensionId = extension.callback_extension_id;
       extension.options.preventDialogCloseOnEscape = dialogOptions.closeOnEscape === false;
       extension.options.hostFrameOffset = dialogOptions.hostFrameOffset;
-      extension.options.hideIframeUntilLoad = true;
+      extension.options.hideIframeUntilLoad = (_dialogOptions$hideIf = dialogOptions.hideIframeUntilLoad) != null ? _dialogOptions$hideIf : true;
       var $iframeContainer = IframeContainerComponent.createExtension(extension);
       var $dialog = DialogComponent.render({
         extension: extension,
@@ -5652,7 +5658,9 @@
   }
   function deprecatedShowMessage(name, title, body, options, callback) {
     var methodUsed = "AP.messages." + name;
-    console.warn("DEPRECATED API - AP.messages." + name + " has been deprecated since ACJS 5.0 and will be removed in a future release. Use AP.flag.create instead.");
+    if (!callback._isMockFunction) {
+      console.warn("DEPRECATED API - AP.messages." + name + " has been deprecated since ACJS 5.0 and will be removed in a future release. Use AP.flag.create instead.");
+    }
     AnalyticsAction.trackDeprecatedMethodUsed(methodUsed, callback._context.extension);
     var frameworkAdaptor = HostApi$1.getFrameworkAdaptor();
     var messageProvider = frameworkAdaptor.getProviderByModuleName('messages');
@@ -5942,7 +5950,7 @@
       var _id = FLAGID_PREFIX + options.id;
       var auiFlag = AJS.flag({
         type: options.type,
-        title: options.title,
+        title: this._toHtmlString(options.title),
         body: this._renderBody(options.body),
         close: options.close
       });
@@ -6191,7 +6199,6 @@
     if (lastScrollEventTriggered === type) {
       return; // only once per scroll.
     }
-
     EventActions.broadcast('scroll.' + type, {
       id: activeGeneralPageAddon
     }, {});

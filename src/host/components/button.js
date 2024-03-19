@@ -92,14 +92,15 @@ class Button {
 
 var ButtonComponent = new Button();
 // register 1 button listener globally on dom load
-$(function(){
+export function registerButtonListener() {
   $('body').on('click', '.' + ButtonComponent.AP_BUTTON_CLASS, function(e){
     var $button = $(e.target).closest('.' + ButtonComponent.AP_BUTTON_CLASS);
     if ($button.attr('aria-disabled') !== 'true') {
       ButtonActions.clicked($button);
     }
   });
-});
+}
+$(registerButtonListener);
 
 EventDispatcher.register('button-toggle', (data) => {
   ButtonComponent.setDisabled(data.$el, data.disabled);

@@ -4050,7 +4050,6 @@ var AP = (function () {
       hash = (hash << 5) - hash + char;
       hash &= hash; // Convert to 32bit integer
     }
-
     return new Uint32Array([hash])[0].toString(36);
   };
 
@@ -5154,7 +5153,6 @@ var AP = (function () {
     setBodyMargin(); // Try to set it straight away
     window.addEventListener('DOMContentLoaded', setBodyMargin); // If it doesn't exist now (likely) we can set it later
   }
-
   combined.Meta = {
     get: Meta.getMeta
   };

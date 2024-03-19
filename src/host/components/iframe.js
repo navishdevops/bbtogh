@@ -59,8 +59,11 @@ class Iframe {
       existingFrame.destroy();
     }
     if (extension.options.hideIframeUntilLoad) {
+      // this was originally to hide initial white box for IE and Edge
+      // not sure if it's still necessary
       extension.$el
         .css({visibility: 'hidden'})
+        // this should probably be .on('load', () => { ... })
         .load(() => {
           extension.$el
             .css({visibility: ''});

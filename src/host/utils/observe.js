@@ -29,6 +29,6 @@ export default (element, callback) => {
   if (typeof callback === 'function'
     && element instanceof Element) {
     targets.push({ element, callback });
-    observe(element);
+    observe?.(element);
   }
 };

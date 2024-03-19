@@ -17,7 +17,7 @@ class DialogExtension {
     extension.options.callbackExtensionId = extension.callback_extension_id;
     extension.options.preventDialogCloseOnEscape = dialogOptions.closeOnEscape === false;
     extension.options.hostFrameOffset = dialogOptions.hostFrameOffset;
-    extension.options.hideIframeUntilLoad = true;
+    extension.options.hideIframeUntilLoad = dialogOptions.hideIframeUntilLoad ?? true;
     var $iframeContainer = IframeContainerComponent.createExtension(extension);
     var $dialog = DialogComponent.render({
       extension:  extension,

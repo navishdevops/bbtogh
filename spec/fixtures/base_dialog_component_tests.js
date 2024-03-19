@@ -4,7 +4,7 @@ function unit(str){
 
 function size($el, options){
   if(options.size){
-    expect($el.hasClass('aui-dialog2-' + options.size), 'size is set').toEqual(true);
+    expect($el.hasClass('aui-dialog2-' + options.size)).toEqual(true);
   } else if(options.width){
     expect($el.width() + unit(options.width)).toEqual(options.width);
     expect($el.height() + unit(options.height)).toEqual(options.height);
@@ -106,7 +106,7 @@ function buttons($el, options){
   expect($cancel.text()).toEqual(options.cancelText);
 }
 
-module.exports = {
+export default {
   getChromeOptions: function(){
     return {
       chrome: true,
@@ -126,13 +126,15 @@ module.exports = {
           text: 'second button text',
           identifier: 'zxy321'
         }
-      ]
+      ],
+      hideIframeUntilLoad: false
     };
   },
   getChromelessOptions: function(){
     return {
       chrome: false,
-      size: 'small'
+      size: 'small',
+      hideIframeUntilLoad: false
     };
   },
   getFullscreenOptions: function(){
@@ -155,8 +157,8 @@ module.exports = {
           text: 'second btn text',
           identifier: 'zx32'
         }
-      ]
-
+      ],
+      hideIframeUntilLoad: false
     };
   },
   testFullScreen: function(options, $el){
