@@ -6848,15 +6848,11 @@
     return ThemeMutationObserver;
   }();
 
-  var getTokensCodesplittingFF = function getTokensCodesplittingFF() {
-    return getBooleanFeatureFlag('connect-codesplitting_1tqgw') || getBooleanFeatureFlag('com.atlassian.connect.codesplitting');
-  };
   var getPrefersColorSchemeFF = function getPrefersColorSchemeFF() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
   };
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isTokensCodesplittingEnabled: getTokensCodesplittingFF()
     };
   };
   var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {
