@@ -1,11 +1,6 @@
 // https://saucelabs.com/products/supported-browsers-devices
 module.exports = {
   // Chrome latest
-  'chrome_latest_windows': {
-    base: 'SauceLabs',
-    browserName: 'chrome',
-    platform: 'Windows 10'
-  },
   'chrome_latest_osx': {
     base: 'SauceLabs',
     browserName: 'chrome',
@@ -13,11 +8,6 @@ module.exports = {
   },
 
   // Edge latest
-  'edge_latest_windows': {
-    base: 'SauceLabs',
-    browserName: 'microsoftedge',
-    platform: 'Windows 10'
-  },
   'edge_latest_osx': {
     base: 'SauceLabs',
     browserName: 'microsoftedge',
@@ -25,11 +15,6 @@ module.exports = {
   },
 
   // Firefox latest
-  'firefox_latest_windows': {
-    base: 'SauceLabs',
-    browserName: 'firefox',
-    platform: 'Windows 10'
-  },
   'firefox_latest_osx': {
     base: 'SauceLabs',
     browserName: 'firefox',
