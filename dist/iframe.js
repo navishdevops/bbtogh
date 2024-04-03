@@ -4931,18 +4931,11 @@ var AP = (function () {
               break;
             }
             loadLegacyTextColorStylesCdn();
-            _context3.next = 12;
+            _context3.next = 9;
             break;
           case 8:
-            _context3.next = 10;
-            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cssom');
-          case 10:
-            if (!_context3.sent) {
-              _context3.next = 12;
-              break;
-            }
             loadLegacyTextColorStylesCSSOM();
-          case 12:
+          case 9:
           case "end":
             return _context3.stop();
         }
