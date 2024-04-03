@@ -42,7 +42,7 @@ export async function loadLegacyTextColorStyles() {
   }
   if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn')) {
     loadLegacyTextColorStylesCdn();
-  } else if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cssom')) {
+  } else {
     loadLegacyTextColorStylesCSSOM();
   }
 }
