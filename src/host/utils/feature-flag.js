@@ -45,11 +45,6 @@ export const Flags = {
   getBooleanFeatureFlag,
   isSetBlockDisplayFlagEnabled
 }
-
-export function isMigrateGasV3AnalyticsEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics')
-}
-
 export function shouldUseMutationObserverWebItems() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')
     || isFixInlineDialogEvents();

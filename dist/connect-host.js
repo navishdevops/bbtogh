@@ -1728,57 +1728,6 @@
   });
 
   /**
-   *
-   * @param {string} key Key of the meta property to get
-   * @returns {string=}
-   */
-  var getMeta = function getMeta(key) {
-    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
-    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
-  };
-
-  /**
-   *
-   * @param {string} flagName Feature flag name
-   * @returns {boolean}
-   */
-  function getBooleanFeatureFlag(flagName) {
-    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-      return true;
-    }
-    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
-    if (!flagContent) {
-      return false;
-    }
-    var flagJson = {};
-    try {
-      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-    } catch (err) {
-      return false;
-    }
-    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-      return false;
-    }
-    return flagJson[flagName].value;
-  }
-  function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
-  }
-  var Flags = {
-    getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
-  };
-  function isMigrateGasV3AnalyticsEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics');
-  }
-  function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
-  }
-  function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-  }
-
-  /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
    * @const
    * @type {int}
@@ -1838,13 +1787,11 @@
      * @private
      */;
     _proto._trackGasV3 = function _trackGasV3(eventType, event, sendExternal) {
-      if (isMigrateGasV3AnalyticsEnabled()) {
-        if (event.attributes) {
-          event.attributes.apVersion = window._AP && window._AP.version ? window._AP.version : undefined;
-        }
-        if (sendExternal) {
-          this._forwardGasV3AnalyticsEvent(eventType, event);
-        }
+      if (event.attributes) {
+        event.attributes.apVersion = window._AP && window._AP.version ? window._AP.version : undefined;
+      }
+      if (sendExternal) {
+        this._forwardGasV3AnalyticsEvent(eventType, event);
       }
       try {
         var analyticsCrossProduct = window.require('ac/analytics');
@@ -1875,9 +1822,6 @@
       }
     };
     _proto.trackGasV3UseOfDeprecatedMethod = function trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
-      if (!isMigrateGasV3AnalyticsEnabled()) {
-        return;
-      }
       this._trackAndForwardGasV3('operational', {
         action: 'deprecatedMethod',
         actionSubject: 'connectAddon',
@@ -1890,9 +1834,6 @@
       });
     };
     _proto.trackGasV3MultipleDialogOpening = function trackGasV3MultipleDialogOpening(dialogType, extension) {
-      if (!isMigrateGasV3AnalyticsEnabled()) {
-        return;
-      }
       this._trackAndForwardGasV3('operational', {
         action: 'multipleDialogOpened',
         actionSubject: 'connectAddon',
@@ -1934,9 +1875,6 @@
       this._trackGasV3External(name, data);
     };
     _proto._trackGasV3External = function _trackGasV3External(name, data) {
-      if (!isMigrateGasV3AnalyticsEnabled()) {
-        return;
-      }
       this._trackAndForwardGasV3('operational', {
         action: 'externalEvent',
         actionSubject: 'connectAddon',
@@ -3236,6 +3174,54 @@
     return ExtensionConfigurationOptionsStore;
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
+
+  /**
+   *
+   * @param {string} key Key of the meta property to get
+   * @returns {string=}
+   */
+  var getMeta = function getMeta(key) {
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+  };
+
+  /**
+   *
+   * @param {string} flagName Feature flag name
+   * @returns {boolean}
+   */
+  function getBooleanFeatureFlag(flagName) {
+    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
+      return true;
+    }
+    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
+    if (!flagContent) {
+      return false;
+    }
+    var flagJson = {};
+    try {
+      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
+    } catch (err) {
+      return false;
+    }
+    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
+      return false;
+    }
+    return flagJson[flagName].value;
+  }
+  function isSetBlockDisplayFlagEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
+  }
+  var Flags = {
+    getBooleanFeatureFlag: getBooleanFeatureFlag,
+    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
+  };
+  function shouldUseMutationObserverWebItems() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+  }
+  function isFixInlineDialogEvents() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';

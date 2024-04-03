@@ -1,7 +1,6 @@
 import AnalyticsDispatcher from 'src/host/dispatchers/analytics_dispatcher';
 import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
-import {mockFeatureFlag} from '../mocks/mock_feature_flag';
 
 const extension = {
   id: 'xxxewjkd',
@@ -13,7 +12,6 @@ const extension = {
 
 describe('Analytics Dispatcher', () => {
   beforeEach(() => {
-    mockFeatureFlag('com.atlassian.connect.acjs.migrate-gas-v3-analytics', true)
     window.requestIdleCallback = (callback) => setTimeout(callback);
   });
 

@@ -1,7 +1,6 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
-import {isMigrateGasV3AnalyticsEnabled} from '../utils/feature-flag';
 
 const EVENT_NAME_PREFIX = 'connect.addon.';
 
@@ -66,13 +65,11 @@ class AnalyticsDispatcher {
    * @private
    */
   _trackGasV3(eventType, event, sendExternal) {
-    if (isMigrateGasV3AnalyticsEnabled()) {
-      if (event.attributes) {
-        event.attributes.apVersion = (window._AP && window._AP.version) ? window._AP.version : undefined;
-      }
-      if (sendExternal) {
-        this._forwardGasV3AnalyticsEvent(eventType, event);
-      }
+    if (event.attributes) {
+      event.attributes.apVersion = (window._AP && window._AP.version) ? window._AP.version : undefined;
+    }
+    if (sendExternal) {
+      this._forwardGasV3AnalyticsEvent(eventType, event);
     }
 
     try {
@@ -109,9 +106,6 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
-    if (!isMigrateGasV3AnalyticsEnabled()) {
-      return;
-    }
     this._trackAndForwardGasV3('operational', {
       action: 'deprecatedMethod',
       actionSubject: 'connectAddon',
@@ -125,9 +119,6 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3MultipleDialogOpening(dialogType, extension) {
-    if (!isMigrateGasV3AnalyticsEnabled()) {
-      return;
-    }
     this._trackAndForwardGasV3('operational', {
       action: 'multipleDialogOpened',
       actionSubject: 'connectAddon',
@@ -174,9 +165,6 @@ class AnalyticsDispatcher {
   }
 
   _trackGasV3External(name, data) {
-    if (!isMigrateGasV3AnalyticsEnabled()) {
-      return;
-    }
     this._trackAndForwardGasV3('operational', {
       action: 'externalEvent',
       actionSubject: 'connectAddon',
