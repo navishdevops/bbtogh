@@ -10,7 +10,7 @@ import IframeCreate from '../iframe-create';
 import Util from '../util';
 import urlUtils from '../utils/url';
 import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
-import {isFixInlineDialogEvents, shouldUseUpgradedDialogAPI} from '../utils/feature-flag';
+import {isFixInlineDialogEvents} from '../utils/feature-flag';
 
 const ITEM_NAME = 'inline-dialog';
 const SELECTOR = '.ap-inline-dialog';
@@ -55,13 +55,11 @@ export class InlineDialogWebItem {
     const $target = data.$target;
     var webitemId = $target.data(WEBITEM_UID_KEY);
 
-    if (shouldUseUpgradedDialogAPI()) {
-      EventDispatcher.dispatch('analytics-inline-dialog-opened', {
-        extension: data.extension,
-        eventType: eventType,
-        onHover: onHover
-      })
-    }
+    EventDispatcher.dispatch('analytics-inline-dialog-opened', {
+      extension: data.extension,
+      eventType: eventType,
+      onHover: onHover
+    })
 
     if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
       if ($target.attr('data-inline-created') === 'true') {

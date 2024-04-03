@@ -1777,9 +1777,6 @@
   function isFixInlineDialogEvents() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
   }
-  function shouldUseUpgradedDialogAPI() {
-    return getBooleanFeatureFlag('use-upgraded-connect-dialog-api-with-no-dom-classname_vco1x');
-  }
 
   /**
    * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -4104,7 +4101,7 @@
       return;
     }
     var isInlineDialog = isInlineDialogTrigger(cssClass);
-    if (!isModernApi && shouldUseUpgradedDialogAPI()) {
+    if (!isModernApi) {
       EventDispatcher$1.dispatch('analytics-legacy-dialog-opened', {
         extension: extension,
         eventType: eventType,
@@ -7106,10 +7103,9 @@
         });
         showInlineDialog();
       }, data.inlineDialogOptions);
-      if (shouldUseUpgradedDialogAPI()) {
-        // Fix zIndex
-        $el.css('z-index', 1000);
-      }
+
+      // Increase z-index so it shows above the Jira project sidebar
+      $el.css('z-index', 1000);
       return $el;
     };
     return InlineDialog;
@@ -7174,13 +7170,11 @@
       }
       var $target = data.$target;
       var webitemId = $target.data(WEBITEM_UID_KEY$1);
-      if (shouldUseUpgradedDialogAPI()) {
-        EventDispatcher$1.dispatch('analytics-inline-dialog-opened', {
-          extension: data.extension,
-          eventType: eventType,
-          onHover: onHover
-        });
-      }
+      EventDispatcher$1.dispatch('analytics-inline-dialog-opened', {
+        extension: data.extension,
+        eventType: eventType,
+        onHover: onHover
+      });
       if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
         if ($target.attr('data-inline-created') === 'true') {
           // Let AUI handle the click event, otherwise we would destroy and recreate the dialog

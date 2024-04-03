@@ -4,7 +4,7 @@ import WebItemActions from '../actions/webitem_actions';
 import WebItemUtils, {collectParentElementAttributes, isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
-import {shouldUseMutationObserverWebItems, shouldUseUpgradedDialogAPI} from '../utils/feature-flag';
+import {shouldUseMutationObserverWebItems} from '../utils/feature-flag';
 
 const addedTriggersSet = new WeakSet();
 class WebItem {
@@ -187,7 +187,7 @@ function _triggerWebItem(
     return;
   }
   const isInlineDialog = isInlineDialogTrigger(cssClass);
-  if (!isModernApi && shouldUseUpgradedDialogAPI()) {
+  if (!isModernApi) {
     EventDispatcher.dispatch('analytics-legacy-dialog-opened', {
       extension,
       eventType,
