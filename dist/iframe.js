@@ -4923,19 +4923,16 @@ var AP = (function () {
             }
             return _context3.abrupt("return");
           case 2:
-            _context3.next = 4;
-            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn');
-          case 4:
+            loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
+            _context3.next = 5;
+            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
+          case 5:
             if (!_context3.sent) {
-              _context3.next = 8;
+              _context3.next = 7;
               break;
             }
-            loadLegacyTextColorStylesCdn();
-            _context3.next = 9;
-            break;
-          case 8:
-            loadLegacyTextColorStylesCSSOM();
-          case 9:
+            loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
+          case 7:
           case "end":
             return _context3.stop();
         }
@@ -4966,6 +4963,44 @@ var AP = (function () {
     });
     document.adoptedStyleSheets.push(sheet);
   }
+  function setTheme(_x, _x2) {
+    return _setTheme.apply(this, arguments);
+  }
+  function _setTheme() {
+    _setTheme = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(options, data) {
+      return regenerator.wrap(function _callee4$(_context4) {
+        while (1) switch (_context4.prev = _context4.next) {
+          case 0:
+            _context4.next = 2;
+            return setGlobalTheme$1(options, undefined);
+          case 2:
+            if (!(data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled)) {
+              _context4.next = 5;
+              break;
+            }
+            _context4.next = 5;
+            return setGlobalTheme$1(options, themeLoader);
+          case 5:
+          case "end":
+            return _context4.stop();
+        }
+      }, _callee4);
+    }));
+    return _setTheme.apply(this, arguments);
+  }
+  var hasRegisteredCSPViolationHandler = false;
+  function registerCSPViolationHandler(data) {
+    var flag = data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled;
+    if (hasRegisteredCSPViolationHandler || !flag) {
+      return;
+    }
+    hasRegisteredCSPViolationHandler = true;
+    window.addEventListener('securitypolicyviolation', function (event) {
+      if (event.blockedURI.includes('connect-cdn.atl-paas.net')) {
+        console.warn("CSP violation detected for " + event.violatedDirective + " in app " + event.documentURI + "\nPlease add https://connect-cdn.atl-paas.net to your security policy for script-src and style-src.\nSee https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.");
+      }
+    });
+  }
   var Theming = {
     isThemingEnabled: false,
     forceNoCleanup: false,
@@ -4976,13 +5011,14 @@ var AP = (function () {
             case 0:
               Theming.isThemingEnabled = true;
               Theming.forceNoCleanup = data.forceNoCleanup || false;
-              _context.next = 4;
+              registerCSPViolationHandler(data);
+              _context.next = 5;
               return Theming.onThemeChanged(data);
-            case 4:
+            case 5:
               if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
                 window.AP.theming._finishedInitTheming();
               }
-            case 5:
+            case 6:
             case "end":
               return _context.stop();
           }
@@ -4991,7 +5027,7 @@ var AP = (function () {
     },
     onThemeChanged: function onThemeChanged(data) {
       return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
-        var newTheme, themeLoadingStrategy;
+        var newTheme;
         return regenerator.wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -5002,38 +5038,37 @@ var AP = (function () {
               return _context2.abrupt("return");
             case 2:
               newTheme = data.initialTheme || data.newTheme;
-              themeLoadingStrategy = data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled ? themeLoader : undefined;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 14;
+                _context2.next = 13;
                 break;
               }
               if (!Theming.forceNoCleanup) {
-                _context2.next = 10;
+                _context2.next = 9;
                 break;
               }
-              _context2.next = 8;
-              return setGlobalTheme$1({
+              _context2.next = 7;
+              return setTheme({
                 colorMode: 'light'
-              }, themeLoadingStrategy);
-            case 8:
+              }, data);
+            case 7:
               removeSurface();
               return _context2.abrupt("return");
-            case 10:
+            case 9:
               removeSurface();
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 14:
-              _context2.next = 16;
-              return setGlobalTheme$1(newTheme, themeLoadingStrategy);
-            case 16:
+            case 13:
+              _context2.next = 15;
+              return setTheme(newTheme, data);
+            case 15:
               // Remove existing surface styles.
               removeSurface();
               if (!!data.surface) {
                 // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-            case 18:
+            case 17:
             case "end":
               return _context2.stop();
           }

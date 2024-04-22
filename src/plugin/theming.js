@@ -1,5 +1,5 @@
 import AP from 'simple-xdm/combined';
-import { setGlobalTheme, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
+import { setGlobalTheme } from '@atlaskit/tokens';
 import legacyTextColors from '../css/plugin/legacy-text-colors.less'
 import {getBooleanFeatureFlagIframe} from './featureFlag';
 
@@ -40,10 +40,9 @@ export async function loadLegacyTextColorStyles() {
   if (AP._data.options.moduleType !== 'dynamicContentMacros') {
     return;
   }
-  if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-legacy-text-colors-cdn')) {
-    loadLegacyTextColorStylesCdn();
-  } else {
-    loadLegacyTextColorStylesCSSOM();
+  loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
+  if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')) {
+    loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
   }
 }
 
@@ -72,6 +71,31 @@ export function loadLegacyTextColorStylesCSSOM() {
   document.adoptedStyleSheets.push(sheet);
 }
 
+async function setTheme(options, data) {
+  await setGlobalTheme(options, undefined); // Load via inline styles
+  if (data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled) {
+    await setGlobalTheme(options, themeLoader); // Load via Connect CDN stylesheet as well
+  }
+}
+
+let hasRegisteredCSPViolationHandler = false;
+function registerCSPViolationHandler(data) {
+  const flag = data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled;
+  if (hasRegisteredCSPViolationHandler || !flag) {
+    return;
+  }
+  hasRegisteredCSPViolationHandler = true;
+
+  window.addEventListener('securitypolicyviolation', (event) => {
+    if (event.blockedURI.includes('connect-cdn.atl-paas.net')) {
+      console.warn(`CSP violation detected for ${event.violatedDirective} in app ${event.documentURI}
+Please add https://connect-cdn.atl-paas.net to your security policy for script-src and style-src.
+See https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.`);
+    }
+  });
+
+}
+
 const Theming = {
   isThemingEnabled: false,
   forceNoCleanup: false,
@@ -79,6 +103,7 @@ const Theming = {
   async onThemeInitialized(data) {
     Theming.isThemingEnabled = true;
     Theming.forceNoCleanup = data.forceNoCleanup || false;
+    registerCSPViolationHandler(data)
     await Theming.onThemeChanged(data);
     if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
       window.AP.theming._finishedInitTheming();
@@ -92,14 +117,9 @@ const Theming = {
 
     const newTheme = data.initialTheme || data.newTheme;
 
-    const themeLoadingStrategy =
-      data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled
-        ? themeLoader
-        : undefined;
-
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
-        await setGlobalTheme({ colorMode: 'light' }, themeLoadingStrategy);
+        await setTheme({ colorMode: 'light' }, data);
         removeSurface();
         return;
       }
@@ -110,7 +130,7 @@ const Theming = {
       return;
     }
 
-    await setGlobalTheme(newTheme, themeLoadingStrategy);
+    await setTheme(newTheme, data);
 
     // Remove existing surface styles.
     removeSurface();
