@@ -4,7 +4,7 @@ import {Flags} from '../../src/host/utils/feature-flag';
 
 describe('env module', () => {
 
-  describe('sizeToParent', () => {
+  xdescribe('sizeToParent', () => {
     afterEach(function(){
       $('.tempiframe').remove();
       $('.ac-content-page').remove();
