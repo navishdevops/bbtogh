@@ -3,6 +3,8 @@
  * @param {string} key Key of the meta property to get
  * @returns {string=}
  */
+import FeatureGates from '@atlaskit/feature-gate-js-client';
+
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
   return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
@@ -14,27 +16,11 @@ const getMeta = (key) => {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName) {
-  if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-    return true;
+  if (FeatureGates.initializeCompleted()) {
+    return FeatureGates.checkGate(flagName);
   }
-
-  const flagContent = window.featureFlags || getMeta('fe-feature-flags');
-
-  if (!flagContent) {
-    return false;
-  }
-
-  let flagJson = {};
-  try {
-    flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-  } catch (err) {
-    return false;
-  }
-
-  if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-    return false;
-  }
-  return flagJson[flagName].value;
+  console.error('Feature flag service not initialised. Default flag to false');
+  return false;
 }
 
 function isSetBlockDisplayFlagEnabled() {
