@@ -8183,31 +8183,72 @@
    * @param {string} key Key of the meta property to get
    * @returns {string=}
    */
-
-  /**
-   *
-   * @param {string} flagName Feature flag name
-   * @returns {boolean}
-   */
-  function getBooleanFeatureFlag(flagName) {
+  var getMeta = function getMeta(key) {
+    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
+    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
+  };
+  function getBooleanFeatureFlagOld(flagName) {
+    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
+      return true;
+    }
+    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
+    if (!flagContent) {
+      return false;
+    }
+    var flagJson = {};
+    try {
+      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
+    } catch (err) {
+      return false;
+    }
+    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
+      return false;
+    }
+    return flagJson[flagName].value;
+  }
+  function getBooleanFeatureFlagStatsig(flagName) {
     if (FeatureGates$1.initializeCompleted()) {
       return FeatureGates$1.checkGate(flagName);
     }
     console.error('Feature flag service not initialised. Default flag to false');
     return false;
   }
+
+  /**
+   * For all new feature flags, please create them in Statsig
+   * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
+   *
+   * @param {string} flagName Feature flag name
+   * @param {boolean} statsig Toggle for whether to fetch the feature flag from Statsig or LaunchDarkly.
+   * @returns {boolean}
+   */
+  function getBooleanFeatureFlag(flagName, statsig) {
+    if (statsig === void 0) {
+      statsig = false;
+    }
+    if (statsig) {
+      return getBooleanFeatureFlagStatsig(flagName);
+    }
+    return getBooleanFeatureFlagOld(flagName);
+  }
   function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display', false);
   }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
     isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
   };
   function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events', false) || isFixInlineDialogEvents();
   }
   function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display', false);
+  }
+  function getPrefersColorSchemeFF() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', false);
+  }
+  function isTokensCodesplittingEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn', false);
   }
 
   var performanceModuleDefined = false;
@@ -8267,13 +8308,16 @@
     }
     defined = true;
     var featureFlagModule = {
-      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName) {
+      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName, statsig) {
+        if (statsig === void 0) {
+          statsig = false;
+        }
         return new Promise(function (resolve, reject) {
           if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
             reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
             return;
           }
-          resolve(getBooleanFeatureFlag(flagName));
+          resolve(getBooleanFeatureFlag(flagName, statsig));
         });
       }
     };
@@ -9303,8 +9347,11 @@
     _proto.hasJwt = function hasJwt(url) {
       return urlUtils.hasJwt(url);
     };
-    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName) {
-      return getBooleanFeatureFlag(flagName);
+    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName, statsig) {
+      if (statsig === void 0) {
+        statsig = false;
+      }
+      return getBooleanFeatureFlag(flagName, statsig);
     }
 
     // set configuration option system wide for all extensions
@@ -9385,9 +9432,6 @@
       };
       callback._wrapper = wrapper.bind(this);
       EventDispatcher$1.register('after:analytics-forward-event', callback._wrapper);
-    };
-    _proto.testFeatureFlag = function testFeatureFlag(flagName) {
-      console.log(getBooleanFeatureFlag(flagName));
     };
     return HostApi;
   }();
@@ -11701,12 +11745,9 @@
     return ThemeMutationObserver;
   }();
 
-  var getPrefersColorSchemeFF = function getPrefersColorSchemeFF() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
-  };
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isTokensCodesplittingEnabled: getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
+      isTokensCodesplittingEnabled: isTokensCodesplittingEnabled()
     };
   };
   var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {

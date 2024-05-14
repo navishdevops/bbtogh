@@ -224,8 +224,8 @@ class HostApi {
     return UrlUtils.hasJwt(url);
   }
 
-  getBooleanFeatureFlag(flagName) {
-    return getBooleanFeatureFlag(flagName);
+  getBooleanFeatureFlag(flagName, statsig = false) {
+    return getBooleanFeatureFlag(flagName, statsig);
   }
 
   // set configuration option system wide for all extensions
@@ -316,7 +316,6 @@ class HostApi {
     callback._wrapper = wrapper.bind(this);
     EventDispatcher.register('after:analytics-forward-event', callback._wrapper);
   }
-
 }
 
 export default new HostApi();
