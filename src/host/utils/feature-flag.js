@@ -51,7 +51,7 @@ function getBooleanFeatureFlagStatsig(flagName) {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (statsig) {
+  if (statsig && getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff')) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
   return getBooleanFeatureFlagOld(flagName);
