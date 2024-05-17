@@ -8220,6 +8220,7 @@
   };
   function getBooleanFeatureFlagOld(flagName) {
     analytics$1.trackGasV3FeatureFlagLaunchDarkly(flagName);
+    console.debug('Get feature flag using old method');
     if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
       return true;
     }
@@ -8240,6 +8241,7 @@
   }
   function getBooleanFeatureFlagStatsig(flagName) {
     analytics$1.trackGasV3FeatureFlagStatsig(flagName);
+    console.debug('Get feature flag using new method');
     if (FeatureGates$1.initializeCompleted()) {
       return FeatureGates$1.checkGate(flagName);
     }
