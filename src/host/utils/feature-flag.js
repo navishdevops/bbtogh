@@ -4,13 +4,15 @@
  * @returns {string=}
  */
 import FeatureGates from '@atlaskit/feature-gate-js-client';
+import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
 
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
   return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
 };
 
-function getBooleanFeatureFlagOld(flagName) {
+export function getBooleanFeatureFlagOld(flagName) {
+  AnalyticsDispatcher.trackGasV3FeatureFlagLaunchDarkly(flagName);
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
     return true;
   }
@@ -35,11 +37,16 @@ function getBooleanFeatureFlagOld(flagName) {
 }
 
 function getBooleanFeatureFlagStatsig(flagName) {
+  AnalyticsDispatcher.trackGasV3FeatureFlagStatsig(flagName);
   if (FeatureGates.initializeCompleted()) {
     return FeatureGates.checkGate(flagName);
   }
   console.error('Feature flag service not initialised. Default flag to false');
   return false;
+}
+
+function shouldAllowFeatureFlagsFromStatsig() {
+  return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
 }
 
 /**
@@ -51,7 +58,7 @@ function getBooleanFeatureFlagStatsig(flagName) {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (statsig && getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff')) {
+  if (shouldAllowFeatureFlagsFromStatsig() && statsig) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
   return getBooleanFeatureFlagOld(flagName);
@@ -65,6 +72,7 @@ export const Flags = {
   getBooleanFeatureFlag,
   isSetBlockDisplayFlagEnabled
 }
+
 export function shouldUseMutationObserverWebItems() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events', false)
     || isFixInlineDialogEvents();
