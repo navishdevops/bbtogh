@@ -45,7 +45,7 @@ function getBooleanFeatureFlagStatsig(flagName) {
   return false;
 }
 
-function shouldAllowFeatureFlagsFromStatsig() {
+export function shouldAllowFeatureFlagsFromStatsig() {
   return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
 }
 
