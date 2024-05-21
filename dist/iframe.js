@@ -4866,17 +4866,14 @@ var AP = (function () {
       return regenerator.wrap(function _callee$(_context) {
         while (1) switch (_context.prev = _context.next) {
           case 0:
-            if (statsig === void 0) {
-              statsig = false;
-            }
             if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
-              _context.next = 3;
+              _context.next = 2;
               break;
             }
             return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName, statsig));
-          case 3:
+          case 2:
             return _context.abrupt("return", false);
-          case 4:
+          case 3:
           case "end":
             return _context.stop();
         }
@@ -4928,7 +4925,7 @@ var AP = (function () {
           case 2:
             loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
             _context3.next = 5;
-            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn', false);
+            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
           case 5:
             if (!_context3.sent) {
               _context3.next = 7;

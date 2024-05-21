@@ -8264,29 +8264,29 @@
     if (statsig === void 0) {
       statsig = false;
     }
-    if (shouldAllowFeatureFlagsFromStatsig() && statsig) {
+    if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
       return getBooleanFeatureFlagStatsig(flagName);
     }
     return getBooleanFeatureFlagOld(flagName);
   }
   function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display', false);
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
   }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag,
     isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
   };
   function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events', false) || isFixInlineDialogEvents();
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
   }
   function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display', false);
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
   }
   function getPrefersColorSchemeFF() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', false);
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
   }
   function isTokensCodesplittingEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn', false);
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
   }
 
   var performanceModuleDefined = false;
@@ -8347,9 +8347,6 @@
     defined = true;
     var featureFlagModule = {
       getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName, statsig) {
-        if (statsig === void 0) {
-          statsig = false;
-        }
         return new Promise(function (resolve, reject) {
           if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
             reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
@@ -9386,9 +9383,6 @@
       return urlUtils.hasJwt(url);
     };
     _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName, statsig) {
-      if (statsig === void 0) {
-        statsig = false;
-      }
       return getBooleanFeatureFlag(flagName, statsig);
     }
 

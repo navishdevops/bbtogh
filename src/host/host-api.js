@@ -224,7 +224,7 @@ class HostApi {
     return UrlUtils.hasJwt(url);
   }
 
-  getBooleanFeatureFlag(flagName, statsig = false) {
+  getBooleanFeatureFlag(flagName, statsig) {
     return getBooleanFeatureFlag(flagName, statsig);
   }
 

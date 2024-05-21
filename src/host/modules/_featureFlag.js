@@ -9,7 +9,7 @@ export default function defineFeatureFlagModule() {
   defined = true;
 
   const featureFlagModule = {
-    getBooleanFeatureFlag(flagName, statsig = false) {
+    getBooleanFeatureFlag(flagName, statsig) {
       return new Promise((resolve, reject) => {
         if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
           reject(new Error('Only allowlisted flags can be accessed from the iframe.'))

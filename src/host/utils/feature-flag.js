@@ -11,7 +11,7 @@ const getMeta = (key) => {
   return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
 };
 
-export function getBooleanFeatureFlagOld(flagName) {
+function getBooleanFeatureFlagOld(flagName) {
   AnalyticsDispatcher.trackGasV3FeatureFlagLaunchDarkly(flagName);
   console.debug('Get feature flag using old method');
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
@@ -47,7 +47,7 @@ function getBooleanFeatureFlagStatsig(flagName) {
   return false;
 }
 
-export function shouldAllowFeatureFlagsFromStatsig() {
+function shouldAllowFeatureFlagsFromStatsig() {
   return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
 }
 
@@ -60,14 +60,14 @@ export function shouldAllowFeatureFlagsFromStatsig() {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (shouldAllowFeatureFlagsFromStatsig() && statsig) {
+  if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
   return getBooleanFeatureFlagOld(flagName);
 }
 
 function isSetBlockDisplayFlagEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display', false);
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
 }
 
 export const Flags = {
@@ -76,15 +76,15 @@ export const Flags = {
 }
 
 export function shouldUseMutationObserverWebItems() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events', false)
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')
     || isFixInlineDialogEvents();
 }
 export function isFixInlineDialogEvents() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display', false);
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
 }
 export function getPrefersColorSchemeFF() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', false)
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
 }
 export function isTokensCodesplittingEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn', false)
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
 }
