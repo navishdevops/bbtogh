@@ -352,37 +352,6 @@ class AnalyticsDispatcher {
       source: extension.addon_key
     });
   }
-  /**
-   * Tracks when a feature flag is fetched from Launchdarkly (old method)
-   * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67087
-   * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67088
-   */
-  trackGasV3FeatureFlagLaunchDarkly(featureFlag) {
-    this._trackAndForwardGasV3('operational', {
-      action: 'fetched',
-      actionSubject: 'launchDarklyFeatureFlag',
-      attributes: {
-        featureFlag
-      },
-      source: window.AP ? 'Iframe' : 'Host'
-    });
-  }
-
-  /**
-   * Tracks when a feature flag is fetched from Statsig (new method)
-   * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67089
-   * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67090
-   */
-  trackGasV3FeatureFlagStatsig(featureFlag) {
-    this._trackAndForwardGasV3('operational', {
-      action: 'fetched',
-      actionSubject: 'statsigFeatureFlag',
-      attributes: {
-        featureFlag
-      },
-      source: window.AP ? 'Iframe' : 'Host'
-    });
-  }
 }
 
 var analytics = new AnalyticsDispatcher();

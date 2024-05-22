@@ -4,7 +4,6 @@
  * @returns {string=}
  */
 import FeatureGates from '@atlaskit/feature-gate-js-client';
-import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
 
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
@@ -12,7 +11,6 @@ const getMeta = (key) => {
 };
 
 function getBooleanFeatureFlagOld(flagName) {
-  AnalyticsDispatcher.trackGasV3FeatureFlagLaunchDarkly(flagName);
   console.debug('Get feature flag using old method');
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
     return true;
@@ -38,7 +36,6 @@ function getBooleanFeatureFlagOld(flagName) {
 }
 
 function getBooleanFeatureFlagStatsig(flagName) {
-  AnalyticsDispatcher.trackGasV3FeatureFlagStatsig(flagName);
   console.debug('Get feature flag using new method');
   if (FeatureGates.initializeCompleted()) {
     return FeatureGates.checkGate(flagName);

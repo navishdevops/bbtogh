@@ -2053,37 +2053,6 @@
         },
         source: extension.addon_key
       });
-    }
-    /**
-     * Tracks when a feature flag is fetched from Launchdarkly (old method)
-     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67087
-     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67088
-     */;
-    _proto.trackGasV3FeatureFlagLaunchDarkly = function trackGasV3FeatureFlagLaunchDarkly(featureFlag) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'fetched',
-        actionSubject: 'launchDarklyFeatureFlag',
-        attributes: {
-          featureFlag: featureFlag
-        },
-        source: window.AP ? 'Iframe' : 'Host'
-      });
-    }
-
-    /**
-     * Tracks when a feature flag is fetched from Statsig (new method)
-     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67089
-     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67090
-     */;
-    _proto.trackGasV3FeatureFlagStatsig = function trackGasV3FeatureFlagStatsig(featureFlag) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'fetched',
-        actionSubject: 'statsigFeatureFlag',
-        attributes: {
-          featureFlag: featureFlag
-        },
-        source: window.AP ? 'Iframe' : 'Host'
-      });
     };
     return AnalyticsDispatcher;
   }();
@@ -8219,7 +8188,6 @@
     return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
   };
   function getBooleanFeatureFlagOld(flagName) {
-    analytics$1.trackGasV3FeatureFlagLaunchDarkly(flagName);
     console.debug('Get feature flag using old method');
     if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
       return true;
@@ -8240,7 +8208,6 @@
     return flagJson[flagName].value;
   }
   function getBooleanFeatureFlagStatsig(flagName) {
-    analytics$1.trackGasV3FeatureFlagStatsig(flagName);
     console.debug('Get feature flag using new method');
     if (FeatureGates$1.initializeCompleted()) {
       return FeatureGates$1.checkGate(flagName);
