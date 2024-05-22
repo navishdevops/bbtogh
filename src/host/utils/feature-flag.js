@@ -4,6 +4,7 @@
  * @returns {string=}
  */
 import FeatureGates from '@atlaskit/feature-gate-js-client';
+import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
 
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
@@ -11,7 +12,6 @@ const getMeta = (key) => {
 };
 
 function getBooleanFeatureFlagOld(flagName) {
-  console.debug('Get feature flag using old method');
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
     return true;
   }
@@ -36,11 +36,11 @@ function getBooleanFeatureFlagOld(flagName) {
 }
 
 function getBooleanFeatureFlagStatsig(flagName) {
-  console.debug('Get feature flag using new method');
   if (FeatureGates.initializeCompleted()) {
     return FeatureGates.checkGate(flagName);
   }
-  console.error('Feature flag service not initialised. Default flag to false');
+  AnalyticsDispatcher.trackGasV3FeatureFlagDefaultFalse(flagName);
+  console.error(`[ACJS] Feature flag service is not initialised. Default flag '${flagName}' to false`);
   return false;
 }
 

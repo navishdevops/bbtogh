@@ -2053,6 +2053,22 @@
         },
         source: extension.addon_key
       });
+    }
+
+    /**
+     * Tracks when the Statsig client is not initialised before the Statsig feature flag is fetched
+     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67270
+     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
+     */;
+    _proto.trackGasV3FeatureFlagDefaultFalse = function trackGasV3FeatureFlagDefaultFalse(featureFlag) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'returned',
+        actionSubject: 'defaultFalseFeatureFlag',
+        attributes: {
+          featureFlag: featureFlag
+        },
+        source: window.AP ? 'Iframe' : 'Host'
+      });
     };
     return AnalyticsDispatcher;
   }();
@@ -8188,7 +8204,6 @@
     return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
   };
   function getBooleanFeatureFlagOld(flagName) {
-    console.debug('Get feature flag using old method');
     if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
       return true;
     }
@@ -8208,11 +8223,11 @@
     return flagJson[flagName].value;
   }
   function getBooleanFeatureFlagStatsig(flagName) {
-    console.debug('Get feature flag using new method');
     if (FeatureGates$1.initializeCompleted()) {
       return FeatureGates$1.checkGate(flagName);
     }
-    console.error('Feature flag service not initialised. Default flag to false');
+    analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+    console.error("[ACJS] Feature flag service is not initialised. Default flag '" + flagName + "' to false");
     return false;
   }
   function shouldAllowFeatureFlagsFromStatsig() {

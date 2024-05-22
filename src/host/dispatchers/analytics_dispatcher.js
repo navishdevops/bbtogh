@@ -352,6 +352,22 @@ class AnalyticsDispatcher {
       source: extension.addon_key
     });
   }
+
+  /**
+   * Tracks when the Statsig client is not initialised before the Statsig feature flag is fetched
+   * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67270
+   * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
+   */
+  trackGasV3FeatureFlagDefaultFalse(featureFlag) {
+    this._trackAndForwardGasV3('operational', {
+      action: 'returned',
+      actionSubject: 'defaultFalseFeatureFlag',
+      attributes: {
+        featureFlag
+      },
+      source: window.AP ? 'Iframe' : 'Host'
+    });
+  }
 }
 
 var analytics = new AnalyticsDispatcher();
