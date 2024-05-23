@@ -568,7 +568,7 @@
     return target;
   }
 
-  function _isNativeReflectConstruct() {
+  function _isNativeReflectConstruct$1() {
     if (typeof Reflect === "undefined" || !Reflect.construct) return false;
     if (Reflect.construct.sham) return false;
     if (typeof Proxy === "function") return true;
@@ -581,7 +581,7 @@
   }
 
   function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct()) {
+    if (_isNativeReflectConstruct$1()) {
       _construct = Reflect.construct.bind();
     } else {
       _construct = function _construct(Parent, args, Class) {
@@ -1443,7 +1443,7 @@
 
   var host$1 = new Connect();
 
-  var _excluded = ["contextJwt", "url"];
+  var _excluded$1 = ["contextJwt", "url"];
   var EventActions = {
     targetSpecNoDialogs: function targetSpecNoDialogs(registration) {
       var _registration$extensi;
@@ -1466,7 +1466,7 @@
       var _ref = sender.options || {};
         _ref.contextJwt;
         _ref.url;
-        var filteredOptions = _objectWithoutPropertiesLoose(_ref, _excluded);
+        var filteredOptions = _objectWithoutPropertiesLoose(_ref, _excluded$1);
       host$1.dispatch(type, {}, {
         sender: {
           addonKey: sender.addon_key,
@@ -2053,6 +2053,22 @@
         },
         source: extension.addon_key
       });
+    }
+
+    /**
+     * Tracks when the Statsig client is not initialised before the Statsig feature flag is fetched
+     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67270
+     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
+     */;
+    _proto.trackGasV3FeatureFlagDefaultFalse = function trackGasV3FeatureFlagDefaultFalse(featureFlag) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'returned',
+        actionSubject: 'defaultFalseFeatureFlag',
+        attributes: {
+          featureFlag: featureFlag
+        },
+        source: window.AP ? 'Iframe' : 'Host'
+      });
     };
     return AnalyticsDispatcher;
   }();
@@ -2350,6 +2366,12 @@
       });
     }
   };
+
+  var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
+
+  function getDefaultExportFromCjs (x) {
+  	return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
+  }
 
   var queryString = {};
 
@@ -3175,6 +3197,5003 @@
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
 
+  function _objectWithoutProperties(source, excluded) {
+    if (source == null) return {};
+    var target = _objectWithoutPropertiesLoose(source, excluded);
+    var key, i;
+    if (Object.getOwnPropertySymbols) {
+      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+      for (i = 0; i < sourceSymbolKeys.length; i++) {
+        key = sourceSymbolKeys[i];
+        if (excluded.indexOf(key) >= 0) continue;
+        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  function _arrayWithHoles(arr) {
+    if (Array.isArray(arr)) return arr;
+  }
+
+  function _iterableToArrayLimit(r, l) {
+    var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+    if (null != t) {
+      var e,
+        n,
+        i,
+        u,
+        a = [],
+        f = !0,
+        o = !1;
+      try {
+        if (i = (t = t.call(r)).next, 0 === l) {
+          if (Object(t) !== t) return;
+          f = !1;
+        } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      } catch (r) {
+        o = !0, n = r;
+      } finally {
+        try {
+          if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+        } finally {
+          if (o) throw n;
+        }
+      }
+      return a;
+    }
+  }
+
+  function _arrayLikeToArray$1(arr, len) {
+    if (len == null || len > arr.length) len = arr.length;
+    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+    return arr2;
+  }
+
+  function _unsupportedIterableToArray$1(o, minLen) {
+    if (!o) return;
+    if (typeof o === "string") return _arrayLikeToArray$1(o, minLen);
+    var n = Object.prototype.toString.call(o).slice(8, -1);
+    if (n === "Object" && o.constructor) n = o.constructor.name;
+    if (n === "Map" || n === "Set") return Array.from(o);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen);
+  }
+
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+
+  function _slicedToArray(arr, i) {
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$1(arr, i) || _nonIterableRest();
+  }
+
+  function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
+    try {
+      var info = gen[key](arg);
+      var value = info.value;
+    } catch (error) {
+      reject(error);
+      return;
+    }
+    if (info.done) {
+      resolve(value);
+    } else {
+      Promise.resolve(value).then(_next, _throw);
+    }
+  }
+  function _asyncToGenerator(fn) {
+    return function () {
+      var self = this,
+        args = arguments;
+      return new Promise(function (resolve, reject) {
+        var gen = fn.apply(self, args);
+        function _next(value) {
+          asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);
+        }
+        function _throw(err) {
+          asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);
+        }
+        _next(undefined);
+      });
+    };
+  }
+
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+
+  function _typeof$1(o) {
+    "@babel/helpers - typeof";
+
+    return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+      return typeof o;
+    } : function (o) {
+      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+    }, _typeof$1(o);
+  }
+
+  function _toPrimitive(input, hint) {
+    if (_typeof$1(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof$1(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
+
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof$1(key) === "symbol" ? key : String(key);
+  }
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
+  }
+
+  var regeneratorRuntime$1 = {exports: {}};
+
+  var _typeof = {exports: {}};
+
+  (function (module) {
+  function _typeof(o) {
+    "@babel/helpers - typeof";
+
+    return (module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+      return typeof o;
+    } : function (o) {
+      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+    }, module.exports.__esModule = true, module.exports["default"] = module.exports), _typeof(o);
+  }
+  module.exports = _typeof, module.exports.__esModule = true, module.exports["default"] = module.exports;
+  }(_typeof));
+
+  (function (module) {
+  var _typeof$1 = _typeof.exports["default"];
+  function _regeneratorRuntime() {
+
+    /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */
+    module.exports = _regeneratorRuntime = function _regeneratorRuntime() {
+      return e;
+    }, module.exports.__esModule = true, module.exports["default"] = module.exports;
+    var t,
+      e = {},
+      r = Object.prototype,
+      n = r.hasOwnProperty,
+      o = Object.defineProperty || function (t, e, r) {
+        t[e] = r.value;
+      },
+      i = "function" == typeof Symbol ? Symbol : {},
+      a = i.iterator || "@@iterator",
+      c = i.asyncIterator || "@@asyncIterator",
+      u = i.toStringTag || "@@toStringTag";
+    function define(t, e, r) {
+      return Object.defineProperty(t, e, {
+        value: r,
+        enumerable: !0,
+        configurable: !0,
+        writable: !0
+      }), t[e];
+    }
+    try {
+      define({}, "");
+    } catch (t) {
+      define = function define(t, e, r) {
+        return t[e] = r;
+      };
+    }
+    function wrap(t, e, r, n) {
+      var i = e && e.prototype instanceof Generator ? e : Generator,
+        a = Object.create(i.prototype),
+        c = new Context(n || []);
+      return o(a, "_invoke", {
+        value: makeInvokeMethod(t, r, c)
+      }), a;
+    }
+    function tryCatch(t, e, r) {
+      try {
+        return {
+          type: "normal",
+          arg: t.call(e, r)
+        };
+      } catch (t) {
+        return {
+          type: "throw",
+          arg: t
+        };
+      }
+    }
+    e.wrap = wrap;
+    var h = "suspendedStart",
+      l = "suspendedYield",
+      f = "executing",
+      s = "completed",
+      y = {};
+    function Generator() {}
+    function GeneratorFunction() {}
+    function GeneratorFunctionPrototype() {}
+    var p = {};
+    define(p, a, function () {
+      return this;
+    });
+    var d = Object.getPrototypeOf,
+      v = d && d(d(values([])));
+    v && v !== r && n.call(v, a) && (p = v);
+    var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p);
+    function defineIteratorMethods(t) {
+      ["next", "throw", "return"].forEach(function (e) {
+        define(t, e, function (t) {
+          return this._invoke(e, t);
+        });
+      });
+    }
+    function AsyncIterator(t, e) {
+      function invoke(r, o, i, a) {
+        var c = tryCatch(t[r], t, o);
+        if ("throw" !== c.type) {
+          var u = c.arg,
+            h = u.value;
+          return h && "object" == _typeof$1(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) {
+            invoke("next", t, i, a);
+          }, function (t) {
+            invoke("throw", t, i, a);
+          }) : e.resolve(h).then(function (t) {
+            u.value = t, i(u);
+          }, function (t) {
+            return invoke("throw", t, i, a);
+          });
+        }
+        a(c.arg);
+      }
+      var r;
+      o(this, "_invoke", {
+        value: function value(t, n) {
+          function callInvokeWithMethodAndArg() {
+            return new e(function (e, r) {
+              invoke(t, n, e, r);
+            });
+          }
+          return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
+        }
+      });
+    }
+    function makeInvokeMethod(e, r, n) {
+      var o = h;
+      return function (i, a) {
+        if (o === f) throw new Error("Generator is already running");
+        if (o === s) {
+          if ("throw" === i) throw a;
+          return {
+            value: t,
+            done: !0
+          };
+        }
+        for (n.method = i, n.arg = a;;) {
+          var c = n.delegate;
+          if (c) {
+            var u = maybeInvokeDelegate(c, n);
+            if (u) {
+              if (u === y) continue;
+              return u;
+            }
+          }
+          if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) {
+            if (o === h) throw o = s, n.arg;
+            n.dispatchException(n.arg);
+          } else "return" === n.method && n.abrupt("return", n.arg);
+          o = f;
+          var p = tryCatch(e, r, n);
+          if ("normal" === p.type) {
+            if (o = n.done ? s : l, p.arg === y) continue;
+            return {
+              value: p.arg,
+              done: n.done
+            };
+          }
+          "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg);
+        }
+      };
+    }
+    function maybeInvokeDelegate(e, r) {
+      var n = r.method,
+        o = e.iterator[n];
+      if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y;
+      var i = tryCatch(o, e.iterator, r.arg);
+      if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y;
+      var a = i.arg;
+      return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y);
+    }
+    function pushTryEntry(t) {
+      var e = {
+        tryLoc: t[0]
+      };
+      1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e);
+    }
+    function resetTryEntry(t) {
+      var e = t.completion || {};
+      e.type = "normal", delete e.arg, t.completion = e;
+    }
+    function Context(t) {
+      this.tryEntries = [{
+        tryLoc: "root"
+      }], t.forEach(pushTryEntry, this), this.reset(!0);
+    }
+    function values(e) {
+      if (e || "" === e) {
+        var r = e[a];
+        if (r) return r.call(e);
+        if ("function" == typeof e.next) return e;
+        if (!isNaN(e.length)) {
+          var o = -1,
+            i = function next() {
+              for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next;
+              return next.value = t, next.done = !0, next;
+            };
+          return i.next = i;
+        }
+      }
+      throw new TypeError(_typeof$1(e) + " is not iterable");
+    }
+    return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", {
+      value: GeneratorFunctionPrototype,
+      configurable: !0
+    }), o(GeneratorFunctionPrototype, "constructor", {
+      value: GeneratorFunction,
+      configurable: !0
+    }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) {
+      var e = "function" == typeof t && t.constructor;
+      return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name));
+    }, e.mark = function (t) {
+      return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t;
+    }, e.awrap = function (t) {
+      return {
+        __await: t
+      };
+    }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () {
+      return this;
+    }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) {
+      void 0 === i && (i = Promise);
+      var a = new AsyncIterator(wrap(t, r, n, o), i);
+      return e.isGeneratorFunction(r) ? a : a.next().then(function (t) {
+        return t.done ? t.value : a.next();
+      });
+    }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () {
+      return this;
+    }), define(g, "toString", function () {
+      return "[object Generator]";
+    }), e.keys = function (t) {
+      var e = Object(t),
+        r = [];
+      for (var n in e) r.push(n);
+      return r.reverse(), function next() {
+        for (; r.length;) {
+          var t = r.pop();
+          if (t in e) return next.value = t, next.done = !1, next;
+        }
+        return next.done = !0, next;
+      };
+    }, e.values = values, Context.prototype = {
+      constructor: Context,
+      reset: function reset(e) {
+        if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t);
+      },
+      stop: function stop() {
+        this.done = !0;
+        var t = this.tryEntries[0].completion;
+        if ("throw" === t.type) throw t.arg;
+        return this.rval;
+      },
+      dispatchException: function dispatchException(e) {
+        if (this.done) throw e;
+        var r = this;
+        function handle(n, o) {
+          return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o;
+        }
+        for (var o = this.tryEntries.length - 1; o >= 0; --o) {
+          var i = this.tryEntries[o],
+            a = i.completion;
+          if ("root" === i.tryLoc) return handle("end");
+          if (i.tryLoc <= this.prev) {
+            var c = n.call(i, "catchLoc"),
+              u = n.call(i, "finallyLoc");
+            if (c && u) {
+              if (this.prev < i.catchLoc) return handle(i.catchLoc, !0);
+              if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
+            } else if (c) {
+              if (this.prev < i.catchLoc) return handle(i.catchLoc, !0);
+            } else {
+              if (!u) throw new Error("try statement without catch or finally");
+              if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
+            }
+          }
+        }
+      },
+      abrupt: function abrupt(t, e) {
+        for (var r = this.tryEntries.length - 1; r >= 0; --r) {
+          var o = this.tryEntries[r];
+          if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) {
+            var i = o;
+            break;
+          }
+        }
+        i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null);
+        var a = i ? i.completion : {};
+        return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a);
+      },
+      complete: function complete(t, e) {
+        if ("throw" === t.type) throw t.arg;
+        return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y;
+      },
+      finish: function finish(t) {
+        for (var e = this.tryEntries.length - 1; e >= 0; --e) {
+          var r = this.tryEntries[e];
+          if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y;
+        }
+      },
+      "catch": function _catch(t) {
+        for (var e = this.tryEntries.length - 1; e >= 0; --e) {
+          var r = this.tryEntries[e];
+          if (r.tryLoc === t) {
+            var n = r.completion;
+            if ("throw" === n.type) {
+              var o = n.arg;
+              resetTryEntry(r);
+            }
+            return o;
+          }
+        }
+        throw new Error("illegal catch attempt");
+      },
+      delegateYield: function delegateYield(e, r, n) {
+        return this.delegate = {
+          iterator: values(e),
+          resultName: r,
+          nextLoc: n
+        }, "next" === this.method && (this.arg = t), y;
+      }
+    }, e;
+  }
+  module.exports = _regeneratorRuntime, module.exports.__esModule = true, module.exports["default"] = module.exports;
+  }(regeneratorRuntime$1));
+
+  // TODO(Babel 8): Remove this file.
+
+  var runtime = regeneratorRuntime$1.exports();
+  var regenerator = runtime;
+
+  // Copied from https://github.com/facebook/regenerator/blob/main/packages/runtime/runtime.js#L736=
+  try {
+    regeneratorRuntime = runtime;
+  } catch (accidentalStrictMode) {
+    if (typeof globalThis === "object") {
+      globalThis.regeneratorRuntime = runtime;
+    } else {
+      Function("r", "regeneratorRuntime = r")(runtime);
+    }
+  }
+
+  var dist = {};
+
+  var Errors = {};
+
+  (function (exports) {
+
+  var __extends = commonjsGlobal && commonjsGlobal.__extends || function () {
+    var _extendStatics = function extendStatics(d, b) {
+      _extendStatics = Object.setPrototypeOf || {
+        __proto__: []
+      } instanceof Array && function (d, b) {
+        d.__proto__ = b;
+      } || function (d, b) {
+        for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p];
+      };
+      return _extendStatics(d, b);
+    };
+    return function (d, b) {
+      if (typeof b !== "function" && b !== null) throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+      _extendStatics(d, b);
+      function __() {
+        this.constructor = d;
+      }
+      d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.StatsigSDKKeyMismatchError = exports.StatsigInvalidArgumentError = exports.StatsigUninitializedError = exports.StatsigErrorMessage = void 0;
+  var StatsigErrorMessage;
+  (function (StatsigErrorMessage) {
+    StatsigErrorMessage["REQUIRE_ASYNC_INITIALIZE"] = "Call initialize() first.";
+    StatsigErrorMessage["REQUIRE_SYNC_INITIALIZE"] = "Call and wait for initialize() to finish first.";
+    StatsigErrorMessage["REQUIRE_INITIALIZE_FOR_LOG_EVENT"] = "Must initialize() before logging events.";
+  })(StatsigErrorMessage = exports.StatsigErrorMessage || (exports.StatsigErrorMessage = {}));
+  var StatsigUninitializedError = /** @class */function (_super) {
+    __extends(StatsigUninitializedError, _super);
+    function StatsigUninitializedError(message) {
+      var _this = _super.call(this, message !== null && message !== void 0 ? message : StatsigErrorMessage.REQUIRE_SYNC_INITIALIZE) || this;
+      Object.setPrototypeOf(_this, StatsigUninitializedError.prototype);
+      return _this;
+    }
+    return StatsigUninitializedError;
+  }(Error);
+  exports.StatsigUninitializedError = StatsigUninitializedError;
+  var StatsigInvalidArgumentError = /** @class */function (_super) {
+    __extends(StatsigInvalidArgumentError, _super);
+    function StatsigInvalidArgumentError(message) {
+      var _this = _super.call(this, message) || this;
+      Object.setPrototypeOf(_this, StatsigInvalidArgumentError.prototype);
+      return _this;
+    }
+    return StatsigInvalidArgumentError;
+  }(Error);
+  exports.StatsigInvalidArgumentError = StatsigInvalidArgumentError;
+  var StatsigSDKKeyMismatchError = /** @class */function (_super) {
+    __extends(StatsigSDKKeyMismatchError, _super);
+    function StatsigSDKKeyMismatchError(message) {
+      var _this = _super.call(this, message) || this;
+      Object.setPrototypeOf(_this, StatsigSDKKeyMismatchError.prototype);
+      return _this;
+    }
+    return StatsigSDKKeyMismatchError;
+  }(Error);
+  exports.StatsigSDKKeyMismatchError = StatsigSDKKeyMismatchError;
+  }(Errors));
+
+  var StatsigClient$1 = {};
+
+  var DynamicConfig$1 = {};
+
+  Object.defineProperty(DynamicConfig$1, "__esModule", {
+    value: true
+  });
+  var DynamicConfig = /** @class */function () {
+    function DynamicConfig(configName, configValue, ruleID, evaluationDetails, secondaryExposures, allocatedExperimentName, onDefaultValueFallback) {
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (onDefaultValueFallback === void 0) {
+        onDefaultValueFallback = null;
+      }
+      this._onDefaultValueFallback = null;
+      this.value = JSON.parse(JSON.stringify(configValue !== null && configValue !== void 0 ? configValue : {}));
+      this._name = configName;
+      this._ruleID = ruleID !== null && ruleID !== void 0 ? ruleID : '';
+      this._secondaryExposures = secondaryExposures;
+      this._allocatedExperimentName = allocatedExperimentName;
+      this._evaluationDetails = evaluationDetails;
+      this._onDefaultValueFallback = onDefaultValueFallback;
+    }
+    DynamicConfig.prototype.get = function (key, defaultValue, typeGuard) {
+      var _a, _b;
+      var val = this.getValue(key, defaultValue);
+      if (val == null) {
+        return defaultValue;
+      }
+      var expectedType = Array.isArray(defaultValue) ? 'array' : typeof defaultValue;
+      var actualType = Array.isArray(val) ? 'array' : typeof val;
+      if (typeGuard) {
+        if (typeGuard(val)) {
+          return val;
+        }
+        (_a = this._onDefaultValueFallback) === null || _a === void 0 ? void 0 : _a.call(this, this, key, expectedType, actualType);
+        return defaultValue;
+      }
+      if (defaultValue == null || expectedType === actualType) {
+        return val;
+      }
+      (_b = this._onDefaultValueFallback) === null || _b === void 0 ? void 0 : _b.call(this, this, key, expectedType, actualType);
+      return defaultValue;
+    };
+    DynamicConfig.prototype.getValue = function (key, defaultValue) {
+      if (key == null) {
+        return this.value;
+      }
+      if (defaultValue == null) {
+        defaultValue = null;
+      }
+      if (this.value[key] == null) {
+        return defaultValue;
+      }
+      return this.value[key];
+    };
+    return DynamicConfig;
+  }();
+  DynamicConfig$1.default = DynamicConfig;
+
+  var ErrorBoundary = {};
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.ExceptionEndpoint = void 0;
+  var Errors_1 = Errors;
+  exports.ExceptionEndpoint = 'https://statsigapi.net/v1/sdk_exception';
+  var ErrorBoundary = /** @class */function () {
+    function ErrorBoundary(sdkKey, options) {
+      this._seen = new Set();
+      this._sdkKey = sdkKey;
+      this._options = options;
+    }
+    ErrorBoundary.prototype._setStatsigMetadata = function (statsigMetadata) {
+      this._statsigMetadata = statsigMetadata;
+    };
+    ErrorBoundary.prototype._swallow = function (tag, task) {
+      this._capture(tag, task, function () {
+        return undefined;
+      });
+    };
+    ErrorBoundary.prototype._capture = function (tag, task, recover, getExtraData) {
+      var _this = this;
+      try {
+        var result = task();
+        if (result instanceof Promise) {
+          return result.catch(function (e) {
+            return _this._onCaught(tag, e, recover, getExtraData);
+          });
+        }
+        return result;
+      } catch (error) {
+        return this._onCaught(tag, error, recover, getExtraData);
+      }
+    };
+    ErrorBoundary.prototype._logError = function (tag, error, getExtraData) {
+      var _this = this;
+      if (this._options.disableAllLogging) return;
+      try {
+        var impl = function impl() {
+          return __awaiter(_this, void 0, void 0, function () {
+            var extra, _a, unwrapped, isError, name, info, metadata, body;
+            var _b;
+            return __generator(this, function (_c) {
+              switch (_c.label) {
+                case 0:
+                  if (!(typeof getExtraData === 'function')) return [3 /*break*/, 2];
+                  return [4 /*yield*/, getExtraData()];
+                case 1:
+                  _a = _c.sent();
+                  return [3 /*break*/, 3];
+                case 2:
+                  _a = null;
+                  _c.label = 3;
+                case 3:
+                  extra = _a;
+                  unwrapped = error !== null && error !== void 0 ? error : Error('[Statsig] Error was empty');
+                  isError = unwrapped instanceof Error;
+                  name = isError ? unwrapped.name : 'No Name';
+                  if (this._seen.has(name)) return [2 /*return*/];
+                  this._seen.add(name);
+                  info = isError ? unwrapped.stack : this._getDescription(unwrapped);
+                  metadata = (_b = this._statsigMetadata) !== null && _b !== void 0 ? _b : {};
+                  body = JSON.stringify({
+                    tag: tag,
+                    exception: name,
+                    info: info,
+                    statsigMetadata: metadata,
+                    extra: extra !== null && extra !== void 0 ? extra : {}
+                  });
+                  return [2 /*return*/, fetch(exports.ExceptionEndpoint, {
+                    method: 'POST',
+                    headers: {
+                      'STATSIG-API-KEY': this._sdkKey,
+                      'STATSIG-SDK-TYPE': String(metadata['sdkType']),
+                      'STATSIG-SDK-VERSION': String(metadata['sdkVersion']),
+                      'Content-Type': 'application/json',
+                      'Content-Length': "".concat(body.length)
+                    },
+                    body: body
+                  })];
+              }
+            });
+          });
+        };
+        impl().then(function () {
+          /* noop */
+        }).catch(function () {
+          /* noop */
+        });
+      } catch (_error) {
+        /* noop */
+      }
+    };
+    ErrorBoundary.prototype._onCaught = function (tag, error, recover, getExtraData) {
+      if (error instanceof Errors_1.StatsigUninitializedError || error instanceof Errors_1.StatsigInvalidArgumentError) {
+        throw error; // Don't catch these
+      }
+
+      console.error('[Statsig] An unexpected exception occurred.', error);
+      this._logError(tag, error, getExtraData);
+      return recover();
+    };
+    ErrorBoundary.prototype._getDescription = function (obj) {
+      try {
+        return JSON.stringify(obj);
+      } catch (_a) {
+        return '[Statsig] Failed to get string for error.';
+      }
+    };
+    return ErrorBoundary;
+  }();
+  exports.default = ErrorBoundary;
+  }(ErrorBoundary));
+
+  var Layer$1 = {};
+
+  Object.defineProperty(Layer$1, "__esModule", {
+    value: true
+  });
+  var Layer = /** @class */function () {
+    function Layer(name, layerValue, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters) {
+      if (logParameterFunction === void 0) {
+        logParameterFunction = null;
+      }
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (undelegatedSecondaryExposures === void 0) {
+        undelegatedSecondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (explicitParameters === void 0) {
+        explicitParameters = [];
+      }
+      this._logParameterFunction = logParameterFunction;
+      this._name = name;
+      this._value = JSON.parse(JSON.stringify(layerValue !== null && layerValue !== void 0 ? layerValue : {}));
+      this._ruleID = ruleID !== null && ruleID !== void 0 ? ruleID : '';
+      this._evaluationDetails = evaluationDetails;
+      this._secondaryExposures = secondaryExposures;
+      this._undelegatedSecondaryExposures = undelegatedSecondaryExposures;
+      this._allocatedExperimentName = allocatedExperimentName;
+      this._explicitParameters = explicitParameters;
+    }
+    Layer._create = function (name, value, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters) {
+      if (logParameterFunction === void 0) {
+        logParameterFunction = null;
+      }
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (undelegatedSecondaryExposures === void 0) {
+        undelegatedSecondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (explicitParameters === void 0) {
+        explicitParameters = [];
+      }
+      return new Layer(name, value, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters);
+    };
+    Layer.prototype.get = function (key, defaultValue, typeGuard) {
+      var _this = this;
+      var val = this._value[key];
+      if (val == null) {
+        return defaultValue;
+      }
+      var logAndReturn = function logAndReturn() {
+        _this._logLayerParameterExposure(key);
+        return val;
+      };
+      if (typeGuard) {
+        return typeGuard(val) ? logAndReturn() : defaultValue;
+      }
+      if (defaultValue == null) {
+        return logAndReturn();
+      }
+      if (typeof val === typeof defaultValue && Array.isArray(defaultValue) === Array.isArray(val)) {
+        return logAndReturn();
+      }
+      return defaultValue;
+    };
+    Layer.prototype.getValue = function (key, defaultValue) {
+      if (defaultValue == undefined) {
+        defaultValue = null;
+      }
+      var val = this._value[key];
+      if (val != null) {
+        this._logLayerParameterExposure(key);
+      }
+      return val !== null && val !== void 0 ? val : defaultValue;
+    };
+    Layer.prototype._logLayerParameterExposure = function (parameterName) {
+      var _a;
+      (_a = this._logParameterFunction) === null || _a === void 0 ? void 0 : _a.call(this, this, parameterName);
+    };
+    return Layer;
+  }();
+  Layer$1.default = Layer;
+
+  var StatsigIdentity = {};
+
+  var Constants = {};
+
+  Object.defineProperty(Constants, "__esModule", {
+    value: true
+  });
+  Constants.LOCAL_STORAGE_KEYS = Constants.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY = Constants.STATSIG_STABLE_ID_KEY = Constants.INTERNAL_STORE_KEY = void 0;
+  Constants.INTERNAL_STORE_KEY = 'STATSIG_STORE';
+  Constants.STATSIG_STABLE_ID_KEY = 'STATSIG_STABLE_ID';
+  Constants.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY = 'STATSIG_LOGS';
+  Constants.LOCAL_STORAGE_KEYS = {
+    INTERNAL_STORE_KEY: true,
+    STATSIG_STABLE_ID_KEY: true,
+    STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY: true
+  };
+
+  var Hashing = {};
+
+  Object.defineProperty(Hashing, "__esModule", {
+    value: true
+  });
+  Hashing.getUserCacheKey = Hashing.getSortedObject = Hashing.djb2HashForObject = Hashing.getHashValue = Hashing.SimpleHash = void 0;
+  function SimpleHash(value) {
+    var hash = 0;
+    for (var i = 0; i < value.length; i++) {
+      var character = value.charCodeAt(i);
+      hash = (hash << 5) - hash + character;
+      hash = hash & hash; // Convert to 32bit integer
+    }
+
+    return String(hash >>> 0);
+  }
+  Hashing.SimpleHash = SimpleHash;
+  function getHashValue(value, hash_used) {
+    if (hash_used === 'none') {
+      return value;
+    }
+    return SimpleHash(value);
+  }
+  Hashing.getHashValue = getHashValue;
+  function djb2HashForObject(object) {
+    return SimpleHash(JSON.stringify(getSortedObject(object)));
+  }
+  Hashing.djb2HashForObject = djb2HashForObject;
+  function getSortedObject(object) {
+    if (object == null) {
+      return null;
+    }
+    var keys = Object.keys(object).sort();
+    var sortedObject = {};
+    keys.forEach(function (key) {
+      var value = object[key];
+      if (value instanceof Object) {
+        value = getSortedObject(value);
+      }
+      sortedObject[key] = value;
+    });
+    return sortedObject;
+  }
+  Hashing.getSortedObject = getSortedObject;
+  function getUserCacheKey(user) {
+    var _a;
+    var key = "userID:".concat(String((_a = user === null || user === void 0 ? void 0 : user.userID) !== null && _a !== void 0 ? _a : ''));
+    var customIDs = user === null || user === void 0 ? void 0 : user.customIDs;
+    if (customIDs != null) {
+      for (var _i = 0, _b = Object.entries(customIDs); _i < _b.length; _i++) {
+        var _c = _b[_i],
+          type = _c[0],
+          value = _c[1];
+        key += ";".concat(type, ":").concat(value);
+      }
+    }
+    return SimpleHash(key);
+  }
+  Hashing.getUserCacheKey = getUserCacheKey;
+
+  var StatsigLocalStorage$1 = {};
+
+  Object.defineProperty(StatsigLocalStorage$1, "__esModule", {
+    value: true
+  });
+  var StatsigLocalStorage = /** @class */function () {
+    function StatsigLocalStorage() {}
+    StatsigLocalStorage.getItem = function (key) {
+      var _a;
+      try {
+        if (this.isStorageAccessible()) {
+          return window.localStorage.getItem(key);
+        }
+      } catch (e) {}
+      return (_a = this.fallbackSessionCache[key]) !== null && _a !== void 0 ? _a : null;
+    };
+    StatsigLocalStorage.setItem = function (key, value) {
+      try {
+        if (this.isStorageAccessible()) {
+          window.localStorage.setItem(key, value);
+          return;
+        }
+      } catch (e) {}
+      this.fallbackSessionCache[key] = value;
+    };
+    StatsigLocalStorage.removeItem = function (key) {
+      try {
+        if (this.isStorageAccessible()) {
+          window.localStorage.removeItem(key);
+          return;
+        }
+      } catch (e) {}
+      delete this.fallbackSessionCache[key];
+    };
+    StatsigLocalStorage.isStorageAccessible = function (ignoreDisabledOption) {
+      if (ignoreDisabledOption === void 0) {
+        ignoreDisabledOption = false;
+      }
+      if (this.canAccessStorageAccessible == null) {
+        this.canAccessStorageAccessible = typeof Storage !== 'undefined' && typeof window !== 'undefined' && window != null && window.localStorage != null;
+      }
+      var canAccess = this.canAccessStorageAccessible;
+      if (ignoreDisabledOption) {
+        return canAccess;
+      }
+      return !this.disabled && canAccess;
+    };
+    StatsigLocalStorage.disabled = false;
+    StatsigLocalStorage.fallbackSessionCache = {};
+    StatsigLocalStorage.canAccessStorageAccessible = null;
+    return StatsigLocalStorage;
+  }();
+  StatsigLocalStorage$1.default = StatsigLocalStorage;
+
+  var SDKVersion = {};
+
+  Object.defineProperty(SDKVersion, "__esModule", {
+    value: true
+  });
+  SDKVersion.version = void 0;
+  // Generated by genversion.
+  SDKVersion.version = '1.3.0';
+
+  var __importDefault$2 = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigIdentity, "__esModule", {
+    value: true
+  });
+  var Constants_1$1 = Constants;
+  var Hashing_1$1 = Hashing;
+  var StatsigLocalStorage_1$2 = __importDefault$2(StatsigLocalStorage$1);
+  var SDKVersion_1 = SDKVersion;
+  var Identity = /** @class */function () {
+    function Identity(sdkKey, user, overrideStableID) {
+      var _a;
+      this._sdkType = 'js-lite';
+      this._sdkKey = sdkKey;
+      this._user = user;
+      this._sdkVersion = SDKVersion_1.version;
+      var stableID = overrideStableID;
+      stableID = (_a = stableID !== null && stableID !== void 0 ? stableID : StatsigLocalStorage_1$2.default.getItem(Constants_1$1.STATSIG_STABLE_ID_KEY)) !== null && _a !== void 0 ? _a : this._getUUID();
+      this._statsigMetadata = {
+        stableID: stableID,
+        sdkType: this._sdkType,
+        sdkVersion: this._sdkVersion
+      };
+    }
+    Identity.prototype.saveStableID = function () {
+      if (this._statsigMetadata.stableID != null) {
+        StatsigLocalStorage_1$2.default.setItem(Constants_1$1.STATSIG_STABLE_ID_KEY, this._statsigMetadata.stableID);
+      }
+    };
+    Identity.prototype.getUserCacheKey = function () {
+      return (0, Hashing_1$1.getUserCacheKey)(this._user);
+    };
+    Identity.prototype._getUUID = function () {
+      var uuid = '';
+      for (var i = 0; i < 32; i++) {
+        if (i === 8 || i === 12 || i === 16 || i === 20) {
+          uuid += '-';
+        }
+        var randomDigit = Math.random() * 16 | 0;
+        if (i === 12) {
+          uuid += '4';
+        } else if (i === 16) {
+          uuid += (randomDigit & 3 | 8).toString(16);
+        } else {
+          uuid += randomDigit.toString(16);
+        }
+      }
+      return uuid;
+    };
+    return Identity;
+  }();
+  StatsigIdentity.default = Identity;
+
+  var StatsigLogger$1 = {};
+
+  var LogEvent = {};
+
+  var __assign$2 = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign$2 = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign$2.apply(this, arguments);
+  };
+  Object.defineProperty(LogEvent, "__esModule", {
+    value: true
+  });
+  function makeLogEvent(eventName, user, statsigMetadata, value, metadata, secondaryExposures) {
+    if (value === void 0) {
+      value = null;
+    }
+    if (metadata === void 0) {
+      metadata = null;
+    }
+    var logUser = user;
+    if (logUser === null || logUser === void 0 ? void 0 : logUser.privateAttributes) {
+      logUser = __assign$2({}, user);
+      delete logUser.privateAttributes;
+    }
+    return {
+      time: Date.now(),
+      eventName: eventName,
+      statsigMetadata: statsigMetadata,
+      user: logUser,
+      value: value,
+      metadata: metadata,
+      secondaryExposures: secondaryExposures
+    };
+  }
+  LogEvent.default = makeLogEvent;
+
+  var StatsigNetwork = {};
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.StatsigEndpoint = void 0;
+  var StatsigEndpoint;
+  (function (StatsigEndpoint) {
+    StatsigEndpoint["Initialize"] = "initialize";
+    StatsigEndpoint["Rgstr"] = "rgstr";
+    StatsigEndpoint["LogEventBeacon"] = "log_event_beacon";
+  })(StatsigEndpoint = exports.StatsigEndpoint || (exports.StatsigEndpoint = {}));
+  var NO_CONTENT = 204;
+  var StatsigNetwork = /** @class */function () {
+    function StatsigNetwork(options, identity, errorBoundary) {
+      this.retryCodes = {
+        408: true,
+        500: true,
+        502: true,
+        503: true,
+        504: true,
+        522: true,
+        524: true,
+        599: true
+      };
+      this.canUseKeepalive = false;
+      this._options = options;
+      this._identity = identity;
+      this._errorBoundary = errorBoundary;
+      this.leakyBucket = {};
+      this._init();
+    }
+    StatsigNetwork.prototype.fetchValues = function (user, sinceTime, timeout, previousDerivedFields) {
+      var input = {
+        user: user,
+        statsigMetadata: this._identity._statsigMetadata,
+        sinceTime: sinceTime !== null && sinceTime !== void 0 ? sinceTime : undefined,
+        hash: 'djb2',
+        previousDerivedFields: previousDerivedFields
+      };
+      return this._postWithTimeout(StatsigEndpoint.Initialize, input, timeout,
+      // timeout for early returns
+      3);
+    };
+    StatsigNetwork.prototype.sendLogBeacon = function (payload) {
+      if (this._options.localMode) {
+        return true;
+      }
+      var url = new URL(this._options.eventLoggingApi + StatsigEndpoint.LogEventBeacon);
+      url.searchParams.append('k', this._identity._sdkKey);
+      payload.clientTime = Date.now() + '';
+      var stringPayload = null;
+      try {
+        stringPayload = JSON.stringify(payload);
+      } catch (_e) {
+        return false;
+      }
+      return navigator.sendBeacon(url.toString(), stringPayload);
+    };
+    StatsigNetwork.prototype.postToEndpoint = function (endpointName, body, retries, backoff, useKeepalive) {
+      if (retries === void 0) {
+        retries = 0;
+      }
+      if (backoff === void 0) {
+        backoff = 1000;
+      }
+      if (useKeepalive === void 0) {
+        useKeepalive = false;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var api, url, counter, postBody, statsigMetadata, params;
+        var _this = this;
+        return __generator(this, function (_a) {
+          if (this._options.localMode) {
+            return [2 /*return*/, Promise.reject('no network requests in localMode')];
+          }
+          if (typeof fetch !== 'function') {
+            // fetch is not defined in this environment, short circuit
+            return [2 /*return*/, Promise.reject('fetch is not defined')];
+          }
+          if (typeof window === 'undefined' && !this._options.ignoreWindowUndefined) {
+            // by default, dont issue requests from the server
+            return [2 /*return*/, Promise.reject('window is not defined')];
+          }
+          api = [StatsigEndpoint.Initialize].includes(endpointName) ? this._options.api : this._options.eventLoggingApi;
+          url = api + endpointName;
+          counter = this.leakyBucket[url];
+          if (counter != null && counter >= 30) {
+            return [2 /*return*/, Promise.reject(new Error('Request failed because you are making the same request too frequently.'))];
+          }
+          if (counter == null) {
+            this.leakyBucket[url] = 1;
+          } else {
+            this.leakyBucket[url] = counter + 1;
+          }
+          postBody = JSON.stringify(body);
+          statsigMetadata = this._identity._statsigMetadata;
+          params = {
+            method: 'POST',
+            body: postBody,
+            headers: {
+              'Content-type': 'application/json; charset=UTF-8',
+              'STATSIG-API-KEY': this._identity._sdkKey,
+              'STATSIG-CLIENT-TIME': Date.now() + '',
+              'STATSIG-SDK-TYPE': statsigMetadata.sdkType,
+              'STATSIG-SDK-VERSION': statsigMetadata.sdkVersion
+            }
+          };
+          if (this.canUseKeepalive && useKeepalive) {
+            params.keepalive = true;
+          }
+          return [2 /*return*/, fetch(url, params).then(function (res) {
+            return __awaiter(_this, void 0, void 0, function () {
+              var networkResponse, text, errorText;
+              return __generator(this, function (_a) {
+                switch (_a.label) {
+                  case 0:
+                    if (!res.ok) return [3 /*break*/, 4];
+                    networkResponse = res;
+                    if (!(res.status === NO_CONTENT)) return [3 /*break*/, 1];
+                    networkResponse.data = {
+                      has_updates: false,
+                      is_no_content: true
+                    };
+                    return [3 /*break*/, 3];
+                  case 1:
+                    return [4 /*yield*/, res.text()];
+                  case 2:
+                    text = _a.sent();
+                    networkResponse.data = JSON.parse(text);
+                    _a.label = 3;
+                  case 3:
+                    return [2 /*return*/, Promise.resolve(networkResponse)];
+                  case 4:
+                    if (!this.retryCodes[res.status]) {
+                      retries = 0;
+                    }
+                    return [4 /*yield*/, res.text()];
+                  case 5:
+                    errorText = _a.sent();
+                    return [2 /*return*/, Promise.reject(new Error("".concat(res.status, ": ").concat(errorText)))];
+                }
+              });
+            });
+          }).catch(function (e) {
+            if (retries > 0) {
+              return new Promise(function (resolve, reject) {
+                setTimeout(function () {
+                  _this.leakyBucket[url] = Math.max(_this.leakyBucket[url] - 1, 0);
+                  _this.postToEndpoint(endpointName, body, retries - 1, backoff * 2, useKeepalive).then(resolve).catch(reject);
+                }, backoff);
+              });
+            }
+            return Promise.reject(e);
+          }).finally(function () {
+            _this.leakyBucket[url] = Math.max(_this.leakyBucket[url] - 1, 0);
+          })];
+        });
+      });
+    };
+    StatsigNetwork.prototype.supportsKeepalive = function () {
+      return this.canUseKeepalive;
+    };
+    StatsigNetwork.prototype._init = function () {
+      if (!this._options.disableNetworkKeepalive) {
+        try {
+          this.canUseKeepalive = 'keepalive' in new Request('');
+        } catch (_e) {}
+      }
+    };
+    StatsigNetwork.prototype._postWithTimeout = function (endpointName, body, timeout, retries, backoff) {
+      var _this = this;
+      if (timeout === void 0) {
+        timeout = 0;
+      }
+      if (retries === void 0) {
+        retries = 0;
+      }
+      if (backoff === void 0) {
+        backoff = 1000;
+      }
+      var hasTimedOut = false;
+      var timer = null;
+      var cachedReturnValue = null;
+      var eventuals = [];
+      var eventually = function eventually(boundScope) {
+        return function (fn) {
+          if (hasTimedOut && cachedReturnValue) {
+            fn(cachedReturnValue);
+          } else {
+            eventuals.push(fn);
+          }
+          return boundScope;
+        };
+      };
+      if (timeout != 0) {
+        timer = new Promise(function (resolve, reject) {
+          setTimeout(function () {
+            hasTimedOut = true;
+            reject(new Error("The initialization timeout of ".concat(timeout, "ms has been hit before the network request has completed.")));
+          }, timeout);
+        });
+      }
+      var fetchPromise = this.postToEndpoint(endpointName, body, retries, backoff).then(function (res) {
+        if (!res.ok) {
+          return Promise.reject(new Error("Request to ".concat(endpointName, " failed with status ").concat(res.status)));
+        }
+        if (typeof res.data !== 'object') {
+          var error = new Error("Request to ".concat(endpointName, " received invalid response type. Expected 'object' but got '").concat(typeof res.data, "'"));
+          _this._errorBoundary._logError('postWithTimeoutInvalidRes', error, function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              return __generator(this, function (_a) {
+                return [2 /*return*/, this._getErrorData(endpointName, body, retries, backoff, res)];
+              });
+            });
+          });
+          return Promise.reject(error);
+        }
+        var json = res.data;
+        return _this._errorBoundary._capture('postWithTimeout', function () {
+          return __awaiter(_this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+              cachedReturnValue = json;
+              if (hasTimedOut) {
+                eventuals.forEach(function (fn) {
+                  return fn(json);
+                });
+                eventuals = [];
+              }
+              return [2 /*return*/, Promise.resolve(json)];
+            });
+          });
+        }, function () {
+          return Promise.resolve({});
+        }, function () {
+          return __awaiter(_this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+              return [2 /*return*/, this._getErrorData(endpointName, body, retries, backoff, res)];
+            });
+          });
+        });
+      }).catch(function (e) {
+        return Promise.reject(e);
+      });
+      var racingPromise = timer ? Promise.race([fetchPromise, timer]) : fetchPromise;
+      racingPromise.eventually = eventually(racingPromise);
+      return racingPromise;
+    };
+    StatsigNetwork.prototype._getErrorData = function (endpointName, body, retries, backoff, res) {
+      var _a;
+      return __awaiter(this, void 0, void 0, function () {
+        var headers_1;
+        return __generator(this, function (_b) {
+          try {
+            headers_1 = {};
+            ((_a = res.headers) !== null && _a !== void 0 ? _a : []).forEach(function (value, key) {
+              headers_1[key] = value;
+            });
+            return [2 /*return*/, {
+              responseInfo: {
+                headers: headers_1,
+                status: res.status,
+                statusText: res.statusText,
+                type: res.type,
+                url: res.url,
+                redirected: res.redirected,
+                bodySnippet: res.data ? JSON.stringify(res.data).slice(0, 500) : null
+              },
+              requestInfo: {
+                endpointName: endpointName,
+                bodySnippet: JSON.stringify(body).slice(0, 500),
+                retries: retries,
+                backoff: backoff
+              }
+            }];
+          } catch (_e) {
+            return [2 /*return*/, {
+              statusText: 'statsig::failed to extract extra data'
+            }];
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    return StatsigNetwork;
+  }();
+  exports.default = StatsigNetwork;
+  }(StatsigNetwork));
+
+  var __awaiter$1 = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator$1 = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault$1 = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigLogger$1, "__esModule", {
+    value: true
+  });
+  var LogEvent_1$1 = __importDefault$1(LogEvent);
+  var StatsigNetwork_1$1 = StatsigNetwork;
+  var Constants_1 = Constants;
+  var StatsigLocalStorage_1$1 = __importDefault$1(StatsigLocalStorage$1);
+  var INTERNAL_EVENT_PREFIX = 'statsig::';
+  var CONFIG_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'config_exposure';
+  var LAYER_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'layer_exposure';
+  var GATE_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'gate_exposure';
+  var LOG_FAILURE_EVENT = INTERNAL_EVENT_PREFIX + 'log_event_failed';
+  var DEFAULT_VALUE_WARNING = INTERNAL_EVENT_PREFIX + 'default_value_type_mismatch';
+  var MS_RETRY_LOGS_CUTOFF = 5 * 24 * 60 * 60 * 1000;
+  var MAX_BATCHES_TO_RETRY = 100;
+  var MAX_FAILED_EVENTS = 1000;
+  var MAX_LOCAL_STORAGE_SIZE = 1024 * MAX_FAILED_EVENTS;
+  var StatsigLogger = /** @class */function () {
+    function StatsigLogger(options, identity, network, errorBoundary) {
+      var _this = this;
+      this._failedLogEventCount = 0;
+      this.logConfigDefaultValueFallback = function (user, message, metadata) {
+        var defaultValueEvent = (0, LogEvent_1$1.default)(DEFAULT_VALUE_WARNING, user, _this._identity._statsigMetadata, message, metadata);
+        _this.log(defaultValueEvent);
+        _this._loggedErrors.add(message);
+      };
+      this._options = options;
+      this._identity = identity;
+      this._network = network;
+      this._errorBoundary = errorBoundary;
+      this._queue = [];
+      this._flushInterval = null;
+      this._loggedErrors = new Set();
+      this._failedLogEvents = [];
+      this._exposureDedupeKeys = {};
+      this._failedLogEventCount = 0;
+      this._init();
+    }
+    StatsigLogger.prototype.log = function (event) {
+      if (this._options.disableAllLogging) {
+        return;
+      }
+      try {
+        if (!this._options.disableCurrentPageLogging && typeof window !== 'undefined' && window != null && typeof window.location === 'object' && typeof window.location.href === 'string') {
+          // https://stackoverflow.com/questions/6257463/how-to-get-the-url-without-any-parameters-in-javascript
+          var parts = window.location.href.split(/[?#]/);
+          if ((parts === null || parts === void 0 ? void 0 : parts.length) > 0) {
+            event.statsigMetadata.currentPage = parts[0];
+          }
+        }
+      } catch (_e) {}
+      this._queue.push(event);
+      if (this._queue.length >= this._options.loggingBufferMaxSize) {
+        this.flush();
+      }
+    };
+    StatsigLogger.prototype.resetDedupeKeys = function () {
+      this._exposureDedupeKeys = {};
+    };
+    StatsigLogger.prototype.logGateExposure = function (user, gateName, gateValue, ruleID, secondaryExposures, details, isManualExposure) {
+      var dedupeKey = gateName + String(gateValue) + ruleID + details.reason;
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        gate: gateName,
+        gateValue: String(gateValue),
+        ruleID: ruleID,
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      var gateExposure = (0, LogEvent_1$1.default)(GATE_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(gateExposure);
+    };
+    StatsigLogger.prototype.logConfigExposure = function (user, configName, ruleID, secondaryExposures, details, isManualExposure) {
+      var dedupeKey = configName + ruleID + details.reason;
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        config: configName,
+        ruleID: ruleID,
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      var configExposure = (0, LogEvent_1$1.default)(CONFIG_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(configExposure);
+    };
+    StatsigLogger.prototype.logLayerExposure = function (user, configName, ruleID, secondaryExposures, allocatedExperiment, parameterName, isExplicitParameter, details, isManualExposure) {
+      var dedupeKey = [configName, ruleID, allocatedExperiment, parameterName, String(isExplicitParameter), details.reason].join('|');
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        config: configName,
+        ruleID: ruleID,
+        allocatedExperiment: allocatedExperiment,
+        parameterName: parameterName,
+        isExplicitParameter: String(isExplicitParameter),
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      var configExposure = (0, LogEvent_1$1.default)(LAYER_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(configExposure);
+    };
+    StatsigLogger.prototype.shutdown = function () {
+      if (this._flushInterval) {
+        clearInterval(this._flushInterval);
+        this._flushInterval = null;
+      }
+      this.flush(true);
+    };
+    StatsigLogger.prototype.flush = function (isClosing) {
+      var _this = this;
+      if (isClosing === void 0) {
+        isClosing = false;
+      }
+      if (this._queue.length === 0) {
+        return;
+      }
+      var statsigMetadata = this._identity._statsigMetadata;
+      var oldQueue = this._queue;
+      this._queue = [];
+      if (isClosing && !this._network.supportsKeepalive() && typeof navigator !== 'undefined' && navigator != null &&
+      // @ts-ignore
+      navigator.sendBeacon) {
+        var beacon = this._network.sendLogBeacon({
+          events: oldQueue,
+          statsigMetadata: statsigMetadata
+        });
+        if (!beacon) {
+          this._queue = oldQueue.concat(this._queue);
+          if (this._queue.length > 0) {
+            this._addFailedRequest({
+              events: this._queue,
+              statsigMetadata: statsigMetadata,
+              time: Date.now()
+            });
+            this._queue = [];
+          }
+          this._saveFailedRequests();
+        }
+        return;
+      }
+      var processor = this;
+      this._network.postToEndpoint(StatsigNetwork_1$1.StatsigEndpoint.Rgstr, {
+        events: oldQueue,
+        statsigMetadata: statsigMetadata
+      }, 3 /* retries */, 1000 /* backoff */, isClosing /* useKeepalive */).then(function (response) {
+        if (!response.ok) {
+          throw response;
+        }
+      }).catch(function (error) {
+        if (typeof error.text === 'function') {
+          error.text().then(function (errorText) {
+            _this._errorBoundary._logError(LOG_FAILURE_EVENT, error, function () {
+              return __awaiter$1(_this, void 0, void 0, function () {
+                return __generator$1(this, function (_a) {
+                  return [2 /*return*/, {
+                    eventCount: oldQueue.length,
+                    error: errorText
+                  }];
+                });
+              });
+            });
+          });
+        } else {
+          _this._errorBoundary._logError(LOG_FAILURE_EVENT, error, function () {
+            return __awaiter$1(_this, void 0, void 0, function () {
+              return __generator$1(this, function (_a) {
+                return [2 /*return*/, {
+                  eventCount: oldQueue.length,
+                  error: error.message
+                }];
+              });
+            });
+          });
+        }
+        processor._newFailedRequest(LOG_FAILURE_EVENT, oldQueue);
+      }).finally(function () {
+        return __awaiter$1(_this, void 0, void 0, function () {
+          return __generator$1(this, function (_a) {
+            switch (_a.label) {
+              case 0:
+                if (!isClosing) return [3 /*break*/, 2];
+                if (this._queue.length > 0) {
+                  this._addFailedRequest({
+                    events: this._queue,
+                    statsigMetadata: statsigMetadata,
+                    time: Date.now()
+                  });
+                  // on app background/window blur, save unsent events as a request and clean up the queue (in case app foregrounds)
+                  this._queue = [];
+                }
+                return [4 /*yield*/, processor._saveFailedRequests()];
+              case 1:
+                _a.sent();
+                _a.label = 2;
+              case 2:
+                return [2 /*return*/];
+            }
+          });
+        });
+      });
+    };
+
+    StatsigLogger.prototype.sendSavedRequests = function () {
+      return __awaiter$1(this, void 0, void 0, function () {
+        var failedRequests, fireAndForget, requestBodies, _loop_1, this_1, _i, requestBodies_1, requestBody;
+        var _this = this;
+        return __generator$1(this, function (_a) {
+          fireAndForget = false;
+          failedRequests = StatsigLocalStorage_1$1.default.getItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY);
+          if (failedRequests == null) {
+            this._clearLocalStorageRequests();
+            return [2 /*return*/];
+          }
+
+          if (failedRequests.length > MAX_LOCAL_STORAGE_SIZE) {
+            fireAndForget = true;
+          }
+          requestBodies = [];
+          try {
+            requestBodies = JSON.parse(failedRequests);
+            _loop_1 = function _loop_1(requestBody) {
+              if (requestBody != null && requestBody.events && Array.isArray(requestBody.events)) {
+                this_1._network.postToEndpoint(StatsigNetwork_1$1.StatsigEndpoint.Rgstr, requestBody).then(function (response) {
+                  if (!response.ok) {
+                    throw Error(response.status + '');
+                  }
+                }).catch(function (_e) {
+                  if (fireAndForget) {
+                    return;
+                  }
+                  _this._addFailedRequest(requestBody);
+                });
+              }
+            };
+            this_1 = this;
+            for (_i = 0, requestBodies_1 = requestBodies; _i < requestBodies_1.length; _i++) {
+              requestBody = requestBodies_1[_i];
+              _loop_1(requestBody);
+            }
+          } catch (_e) {} finally {
+            this._clearLocalStorageRequests();
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    StatsigLogger.prototype._init = function () {
+      var _this = this;
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('blur', function () {
+          return _this.flush(true);
+        });
+        window.addEventListener('beforeunload', function () {
+          return _this.flush(true);
+        });
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            return _this.flush();
+          }, 100);
+          setTimeout(function () {
+            return _this.flush();
+          }, 1000);
+        });
+      }
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          _this.flush(document.visibilityState !== 'visible');
+        });
+      }
+      if (!this._options.ignoreWindowUndefined && (typeof window === 'undefined' || window == null)) {
+        // dont set the flush interval outside of client browser environments
+        return;
+      }
+      if (this._options.localMode) {
+        // unnecessary interval in local mode since logs dont flush anyway
+        return;
+      }
+      var me = this;
+      this._flushInterval = setInterval(function () {
+        me.flush();
+      }, this._options.loggingIntervalMillis);
+      // Quick flush
+      setTimeout(function () {
+        return _this.flush();
+      }, 100);
+      setTimeout(function () {
+        return _this.flush();
+      }, 1000);
+    };
+    StatsigLogger.prototype._shouldLogExposure = function (key) {
+      var lastTime = this._exposureDedupeKeys[key];
+      var now = Date.now();
+      if (lastTime == null) {
+        this._exposureDedupeKeys[key] = now;
+        return true;
+      }
+      if (lastTime >= now - 600 * 1000) {
+        return false;
+      }
+      this._exposureDedupeKeys[key] = now;
+      return true;
+    };
+    StatsigLogger.prototype._saveFailedRequests = function () {
+      return __awaiter$1(this, void 0, void 0, function () {
+        var requestsCopy;
+        return __generator$1(this, function (_a) {
+          if (this._failedLogEvents.length > 0) {
+            requestsCopy = JSON.stringify(this._failedLogEvents);
+            if (requestsCopy.length > MAX_LOCAL_STORAGE_SIZE) {
+              this._clearLocalStorageRequests();
+              return [2 /*return*/];
+            }
+
+            StatsigLocalStorage_1$1.default.setItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY, requestsCopy);
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    StatsigLogger.prototype._addFailedRequest = function (requestBody) {
+      if (requestBody.time < Date.now() - MS_RETRY_LOGS_CUTOFF) {
+        return;
+      }
+      if (this._failedLogEvents.length > MAX_BATCHES_TO_RETRY) {
+        return;
+      }
+      var additionalEvents = requestBody.events.length;
+      if (this._failedLogEventCount + additionalEvents > MAX_FAILED_EVENTS) {
+        return;
+      }
+      this._failedLogEvents.push(requestBody);
+      this._failedLogEventCount += additionalEvents;
+    };
+    StatsigLogger.prototype._clearLocalStorageRequests = function () {
+      StatsigLocalStorage_1$1.default.removeItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY);
+    };
+    StatsigLogger.prototype._newFailedRequest = function (name, queue) {
+      if (this._loggedErrors.has(name)) {
+        return;
+      }
+      this._loggedErrors.add(name);
+      this._failedLogEvents.push({
+        events: queue,
+        statsigMetadata: this._identity._statsigMetadata,
+        time: Date.now()
+      });
+      this._saveFailedRequests().then(function () {});
+    };
+    return StatsigLogger;
+  }();
+  StatsigLogger$1.default = StatsigLogger;
+
+  var StatsigSDKOptions = {};
+
+  (function (exports) {
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.INIT_TIMEOUT_DEFAULT_MS = void 0;
+  var DEFAULT_FEATURE_GATE_API = 'https://featuregates.org/v1/';
+  var DEFAULT_EVENT_LOGGING_API = 'https://events.statsigapi.net/v1/';
+  exports.INIT_TIMEOUT_DEFAULT_MS = 3000;
+  var StatsigSDKOptions = /** @class */function () {
+    function StatsigSDKOptions(options) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+      if (options == null) {
+        options = {};
+      }
+      var api = (_a = options.api) !== null && _a !== void 0 ? _a : DEFAULT_FEATURE_GATE_API;
+      this.api = api.endsWith('/') ? api : api + '/';
+      this.disableCurrentPageLogging = (_b = options.disableCurrentPageLogging) !== null && _b !== void 0 ? _b : false;
+      this.environment = (_c = options.environment) !== null && _c !== void 0 ? _c : null;
+      this.loggingIntervalMillis = this.normalizeNumberInput(options.loggingIntervalMillis, {
+        default: 10000,
+        min: 1000,
+        max: 60000
+      });
+      this.loggingBufferMaxSize = this.normalizeNumberInput(options.loggingBufferMaxSize, {
+        default: 100,
+        min: 2,
+        max: 500
+      });
+      this.disableNetworkKeepalive = (_d = options.disableNetworkKeepalive) !== null && _d !== void 0 ? _d : false;
+      this.overrideStableID = (_e = options.overrideStableID) !== null && _e !== void 0 ? _e : null;
+      this.localMode = (_f = options.localMode) !== null && _f !== void 0 ? _f : false;
+      this.initTimeoutMs = options.initTimeoutMs && options.initTimeoutMs >= 0 ? options.initTimeoutMs : exports.INIT_TIMEOUT_DEFAULT_MS;
+      this.disableErrorLogging = (_g = options.disableErrorLogging) !== null && _g !== void 0 ? _g : false;
+      this.disableAutoMetricsLogging = (_h = options.disableAutoMetricsLogging) !== null && _h !== void 0 ? _h : false;
+      this.initializeValues = (_j = options.initializeValues) !== null && _j !== void 0 ? _j : null;
+      var eventLoggingApi = (_l = (_k = options.eventLoggingApi) !== null && _k !== void 0 ? _k : options.api) !== null && _l !== void 0 ? _l : DEFAULT_EVENT_LOGGING_API;
+      this.eventLoggingApi = eventLoggingApi.endsWith('/') ? eventLoggingApi : eventLoggingApi + '/';
+      this.disableLocalStorage = (_m = options.disableLocalStorage) !== null && _m !== void 0 ? _m : false;
+      this.ignoreWindowUndefined = (_o = options === null || options === void 0 ? void 0 : options.ignoreWindowUndefined) !== null && _o !== void 0 ? _o : false;
+      this.updateUserCompletionCallback = (_p = options === null || options === void 0 ? void 0 : options.updateUserCompletionCallback) !== null && _p !== void 0 ? _p : null;
+      this.disableAllLogging = (_q = options === null || options === void 0 ? void 0 : options.disableAllLogging) !== null && _q !== void 0 ? _q : false;
+    }
+    StatsigSDKOptions.prototype.normalizeNumberInput = function (input, bounds) {
+      if (input == null) {
+        return bounds.default;
+      }
+      return Math.max(Math.min(input, bounds.max), bounds.min);
+    };
+    return StatsigSDKOptions;
+  }();
+  exports.default = StatsigSDKOptions;
+  }(StatsigSDKOptions));
+
+  var StatsigStore = {};
+
+  var BootstrapValidator$1 = {};
+
+  var __assign$1 = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign$1 = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign$1.apply(this, arguments);
+  };
+  Object.defineProperty(BootstrapValidator$1, "__esModule", {
+    value: true
+  });
+  var BootstrapValidator = /** @class */function () {
+    function BootstrapValidator() {}
+    BootstrapValidator.isValid = function (user, values) {
+      try {
+        var evaluatedKeys = values['evaluated_keys'];
+        if (!evaluatedKeys || typeof evaluatedKeys !== 'object') {
+          return true;
+        }
+        var evaluatedKeysRecord = this.copyObject(evaluatedKeys);
+        var userToCompare = user == null ? null : this.copyObject(user);
+        return BootstrapValidator.validate(evaluatedKeysRecord, userToCompare) && BootstrapValidator.validate(userToCompare, evaluatedKeysRecord);
+      } catch (error) {
+        // This is best-effort. If we fail, return true.
+      }
+      return true;
+    };
+    BootstrapValidator.validate = function (one, two) {
+      if (one == null) {
+        return two == null;
+      } else if (two == null) {
+        return false;
+      }
+      for (var _i = 0, _a = Object.entries(one); _i < _a.length; _i++) {
+        var _b = _a[_i],
+          key = _b[0],
+          value = _b[1];
+        if (key === 'stableID') {
+          continue;
+        }
+        if (typeof value !== typeof two[key]) {
+          return false;
+        }
+        if (typeof value === 'string') {
+          if (value !== two[key]) {
+            return false;
+          }
+        } else if (typeof value === 'object') {
+          return this.validate(value, two[key]);
+        } else {
+          // unexpected
+          return false;
+        }
+      }
+      return true;
+    };
+    BootstrapValidator.copyObject = function (obj) {
+      if (obj == null) {
+        return null;
+      }
+      var copy = {};
+      if (obj === null || obj === void 0 ? void 0 : obj.userID) {
+        copy['userID'] = obj === null || obj === void 0 ? void 0 : obj.userID;
+      }
+      if (obj === null || obj === void 0 ? void 0 : obj.customIDs) {
+        var customIDs = __assign$1({}, obj.customIDs);
+        delete customIDs['stableID'];
+        if (Object.keys(customIDs).length !== 0) {
+          copy['customIDs'] = customIDs;
+        }
+      }
+      return copy;
+    };
+    return BootstrapValidator;
+  }();
+  BootstrapValidator$1.default = BootstrapValidator;
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.EvaluationReason = void 0;
+  var DynamicConfig_1 = __importDefault(DynamicConfig$1);
+  var Layer_1 = __importDefault(Layer$1);
+  var BootstrapValidator_1 = __importDefault(BootstrapValidator$1);
+  var Constants_1 = Constants;
+  var Hashing_1 = Hashing;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  var EvaluationReason;
+  (function (EvaluationReason) {
+    EvaluationReason["Network"] = "Network";
+    EvaluationReason["Bootstrap"] = "Bootstrap";
+    EvaluationReason["InvalidBootstrap"] = "InvalidBootstrap";
+    EvaluationReason["Cache"] = "Cache";
+    EvaluationReason["Unrecognized"] = "Unrecognized";
+    EvaluationReason["Uninitialized"] = "Uninitialized";
+    EvaluationReason["Error"] = "Error";
+    EvaluationReason["NetworkNotModified"] = "NetworkNotModified";
+    EvaluationReason["LocalOverride"] = "LocalOverride";
+  })(EvaluationReason = exports.EvaluationReason || (exports.EvaluationReason = {}));
+  var MAX_USER_VALUE_CACHED = 10;
+  var StatsigStore = /** @class */function () {
+    function StatsigStore(identity, onDefaultValueFallback, initializeValues) {
+      this._identity = identity;
+      this._onDefaultValueFallback = onDefaultValueFallback;
+      this._userCacheKey = this._identity.getUserCacheKey();
+      this._values = {};
+      this._userValues = this._getDefaultUserCacheValues();
+      this._loaded = false;
+      this._reason = EvaluationReason.Uninitialized;
+      if (initializeValues) {
+        this.bootstrap(initializeValues);
+      } else {
+        this._loadFromLocalStorage();
+      }
+    }
+    StatsigStore.prototype.updateUser = function () {
+      this._userCacheKey = this._identity.getUserCacheKey();
+      return this._setUserValueFromCache();
+    };
+    StatsigStore.prototype.bootstrap = function (initializeValues) {
+      var _a, _b, _c;
+      var key = this._identity.getUserCacheKey();
+      var user = this._identity._user;
+      var reason = BootstrapValidator_1.default.isValid(user, initializeValues) ? EvaluationReason.Bootstrap : EvaluationReason.InvalidBootstrap;
+      // clients are going to assume that the SDK is bootstrapped after this method runs
+      // if we fail to parse, we will fall back to defaults, but we dont want to throw
+      // when clients try to check gates/configs/etc after this point
+      this._loaded = true;
+      try {
+        this._userValues.feature_gates = (_a = initializeValues.feature_gates) !== null && _a !== void 0 ? _a : {};
+        this._userValues.dynamic_configs = (_b = initializeValues.dynamic_configs) !== null && _b !== void 0 ? _b : {};
+        this._userValues.layer_configs = (_c = initializeValues.layer_configs) !== null && _c !== void 0 ? _c : {};
+        this._userValues.evaluation_time = Date.now();
+        this._userValues.time = Date.now();
+        this._values[key] = this._userValues;
+        this._reason = reason;
+      } catch (_e) {
+        return;
+      }
+    };
+    StatsigStore.prototype.isLoaded = function () {
+      return this._loaded;
+    };
+    StatsigStore.prototype.getLastUpdateTime = function (user) {
+      var userHash = (0, Hashing_1.djb2HashForObject)(user);
+      if (this._userValues.user_hash == userHash) {
+        return this._userValues.time;
+      }
+      return null;
+    };
+    StatsigStore.prototype.getPreviousDerivedFields = function (user) {
+      var userHash = (0, Hashing_1.djb2HashForObject)(user);
+      if (this._userValues.user_hash == userHash) {
+        return this._userValues.derived_fields;
+      }
+      return undefined;
+    };
+    StatsigStore.prototype.setEvaluationReason = function (evalReason) {
+      this._reason = evalReason;
+    };
+    StatsigStore.prototype.save = function (user, jsonConfigs, updateState) {
+      if (updateState === void 0) {
+        updateState = true;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var requestedUserCacheKey, initResponse, userValues, _a;
+        return __generator(this, function (_b) {
+          switch (_b.label) {
+            case 0:
+              requestedUserCacheKey = (0, Hashing_1.getUserCacheKey)(user);
+              initResponse = jsonConfigs;
+              this._mergeInitializeResponseIntoUserMap(initResponse, this._values, requestedUserCacheKey, user, function (userValues) {
+                return userValues;
+              });
+              if (updateState) {
+                userValues = this._values[requestedUserCacheKey];
+                if (userValues && requestedUserCacheKey && requestedUserCacheKey == this._userCacheKey) {
+                  this._userValues = userValues;
+                  this._reason = EvaluationReason.Network;
+                }
+              }
+              _a = this;
+              return [4 /*yield*/, this._writeValuesToStorage(this._values)];
+            case 1:
+              _a._values = _b.sent();
+              return [2 /*return*/];
+          }
+        });
+      });
+    };
+
+    StatsigStore.prototype.checkGate = function (gateName) {
+      var _a;
+      var gateNameHash = (0, Hashing_1.getHashValue)(gateName, this._userValues.hash_used);
+      var gateValue = {
+        name: gateName,
+        value: false,
+        rule_id: '',
+        secondary_exposures: []
+      };
+      var details;
+      var value = (_a = this._userValues) === null || _a === void 0 ? void 0 : _a.feature_gates[gateNameHash];
+      if (value) {
+        gateValue = value;
+      }
+      details = this._getEvaluationDetails(value != null);
+      return {
+        evaluationDetails: details,
+        gate: gateValue
+      };
+    };
+    StatsigStore.prototype.getConfig = function (configName) {
+      var _a, _b;
+      var configNameHash = (0, Hashing_1.getHashValue)(configName, this._userValues.hash_used);
+      var configValue;
+      var details;
+      if (((_a = this._userValues) === null || _a === void 0 ? void 0 : _a.dynamic_configs[configNameHash]) != null) {
+        var rawConfigValue = (_b = this._userValues) === null || _b === void 0 ? void 0 : _b.dynamic_configs[configNameHash];
+        details = this._getEvaluationDetails(true);
+        configValue = this._createDynamicConfig(configName, rawConfigValue, details);
+      } else {
+        details = this._getEvaluationDetails(false);
+        configValue = new DynamicConfig_1.default(configName, {}, '', details);
+      }
+      return configValue;
+    };
+    StatsigStore.prototype.getLayer = function (logParameterFunction, layerName) {
+      var _a, _b, _c;
+      var latestValue = this._getLatestValue(layerName, 'layer_configs');
+      var details = this._getEvaluationDetails(latestValue != null);
+      return Layer_1.default._create(layerName, (_a = latestValue === null || latestValue === void 0 ? void 0 : latestValue.value) !== null && _a !== void 0 ? _a : {}, (_b = latestValue === null || latestValue === void 0 ? void 0 : latestValue.rule_id) !== null && _b !== void 0 ? _b : '', details, logParameterFunction, latestValue === null || latestValue === void 0 ? void 0 : latestValue.secondary_exposures, latestValue === null || latestValue === void 0 ? void 0 : latestValue.undelegated_secondary_exposures, (_c = latestValue === null || latestValue === void 0 ? void 0 : latestValue.allocated_experiment_name) !== null && _c !== void 0 ? _c : '', latestValue === null || latestValue === void 0 ? void 0 : latestValue.explicit_parameters);
+    };
+    StatsigStore.prototype.getGlobalEvaluationDetails = function () {
+      var _a, _b;
+      return {
+        reason: (_a = this._reason) !== null && _a !== void 0 ? _a : EvaluationReason.Uninitialized,
+        time: (_b = this._userValues.evaluation_time) !== null && _b !== void 0 ? _b : 0
+      };
+    };
+    StatsigStore.prototype._loadFromLocalStorage = function () {
+      this._parseCachedValues(StatsigLocalStorage_1.default.getItem(Constants_1.INTERNAL_STORE_KEY));
+      this._loaded = true;
+    };
+    StatsigStore.prototype._parseCachedValues = function (allValues) {
+      try {
+        this._values = allValues ? JSON.parse(allValues) : this._values;
+        this._setUserValueFromCache();
+      } catch (e) {
+        // Cached value corrupted, remove cache
+        this._removeFromStorage(Constants_1.INTERNAL_STORE_KEY);
+      }
+    };
+    StatsigStore.prototype._setUserValueFromCache = function () {
+      var _a;
+      var cachedValues = this._values[this._userCacheKey];
+      if (cachedValues == null) {
+        this._resetUserValues();
+        this._reason = EvaluationReason.Uninitialized;
+        return null;
+      }
+      this._userValues = cachedValues;
+      this._reason = EvaluationReason.Cache;
+      return (_a = cachedValues.evaluation_time) !== null && _a !== void 0 ? _a : 0;
+    };
+    StatsigStore.prototype._removeFromStorage = function (key) {
+      StatsigLocalStorage_1.default.removeItem(key);
+    };
+    /**
+     * Merges the provided init configs into the provided config map, according to the provided merge function
+     */
+    StatsigStore.prototype._mergeInitializeResponseIntoUserMap = function (data, configMap, requestedUserCacheKey, user, mergeFn) {
+      if (requestedUserCacheKey) {
+        var requestedUserValues = this._convertAPIDataToCacheValues(data, requestedUserCacheKey);
+        if (data.has_updates && data.time) {
+          var userHash = (0, Hashing_1.djb2HashForObject)(user);
+          requestedUserValues.user_hash = userHash;
+        }
+        configMap[requestedUserCacheKey] = mergeFn(requestedUserValues, requestedUserCacheKey);
+      }
+    };
+    StatsigStore.prototype._getDefaultUserCacheValues = function () {
+      return {
+        feature_gates: {},
+        layer_configs: {},
+        dynamic_configs: {},
+        time: 0,
+        evaluation_time: 0,
+        has_updates: false
+      };
+    };
+    /**
+     * Writes the provided values to storage, truncating down to
+     * MAX_USER_VALUE_CACHED number entries.
+     * @returns The truncated entry list
+     */
+    StatsigStore.prototype._writeValuesToStorage = function (valuesToWrite) {
+      return __awaiter(this, void 0, void 0, function () {
+        var filteredValues;
+        return __generator(this, function (_a) {
+          filteredValues = Object.entries(valuesToWrite).sort(function (_a, _b) {
+            var _c, _d;
+            var a = _a[1];
+            var b = _b[1];
+            if (a == null) {
+              return 1;
+            }
+            if (b == null) {
+              return -1;
+            }
+            return ((_c = b === null || b === void 0 ? void 0 : b.evaluation_time) !== null && _c !== void 0 ? _c : b === null || b === void 0 ? void 0 : b.time) - ((_d = a === null || a === void 0 ? void 0 : a.evaluation_time) !== null && _d !== void 0 ? _d : a === null || a === void 0 ? void 0 : a.time);
+          }).slice(0, MAX_USER_VALUE_CACHED);
+          valuesToWrite = Object.fromEntries(filteredValues);
+          StatsigLocalStorage_1.default.setItem(Constants_1.INTERNAL_STORE_KEY, JSON.stringify(valuesToWrite));
+          return [2 /*return*/, valuesToWrite];
+        });
+      });
+    };
+    StatsigStore.prototype._getLatestValue = function (name, topLevelKey) {
+      var _a, _b, _c, _d, _f;
+      var hash = (0, Hashing_1.getHashValue)(name, this._userValues.hash_used);
+      return (_c = (_b = (_a = this._userValues) === null || _a === void 0 ? void 0 : _a[topLevelKey]) === null || _b === void 0 ? void 0 : _b[hash]) !== null && _c !== void 0 ? _c : (_f = (_d = this._userValues) === null || _d === void 0 ? void 0 : _d[topLevelKey]) === null || _f === void 0 ? void 0 : _f[name];
+    };
+    StatsigStore.prototype._createDynamicConfig = function (name, apiConfig, details) {
+      var _a, _b, _c;
+      return new DynamicConfig_1.default(name, (_a = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.value) !== null && _a !== void 0 ? _a : {}, (_b = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.rule_id) !== null && _b !== void 0 ? _b : '', details, apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.secondary_exposures, (_c = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.allocated_experiment_name) !== null && _c !== void 0 ? _c : '', this._makeOnConfigDefaultValueFallback(this._identity._user));
+    };
+    StatsigStore.prototype._getEvaluationDetails = function (valueExists, reasonOverride) {
+      var _a;
+      if (valueExists) {
+        return {
+          reason: this._reason,
+          time: (_a = this._userValues.evaluation_time) !== null && _a !== void 0 ? _a : Date.now()
+        };
+      } else {
+        return {
+          reason: reasonOverride !== null && reasonOverride !== void 0 ? reasonOverride : this._reason == EvaluationReason.Uninitialized ? EvaluationReason.Uninitialized : EvaluationReason.Unrecognized,
+          time: Date.now()
+        };
+      }
+    };
+    StatsigStore.prototype._resetUserValues = function () {
+      this._userValues = this._getDefaultUserCacheValues();
+    };
+    StatsigStore.prototype._convertAPIDataToCacheValues = function (data, cacheKey) {
+      // Specifically pulling keys from data here to avoid pulling in unwanted keys
+      return {
+        feature_gates: data.feature_gates,
+        layer_configs: data.layer_configs,
+        dynamic_configs: data.dynamic_configs,
+        time: data.time == null || isNaN(data.time) ? 0 : data.time,
+        evaluation_time: Date.now(),
+        derived_fields: data.derived_fields,
+        hash_used: data.hash_used
+      };
+    };
+    StatsigStore.prototype._makeOnConfigDefaultValueFallback = function (user) {
+      var _this = this;
+      return function (config, parameter, defaultValueType, valueType) {
+        if (!_this.isLoaded()) {
+          return;
+        }
+        _this._onDefaultValueFallback(user, "Parameter ".concat(parameter, " is a value of type ").concat(valueType, ".\n          Returning requested defaultValue type ").concat(defaultValueType), {
+          name: config._name,
+          ruleID: config._ruleID,
+          parameter: parameter,
+          defaultValueType: defaultValueType,
+          valueType: valueType
+        });
+      };
+    };
+    return StatsigStore;
+  }();
+  exports.default = StatsigStore;
+  }(StatsigStore));
+
+  var ResponseVerification = {};
+
+  Object.defineProperty(ResponseVerification, "__esModule", {
+    value: true
+  });
+  ResponseVerification.verifySDKKeyUsed = void 0;
+  var Errors_1$1 = Errors;
+  var Hashing_1 = Hashing;
+  function verifySDKKeyUsed(json, sdkKey, errorBoundary) {
+    var hashedSDKKeyUsed = json === null || json === void 0 ? void 0 : json.hashed_sdk_key_used;
+    if (hashedSDKKeyUsed != null && hashedSDKKeyUsed !== (0, Hashing_1.SimpleHash)(sdkKey !== null && sdkKey !== void 0 ? sdkKey : '')) {
+      errorBoundary._logError('fetchAndSaveValues', new Errors_1$1.StatsigSDKKeyMismatchError('The SDK key provided does not match the one used to generate values.'));
+      return false;
+    }
+    return true;
+  }
+  ResponseVerification.verifySDKKeyUsed = verifySDKKeyUsed;
+
+  var Timing = {};
+
+  Object.defineProperty(Timing, "__esModule", {
+    value: true
+  });
+  Timing.difference = Timing.now = void 0;
+  function now() {
+    if (typeof performance === 'undefined' || !performance) {
+      return Date.now();
+    }
+    return performance.now() | 0;
+  }
+  Timing.now = now;
+  function difference(time) {
+    return now() - time;
+  }
+  Timing.difference = difference;
+
+  var LocalOverrides = {};
+
+  (function (exports) {
+
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.saveOverridesToLocalStorage = exports.loadOverridesFromLocalStorage = exports.makeEmptyOverrides = exports.STORAGE_KEY = void 0;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  exports.STORAGE_KEY = 'STATSIG_JS_LITE_LOCAL_OVERRIDES';
+  function makeEmptyOverrides() {
+    return {
+      gates: {},
+      configs: {},
+      layers: {}
+    };
+  }
+  exports.makeEmptyOverrides = makeEmptyOverrides;
+  function loadOverridesFromLocalStorage() {
+    var raw = StatsigLocalStorage_1.default.getItem(exports.STORAGE_KEY);
+    if (raw) {
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        // noop
+      }
+    }
+    return makeEmptyOverrides();
+  }
+  exports.loadOverridesFromLocalStorage = loadOverridesFromLocalStorage;
+  function saveOverridesToLocalStorage(overrides) {
+    StatsigLocalStorage_1.default.setItem(exports.STORAGE_KEY, JSON.stringify(overrides));
+  }
+  exports.saveOverridesToLocalStorage = saveOverridesToLocalStorage;
+  }(LocalOverrides));
+
+  var __assign = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign.apply(this, arguments);
+  };
+  var __createBinding = commonjsGlobal && commonjsGlobal.__createBinding || (Object.create ? function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = {
+        enumerable: true,
+        get: function get() {
+          return m[k];
+        }
+      };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = commonjsGlobal && commonjsGlobal.__setModuleDefault || (Object.create ? function (o, v) {
+    Object.defineProperty(o, "default", {
+      enumerable: true,
+      value: v
+    });
+  } : function (o, v) {
+    o["default"] = v;
+  });
+  var __importStar = commonjsGlobal && commonjsGlobal.__importStar || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigClient$1, "__esModule", {
+    value: true
+  });
+  var DynamicConfig_1 = __importDefault(DynamicConfig$1);
+  var ErrorBoundary_1 = __importDefault(ErrorBoundary);
+  var Errors_1 = Errors;
+  var Layer_1 = __importDefault(Layer$1);
+  var StatsigIdentity_1 = __importDefault(StatsigIdentity);
+  var StatsigLogger_1 = __importDefault(StatsigLogger$1);
+  var StatsigNetwork_1 = __importDefault(StatsigNetwork);
+  var StatsigSDKOptions_1 = __importDefault(StatsigSDKOptions);
+  var StatsigStore_1 = __importStar(StatsigStore);
+  var ResponseVerification_1 = ResponseVerification;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  var Timing_1 = Timing;
+  var LogEvent_1 = __importDefault(LogEvent);
+  var LocalOverrides_1 = LocalOverrides;
+  var StatsigClient = /** @class */function () {
+    function StatsigClient(sdkKey, user, options) {
+      var _this = this;
+      this._initCalled = false;
+      this._pendingInitPromise = null;
+      this._sdkKey = null;
+      this._logLayerParameterExposureForLayer = function (layer, parameterName, isManualExposure) {
+        if (isManualExposure === void 0) {
+          isManualExposure = false;
+        }
+        var allocatedExperiment = '';
+        var exposures = layer._undelegatedSecondaryExposures;
+        var isExplicit = layer._explicitParameters.includes(parameterName);
+        if (isExplicit) {
+          allocatedExperiment = layer._allocatedExperimentName;
+          exposures = layer._secondaryExposures;
+        }
+        _this._logger.logLayerExposure(_this._identity._user, layer._name, layer._ruleID, exposures, allocatedExperiment, parameterName, isExplicit, layer._evaluationDetails, isManualExposure);
+      };
+      if ((options === null || options === void 0 ? void 0 : options.localMode) !== true && (typeof sdkKey !== 'string' || !sdkKey.startsWith('client-'))) {
+        throw new Errors_1.StatsigInvalidArgumentError('Invalid key provided.  You must use a Client SDK Key from the Statsig console to initialize the sdk');
+      }
+      this._sdkKey = sdkKey;
+      this._startTime = (0, Timing_1.now)();
+      this._options = new StatsigSDKOptions_1.default(options);
+      this._errorBoundary = new ErrorBoundary_1.default(sdkKey, this._options);
+      this._ready = false;
+      StatsigLocalStorage_1.default.disabled = this._options.disableLocalStorage;
+      this._overrides = (0, LocalOverrides_1.loadOverridesFromLocalStorage)();
+      this._identity = new StatsigIdentity_1.default(sdkKey, this._normalizeUser(user !== null && user !== void 0 ? user : null), this._options.overrideStableID);
+      this._network = new StatsigNetwork_1.default(this._options, this._identity, this._errorBoundary);
+      this._logger = new StatsigLogger_1.default(this._options, this._identity, this._network, this._errorBoundary);
+      this._store = new StatsigStore_1.default(this._identity, this._logger.logConfigDefaultValueFallback, this._options.initializeValues);
+      this._errorBoundary._setStatsigMetadata(this._identity._statsigMetadata);
+      if (this._options.initializeValues != null) {
+        this._ready = true;
+        this._initCalled = true;
+        setTimeout(function () {
+          return _this._delayedSetup();
+        }, 20);
+      }
+    }
+    StatsigClient.prototype.setInitializeValues = function (initializeValues) {
+      var _this = this;
+      this._errorBoundary._capture('setInitializeValues', function () {
+        _this._store.bootstrap(initializeValues);
+        if (!_this._ready) {
+          // the sdk is usable and considered initialized when configured
+          // with initializeValues
+          _this._ready = true;
+          _this._initCalled = true;
+        }
+        // we wont have access to window/document/localStorage if these run on the server
+        // so try to run whenever this is called
+        _this._logger.sendSavedRequests();
+      }, function () {
+        _this._ready = true;
+        _this._initCalled = true;
+      });
+    };
+    StatsigClient.prototype.initializeAsync = function () {
+      return __awaiter(this, void 0, void 0, function () {
+        var _this = this;
+        return __generator(this, function (_a) {
+          return [2 /*return*/, this._errorBoundary._capture('initializeAsync', function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              var user;
+              var _this = this;
+              return __generator(this, function (_a) {
+                if (this._pendingInitPromise != null) {
+                  return [2 /*return*/, this._pendingInitPromise];
+                }
+                if (this._ready) {
+                  return [2 /*return*/, Promise.resolve()];
+                }
+                this._initCalled = true;
+                if (this._options.localMode) {
+                  return [2 /*return*/, Promise.resolve()];
+                }
+                user = this._identity._user;
+                this._pendingInitPromise = this._fetchAndSaveValues(user, this._options.initTimeoutMs).then(function () {
+                  return;
+                }).catch(function (e) {
+                  _this._errorBoundary._logError('initializeAsync:fetchAndSaveValues', e);
+                  return {
+                    success: false,
+                    message: e.message
+                  };
+                }).then(function () {
+                  return;
+                }).finally(function () {
+                  return __awaiter(_this, void 0, void 0, function () {
+                    return __generator(this, function (_a) {
+                      this._pendingInitPromise = null;
+                      this._ready = true;
+                      this._delayedSetup();
+                      return [2 /*return*/];
+                    });
+                  });
+                });
+
+                return [2 /*return*/, this._pendingInitPromise];
+              });
+            });
+          }, function () {
+            _this._ready = true;
+            _this._initCalled = true;
+            return Promise.resolve();
+          })];
+        });
+      });
+    };
+    StatsigClient.prototype.getEvaluationDetails = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getEvaluationDetails', function () {
+        return _this._store.getGlobalEvaluationDetails();
+      }, function () {
+        return {
+          time: Date.now(),
+          reason: StatsigStore_1.EvaluationReason.Error
+        };
+      });
+    };
+    /**
+     * Checks the value of a gate for the current user
+     * @param {string} gateName - the name of the gate to check
+     * @returns {boolean} - value of a gate for the user. Gates are "off" (return false) by default
+     * @throws Error if initialize() is not called first, or gateName is not a string
+     */
+    StatsigClient.prototype.checkGate = function (gateName) {
+      return this._checkGateImpl(gateName, 'checkGate');
+    };
+    StatsigClient.prototype.checkGateWithExposureLoggingDisabled = function (gateName) {
+      return this._checkGateImpl(gateName, 'checkGateWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logGateExposure = function (gateName) {
+      var _this = this;
+      this._errorBoundary._swallow('logGateExposure', function () {
+        _this._logGateExposureImpl(gateName);
+      });
+    };
+    /**
+     * Checks the value of a config for the current user
+     * @param {string} configName - the name of the config to get
+     * @returns {DynamicConfig} - value of a config for the user
+     * @throws Error if initialize() is not called first, or configName is not a string
+     */
+    StatsigClient.prototype.getConfig = function (configName) {
+      return this._getConfigImpl(configName, 'getConfig');
+    };
+    StatsigClient.prototype.getConfigWithExposureLoggingDisabled = function (configName) {
+      return this._getConfigImpl(configName, 'getConfigWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logConfigExposure = function (configName) {
+      var _this = this;
+      this._errorBoundary._swallow('logConfigExposure', function () {
+        _this._logConfigExposureImpl(configName);
+      });
+    };
+    StatsigClient.prototype.getExperiment = function (experimentName) {
+      return this.getConfig(experimentName);
+    };
+    StatsigClient.prototype.getExperimentWithExposureLoggingDisabled = function (experimentName) {
+      return this.getConfigWithExposureLoggingDisabled(experimentName);
+    };
+    StatsigClient.prototype.logExperimentExposure = function (experimentName) {
+      this.logConfigExposure(experimentName);
+    };
+    StatsigClient.prototype.getLayer = function (layerName) {
+      return this._getLayerImpl(layerName, 'getLayer');
+    };
+    StatsigClient.prototype.getLayerWithExposureLoggingDisabled = function (layerName) {
+      return this._getLayerImpl(layerName, 'getLayerWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logLayerParameterExposure = function (layerName, parameterName) {
+      var _this = this;
+      this._errorBoundary._swallow('logLayerParameterExposure', function () {
+        var layer = _this._getLayerFromStore(null, layerName);
+        _this._logLayerParameterExposureForLayer(layer, parameterName, true);
+      });
+    };
+    StatsigClient.prototype.logEvent = function (eventName, value, metadata) {
+      var _this = this;
+      if (value === void 0) {
+        value = null;
+      }
+      if (metadata === void 0) {
+        metadata = null;
+      }
+      this._errorBoundary._swallow('logEvent', function () {
+        if (!_this._logger || !_this._identity._sdkKey) {
+          throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_INITIALIZE_FOR_LOG_EVENT);
+        }
+        if (typeof eventName !== 'string' || eventName.length === 0) {
+          return;
+        }
+        var event = (0, LogEvent_1.default)(eventName, _this._identity._user, _this._identity._statsigMetadata, value, metadata);
+        _this._logger.log(event);
+      });
+    };
+    StatsigClient.prototype.updateUserWithValues = function (user, values) {
+      var _this = this;
+      var updateStartTime = Date.now();
+      var fireCompletionCallback;
+      return this._errorBoundary._capture('updateUserWithValues', function () {
+        if (!_this.initializeCalled()) {
+          throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_ASYNC_INITIALIZE);
+        }
+        fireCompletionCallback = function fireCompletionCallback(success, error) {
+          var cb = _this._options.updateUserCompletionCallback;
+          cb === null || cb === void 0 ? void 0 : cb(Date.now() - updateStartTime, success, error);
+        };
+        _this._identity._user = _this._normalizeUser(user);
+        _this._store.bootstrap(values);
+        fireCompletionCallback(true, null);
+        return true;
+      }, function () {
+        fireCompletionCallback === null || fireCompletionCallback === void 0 ? void 0 : fireCompletionCallback(false, 'Failed to update user. An unexpected error occured.');
+        return false;
+      });
+    };
+    StatsigClient.prototype.updateUser = function (user) {
+      return __awaiter(this, void 0, void 0, function () {
+        var updateStartTime, fireCompletionCallback;
+        var _this = this;
+        return __generator(this, function (_a) {
+          updateStartTime = Date.now();
+          return [2 /*return*/, this._errorBoundary._capture('updateUser', function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              var currentUser;
+              var _this = this;
+              return __generator(this, function (_a) {
+                switch (_a.label) {
+                  case 0:
+                    if (!this.initializeCalled()) {
+                      throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_ASYNC_INITIALIZE);
+                    }
+                    fireCompletionCallback = function fireCompletionCallback(success, error) {
+                      var cb = _this._options.updateUserCompletionCallback;
+                      cb === null || cb === void 0 ? void 0 : cb(Date.now() - updateStartTime, success, error);
+                    };
+                    this._identity._user = this._normalizeUser(user);
+                    this._store.updateUser();
+                    this._logger.resetDedupeKeys();
+                    if (!(this._pendingInitPromise != null)) return [3 /*break*/, 2];
+                    return [4 /*yield*/, this._pendingInitPromise];
+                  case 1:
+                    _a.sent();
+                    _a.label = 2;
+                  case 2:
+                    if (this._options.localMode) {
+                      fireCompletionCallback(true, null);
+                      return [2 /*return*/, Promise.resolve(true)];
+                    }
+                    currentUser = this._identity._user;
+                    this._pendingInitPromise = this._fetchAndSaveValues(currentUser).finally(function () {
+                      _this._pendingInitPromise = null;
+                    });
+                    return [2 /*return*/, this._pendingInitPromise.then(function () {
+                      fireCompletionCallback(true, null);
+                      return Promise.resolve(true);
+                    }).catch(function (error) {
+                      fireCompletionCallback(false, "Failed to update user: ".concat(error));
+                      return Promise.resolve(false);
+                    })];
+                }
+              });
+            });
+          }, function () {
+            fireCompletionCallback(false, 'Failed to update user. An unexpected error occured.');
+            return Promise.resolve(false);
+          })];
+        });
+      });
+    };
+    /**
+     * Informs the statsig SDK that the client is closing or shutting down
+     * so the SDK can clean up internal state
+     */
+    StatsigClient.prototype.shutdown = function () {
+      var _this = this;
+      this._errorBoundary._swallow('shutdown', function () {
+        _this._logger.shutdown();
+      });
+    };
+    /**
+     * @returns The Statsig stable ID used for device level experiments
+     */
+    StatsigClient.prototype.getStableID = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getStableID', function () {
+        return _this._identity._statsigMetadata.stableID;
+      }, function () {
+        return '';
+      });
+    };
+    StatsigClient.prototype.initializeCalled = function () {
+      return this._initCalled;
+    };
+    StatsigClient.prototype.overrideGate = function (gate, result) {
+      this._setOverride('gates', gate, result);
+    };
+    StatsigClient.prototype.overrideConfig = function (config, result) {
+      this._setOverride('configs', config, result);
+    };
+    StatsigClient.prototype.overrideLayer = function (layer, result) {
+      this._setOverride('layers', layer, result);
+    };
+    StatsigClient.prototype.setOverrides = function (overrides) {
+      var _this = this;
+      this._errorBoundary._swallow('setOverrides', function () {
+        _this._overrides = overrides !== null && overrides !== void 0 ? overrides : (0, LocalOverrides_1.makeEmptyOverrides)();
+        (0, LocalOverrides_1.saveOverridesToLocalStorage)(_this._overrides);
+      });
+    };
+    StatsigClient.prototype.getOverrides = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getOverrides', function () {
+        return _this._overrides;
+      }, function () {
+        return (0, LocalOverrides_1.makeEmptyOverrides)();
+      });
+    };
+    // Private
+    StatsigClient.prototype._delayedSetup = function () {
+      var _this = this;
+      this._errorBoundary._swallow('delayedSetup', function () {
+        _this._identity.saveStableID();
+        _this._logger.sendSavedRequests().then(function () {
+          /* noop */
+        });
+      });
+    };
+    StatsigClient.prototype._normalizeUser = function (user) {
+      var userCopy = {};
+      try {
+        userCopy = JSON.parse(JSON.stringify(user));
+      } catch (error) {
+        throw new Errors_1.StatsigInvalidArgumentError('User object must be convertable to JSON string.');
+      }
+      if (this._options.environment != null) {
+        userCopy = __assign(__assign({}, userCopy), {
+          statsigEnvironment: this._options.environment
+        });
+      }
+      return userCopy;
+    };
+    StatsigClient.prototype._ensureStoreLoaded = function () {
+      if (!this._store.isLoaded()) {
+        throw new Errors_1.StatsigUninitializedError();
+      }
+    };
+    StatsigClient.prototype._getEvaluationDetailsForError = function () {
+      return {
+        time: Date.now(),
+        reason: StatsigStore_1.EvaluationReason.Error
+      };
+    };
+    StatsigClient.prototype._fetchAndSaveValues = function (user, timeout) {
+      if (timeout === void 0) {
+        timeout = this._options.initTimeoutMs;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var sinceTime, previousDerivedFields;
+        var _this = this;
+        return __generator(this, function (_a) {
+          sinceTime = null;
+          sinceTime = this._store.getLastUpdateTime(user);
+          previousDerivedFields = this._store.getPreviousDerivedFields(user);
+          return [2 /*return*/, this._network.fetchValues(user, sinceTime, timeout, previousDerivedFields).eventually(function (json) {
+            var _a;
+            if (!(0, ResponseVerification_1.verifySDKKeyUsed)(json, (_a = _this._sdkKey) !== null && _a !== void 0 ? _a : '', _this._errorBoundary)) {
+              return;
+            }
+            if (json === null || json === void 0 ? void 0 : json.has_updates) {
+              _this._store.save(user, json, false);
+            }
+          }).then(function (json) {
+            return __awaiter(_this, void 0, void 0, function () {
+              var _this = this;
+              return __generator(this, function (_a) {
+                return [2 /*return*/, this._errorBoundary._swallow('fetchAndSaveValues', function () {
+                  return __awaiter(_this, void 0, void 0, function () {
+                    var _a;
+                    return __generator(this, function (_b) {
+                      switch (_b.label) {
+                        case 0:
+                          if (!(0, ResponseVerification_1.verifySDKKeyUsed)(json, (_a = this._sdkKey) !== null && _a !== void 0 ? _a : '', this._errorBoundary)) {
+                            return [2 /*return*/];
+                          }
+
+                          if (!(json === null || json === void 0 ? void 0 : json.has_updates)) return [3 /*break*/, 2];
+                          return [4 /*yield*/, this._store.save(user, json)];
+                        case 1:
+                          _b.sent();
+                          return [3 /*break*/, 3];
+                        case 2:
+                          if (json === null || json === void 0 ? void 0 : json.is_no_content) {
+                            this._store.setEvaluationReason(StatsigStore_1.EvaluationReason.NetworkNotModified);
+                          }
+                          _b.label = 3;
+                        case 3:
+                          return [2 /*return*/];
+                      }
+                    });
+                  });
+                })];
+              });
+            });
+          })];
+        });
+      });
+    };
+
+    StatsigClient.prototype._checkGateImpl = function (gateName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (typeof _this._overrides.gates[gateName] === 'boolean') {
+          return _this._overrides.gates[gateName];
+        }
+        var result = _this._getGateFromStore(gateName);
+        if (callsite === 'checkGate') {
+          _this._logGateExposureImpl(gateName, result);
+        }
+        return result.gate.value === true;
+      }, function () {
+        return false;
+      });
+    };
+    StatsigClient.prototype._getGateFromStore = function (gateName) {
+      this._ensureStoreLoaded();
+      if (typeof gateName !== 'string' || gateName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the gateName.');
+      }
+      return this._store.checkGate(gateName);
+    };
+    StatsigClient.prototype._logGateExposureImpl = function (gateName, fetchResult) {
+      var isManualExposure = !fetchResult;
+      var result = fetchResult !== null && fetchResult !== void 0 ? fetchResult : this._getGateFromStore(gateName);
+      var gate = result.gate;
+      this._logger.logGateExposure(this._identity._user, gateName, gate.value, gate.rule_id, gate.secondary_exposures, result.evaluationDetails, isManualExposure);
+    };
+    StatsigClient.prototype._getConfigImpl = function (configName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (_this._overrides.configs[configName]) {
+          return new DynamicConfig_1.default(configName, _this._overrides.configs[configName], 'local_override', {
+            reason: StatsigStore_1.EvaluationReason.LocalOverride,
+            time: Date.now()
+          });
+        }
+        var result = _this._getConfigFromStore(configName);
+        if (callsite === 'getConfig') {
+          _this._logConfigExposureImpl(configName, result);
+        }
+        return result;
+      }, function () {
+        return _this._getEmptyConfig(configName);
+      });
+    };
+    StatsigClient.prototype._getConfigFromStore = function (configName) {
+      this._ensureStoreLoaded();
+      if (typeof configName !== 'string' || configName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the configName.');
+      }
+      return this._store.getConfig(configName);
+    };
+    StatsigClient.prototype._logConfigExposureImpl = function (configName, config) {
+      var isManualExposure = !config;
+      var localConfig = config !== null && config !== void 0 ? config : this._getConfigFromStore(configName);
+      this._logger.logConfigExposure(this._identity._user, configName, localConfig._ruleID, localConfig._secondaryExposures, localConfig._evaluationDetails, isManualExposure);
+    };
+    StatsigClient.prototype._getLayerImpl = function (layerName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (_this._overrides.layers[layerName]) {
+          return Layer_1.default._create(layerName, _this._overrides.layers[layerName], 'local_override', {
+            reason: StatsigStore_1.EvaluationReason.LocalOverride,
+            time: Date.now()
+          });
+        }
+        var logFunc = callsite === 'getLayer' ? _this._logLayerParameterExposureForLayer : null;
+        return _this._getLayerFromStore(logFunc, layerName);
+      }, function () {
+        return Layer_1.default._create(layerName, {}, '', _this._getEvaluationDetailsForError());
+      });
+    };
+    StatsigClient.prototype._getLayerFromStore = function (logParameterFunction, layerName) {
+      this._ensureStoreLoaded();
+      if (typeof layerName !== 'string' || layerName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the layerName.');
+      }
+      return this._store.getLayer(logParameterFunction, layerName);
+    };
+    StatsigClient.prototype._getEmptyConfig = function (configName) {
+      return new DynamicConfig_1.default(configName, {}, '', this._getEvaluationDetailsForError());
+    };
+    StatsigClient.prototype._setOverride = function (type, key, result) {
+      if (result == null) {
+        delete this._overrides[type][key];
+      } else {
+        this._overrides[type][key] = result;
+      }
+      this.setOverrides(this._overrides);
+    };
+    return StatsigClient;
+  }();
+  StatsigClient$1.default = StatsigClient;
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.EvaluationReason = exports.DynamicConfig = void 0;
+  var Errors_1 = Errors;
+  var StatsigClient_1 = __importDefault(StatsigClient$1);
+  var StatsigStore_1 = StatsigStore;
+  var DynamicConfig_1 = DynamicConfig$1;
+  Object.defineProperty(exports, "DynamicConfig", {
+    enumerable: true,
+    get: function get() {
+      return __importDefault(DynamicConfig_1).default;
+    }
+  });
+  var StatsigStore_2 = StatsigStore;
+  Object.defineProperty(exports, "EvaluationReason", {
+    enumerable: true,
+    get: function get() {
+      return StatsigStore_2.EvaluationReason;
+    }
+  });
+  var Statsig = /** @class */function () {
+    function Statsig() {}
+    Statsig.initialize = function (sdkKey, user, options) {
+      var _a;
+      return __awaiter(this, void 0, void 0, function () {
+        var inst;
+        return __generator(this, function (_b) {
+          inst = (_a = Statsig.instance) !== null && _a !== void 0 ? _a : new StatsigClient_1.default(sdkKey, user, options);
+          if (!Statsig.instance) {
+            Statsig.instance = inst;
+          }
+          return [2 /*return*/, inst.initializeAsync()];
+        });
+      });
+    };
+    Statsig.setInitializeValues = function (initializeValues) {
+      Statsig._getClientX().setInitializeValues(initializeValues);
+    };
+    // Gate
+    Statsig.checkGate = function (gateName) {
+      return Statsig._getClientX().checkGate(gateName);
+    };
+    Statsig.checkGateWithExposureLoggingDisabled = function (gateName) {
+      return Statsig._getClientX().checkGateWithExposureLoggingDisabled(gateName);
+    };
+    Statsig.manuallyLogGateExposure = function (gateName) {
+      Statsig._getClientX().logGateExposure(gateName);
+    };
+    // Config
+    Statsig.getConfig = function (configName) {
+      return Statsig._getClientX().getConfig(configName);
+    };
+    Statsig.getConfigWithExposureLoggingDisabled = function (configName) {
+      return Statsig._getClientX().getConfigWithExposureLoggingDisabled(configName);
+    };
+    Statsig.manuallyLogConfigExposure = function (configName) {
+      Statsig._getClientX().logConfigExposure(configName);
+    };
+    // Experiment
+    Statsig.getExperiment = function (experimentName) {
+      return Statsig._getClientX().getExperiment(experimentName);
+    };
+    Statsig.getExperimentWithExposureLoggingDisabled = function (experimentName) {
+      return Statsig._getClientX().getExperimentWithExposureLoggingDisabled(experimentName);
+    };
+    Statsig.manuallyLogExperimentExposure = function (configName) {
+      Statsig._getClientX().logExperimentExposure(configName);
+    };
+    // Layer
+    Statsig.getLayer = function (layerName) {
+      return Statsig._getClientX().getLayer(layerName);
+    };
+    Statsig.getLayerWithExposureLoggingDisabled = function (layerName) {
+      return Statsig._getClientX().getLayerWithExposureLoggingDisabled(layerName);
+    };
+    Statsig.manuallyLogLayerParameterExposure = function (layerName, parameterName) {
+      Statsig._getClientX().logLayerParameterExposure(layerName, parameterName);
+    };
+    Statsig.logEvent = function (eventName, value, metadata) {
+      if (value === void 0) {
+        value = null;
+      }
+      if (metadata === void 0) {
+        metadata = null;
+      }
+      return Statsig._getClientX().logEvent(eventName, value, metadata);
+    };
+    Statsig.updateUser = function (user) {
+      return Statsig._getClientX().updateUser(user);
+    };
+    Statsig.updateUserWithValues = function (user, values) {
+      return Statsig._getClientX().updateUserWithValues(user, values);
+    };
+    Statsig.shutdown = function () {
+      Statsig._getClientX().shutdown();
+      Statsig.instance = null;
+    };
+    Statsig.overrideGate = function (gate, result) {
+      Statsig._getClientX().overrideGate(gate, result);
+    };
+    Statsig.overrideConfig = function (config, result) {
+      Statsig._getClientX().overrideConfig(config, result);
+    };
+    Statsig.overrideLayer = function (layer, result) {
+      Statsig._getClientX().overrideLayer(layer, result);
+    };
+    Statsig.setOverrides = function (overrides) {
+      Statsig._getClientX().setOverrides(overrides);
+    };
+    Statsig.getOverrides = function () {
+      return Statsig._getClientX().getOverrides();
+    };
+    /**
+     * @returns The Statsig stable ID used for device level experiments
+     */
+    Statsig.getStableID = function () {
+      return Statsig._getClientX().getStableID();
+    };
+    /**
+     *
+     * @returns The reason and time associated with the evaluation for the current set
+     * of gates and configs
+     */
+    Statsig.getEvaluationDetails = function () {
+      var _a, _b;
+      return (_b = (_a = Statsig.instance) === null || _a === void 0 ? void 0 : _a.getEvaluationDetails()) !== null && _b !== void 0 ? _b : {
+        reason: StatsigStore_1.EvaluationReason.Uninitialized,
+        time: 0
+      };
+    };
+    /**
+     *
+     * @returns true if initialize has already been called, false otherwise
+     */
+    Statsig.initializeCalled = function () {
+      return Statsig.instance != null && Statsig.instance.initializeCalled();
+    };
+    Statsig._getClientX = function () {
+      if (!Statsig.instance) {
+        throw new Errors_1.StatsigUninitializedError();
+      }
+      return Statsig.instance;
+    };
+    Statsig.instance = null;
+    return Statsig;
+  }();
+  exports.default = Statsig;
+  }(dist));
+
+  var Statsig = /*@__PURE__*/getDefaultExportFromCjs(dist);
+
+  /**
+   * The identifiers for the user. Options are restricted to the set that is currently supported.
+   */
+
+  /**
+   * Base client options.
+   * @interface BaseClientOptions
+   * @property {FeatureGateEnvironment} environment - The environment for the client.
+   * @property {string} targetApp - The target app for the client.
+   * @property {AnalyticsWebClient} analyticsWebClient - The analytics web client.
+   * @property {PerimeterType} perimeter - The perimeter for the client.
+   */
+
+  /**
+   * The options for the client.
+   * @interface ClientOptions
+   * @extends {BaseClientOptions}
+   * @property {string} apiKey - The API key for the client.
+   * @property {fetchTimeoutMs} fetchTimeoutMs - The timeout for the fetch request in milliseconds. Defaults to 5000.
+   * @property {boolean} useGatewayURL - Whether to use the gateway URL. Defaults to false.
+   */
+
+  /**
+   * The custom attributes for the user.
+   */
+
+  var FeatureGateEnvironment = /*#__PURE__*/function (FeatureGateEnvironment) {
+    FeatureGateEnvironment["Development"] = "development";
+    FeatureGateEnvironment["Staging"] = "staging";
+    FeatureGateEnvironment["Production"] = "production";
+    return FeatureGateEnvironment;
+  }({});
+  var PerimeterType = /*#__PURE__*/function (PerimeterType) {
+    PerimeterType["COMMERCIAL"] = "commercial";
+    PerimeterType["FEDRAMP_MODERATE"] = "fedramp-moderate";
+    return PerimeterType;
+  }({});
+
+  var CLIENT_VERSION = "4.17.0";
+
+  function _inherits(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function");
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        writable: true,
+        configurable: true
+      }
+    });
+    Object.defineProperty(subClass, "prototype", {
+      writable: false
+    });
+    if (superClass) _setPrototypeOf(subClass, superClass);
+  }
+
+  function _assertThisInitialized(self) {
+    if (self === void 0) {
+      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    }
+    return self;
+  }
+
+  function _possibleConstructorReturn(self, call) {
+    if (call && (_typeof$1(call) === "object" || typeof call === "function")) {
+      return call;
+    } else if (call !== void 0) {
+      throw new TypeError("Derived constructors may only return object or undefined");
+    }
+    return _assertThisInitialized(self);
+  }
+
+  function _getPrototypeOf(o) {
+    _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
+      return o.__proto__ || Object.getPrototypeOf(o);
+    };
+    return _getPrototypeOf(o);
+  }
+
+  function _isNativeFunction(fn) {
+    try {
+      return Function.toString.call(fn).indexOf("[native code]") !== -1;
+    } catch (e) {
+      return typeof fn === "function";
+    }
+  }
+
+  function _wrapNativeSuper(Class) {
+    var _cache = typeof Map === "function" ? new Map() : undefined;
+    _wrapNativeSuper = function _wrapNativeSuper(Class) {
+      if (Class === null || !_isNativeFunction(Class)) return Class;
+      if (typeof Class !== "function") {
+        throw new TypeError("Super expression must either be null or a function");
+      }
+      if (typeof _cache !== "undefined") {
+        if (_cache.has(Class)) return _cache.get(Class);
+        _cache.set(Class, Wrapper);
+      }
+      function Wrapper() {
+        return _construct(Class, arguments, _getPrototypeOf(this).constructor);
+      }
+      Wrapper.prototype = Object.create(Class.prototype, {
+        constructor: {
+          value: Wrapper,
+          enumerable: false,
+          writable: true,
+          configurable: true
+        }
+      });
+      return _setPrototypeOf(Wrapper, Class);
+    };
+    return _wrapNativeSuper(Class);
+  }
+
+  function _createSuper(Derived) {
+    var hasNativeReflectConstruct = _isNativeReflectConstruct();
+    return function _createSuperInternal() {
+      var Super = _getPrototypeOf(Derived),
+        result;
+      if (hasNativeReflectConstruct) {
+        var NewTarget = _getPrototypeOf(this).constructor;
+        result = Reflect.construct(Super, arguments, NewTarget);
+      } else {
+        result = Super.apply(this, arguments);
+      }
+      return _possibleConstructorReturn(this, result);
+    };
+  }
+  function _isNativeReflectConstruct() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var ResponseError = /*#__PURE__*/function (_Error) {
+    _inherits(ResponseError, _Error);
+    var _super = _createSuper(ResponseError);
+    function ResponseError(message) {
+      _classCallCheck(this, ResponseError);
+      return _super.call(this, message);
+    }
+    return _createClass(ResponseError);
+  }( /*#__PURE__*/_wrapNativeSuper(Error));
+
+  function ownKeys$2(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$2(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$2(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var DEFAULT_REQUEST_TIMEOUT_MS = 5000;
+  var PROD_BASE_URL = 'https://api.atlassian.com/flags';
+  var STAGING_BASE_URL = 'https://api.stg.atlassian.com/flags';
+  var DEV_BASE_URL = 'https://api.dev.atlassian.com/flags';
+  var FEDM_STAGING_BASE_URL = 'https://api.stg.atlassian-us-gov-mod.com/flags';
+  var FEDM_PROD_BASE_URL = 'https://api.atlassian-us-gov-mod.com/flags';
+  var GATEWAY_BASE_URL = '/gateway/api/flags';
+  var Fetcher = /*#__PURE__*/function () {
+    function Fetcher() {
+      _classCallCheck(this, Fetcher);
+    }
+    _createClass(Fetcher, null, [{
+      key: "fetchClientSdk",
+      value: function () {
+        var _fetchClientSdk = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
+          var targetApp, url;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                targetApp = fetcherOptions.targetApp;
+                url = "/api/v2/frontend/clientSdkKey/".concat(targetApp);
+                _context.prev = 2;
+                _context.next = 5;
+                return this.fetchRequest(url, 'GET', fetcherOptions);
+              case 5:
+                return _context.abrupt("return", _context.sent);
+              case 8:
+                _context.prev = 8;
+                _context.t0 = _context["catch"](2);
+                if (!(_context.t0 instanceof Error)) {
+                  _context.next = 12;
+                  break;
+                }
+                throw _context.t0;
+              case 12:
+                throw Error('Failed to retrieve client sdk key');
+              case 13:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, this, [[2, 8]]);
+        }));
+        function fetchClientSdk(_x) {
+          return _fetchClientSdk.apply(this, arguments);
+        }
+        return fetchClientSdk;
+      }()
+    }, {
+      key: "fetchExperimentValues",
+      value: function () {
+        var _fetchExperimentValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
+          var requestBody;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                requestBody = {
+                  identifiers: identifiers,
+                  customAttributes: customAttributes,
+                  targetApp: fetcherOptions.targetApp
+                };
+                _context2.prev = 1;
+                _context2.next = 4;
+                return this.fetchRequest('/api/v2/frontend/experimentValues', 'POST', fetcherOptions, requestBody);
+              case 4:
+                return _context2.abrupt("return", _context2.sent);
+              case 7:
+                _context2.prev = 7;
+                _context2.t0 = _context2["catch"](1);
+                if (!(_context2.t0 instanceof Error)) {
+                  _context2.next = 11;
+                  break;
+                }
+                throw _context2.t0;
+              case 11:
+                throw Error('Failed to retrieve experiment values');
+              case 12:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, this, [[1, 7]]);
+        }));
+        function fetchExperimentValues(_x2, _x3, _x4) {
+          return _fetchExperimentValues.apply(this, arguments);
+        }
+        return fetchExperimentValues;
+      }()
+    }, {
+      key: "handleResponseError",
+      value: function () {
+        var _handleResponseError = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(response) {
+          var body;
+          return regenerator.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
+              case 0:
+                if (response.ok) {
+                  _context3.next = 5;
+                  break;
+                }
+                _context3.next = 3;
+                return response.text();
+              case 3:
+                body = _context3.sent;
+                throw new ResponseError("Non 2xx response status received, status: ".concat(response.status, ", body: ").concat(JSON.stringify(body)));
+              case 5:
+                if (!(response.status === 204)) {
+                  _context3.next = 7;
+                  break;
+                }
+                throw new ResponseError('Unexpected 204 response');
+              case 7:
+              case "end":
+                return _context3.stop();
+            }
+          }, _callee3);
+        }));
+        function handleResponseError(_x5) {
+          return _handleResponseError.apply(this, arguments);
+        }
+        return handleResponseError;
+      }()
+    }, {
+      key: "extractResponseBody",
+      value: function () {
+        var _extractResponseBody = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(response) {
+          var value;
+          return regenerator.wrap(function _callee4$(_context4) {
+            while (1) switch (_context4.prev = _context4.next) {
+              case 0:
+                _context4.next = 2;
+                return response.text();
+              case 2:
+                value = _context4.sent;
+                return _context4.abrupt("return", JSON.parse(value));
+              case 4:
+              case "end":
+                return _context4.stop();
+            }
+          }, _callee4);
+        }));
+        function extractResponseBody(_x6) {
+          return _extractResponseBody.apply(this, arguments);
+        }
+        return extractResponseBody;
+      }()
+    }, {
+      key: "getBaseUrl",
+      value: function getBaseUrl(serviceEnv) {
+        var useGatewayUrl = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+        var perimeter = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : PerimeterType.COMMERCIAL;
+        if (useGatewayUrl) {
+          return GATEWAY_BASE_URL;
+        }
+        if (perimeter === PerimeterType.FEDRAMP_MODERATE) {
+          switch (serviceEnv) {
+            case FeatureGateEnvironment.Production:
+              return FEDM_PROD_BASE_URL;
+            case FeatureGateEnvironment.Staging:
+              return FEDM_STAGING_BASE_URL;
+            default:
+              throw new Error("Invalid environment \"".concat(serviceEnv, "\" for \"").concat(perimeter, "\" perimeter"));
+          }
+        } else if (perimeter === PerimeterType.COMMERCIAL) {
+          switch (serviceEnv) {
+            case FeatureGateEnvironment.Development:
+              return DEV_BASE_URL;
+            case FeatureGateEnvironment.Staging:
+              return STAGING_BASE_URL;
+            default:
+              return PROD_BASE_URL;
+          }
+        } else {
+          throw new Error("Invalid perimeter \"".concat(perimeter, "\""));
+        }
+      }
+    }, {
+      key: "fetchRequest",
+      value: function () {
+        var _fetchRequest = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
+          var baseUrl, fetchTimeout, abortSignal, abortController, response;
+          return regenerator.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                baseUrl = Fetcher.getBaseUrl(fetcherOptions.environment, fetcherOptions.useGatewayURL, fetcherOptions.perimeter);
+                fetchTimeout = fetcherOptions.fetchTimeoutMs || DEFAULT_REQUEST_TIMEOUT_MS;
+                if (AbortSignal.timeout) {
+                  abortSignal = AbortSignal.timeout(fetchTimeout);
+                } else if (AbortController) {
+                  abortController = new AbortController();
+                  abortSignal = abortController.signal;
+                  setTimeout(function () {
+                    return abortController.abort();
+                  }, fetchTimeout);
+                }
+                _context5.next = 5;
+                return fetch("".concat(baseUrl).concat(path), _objectSpread$2({
+                  method: method,
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'X-Client-Name': 'feature-gate-js-client',
+                    'X-Client-Version': CLIENT_VERSION,
+                    'X-API-KEY': fetcherOptions.apiKey
+                  },
+                  signal: abortSignal
+                }, body && {
+                  body: JSON.stringify(body)
+                }));
+              case 5:
+                response = _context5.sent;
+                _context5.next = 8;
+                return this.handleResponseError(response);
+              case 8:
+                _context5.next = 10;
+                return this.extractResponseBody(response);
+              case 10:
+                return _context5.abrupt("return", _context5.sent);
+              case 11:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, this);
+        }));
+        function fetchRequest(_x7, _x8, _x9, _x10) {
+          return _fetchRequest.apply(this, arguments);
+        }
+        return fetchRequest;
+      }()
+    }]);
+    return Fetcher;
+  }();
+
+  var _excluded = ["sdkKey", "updateUserCompletionCallback", "perimeter"];
+  function ownKeys$1(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$1(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$1(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var DEFAULT_CLIENT_KEY = 'client-default-key';
+  // the default event logging api is the Atlassian proxy rather than Statsig's domain, to avoid ad blockers
+  var DEFAULT_EVENT_LOGGING_API = 'https://xp.atlassian.com/v1/';
+
+  /**
+   * Access the FeatureGates object via the default export.
+   * ```ts
+   * import FeatureGates from '@atlaskit/feature-gate-js-client';
+   * ```
+   */
+  var FeatureGates = /*#__PURE__*/function () {
+    function FeatureGates() {
+      _classCallCheck(this, FeatureGates);
+    }
+    _createClass(FeatureGates, null, [{
+      key: "initialize",
+      value:
+      /**
+       * @description
+       * This method initializes the client using a network call to fetch the bootstrap values.
+       * If the client is inialized with an `analyticsWebClient`, it will send an operational event
+       * to GASv3 with the following attributes:
+       * - targetApp: the target app of the client
+       * - clientVersion: the version of the client
+       * - success: whether the initialization was successful
+       * - startTime: the time when the initialization started
+       * - totalTime: the total time it took to initialize the client
+       * - apiKey: the api key used to initialize the client
+       * @param clientOptions {ClientOptions}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @returns {Promise<void>}
+       */
+      function () {
+        var _initialize = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
+          var startTime;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                if (!FeatureGates.initPromise) {
+                  _context.next = 3;
+                  break;
+                }
+                if (!FeatureGates.shallowEquals(clientOptions, FeatureGates.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context.abrupt("return", FeatureGates.initPromise);
+              case 3:
+                startTime = performance.now();
+                FeatureGates.initOptions = clientOptions;
+                FeatureGates.initPromise = FeatureGates.init(clientOptions, identifiers, customAttributes).then(function () {
+                  FeatureGates.initCompleted = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  FeatureGates.fireClientEvent(startTime, totalTime, 'initialize', FeatureGates.initCompleted, clientOptions.apiKey);
+                });
+                return _context.abrupt("return", FeatureGates.initPromise);
+              case 7:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee);
+        }));
+        function initialize(_x, _x2, _x3) {
+          return _initialize.apply(this, arguments);
+        }
+        return initialize;
+      }()
+    }, {
+      key: "fireClientEvent",
+      value: function fireClientEvent(startTime, totalTime, action, success) {
+        var _FeatureGates$initOpt;
+        var apiKey = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : undefined;
+        (_FeatureGates$initOpt = FeatureGates.initOptions.analyticsWebClient) === null || _FeatureGates$initOpt === void 0 || _FeatureGates$initOpt.then(function (analyticsWebClient) {
+          var attributes = _objectSpread$1({
+            targetApp: FeatureGates.initOptions.targetApp,
+            clientVersion: CLIENT_VERSION,
+            success: success,
+            startTime: startTime,
+            totalTime: totalTime
+          }, apiKey && {
+            apiKey: apiKey
+          });
+          analyticsWebClient.sendOperationalEvent({
+            action: action,
+            actionSubject: 'featureGatesClient',
+            attributes: attributes,
+            tags: ['measurement'],
+            source: '@atlaskit/feature-gate-js-client'
+          });
+        }).catch(function (err) {
+          if (FeatureGates.initOptions.environment !== FeatureGateEnvironment.Production) {
+            // eslint-disable-next-line no-console
+            console.error('Analytics web client promise did not resolve', err);
+          }
+        });
+      }
+    }, {
+      key: "initializeFromValues",
+      value: function () {
+        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, identifiers, customAttributes) {
+          var initializeValues,
+            startTime,
+            _args2 = arguments;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                initializeValues = _args2.length > 3 && _args2[3] !== undefined ? _args2[3] : {};
+                if (!FeatureGates.initPromise) {
+                  _context2.next = 4;
+                  break;
+                }
+                if (!FeatureGates.shallowEquals(clientOptions, FeatureGates.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context2.abrupt("return", FeatureGates.initPromise);
+              case 4:
+                startTime = performance.now();
+                FeatureGates.initOptions = clientOptions;
+                FeatureGates.initPromise = FeatureGates.initFromValues(clientOptions, identifiers, customAttributes, initializeValues).then(function () {
+                  FeatureGates.initCompleted = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  FeatureGates.fireClientEvent(startTime, totalTime, 'initializeFromValues', FeatureGates.initCompleted);
+                });
+                return _context2.abrupt("return", FeatureGates.initPromise);
+              case 8:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2);
+        }));
+        function initializeFromValues(_x4, _x5, _x6) {
+          return _initializeFromValues.apply(this, arguments);
+        }
+        return initializeFromValues;
+      }()
+      /**
+       * This method updates the user using a network call to fetch the new set of values.
+       * @param fetchOptions {FetcherOptions}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       */
+    }, {
+      key: "updateUser",
+      value: function () {
+        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(fetchOptions, identifiers, customAttributes) {
+          var initializeValuesProducer;
+          return regenerator.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
+              case 0:
+                initializeValuesProducer = function initializeValuesProducer() {
+                  return Fetcher.fetchExperimentValues(fetchOptions, identifiers, customAttributes).then(function (_ref) {
+                    var experimentValues = _ref.experimentValues,
+                      customAttributes = _ref.customAttributes;
+                    return {
+                      experimentValues: experimentValues,
+                      customAttributesFromFetch: customAttributes
+                    };
+                  });
+                };
+                _context3.next = 3;
+                return FeatureGates.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+              case 3:
+              case "end":
+                return _context3.stop();
+            }
+          }, _callee3);
+        }));
+        function updateUser(_x7, _x8, _x9) {
+          return _updateUser.apply(this, arguments);
+        }
+        return updateUser;
+      }()
+      /**
+       * This method updates the user given a new set of bootstrap values obtained from one of the server-side SDKs.
+       *
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @param initializeValues {Record<string,unknown>}
+       */
+    }, {
+      key: "updateUserWithValues",
+      value: function () {
+        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(identifiers, customAttributes) {
+          var initializeValues,
+            initializeValuesProducer,
+            _args4 = arguments;
+          return regenerator.wrap(function _callee4$(_context4) {
+            while (1) switch (_context4.prev = _context4.next) {
+              case 0:
+                initializeValues = _args4.length > 2 && _args4[2] !== undefined ? _args4[2] : {};
+                initializeValuesProducer = function initializeValuesProducer() {
+                  return Promise.resolve({
+                    experimentValues: initializeValues,
+                    customAttributesFromFetch: customAttributes
+                  });
+                };
+                _context4.next = 4;
+                return FeatureGates.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+              case 4:
+              case "end":
+                return _context4.stop();
+            }
+          }, _callee4);
+        }));
+        function updateUserWithValues(_x10, _x11) {
+          return _updateUserWithValues.apply(this, arguments);
+        }
+        return updateUserWithValues;
+      }()
+    }, {
+      key: "initializeCalled",
+      value: function initializeCalled() {
+        return FeatureGates.initPromise != null;
+      }
+    }, {
+      key: "initializeCompleted",
+      value: function initializeCompleted() {
+        return FeatureGates.initCompleted;
+      }
+
+      /**
+       * Returns the value for a feature gate. Returns false if there are errors.
+       * @param {string} gateName - The name of the feature gate.
+       * @param {Object} options
+       * @param {boolean} options.fireGateExposure
+       *        Whether or not to fire the exposure event for the gate. Defaults to true.
+       *        To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogGateExposure}
+       *        (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       */
+    }, {
+      key: "checkGate",
+      value: function checkGate(gateName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireGateExpo = options.fireGateExposure,
+            fireGateExposure = _options$fireGateExpo === void 0 ? true : _options$fireGateExpo;
+          var evalMethod = fireGateExposure ? Statsig.checkGate.bind(Statsig) : Statsig.checkGateWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(gateName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!FeatureGates.hasCheckGateErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred checking the feature gate. Only the first occurrence of this error is logged.',
+              gateName: gateName,
+              error: error
+            });
+            FeatureGates.hasCheckGateErrorOccurred = true;
+          }
+          return false;
+        }
+      }
+
+      /**
+       * Manually log a gate exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated a gate earlier via {@link FeatureGates.checkGate} where <code>options.fireGateExposure</code> is false.
+       * @param gateName
+       */
+    }, {
+      key: "manuallyLogGateExposure",
+      value: function manuallyLogGateExposure(gateName) {
+        Statsig.manuallyLogGateExposure(gateName);
+      }
+
+      /**
+       * Returns the entire config for a given experiment.
+       *
+       * @param {string} experimentName - The name of the experiment
+       * @param {Object} options
+       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event for the experiment. Defaults to true. To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * @returns The config for an experiment
+       * @example
+       * ```ts
+       * const experimentConfig = FeatureGates.getExperiment('example-experiment-name');
+       * const backgroundColor: string = experimentConfig.get('backgroundColor', 'yellow');
+       * ```
+       */
+    }, {
+      key: "getExperiment",
+      value: function getExperiment(experimentName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireExperime = options.fireExperimentExposure,
+            fireExperimentExposure = _options$fireExperime === void 0 ? true : _options$fireExperime;
+          var evalMethod = fireExperimentExposure ? Statsig.getExperiment.bind(Statsig) : Statsig.getExperimentWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(experimentName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!FeatureGates.hasGetExperimentErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the experiment. Only the first occurrence of this error is logged.',
+              experimentName: experimentName,
+              error: error
+            });
+            FeatureGates.hasGetExperimentErrorOccurred = true;
+          }
+
+          // Return a default value
+          return new dist.DynamicConfig(experimentName, {}, '', {
+            time: Date.now(),
+            reason: dist.EvaluationReason.Error
+          });
+        }
+      }
+
+      /**
+       * Returns the value of a given parameter in an experiment config.
+       *
+       * @template T
+       * @param {string} experimentName - The name of the experiment
+       * @param {string} parameterName - The name of the parameter to fetch from the experiment config
+       * @param {T} defaultValue - The value to serve if the experiment or parameter do not exist, or if the returned value does not match the expected type.
+       * @param {Object} options
+       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event for the experiment. Defaults to true. To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
+       * @param {function} options.typeGuard - A function that asserts that the return value has the expected type. If this function returns false, then the default value will be returned instead. This can be set to protect your code from unexpected values being set remotely. By default, this will be done by asserting that the default value and value are the same primitive type.
+       * @returns The value of the parameter if the experiment and parameter both exist, otherwise the default value.
+       * @example
+       ``` ts
+       type ValidColor = 'blue' | 'red' | 'yellow';
+       type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
+        const isValidColor: ValidColorTypeCheck =
+          (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
+        const buttonColor: ValidColor = FeatureGates.getExperimentValue(
+          'example-experiment-name',
+          'backgroundColor',
+          'yellow',
+          {
+              typeGuard: isValidColor
+          }
+       );
+       ```
+      */
+    }, {
+      key: "getExperimentValue",
+      value: function getExperimentValue(experimentName, parameterName, defaultValue) {
+        var options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var experiment = FeatureGates.getExperiment(experimentName, options);
+        try {
+          var typeGuard = options.typeGuard;
+          return experiment.get(parameterName, defaultValue, typeGuard);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!FeatureGates.hasGetExperimentValueErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the experiment value. Only the first occurrence of this error is logged.',
+              experimentName: experimentName,
+              defaultValue: defaultValue,
+              options: options,
+              error: error
+            });
+            FeatureGates.hasGetExperimentValueErrorOccurred = true;
+          }
+          return defaultValue;
+        }
+      }
+
+      /**
+       * Manually log an experiment exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated an experiment earlier via {@link FeatureGates.getExperimentValue} or
+       * {@link FeatureGates.getExperiment} where <code>options.fireExperimentExposure</code> is false.
+       * @param experimentName
+       */
+    }, {
+      key: "manuallyLogExperimentExposure",
+      value: function manuallyLogExperimentExposure(experimentName) {
+        Statsig.manuallyLogExperimentExposure(experimentName);
+      }
+    }, {
+      key: "shutdownStatsig",
+      value: function shutdownStatsig() {
+        Statsig.shutdown();
+      }
+
+      /**
+       * Adds a new override for the given gate.
+       *
+       * This method is additive, meaning you can call it multiple times with different gate names to build
+       * your full set of overrides.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
+       * continue to affect every client that is initialized on the same domain after this method is called.
+       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearGateOverride} after
+       * your tests are completed to remove this localStorage entry.
+       *
+       * @param {string} gateName
+       * @param {boolean} value
+       */
+    }, {
+      key: "overrideGate",
+      value: function overrideGate(gateName, value) {
+        Statsig.overrideGate(gateName, value);
+      }
+
+      /**
+       * Removes any overrides that have been set for the given gate.
+       * @param {string} gateName
+       */
+    }, {
+      key: "clearGateOverride",
+      value: function clearGateOverride(gateName) {
+        Statsig.overrideGate(gateName, null);
+      }
+
+      /**
+       * Adds a new override for the given config (or experiment).
+       *
+       * This method is additive, meaning you can call it multiple times with different experiment names to build
+       * your full set of overrides.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
+       * continue to affect every client that is initialized on the same domain after this method is called.
+       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearConfigOverride} after
+       * your tests are completed to remove this localStorage entry.
+       *
+       * @param {string} experimentName
+       * @param {object} values
+       */
+    }, {
+      key: "overrideConfig",
+      value: function overrideConfig(experimentName, values) {
+        Statsig.overrideConfig(experimentName, values);
+      }
+
+      /**
+       * Removes any overrides that have been set for the given experiment.
+       * @param {string} experimentName
+       */
+    }, {
+      key: "clearConfigOverride",
+      value: function clearConfigOverride(experimentName) {
+        Statsig.overrideConfig(experimentName, null);
+      }
+
+      /**
+       * Set overrides for gates, experiments and layers in batch.
+       *
+       * Note that these overrides are **not** additive and will completely replace any that have been added
+       * via prior calls to {@link FeatureGates.overrideConfig} or {@link FeatureGates.overrideGate}.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
+       * continue to affect every client that is initialized on the same domain after this method is called.
+       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearAllOverrides} after
+       * your tests are completed to remove this localStorage entry.
+       *
+       * @param {object} overrides
+       */
+    }, {
+      key: "setOverrides",
+      value: function setOverrides(overrides) {
+        Statsig.setOverrides(_objectSpread$1({
+          gates: {},
+          configs: {},
+          layers: {}
+        }, overrides));
+      }
+
+      /**
+       * @returns The current overrides for gates, configs (including experiments) and layers.
+       */
+    }, {
+      key: "getOverrides",
+      value: function getOverrides() {
+        return Statsig.getOverrides();
+      }
+
+      /**
+       * Clears overrides for all gates, configs (including experiments) and layers.
+       */
+    }, {
+      key: "clearAllOverrides",
+      value: function clearAllOverrides() {
+        Statsig.setOverrides(null);
+      }
+
+      /**
+       * Returns whether the given identifiers and customAttributes align with the current
+       * set that is being used by the client.
+       *
+       * If this method returns false, then the {@link FeatureGates.updateUser} or {@link FeatureGates.updateUserWithValues}
+       * methods can be used to re-align these values.
+       *
+       * @param identifiers
+       * @param customAttributes
+       * @returns a flag indicating whether the clients current configuration aligns with the given values
+       */
+    }, {
+      key: "isCurrentUser",
+      value: function isCurrentUser(identifiers, customAttributes) {
+        return FeatureGates.shallowEquals(FeatureGates.currentIdentifiers, identifiers) && FeatureGates.shallowEquals(FeatureGates.currentAttributes, customAttributes);
+      }
+
+      /**
+       * This method initializes the client using a network call to fetch the bootstrap values for the given user.
+       *
+       * @param clientOptions
+       * @param identifiers
+       * @param customAttributes
+       * @private
+       */
+    }, {
+      key: "init",
+      value: function () {
+        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(clientOptions, identifiers, customAttributes) {
+          var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all, _yield$Promise$all2, experimentValuesResult;
+          return regenerator.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                fromValuesClientOptions = _objectSpread$1(_objectSpread$1({}, clientOptions), {}, {
+                  disableCurrentPageLogging: true
+                });
+                _context5.prev = 1;
+                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for the experiment
+                // values request to be settled, and it will fall back to use default values.
+                clientSdkKeyPromise = Fetcher.fetchClientSdk(clientOptions).then(function (value) {
+                  return fromValuesClientOptions.sdkKey = value.clientSdkKey;
+                });
+                experimentValuesPromise = Fetcher.fetchExperimentValues(clientOptions, identifiers, customAttributes); // Only wait for the experiment values request to finish and try to initialise the client with experiment
+                // values if both requests are successful. Else an error would be thrown and handled by the catch
+                _context5.next = 6;
+                return Promise.all([clientSdkKeyPromise, experimentValuesPromise]);
+              case 6:
+                _yield$Promise$all = _context5.sent;
+                _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2);
+                experimentValuesResult = _yield$Promise$all2[1];
+                experimentValues = experimentValuesResult.experimentValues;
+                customAttributesFromResult = experimentValuesResult.customAttributes;
+                _context5.next = 20;
+                break;
+              case 13:
+                _context5.prev = 13;
+                _context5.t0 = _context5["catch"](1);
+                if (_context5.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context5.t0 === null || _context5.t0 === void 0 ? void 0 : _context5.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client without values");
+                _context5.next = 19;
+                return FeatureGates.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
+              case 19:
+                throw _context5.t0;
+              case 20:
+                _context5.next = 22;
+                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues);
+              case 22:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, this, [[1, 13]]);
+        }));
+        function init(_x12, _x13, _x14) {
+          return _init.apply(this, arguments);
+        }
+        return init;
+      }()
+      /**
+       * This method initializes the client using a set of boostrap values obtained from one of the server-side SDKs.
+       *
+       * @param clientOptions
+       * @param identifiers
+       * @param customAttributes
+       * @param initializeValues
+       * @private
+       */
+    }, {
+      key: "initFromValues",
+      value: function () {
+        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(clientOptions, identifiers, customAttributes) {
+          var initializeValues,
+            user,
+            sdkKey,
+            statsigOptions,
+            _args6 = arguments;
+          return regenerator.wrap(function _callee6$(_context6) {
+            while (1) switch (_context6.prev = _context6.next) {
+              case 0:
+                initializeValues = _args6.length > 3 && _args6[3] !== undefined ? _args6[3] : {};
+                user = this.toStatsigUser(identifiers, customAttributes);
+                FeatureGates.currentIdentifiers = identifiers;
+                FeatureGates.currentAttributes = customAttributes;
+                if (!clientOptions.sdkKey) {
+                  clientOptions.sdkKey = DEFAULT_CLIENT_KEY;
+                }
+                if (!clientOptions.eventLoggingApi) {
+                  clientOptions.eventLoggingApi = DEFAULT_EVENT_LOGGING_API;
+                }
+                if (clientOptions.perimeter === PerimeterType.FEDRAMP_MODERATE) {
+                  // disable all logging in FedRAMP to prevent egress of sensitive data
+                  clientOptions.disableAllLogging = true;
+                }
+                sdkKey = clientOptions.sdkKey;
+                statsigOptions = this.toStatsigOptions(clientOptions, initializeValues);
+                _context6.prev = 9;
+                _context6.next = 12;
+                return Statsig.initialize(sdkKey, user, statsigOptions);
+              case 12:
+                _context6.next = 21;
+                break;
+              case 14:
+                _context6.prev = 14;
+                _context6.t0 = _context6["catch"](9);
+                if (_context6.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to initialise the Statsig client, error: ".concat(_context6.t0 === null || _context6.t0 === void 0 ? void 0 : _context6.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client with default sdk key and without values");
+                _context6.next = 20;
+                return Statsig.initialize(DEFAULT_CLIENT_KEY, user, _objectSpread$1(_objectSpread$1({}, statsigOptions), {}, {
+                  initializeValues: {}
+                }));
+              case 20:
+                throw _context6.t0;
+              case 21:
+              case "end":
+                return _context6.stop();
+            }
+          }, _callee6, this, [[9, 14]]);
+        }));
+        function initFromValues(_x15, _x16, _x17) {
+          return _initFromValues.apply(this, arguments);
+        }
+        return initFromValues;
+      }()
+      /**
+       * This method creates an instance of StatsigUser from the given set of identifiers and attributes.
+       *
+       * @param identifiers
+       * @param customAttributes
+       * @private
+       */
+    }, {
+      key: "toStatsigUser",
+      value: function toStatsigUser(identifiers, customAttributes) {
+        var user = {
+          customIDs: identifiers,
+          custom: customAttributes
+        };
+        if (identifiers.atlassianAccountId) {
+          user.userID = identifiers.atlassianAccountId;
+        }
+        return user;
+      }
+
+      /**
+       * This method updates the user for this client with the bootstrap values returned from a given Promise.
+       * It uses the customAttributes from fetching experiment values to update the Statsig user but
+       * uses the customAttributes from given input to check if the user has changed.
+       *
+       * @param {Identifiers} identifiers
+       * @param {CustomAttributes} customAttributes
+       * @param {Promise<InitializeValues>} getInitializeValues
+       * @private
+       */
+    }, {
+      key: "updateUserUsingInitializeValuesProducer",
+      value: function () {
+        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(getInitializeValues, identifiers, customAttributes) {
+          var originalInitPromise, initializeValuesPromise, updateUserPromise;
+          return regenerator.wrap(function _callee7$(_context7) {
+            while (1) switch (_context7.prev = _context7.next) {
+              case 0:
+                if (FeatureGates.initPromise) {
+                  _context7.next = 2;
+                  break;
+                }
+                throw new Error('The FeatureGates client must be initialized before you can update the user.');
+              case 2:
+                if (!FeatureGates.isCurrentUser(identifiers, customAttributes)) {
+                  _context7.next = 4;
+                  break;
+                }
+                return _context7.abrupt("return", FeatureGates.initPromise);
+              case 4:
+                // Wait for the current initialize/update to finish
+                originalInitPromise = FeatureGates.initPromise;
+                _context7.prev = 5;
+                _context7.next = 8;
+                return FeatureGates.initPromise;
+              case 8:
+                _context7.next = 12;
+                break;
+              case 10:
+                _context7.prev = 10;
+                _context7.t0 = _context7["catch"](5);
+              case 12:
+                initializeValuesPromise = getInitializeValues();
+                updateUserPromise = FeatureGates.updateStatsigClientUser(initializeValuesPromise, identifiers, customAttributes); // We replace the init promise here since we are essentially re-initializing the client at this point.
+                // Any subsequent calls to await FeatureGates.initialize() or FeatureGates.updateUser() will now also await this user update.
+                FeatureGates.initPromise = updateUserPromise.catch(function () {
+                  // If the update failed then it changed nothing, so revert back to the original promise.
+                  FeatureGates.initPromise = originalInitPromise;
+                });
+                return _context7.abrupt("return", updateUserPromise);
+              case 16:
+              case "end":
+                return _context7.stop();
+            }
+          }, _callee7, null, [[5, 10]]);
+        }));
+        function updateUserUsingInitializeValuesProducer(_x18, _x19, _x20) {
+          return _updateUserUsingInitializeValuesProducer.apply(this, arguments);
+        }
+        return updateUserUsingInitializeValuesProducer;
+      }()
+      /**
+       * This method updates the user on the nested Statsig client
+       *
+       * @param identifiers
+       * @param customAttributes
+       * @param initializeValuesPromise
+       * @private
+       */
+    }, {
+      key: "updateStatsigClientUser",
+      value: function () {
+        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(initializeValuesPromise, identifiers, customAttributes) {
+          var initializeValues, user, _FeatureGates$initOpt2, _FeatureGates$initOpt3, errMsg, success;
+          return regenerator.wrap(function _callee8$(_context8) {
+            while (1) switch (_context8.prev = _context8.next) {
+              case 0:
+                _context8.prev = 0;
+                _context8.next = 3;
+                return initializeValuesPromise;
+              case 3:
+                initializeValues = _context8.sent;
+                user = FeatureGates.toStatsigUser(identifiers, initializeValues.customAttributesFromFetch);
+                _context8.next = 12;
+                break;
+              case 7:
+                _context8.prev = 7;
+                _context8.t0 = _context8["catch"](0);
+                // Make sure the updateUserCompletionCallback is called for any errors in our custom code.
+                // This is not necessary for the updateUserWithValues call, because the Statsig client will already invoke the callback itself.
+                errMsg = _context8.t0 instanceof Error ? _context8.t0.message : JSON.stringify(_context8.t0);
+                (_FeatureGates$initOpt2 = (_FeatureGates$initOpt3 = FeatureGates.initOptions).updateUserCompletionCallback) === null || _FeatureGates$initOpt2 === void 0 || _FeatureGates$initOpt2.call(_FeatureGates$initOpt3, false, errMsg);
+                throw _context8.t0;
+              case 12:
+                success = Statsig.updateUserWithValues(user, initializeValues.experimentValues);
+                if (!success) {
+                  _context8.next = 18;
+                  break;
+                }
+                FeatureGates.currentIdentifiers = identifiers;
+                FeatureGates.currentAttributes = customAttributes;
+                _context8.next = 19;
+                break;
+              case 18:
+                throw new Error('Failed to update user. An unexpected error occured.');
+              case 19:
+              case "end":
+                return _context8.stop();
+            }
+          }, _callee8, null, [[0, 7]]);
+        }));
+        function updateStatsigClientUser(_x21, _x22, _x23) {
+          return _updateStatsigClientUser.apply(this, arguments);
+        }
+        return updateStatsigClientUser;
+      }()
+      /**
+       * This method transforms the options given by the user into the format accepted by the Statsig client.
+       *
+       * @param options
+       * @param {Record<string, unknown>} initializeValues
+       * @private
+       */
+    }, {
+      key: "toStatsigOptions",
+      value: function toStatsigOptions(options, initializeValues) {
+        options.sdkKey;
+          options.updateUserCompletionCallback;
+          options.perimeter;
+          var restClientOptions = _objectWithoutProperties(options, _excluded);
+        return _objectSpread$1(_objectSpread$1({}, restClientOptions), {}, {
+          initializeValues: initializeValues,
+          environment: {
+            tier: options.environment
+          },
+          disableCurrentPageLogging: true
+        }, options.updateUserCompletionCallback && {
+          updateUserCompletionCallback: FeatureGates.toStatsigUpdateUserCompletionCallback(options.updateUserCompletionCallback)
+        });
+      }
+
+      /**
+       * This method transforms an UpdateUserCompletionCallback in our own format into the format accepted by the Statsig client.
+       *
+       * @param callback
+       * @private
+       */
+    }, {
+      key: "toStatsigUpdateUserCompletionCallback",
+      value: function toStatsigUpdateUserCompletionCallback(callback) {
+        /**
+         * The duration passed to the callback indicates how long the update took, but it is deceptive since it only times the
+         * Statsig code and doesn't account for all of the extra custom work we do to obtain the bootstrap values.
+         * As a result, we just suppress this parameter in our own callback rather than trying to keep it accurate.
+         */
+        return function (_duration, success, message) {
+          callback(success, message);
+        };
+      }
+    }, {
+      key: "shallowEquals",
+      value: function shallowEquals(objectA, objectB) {
+        if (!objectA && !objectB) {
+          return true;
+        }
+        if (!objectA || !objectB) {
+          return false;
+        }
+        var aEntries = Object.entries(objectA);
+        var bEntries = Object.entries(objectB);
+        if (aEntries.length !== bEntries.length) {
+          return false;
+        }
+        var ascendingKeyOrder = function ascendingKeyOrder(_ref2, _ref3) {
+          var _ref4 = _slicedToArray(_ref2, 1),
+            key1 = _ref4[0];
+          var _ref5 = _slicedToArray(_ref3, 1),
+            key2 = _ref5[0];
+          return key1.localeCompare(key2);
+        };
+        aEntries.sort(ascendingKeyOrder);
+        bEntries.sort(ascendingKeyOrder);
+        for (var i = 0; i < aEntries.length; i++) {
+          var _aEntries$i = _slicedToArray(aEntries[i], 2),
+            aValue = _aEntries$i[1];
+          var _bEntries$i = _slicedToArray(bEntries[i], 2),
+            bValue = _bEntries$i[1];
+          if (aValue !== bValue) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      /**
+       * @returns string version of the current package in semver style.
+       */
+    }, {
+      key: "getPackageVersion",
+      value: function getPackageVersion() {
+        return CLIENT_VERSION;
+      }
+    }]);
+    return FeatureGates;
+  }();
+  _defineProperty(FeatureGates, "initPromise", null);
+  _defineProperty(FeatureGates, "initCompleted", false);
+  _defineProperty(FeatureGates, "hasGetExperimentErrorOccurred", false);
+  _defineProperty(FeatureGates, "hasGetExperimentValueErrorOccurred", false);
+  _defineProperty(FeatureGates, "hasCheckGateErrorOccurred", false);
+  var boundFGJS = FeatureGates;
+
+  // This makes it possible to get a reference to the FeatureGates client at runtime.
+  // This is important for overriding values in Cyprus tests, as there needs to be a
+  // way to get the exact instance for a window in order to mock some of its methods.
+  if (typeof window !== 'undefined') {
+    if (window.__FEATUREGATES_JS__ === undefined) {
+      window.__FEATUREGATES_JS__ = FeatureGates;
+    } else {
+      var _boundFGJS, _boundFGJS$getPackage;
+      boundFGJS = window.__FEATUREGATES_JS__;
+      var boundVersion = ((_boundFGJS = boundFGJS) === null || _boundFGJS === void 0 || (_boundFGJS$getPackage = _boundFGJS.getPackageVersion) === null || _boundFGJS$getPackage === void 0 ? void 0 : _boundFGJS$getPackage.call(_boundFGJS)) || '4.10.0 or earlier';
+      if (boundVersion !== CLIENT_VERSION) {
+        var message = "Multiple versions of FeatureGateClients found on the current page.\n      The currently bound version is ".concat(boundVersion, " when module version ").concat(CLIENT_VERSION, " was loading.");
+        // eslint-disable-next-line no-console
+        console.warn(message);
+      }
+    }
+  }
+
+  /**
+   * @property {FeatureGates} FeatureGate default export
+   */
+  var FeatureGates$1 = boundFGJS;
+
   /**
    *
    * @param {string} key Key of the meta property to get
@@ -3184,13 +8203,7 @@
     var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
     return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
   };
-
-  /**
-   *
-   * @param {string} flagName Feature flag name
-   * @returns {boolean}
-   */
-  function getBooleanFeatureFlag(flagName) {
+  function getBooleanFeatureFlagOld(flagName) {
     if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
       return true;
     }
@@ -3209,6 +8222,35 @@
     }
     return flagJson[flagName].value;
   }
+  function getBooleanFeatureFlagStatsig(flagName) {
+    if (FeatureGates$1.initializeCompleted()) {
+      return FeatureGates$1.checkGate(flagName);
+    }
+    analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+    console.error("[ACJS] Feature flag service is not initialised. Default flag '" + flagName + "' to false");
+    return false;
+  }
+  function shouldAllowFeatureFlagsFromStatsig() {
+    return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
+  }
+
+  /**
+   * For all new feature flags, please create them in Statsig
+   * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
+   *
+   * @param {string} flagName Feature flag name
+   * @param {boolean} statsig Toggle for whether to fetch the feature flag from Statsig or LaunchDarkly.
+   * @returns {boolean}
+   */
+  function getBooleanFeatureFlag(flagName, statsig) {
+    if (statsig === void 0) {
+      statsig = false;
+    }
+    if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
+      return getBooleanFeatureFlagStatsig(flagName);
+    }
+    return getBooleanFeatureFlagOld(flagName);
+  }
   function isSetBlockDisplayFlagEnabled() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
   }
@@ -3221,6 +8263,12 @@
   }
   function isFixInlineDialogEvents() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+  }
+  function getPrefersColorSchemeFF() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
+  }
+  function isTokensCodesplittingEnabled() {
+    return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
   }
 
   var performanceModuleDefined = false;
@@ -3280,13 +8328,13 @@
     }
     defined = true;
     var featureFlagModule = {
-      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName) {
+      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName, statsig) {
         return new Promise(function (resolve, reject) {
           if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
             reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
             return;
           }
-          resolve(getBooleanFeatureFlag(flagName));
+          resolve(getBooleanFeatureFlag(flagName, statsig));
         });
       }
     };
@@ -3632,9 +8680,9 @@
     }
   };
 
-  function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (it) return (it = it.call(o)).next.bind(it); if (Array.isArray(o) || (it = _unsupportedIterableToArray$1(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-  function _unsupportedIterableToArray$1(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray$1(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen); }
-  function _arrayLikeToArray$1(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+  function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (it) return (it = it.call(o)).next.bind(it); if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+  function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+  function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
   function sanitizeTriggers(triggers) {
     var onTriggers;
     if (Array.isArray(triggers)) {
@@ -4316,8 +9364,8 @@
     _proto.hasJwt = function hasJwt(url) {
       return urlUtils.hasJwt(url);
     };
-    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName) {
-      return getBooleanFeatureFlag(flagName);
+    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName, statsig) {
+      return getBooleanFeatureFlag(flagName, statsig);
     }
 
     // set configuration option system wide for all extensions
@@ -6579,102 +11627,6 @@
   var CSS_PREFIX = 'ds';
   var CURRENT_SURFACE_CSS_VAR = "--".concat(CSS_PREFIX, "-elevation-surface-current");
 
-  function _arrayWithHoles(arr) {
-    if (Array.isArray(arr)) return arr;
-  }
-
-  function _iterableToArrayLimit(r, l) {
-    var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (null != t) {
-      var e,
-        n,
-        i,
-        u,
-        a = [],
-        f = !0,
-        o = !1;
-      try {
-        if (i = (t = t.call(r)).next, 0 === l) {
-          if (Object(t) !== t) return;
-          f = !1;
-        } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
-      } catch (r) {
-        o = !0, n = r;
-      } finally {
-        try {
-          if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
-        } finally {
-          if (o) throw n;
-        }
-      }
-      return a;
-    }
-  }
-
-  function _arrayLikeToArray(arr, len) {
-    if (len == null || len > arr.length) len = arr.length;
-    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
-    return arr2;
-  }
-
-  function _unsupportedIterableToArray(o, minLen) {
-    if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-    var n = Object.prototype.toString.call(o).slice(8, -1);
-    if (n === "Object" && o.constructor) n = o.constructor.name;
-    if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
-  }
-
-  function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-
-  function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
-  }
-
-  function _typeof(o) {
-    "@babel/helpers - typeof";
-
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
-      return typeof o;
-    } : function (o) {
-      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, _typeof(o);
-  }
-
-  function _toPrimitive(input, hint) {
-    if (_typeof(input) !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (_typeof(res) !== "object") return res;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return (hint === "string" ? String : Number)(input);
-  }
-
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return _typeof(key) === "symbol" ? key : String(key);
-  }
-
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
-  }
-
   var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
   var customThemeOptions = 'UNSAFE_themeOptions';
   var isThemeKind = function isThemeKind(themeKind) {
@@ -6725,30 +11677,6 @@
       return themeObject;
     }, {});
   };
-
-  function _classCallCheck(instance, Constructor) {
-    if (!(instance instanceof Constructor)) {
-      throw new TypeError("Cannot call a class as a function");
-    }
-  }
-
-  function _defineProperties(target, props) {
-    for (var i = 0; i < props.length; i++) {
-      var descriptor = props[i];
-      descriptor.enumerable = descriptor.enumerable || false;
-      descriptor.configurable = true;
-      if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-    }
-  }
-  function _createClass(Constructor, protoProps, staticProps) {
-    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-    if (staticProps) _defineProperties(Constructor, staticProps);
-    Object.defineProperty(Constructor, "prototype", {
-      writable: false
-    });
-    return Constructor;
-  }
 
   function ownKeys(e, r) {
     var t = Object.keys(e);
@@ -6831,12 +11759,9 @@
     return ThemeMutationObserver;
   }();
 
-  var getPrefersColorSchemeFF = function getPrefersColorSchemeFF() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
-  };
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isTokensCodesplittingEnabled: getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
+      isTokensCodesplittingEnabled: isTokensCodesplittingEnabled()
     };
   };
   var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {

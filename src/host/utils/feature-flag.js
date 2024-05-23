@@ -3,17 +3,15 @@
  * @param {string} key Key of the meta property to get
  * @returns {string=}
  */
+import FeatureGates from '@atlaskit/feature-gate-js-client';
+import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
+
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
   return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
 };
 
-/**
- *
- * @param {string} flagName Feature flag name
- * @returns {boolean}
- */
-export default function getBooleanFeatureFlag(flagName) {
+function getBooleanFeatureFlagOld(flagName) {
   if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
     return true;
   }
@@ -37,18 +35,53 @@ export default function getBooleanFeatureFlag(flagName) {
   return flagJson[flagName].value;
 }
 
+function getBooleanFeatureFlagStatsig(flagName) {
+  if (FeatureGates.initializeCompleted()) {
+    return FeatureGates.checkGate(flagName);
+  }
+  AnalyticsDispatcher.trackGasV3FeatureFlagDefaultFalse(flagName);
+  console.error(`[ACJS] Feature flag service is not initialised. Default flag '${flagName}' to false`);
+  return false;
+}
+
+function shouldAllowFeatureFlagsFromStatsig() {
+  return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
+}
+
+/**
+ * For all new feature flags, please create them in Statsig
+ * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
+ *
+ * @param {string} flagName Feature flag name
+ * @param {boolean} statsig Toggle for whether to fetch the feature flag from Statsig or LaunchDarkly.
+ * @returns {boolean}
+ */
+export default function getBooleanFeatureFlag(flagName, statsig = false) {
+  if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
+    return getBooleanFeatureFlagStatsig(flagName);
+  }
+  return getBooleanFeatureFlagOld(flagName);
+}
+
 function isSetBlockDisplayFlagEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display')
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
 }
 
 export const Flags = {
   getBooleanFeatureFlag,
   isSetBlockDisplayFlagEnabled
 }
+
 export function shouldUseMutationObserverWebItems() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')
     || isFixInlineDialogEvents();
 }
 export function isFixInlineDialogEvents() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display')
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
+}
+export function getPrefersColorSchemeFF() {
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
+}
+export function isTokensCodesplittingEnabled() {
+  return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
 }

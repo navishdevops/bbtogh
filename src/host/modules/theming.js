@@ -2,12 +2,10 @@ import simpleXDM from 'simple-xdm/host';
 import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 import util from '../util';
-import getBooleanFeatureFlag from '../utils/feature-flag';
-
-const getPrefersColorSchemeFF = () => getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
+import {getPrefersColorSchemeFF, isTokensCodesplittingEnabled} from '../utils/feature-flag';
 
 const getPluginFeatureFlags = () => ({
-  isTokensCodesplittingEnabled: getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn'),
+  isTokensCodesplittingEnabled: isTokensCodesplittingEnabled(),
 })
 
 const getColorSchemeDarkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
