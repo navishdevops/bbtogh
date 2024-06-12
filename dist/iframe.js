@@ -4925,7 +4925,7 @@ var AP = (function () {
           case 2:
             loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
             _context3.next = 5;
-            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
+            return getBooleanFeatureFlagIframe('acjs-iframe-load-styles-from-cdn', true);
           case 5:
             if (!_context3.sent) {
               _context3.next = 7;

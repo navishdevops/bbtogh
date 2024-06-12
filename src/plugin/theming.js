@@ -41,7 +41,7 @@ export async function loadLegacyTextColorStyles() {
     return;
   }
   loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
-  if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')) {
+  if (await getBooleanFeatureFlagIframe('acjs-iframe-load-styles-from-cdn', true)) {
     loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
   }
 }

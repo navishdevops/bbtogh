@@ -83,5 +83,5 @@ export function getPrefersColorSchemeFF() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
 }
 export function isTokensCodesplittingEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
+  return getBooleanFeatureFlag('acjs-iframe-load-styles-from-cdn', true);
 }
