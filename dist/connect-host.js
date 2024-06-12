@@ -8321,6 +8321,9 @@
     host$1.defineModule('_performance', performanceModule);
   }
 
+  function isAllowListedFeatureFlag(flagName) {
+    return flagName.indexOf('com.atlassian.connect.acjs.iframe.') === 0 || flagName.indexOf('acjs-iframe-allowlist-') === 0;
+  }
   var defined = false;
   function defineFeatureFlagModule() {
     if (defined) {
@@ -8330,7 +8333,7 @@
     var featureFlagModule = {
       getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName, statsig) {
         return new Promise(function (resolve, reject) {
-          if (flagName.indexOf('com.atlassian.connect.acjs.iframe.') !== 0) {
+          if (!isAllowListedFeatureFlag(flagName)) {
             reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
             return;
           }
