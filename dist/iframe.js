@@ -4910,14 +4910,15 @@ var AP = (function () {
             }
             return _context3.abrupt("return");
           case 2:
-            loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
-            _context3.next = 5;
-            return getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
-          case 5:
-            if (!_context3.sent) {
-              _context3.next = 7;
+            _context3.next = 4;
+            return getBooleanFeatureFlagIframe('acjs-iframe-allowlist_load_stylesheets_from_cdn', true);
+          case 4:
+            if (_context3.sent) {
+              _context3.next = 6;
               break;
             }
+            loadLegacyTextColorStylesCSSOM();
+          case 6:
             loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
           case 7:
           case "end":
@@ -4955,19 +4956,21 @@ var AP = (function () {
   }
   function _setTheme() {
     _setTheme = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(options, data) {
+      var isLoadCdnStylesOnlyEnabled;
       return regenerator.wrap(function _callee4$(_context4) {
         while (1) switch (_context4.prev = _context4.next) {
           case 0:
-            _context4.next = 2;
-            return setGlobalTheme$1(options, undefined);
-          case 2:
-            if (!(data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled)) {
-              _context4.next = 5;
+            isLoadCdnStylesOnlyEnabled = data && data.featureFlags && data.featureFlags.isLoadCdnStylesOnlyEnabled;
+            if (isLoadCdnStylesOnlyEnabled) {
+              _context4.next = 4;
               break;
             }
-            _context4.next = 5;
+            _context4.next = 4;
+            return setGlobalTheme$1(options, undefined);
+          case 4:
+            _context4.next = 6;
             return setGlobalTheme$1(options, themeLoader);
-          case 5:
+          case 6:
           case "end":
             return _context4.stop();
         }
@@ -4976,9 +4979,8 @@ var AP = (function () {
     return _setTheme.apply(this, arguments);
   }
   var hasRegisteredCSPViolationHandler = false;
-  function registerCSPViolationHandler(data) {
-    var flag = data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled;
-    if (hasRegisteredCSPViolationHandler || !flag) {
+  function registerCSPViolationHandler() {
+    if (hasRegisteredCSPViolationHandler) {
       return;
     }
     hasRegisteredCSPViolationHandler = true;
@@ -4998,7 +5000,7 @@ var AP = (function () {
             case 0:
               Theming.isThemingEnabled = true;
               Theming.forceNoCleanup = data.forceNoCleanup || false;
-              registerCSPViolationHandler(data);
+              registerCSPViolationHandler();
               _context.next = 5;
               return Theming.onThemeChanged(data);
             case 5:

@@ -2,13 +2,12 @@ import simpleXDM from 'simple-xdm/host';
 import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 import util from '../util';
-import {getPrefersColorSchemeFF, isTokensCodesplittingEnabled} from '../utils/feature-flag';
+import getBooleanFeatureFlag from '../utils/feature-flag';
+
 
 const getPluginFeatureFlags = () => ({
-  isTokensCodesplittingEnabled: isTokensCodesplittingEnabled(),
+  isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist_load_stylesheets_from_cdn', true)
 })
-
-const getColorSchemeDarkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 const getSurfaceValue = (extension_id) => {
   const iframe = document.getElementById(extension_id);
@@ -31,52 +30,8 @@ const getSurfaceValue = (extension_id) => {
 };
 
 /**
- * Jira's iOS app applies a dark mode stylesheet hack.
- * If the app is declaring that it supports dark mode,
- * we can remove this hack that interferes with our dark mode support.
- */
-const cleanupDarkModeFix = () => {
-  const darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
-  if (darkModeFix) {
-    darkModeFix.remove();
-  }
-}
-
-/**
- * In the event the html[data-theme] attributes are not present,
- * which is the case for the Jira mobile apps,
- * we can fall back to the color mode from the browser theme, which the apps do set.
- * @typedef {import("@atlaskit/tokens").ThemeState} ThemeState
- * @param theme {ThemeState}
- * @returns {ThemeState}
- */
-const applyFallbackTheme = (theme) => {
-  const isDark = getColorSchemeDarkQuery().matches;
-  /**
-   * @type {import("@atlaskit/tokens").ThemeState}
-   */
-  const fallbackTheme = {
-    colorMode: isDark ? 'dark' : 'light',
-    dark: 'dark',
-    light: 'light'
-  }
-  // Any existing attributes from the theme object take priority
-  return Object.assign(fallbackTheme, theme || {})
-}
-
-/**
- * Observes changes to the browser's color scheme.
- * Dispatches the new theme to all plugins when the theme changes.
- */
-function observeColorScheme() {
-  getColorSchemeDarkQuery().addEventListener('change', () => {
-    const newTheme = applyFallbackTheme(getGlobalTheme());
-    broadcastThemeChange(newTheme);
-  });
-}
-
-/**
  * Broadcasts the new theme to all plugins.
+ * @typedef {import("@atlaskit/tokens").ThemeState} ThemeState
  * @param newTheme {ThemeState}
  */
 function broadcastThemeChange(newTheme) {
@@ -129,10 +84,7 @@ const ThemingModule = {
       return;
     }
 
-    let initialTheme = getGlobalTheme();
-    if (getPrefersColorSchemeFF()) {
-      initialTheme = applyFallbackTheme(initialTheme);
-    }
+    const initialTheme = getGlobalTheme();
     const surface = getSurfaceValue(extension_id);
     const featureFlags = getPluginFeatureFlags();
 
@@ -149,9 +101,6 @@ const ThemingModule = {
     if (!ThemingModuleState.extensionIds.includes(extension_id)) {
       ThemingModuleState.extensionIds.push(extension_id);
       ThemingModuleState.themeObserver.observe(document.documentElement);
-      if (getPrefersColorSchemeFF()) {
-        observeColorScheme();
-      }
     }
   },
   /**
@@ -160,10 +109,6 @@ const ThemingModule = {
    * @private
    */
   _finishedInitTheming() {
-    if (getPrefersColorSchemeFF()) {
-      // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
-      cleanupDarkModeFix();
-    }
   }
 };
 

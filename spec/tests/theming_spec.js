@@ -31,21 +31,6 @@ function getFakeCallback(extensionId) {
   return fakeCallback;
 }
 
-function mockMatchMedia(matches) {
-  let callback;
-  spyOn(window, 'matchMedia').and.returnValue({
-    matches,
-    addEventListener: (eventName, handler) => {
-      if (eventName === 'change') {
-        callback = handler;
-      }
-    },
-  });
-  return {
-    triggerChange: () => callback(),
-  }
-}
-
 describe('theming module', () => {
   beforeEach(() => {
     mockFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme', true);
@@ -83,77 +68,9 @@ describe('theming module', () => {
       expect(spy).toHaveBeenCalledWith(
         'theme_initialized',
         { id: fakeCallback._context.extension_id },
-        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
+        { initialTheme, forceNoCleanup: false, featureFlags: { isLoadCdnStylesOnlyEnabled: false }, surface: undefined }
       );
     });
-
-    it('should fetch theme from prefers-color-scheme when theme attribute is not set', () => {
-      const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
-      const spy = spyOn(host, 'broadcast');
-      const fakeCallback = getFakeCallback();
-      mockMatchMedia(true);
-
-      ThemingHost.initializeTheming(false, fakeCallback);
-
-      expect(observerSpy).toHaveBeenCalledWith(document.documentElement);
-
-      const { colorMode, light, dark } = darkTheme;
-      const initialTheme = {
-        colorMode,
-        light,
-        dark
-      };
-
-      expect(spy).toHaveBeenCalledWith(
-        'theme_initialized',
-        { id: fakeCallback._context.extension_id },
-        { initialTheme, forceNoCleanup: false, featureFlags: { isTokensCodesplittingEnabled: false }, surface: undefined }
-      );
-    });
-
-    it('should broadcast theme_changed when the prefers-color-scheme changes in the host and an extension has enabled theming', (done) => {
-      const fakeCallback = getFakeCallback();
-      const { triggerChange } = mockMatchMedia(true);
-
-      ThemingHost.initializeTheming(fakeCallback);
-
-      // Create after initializeTheming, so we don't measure the initial theme
-      const spy = spyOn(host, 'broadcast');
-
-      const { colorMode, light, dark } = darkTheme;
-      const newTheme = {
-        colorMode,
-        light,
-        dark
-      };
-
-      triggerChange();
-
-      setTimeout(() => {
-        expect(spy).toHaveBeenCalledWith(
-          'theme_changed',
-          { id: fakeCallback._context.extension_id },
-          {
-            newTheme,
-            featureFlags: {
-              isTokensCodesplittingEnabled: false,
-            },
-            surface: undefined,
-          }
-        );
-        done();
-      });
-    });
-
-    it('should remove dark mode fix', () => {
-      const darkModeFix = document.createElement('style');
-      darkModeFix.id = 'atlassian-connect-dark-mode-fix';
-      document.documentElement.appendChild(darkModeFix);
-
-      ThemingHost._finishedInitTheming();
-
-      expect(document.querySelector('#atlassian-connect-dark-mode-fix')).toBeNull();
-    })
 
     it('should fetch theme and broadcast theme_initialized with forceNoCleanup', () => {
       const observerSpy = spyOn(ThemingModuleState.themeObserver, 'observe');
@@ -178,7 +95,7 @@ describe('theming module', () => {
           forceNoCleanup: true,
           surface: undefined,
           featureFlags: {
-            isTokensCodesplittingEnabled: false,
+            isLoadCdnStylesOnlyEnabled: false,
           },
         }
       );
@@ -246,7 +163,7 @@ describe('theming module', () => {
           {
             newTheme,
             featureFlags: {
-              isTokensCodesplittingEnabled: false,
+              isLoadCdnStylesOnlyEnabled: false,
             },
             surface: undefined,
           }
@@ -282,7 +199,7 @@ describe('theming module', () => {
           {
             newTheme,
             featureFlags: {
-              isTokensCodesplittingEnabled: false,
+              isLoadCdnStylesOnlyEnabled: false,
             },
             surface: undefined,
           }
@@ -293,7 +210,7 @@ describe('theming module', () => {
           {
             newTheme,
             featureFlags: {
-              isTokensCodesplittingEnabled: false,
+              isLoadCdnStylesOnlyEnabled: false,
             },
             surface: undefined,
           }
@@ -462,13 +379,13 @@ describe('theming module', () => {
       });
     });
 
-    describe('Feature flag: isTokensCodesplittingEnabled', () => {
+    describe('Feature flag: isLoadCdnStylesOnlyEnabled', () => {
       it('should set default themes on the DOM', async (done) => {
         const initialTheme = lightTheme;
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isTokensCodesplittingEnabled: true },
+          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
         });
 
         expect(
@@ -489,7 +406,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isTokensCodesplittingEnabled: true },
+          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
         });
 
         expect(
@@ -506,7 +423,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeChanged({
           newTheme,
-          featureFlags: { isTokensCodesplittingEnabled: true },
+          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
         });
 
         expect(
@@ -527,7 +444,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isTokensCodesplittingEnabled: true },
+          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
         });
 
         expect(
@@ -544,7 +461,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeChanged({
           newTheme,
-          featureFlags: { isTokensCodesplittingEnabled: true },
+          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
         });
 
         expect(document.documentElement.dataset.theme).toBeUndefined();
