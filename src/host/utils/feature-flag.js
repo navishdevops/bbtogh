@@ -79,9 +79,3 @@ export function shouldUseMutationObserverWebItems() {
 export function isFixInlineDialogEvents() {
   return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
 }
-export function getPrefersColorSchemeFF() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme')
-}
-export function isTokensCodesplittingEnabled() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')
-}

@@ -8264,12 +8264,6 @@
   function isFixInlineDialogEvents() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
   }
-  function getPrefersColorSchemeFF() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fetch-connect-theme-from-prefers-color-scheme');
-  }
-  function isTokensCodesplittingEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.iframe.load-styles-from-cdn');
-  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -11764,11 +11758,8 @@
 
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isTokensCodesplittingEnabled: isTokensCodesplittingEnabled()
+      isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist_load_stylesheets_from_cdn', true)
     };
-  };
-  var getColorSchemeDarkQuery = function getColorSchemeDarkQuery() {
-    return window.matchMedia('(prefers-color-scheme: dark)');
   };
   var getSurfaceValue = function getSurfaceValue(extension_id) {
     var iframe = document.getElementById(extension_id);
@@ -11788,52 +11779,8 @@
   };
 
   /**
-   * Jira's iOS app applies a dark mode stylesheet hack.
-   * If the app is declaring that it supports dark mode,
-   * we can remove this hack that interferes with our dark mode support.
-   */
-  var cleanupDarkModeFix = function cleanupDarkModeFix() {
-    var darkModeFix = document.getElementById('atlassian-connect-dark-mode-fix');
-    if (darkModeFix) {
-      darkModeFix.remove();
-    }
-  };
-
-  /**
-   * In the event the html[data-theme] attributes are not present,
-   * which is the case for the Jira mobile apps,
-   * we can fall back to the color mode from the browser theme, which the apps do set.
-   * @typedef {import("@atlaskit/tokens").ThemeState} ThemeState
-   * @param theme {ThemeState}
-   * @returns {ThemeState}
-   */
-  var applyFallbackTheme = function applyFallbackTheme(theme) {
-    var isDark = getColorSchemeDarkQuery().matches;
-    /**
-     * @type {import("@atlaskit/tokens").ThemeState}
-     */
-    var fallbackTheme = {
-      colorMode: isDark ? 'dark' : 'light',
-      dark: 'dark',
-      light: 'light'
-    };
-    // Any existing attributes from the theme object take priority
-    return Object.assign(fallbackTheme, theme || {});
-  };
-
-  /**
-   * Observes changes to the browser's color scheme.
-   * Dispatches the new theme to all plugins when the theme changes.
-   */
-  function observeColorScheme() {
-    getColorSchemeDarkQuery().addEventListener('change', function () {
-      var newTheme = applyFallbackTheme(getGlobalTheme$1());
-      broadcastThemeChange(newTheme);
-    });
-  }
-
-  /**
    * Broadcasts the new theme to all plugins.
+   * @typedef {import("@atlaskit/tokens").ThemeState} ThemeState
    * @param newTheme {ThemeState}
    */
   function broadcastThemeChange(newTheme) {
@@ -11885,9 +11832,6 @@
         return;
       }
       var initialTheme = getGlobalTheme$1();
-      if (getPrefersColorSchemeFF()) {
-        initialTheme = applyFallbackTheme(initialTheme);
-      }
       var surface = getSurfaceValue(extension_id);
       var featureFlags = getPluginFeatureFlags();
 
@@ -11906,9 +11850,6 @@
       if (!ThemingModuleState.extensionIds.includes(extension_id)) {
         ThemingModuleState.extensionIds.push(extension_id);
         ThemingModuleState.themeObserver.observe(document.documentElement);
-        if (getPrefersColorSchemeFF()) {
-          observeColorScheme();
-        }
       }
     },
     /**
@@ -11916,12 +11857,7 @@
      * The underscore indicates it should not be called by apps directly.
      * @private
      */
-    _finishedInitTheming: function _finishedInitTheming() {
-      if (getPrefersColorSchemeFF()) {
-        // We only want to clean up the dark mode fix once the plugin has finished loading the theme stylesheets, to minimise FOUC.
-        cleanupDarkModeFix();
-      }
-    }
+    _finishedInitTheming: function _finishedInitTheming() {}
   };
 
   /**

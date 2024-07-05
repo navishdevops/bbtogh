@@ -40,10 +40,10 @@ export async function loadLegacyTextColorStyles() {
   if (AP._data.options.moduleType !== 'dynamicContentMacros') {
     return;
   }
-  loadLegacyTextColorStylesCSSOM(); // Always load via CSSOM
-  if (await getBooleanFeatureFlagIframe('com.atlassian.connect.acjs.iframe.load-styles-from-cdn')) {
-    loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
+  if (!(await getBooleanFeatureFlagIframe('acjs-iframe-allowlist_load_stylesheets_from_cdn', true))) {
+    loadLegacyTextColorStylesCSSOM();
   }
+  loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
 }
 
 export function loadLegacyTextColorStylesCdn() {
@@ -72,16 +72,16 @@ export function loadLegacyTextColorStylesCSSOM() {
 }
 
 async function setTheme(options, data) {
-  await setGlobalTheme(options, undefined); // Load via inline styles
-  if (data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled) {
-    await setGlobalTheme(options, themeLoader); // Load via Connect CDN stylesheet as well
+  const isLoadCdnStylesOnlyEnabled = data && data.featureFlags && data.featureFlags.isLoadCdnStylesOnlyEnabled;
+  if (!isLoadCdnStylesOnlyEnabled) {
+    await setGlobalTheme(options, undefined); // Load via inline styles
   }
+  await setGlobalTheme(options, themeLoader); // Load via Connect CDN stylesheet
 }
 
 let hasRegisteredCSPViolationHandler = false;
-function registerCSPViolationHandler(data) {
-  const flag = data && data.featureFlags && data.featureFlags.isTokensCodesplittingEnabled;
-  if (hasRegisteredCSPViolationHandler || !flag) {
+function registerCSPViolationHandler() {
+  if (hasRegisteredCSPViolationHandler) {
     return;
   }
   hasRegisteredCSPViolationHandler = true;
@@ -103,7 +103,7 @@ const Theming = {
   async onThemeInitialized(data) {
     Theming.isThemingEnabled = true;
     Theming.forceNoCleanup = data.forceNoCleanup || false;
-    registerCSPViolationHandler(data)
+    registerCSPViolationHandler()
     await Theming.onThemeChanged(data);
     if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
       window.AP.theming._finishedInitTheming();
