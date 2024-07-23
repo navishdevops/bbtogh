@@ -38,6 +38,7 @@ html[data-color-mode="dark"][data-theme~="dark:legacy-dark"] {
   --ds-link: #0052CC;
   --ds-link-pressed: #0065FF;
   --ds-link-visited: #6554C0;
+  --ds-link-visited-pressed: #6554C0;
   --ds-icon: #DCE5F5;
   --ds-icon-accent-lime: #6A9A23;
   --ds-icon-accent-red: #BF2600;
