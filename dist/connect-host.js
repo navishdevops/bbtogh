@@ -11617,7 +11617,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'dark', 'dark-future', 'dark-increased-contrast', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-minor3'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
@@ -11730,31 +11730,42 @@
   var ThemeMutationObserver = /*#__PURE__*/function () {
     function ThemeMutationObserver(callback) {
       _classCallCheck(this, ThemeMutationObserver);
-      _defineProperty(this, "observer", null);
-      _defineProperty(this, "mediaObserver", null);
+      _defineProperty(this, "legacyObserver", null);
       this.callback = callback;
+      ThemeMutationObserver.callbacks.add(callback);
     }
     _createClass(ThemeMutationObserver, [{
       key: "observe",
       value: function observe() {
-        var _this = this;
-        if (!this.observer) {
-          this.observer = new MutationObserver(function () {
-            _this.callback(getGlobalTheme$1());
+        if (!ThemeMutationObserver.observer) {
+          ThemeMutationObserver.observer = new MutationObserver(function () {
+            var theme = getGlobalTheme$1();
+            ThemeMutationObserver.callbacks.forEach(function (callback) {
+              return callback(theme);
+            });
+          });
+          // Observer only needs to be configured once
+          ThemeMutationObserver.observer.observe(document.documentElement, {
+            attributeFilter: [THEME_DATA_ATTRIBUTE, COLOR_MODE_ATTRIBUTE]
           });
         }
-        this.observer.observe(document.documentElement, {
-          attributeFilter: [THEME_DATA_ATTRIBUTE, COLOR_MODE_ATTRIBUTE]
-        });
       }
     }, {
       key: "disconnect",
       value: function disconnect() {
-        this.observer && this.observer.disconnect();
+        if (this.callback) {
+          ThemeMutationObserver.callbacks.delete(this.callback);
+        }
+        if (ThemeMutationObserver.callbacks.size === 0 && ThemeMutationObserver.observer) {
+          ThemeMutationObserver.observer.disconnect();
+          ThemeMutationObserver.observer = null;
+        }
       }
     }]);
     return ThemeMutationObserver;
   }();
+  _defineProperty(ThemeMutationObserver, "observer", null);
+  _defineProperty(ThemeMutationObserver, "callbacks", new Set());
 
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
