@@ -38,7 +38,6 @@ html[data-color-mode="dark"][data-theme~="dark:light"] {
   --ds-link: #0C66E4;
   --ds-link-pressed: #0055CC;
   --ds-link-visited: #5E4DB2;
-  --ds-link-visited-pressed: #352C63;
   --ds-icon: #44546F;
   --ds-icon-accent-lime: #6A9A23;
   --ds-icon-accent-red: #C9372C;
@@ -74,7 +73,7 @@ html[data-color-mode="dark"][data-theme~="dark:light"] {
   --ds-border-accent-gray: #758195;
   --ds-border-disabled: #091E420F;
   --ds-border-focused: #388BFF;
-  --ds-border-input: #8590A2;
+  --ds-border-input: #091E4224;
   --ds-border-inverse: #FFFFFF;
   --ds-border-selected: #0C66E4;
   --ds-border-brand: #0C66E4;
