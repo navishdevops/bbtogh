@@ -115,7 +115,7 @@ class WebItem {
         // Add a delegated handler to the body
         $('body').on(onTriggers, webitem.selector, webitem._on);
       }
-      $('head').append(`<style type="text/css">${webitem.selector}.ap-link-webitem {pointer-events: auto;}</style>`);
+      $('head').append(`<style type="text/css">${webitem.selector}.ap-link-webitem {pointer-events: auto;cursor: pointer;}</style>`);
     });
   }
 
