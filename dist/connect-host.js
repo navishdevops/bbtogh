@@ -8251,13 +8251,6 @@
     }
     return getBooleanFeatureFlagOld(flagName);
   }
-  function isSetBlockDisplayFlagEnabled() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.onecloud-1878-set-block-display');
-  }
-  var Flags = {
-    getBooleanFeatureFlag: getBooleanFeatureFlag,
-    isSetBlockDisplayFlagEnabled: isSetBlockDisplayFlagEnabled
-  };
   function shouldUseMutationObserverWebItems() {
     return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
   }
@@ -10522,9 +10515,7 @@
         if (callback._context.extension.options.isFullPage) {
           // This adds border between the iframe and the page footer as the connect addon has scrolling content and can't do this
           Util.getIframeByExtensionId(callback._context.extension_id).addClass('full-size-general-page');
-          if (Flags.isSetBlockDisplayFlagEnabled()) {
-            Util.getIframeByExtensionId(callback._context.extension_id).addClass('sized-to-parent');
-          }
+          Util.getIframeByExtensionId(callback._context.extension_id).addClass('sized-to-parent');
           EnvActions.sizeToParent(callback._context.extension_id, hideFooter);
           sizeToParentExtension[callback._context.extension_id] = {
             hideFooter: hideFooter
