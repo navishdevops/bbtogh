@@ -38,7 +38,6 @@ describe('env module', () => {
     });
 
     it('changes the dimensions of the iframe to fill the rest of the page', (done) => {
-      spyOn(Flags, 'isSetBlockDisplayFlagEnabled').and.returnValue(true);
       var $contentPage = $('<div class="ac-content-page" />');
       var $nav = $('<nav />').css('height', '23px');
       var $header = $('<header id="header"></header>').append($nav);
