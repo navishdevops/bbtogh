@@ -8230,9 +8230,6 @@
     console.error("[ACJS] Feature flag service is not initialised. Default flag '" + flagName + "' to false");
     return false;
   }
-  function shouldAllowFeatureFlagsFromStatsig() {
-    return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
-  }
 
   /**
    * For all new feature flags, please create them in Statsig
@@ -8246,7 +8243,7 @@
     if (statsig === void 0) {
       statsig = false;
     }
-    if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
+    if (statsig) {
       return getBooleanFeatureFlagStatsig(flagName);
     }
     return getBooleanFeatureFlagOld(flagName);

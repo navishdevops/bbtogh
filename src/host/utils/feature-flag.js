@@ -44,9 +44,6 @@ function getBooleanFeatureFlagStatsig(flagName) {
   return false;
 }
 
-function shouldAllowFeatureFlagsFromStatsig() {
-  return getBooleanFeatureFlagOld('com.atlassian.connect.acjs.allow-statsig-ff');
-}
 
 /**
  * For all new feature flags, please create them in Statsig
@@ -57,7 +54,7 @@ function shouldAllowFeatureFlagsFromStatsig() {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (statsig && shouldAllowFeatureFlagsFromStatsig()) {
+  if (statsig) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
   return getBooleanFeatureFlagOld(flagName);
