@@ -4,7 +4,6 @@ import WebItemActions from '../actions/webitem_actions';
 import WebItemUtils, {collectParentElementAttributes, isDialogTrigger, isInlineDialogTrigger} from '../utils/webitem';
 import Util from '../util';
 import HostApi from '../host-api';
-import {shouldUseMutationObserverWebItems} from '../utils/feature-flag';
 
 const addedTriggersSet = new WeakSet();
 class WebItem {
@@ -75,46 +74,43 @@ class WebItem {
       _triggerWebItem($target, event.type);
     };
     $(() => {
-      if (shouldUseMutationObserverWebItems()) {
-        const attachHandlers = (node) => {
-          if (addedTriggersSet.has(node)) {
+      const attachHandlers = (node) => {
+        if (addedTriggersSet.has(node)) {
+          return;
+        }
+        addedTriggersSet.add(node);
+        $(node).on(onTriggers, webitem._on);
+      }
+      // First, add handlers for any nodes already in the document
+      document.querySelectorAll(webitem.selector).forEach((node) => {
+        attachHandlers(node)
+      })
+      // Next, set up a MutationObserver to add handlers for any nodes added to the document later
+      const observer = new MutationObserver(function(mutationsList, observer) {
+        mutationsList.forEach(function(mutation) {
+          if (mutation.type !== 'childList') {
             return;
           }
-          addedTriggersSet.add(node);
-          $(node).on(onTriggers, webitem._on);
-        }
-        // First, add handlers for any nodes already in the document
-        document.querySelectorAll(webitem.selector).forEach((node) => {
-          attachHandlers(node)
-        })
-        // Next, set up a MutationObserver to add handlers for any nodes added to the document later
-        const observer = new MutationObserver(function(mutationsList, observer) {
-          mutationsList.forEach(function(mutation) {
-            if (mutation.type !== 'childList') {
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType !== Node.ELEMENT_NODE) {
               return;
             }
-            mutation.addedNodes.forEach(function (node) {
-              if (node.nodeType !== Node.ELEMENT_NODE) {
-                return;
-              }
-              if (node.matches(webitem.selector)) {
-                // The element is being added directly
-                attachHandlers(node);
-              } else {
-                // We need to check children of the added node as well, because a whole subtree can be added at once
-                node.querySelectorAll(webitem.selector).forEach((childNode) => {
-                  attachHandlers(childNode);
-                })
-              }
-            });
-          })
-        });
+            if (node.matches(webitem.selector)) {
+              // The element is being added directly
+              attachHandlers(node);
+            } else {
+              // We need to check children of the added node as well, because a whole subtree can be added at once
+              node.querySelectorAll(webitem.selector).forEach((childNode) => {
+                attachHandlers(childNode);
+              })
+            }
+          });
+        })
+      });
         // Start observing the target node for configured mutations
-        observer.observe(document.body, { childList: true, subtree: true });
-      } else {
-        // Add a delegated handler to the body
-        $('body').on(onTriggers, webitem.selector, webitem._on);
-      }
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      // Append styles to make the webitem clickable
       $('head').append(`<style type="text/css">${webitem.selector}.ap-link-webitem {pointer-events: auto;cursor: pointer;}</style>`);
     });
   }

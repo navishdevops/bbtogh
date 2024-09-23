@@ -8248,12 +8248,6 @@
     }
     return getBooleanFeatureFlagOld(flagName);
   }
-  function shouldUseMutationObserverWebItems() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events') || isFixInlineDialogEvents();
-  }
-  function isFixInlineDialogEvents() {
-    return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-  }
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -9020,49 +9014,46 @@
         _triggerWebItem($target, event.type);
       };
       $(function () {
-        if (shouldUseMutationObserverWebItems()) {
-          var attachHandlers = function attachHandlers(node) {
-            if (addedTriggersSet.has(node)) {
+        var attachHandlers = function attachHandlers(node) {
+          if (addedTriggersSet.has(node)) {
+            return;
+          }
+          addedTriggersSet.add(node);
+          $(node).on(onTriggers, webitem._on);
+        };
+        // First, add handlers for any nodes already in the document
+        document.querySelectorAll(webitem.selector).forEach(function (node) {
+          attachHandlers(node);
+        });
+        // Next, set up a MutationObserver to add handlers for any nodes added to the document later
+        var observer = new MutationObserver(function (mutationsList, observer) {
+          mutationsList.forEach(function (mutation) {
+            if (mutation.type !== 'childList') {
               return;
             }
-            addedTriggersSet.add(node);
-            $(node).on(onTriggers, webitem._on);
-          };
-          // First, add handlers for any nodes already in the document
-          document.querySelectorAll(webitem.selector).forEach(function (node) {
-            attachHandlers(node);
-          });
-          // Next, set up a MutationObserver to add handlers for any nodes added to the document later
-          var observer = new MutationObserver(function (mutationsList, observer) {
-            mutationsList.forEach(function (mutation) {
-              if (mutation.type !== 'childList') {
+            mutation.addedNodes.forEach(function (node) {
+              if (node.nodeType !== Node.ELEMENT_NODE) {
                 return;
               }
-              mutation.addedNodes.forEach(function (node) {
-                if (node.nodeType !== Node.ELEMENT_NODE) {
-                  return;
-                }
-                if (node.matches(webitem.selector)) {
-                  // The element is being added directly
-                  attachHandlers(node);
-                } else {
-                  // We need to check children of the added node as well, because a whole subtree can be added at once
-                  node.querySelectorAll(webitem.selector).forEach(function (childNode) {
-                    attachHandlers(childNode);
-                  });
-                }
-              });
+              if (node.matches(webitem.selector)) {
+                // The element is being added directly
+                attachHandlers(node);
+              } else {
+                // We need to check children of the added node as well, because a whole subtree can be added at once
+                node.querySelectorAll(webitem.selector).forEach(function (childNode) {
+                  attachHandlers(childNode);
+                });
+              }
             });
           });
-          // Start observing the target node for configured mutations
-          observer.observe(document.body, {
-            childList: true,
-            subtree: true
-          });
-        } else {
-          // Add a delegated handler to the body
-          $('body').on(onTriggers, webitem.selector, webitem._on);
-        }
+        });
+        // Start observing the target node for configured mutations
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+
+        // Append styles to make the webitem clickable
         $('head').append("<style type=\"text/css\">" + webitem.selector + ".ap-link-webitem {pointer-events: auto;cursor: pointer;}</style>");
       });
     };
@@ -12021,7 +12012,7 @@
         eventType: eventType,
         onHover: onHover
       });
-      if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
+      if (eventType === 'click' && !onHover) {
         if ($target.attr('data-inline-created') === 'true') {
           // Let AUI handle the click event, otherwise we would destroy and recreate the dialog
           // This will lead to the dialog being hidden immediately after it was opened

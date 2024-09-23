@@ -1,12 +1,12 @@
 import simpleXDM from 'simple-xdm/host';
 import { InlineDialogWebItem as InlineDialogWebItemConstructor } from 'src/host/components/inline_dialog_webitem';
-import InlineDialogActions from 'src/host/actions/inline_dialog_actions';
-import InlineDialogComponent from 'src/host/components/inline_dialog';
+import 'src/host/components/inline_dialog';
 import WebItemActions from 'src/host/actions/webitem_actions';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
-import IframeContainer from 'src/host/components/iframe_container';
+import 'src/host/components/iframe_container';
 import jwtActions from 'src/host/actions/jwt_actions';
 import base64 from 'src/host/utils/base64';
+import { waitUntilReadyNextTick } from './utils/waitUntilReadyNextTick';
 
 describe('Inline Dialog Webitem', () => {
   var webitemButton;
@@ -56,13 +56,13 @@ describe('Inline Dialog Webitem', () => {
         expect($('.aui-inline-dialog').length).toBe(1);
         done();
       });
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').click();
       });
     });
 
     it('does not render multiple times for the same extension', (done) => {
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').click();
         expect($('.aui-inline-dialog').length).toBe(1);
         $('.ap-inline-dialog').click();
@@ -99,7 +99,7 @@ describe('Inline Dialog Webitem', () => {
         });
         done();
       });
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').click();
       });
     });
@@ -130,7 +130,7 @@ describe('Inline Dialog Webitem', () => {
     it('responds to a click event', (done) => {
       var spy = jasmine.createSpy('spy');
       spyOn(WebItemActions, 'webitemInvoked');
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').click();
         expect(WebItemActions.webitemInvoked.calls.count()).toEqual(1);
         done();
@@ -140,7 +140,7 @@ describe('Inline Dialog Webitem', () => {
     it('responds to a mouseenter event', (done) => {
       var spy = jasmine.createSpy('spy');
       spyOn(WebItemActions, 'webitemInvoked');
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').trigger('mouseenter');
         expect(WebItemActions.webitemInvoked.calls.count()).toEqual(1);
         done();
@@ -183,7 +183,7 @@ describe('Inline Dialog Webitem', () => {
     it('invokes with product context', (done) => {
       var spy = jasmine.createSpy('spy');
       spyOn(WebItemActions, 'webitemInvoked');
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').trigger('click');
         var extensionObj = WebItemActions.webitemInvoked.calls.first().args[1].extension;
         expect(extensionObj.options.productContext).toEqual({'b.c': 'd'});
@@ -210,7 +210,7 @@ describe('Inline Dialog Webitem', () => {
           });
         }).promise();
       }});
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-inline-dialog').trigger('click');
         setTimeout(function(){
           expect(spy.calls.count()).toEqual(1);
@@ -310,7 +310,7 @@ describe('Inline Dialog Webitem', () => {
 
   it('drops events for confluence com.addonengine.analytics plugin until analytics module is loaded', (done) => {
     spyOn(WebItemActions, 'webitemInvoked');
-    $(function(){
+    waitUntilReadyNextTick(() => {
       // With a regular plugin key, the click should pass through uninterrupted
       $(webitemButton).trigger('click');
       expect(WebItemActions.webitemInvoked.calls.count()).toEqual(1);

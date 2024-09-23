@@ -1,9 +1,10 @@
 import DialogWebitem from 'src/host/components/dialog_webitem';
-import WebItem from 'src/host/components/webitem';
+import 'src/host/components/webitem';
 import WebItemActions from 'src/host/actions/webitem_actions';
-import DialogExtension from 'src/host/components/dialog_extension';
+import 'src/host/components/dialog_extension';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
 import baseDialogComponentTests from 'fixtures/base_dialog_component_tests';
+import { waitUntilReadyNextTick } from './utils/waitUntilReadyNextTick';
 
 describe('Dialog Webitem', () => {
   afterEach(() => {
@@ -31,15 +32,18 @@ describe('Dialog Webitem', () => {
   });
 
   describe('rendering', () => {
+    function waitAndClickDialog(){
+      // The page is already loaded so this fires immediately
+      // However, the MutationObserver callback that adds the handler won't fire until the next tick
+      waitUntilReadyNextTick(() => $('.ap-dialog').click());
+    }
 
     it('renders a dialog', (done) => {
       EventDispatcher.registerOnce('after:webitem-invoked:dialog', function(){
         expect($('.aui-dialog2').length).toBe(1);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('contains and iframe container', (done) => {
@@ -47,9 +51,7 @@ describe('Dialog Webitem', () => {
         expect($('.aui-dialog2 .ap-iframe-container').length).toBe(1);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('chromed dialog', (done) => {
@@ -63,9 +65,7 @@ describe('Dialog Webitem', () => {
         baseDialogComponentTests.testChrome(options);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('renders a chromed dialog with dimensions', (done) => {
@@ -82,9 +82,7 @@ describe('Dialog Webitem', () => {
         baseDialogComponentTests.testChrome(options);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('renders a chromeless dialog', (done) => {
@@ -98,9 +96,7 @@ describe('Dialog Webitem', () => {
         baseDialogComponentTests.testChromeless(options);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('renders a chromeless dialog with dimensions', (done) => {
@@ -117,9 +113,7 @@ describe('Dialog Webitem', () => {
         baseDialogComponentTests.testChromeless(options);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
     it('renders a dialog without changing original dialog options', (done) => {
@@ -136,9 +130,7 @@ describe('Dialog Webitem', () => {
         expect(window._AP.dialogOptions['my-plugin__key']).toEqual(options);
         done();
       });
-      $(function(){
-        $('.ap-dialog').click();
-      });
+      waitAndClickDialog();
     });
 
   });
@@ -167,7 +159,7 @@ describe('Dialog Webitem', () => {
     it('responds to a click event', (done) => {
       var spy = jasmine.createSpy('spy');
       spyOn(WebItemActions, 'webitemInvoked');
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-dialog').click();
         expect(WebItemActions.webitemInvoked.calls.count()).toEqual(1);
         done();
@@ -177,7 +169,7 @@ describe('Dialog Webitem', () => {
     it('includes product context', (done) => {
       var spy = jasmine.createSpy('spy');
       spyOn(WebItemActions, 'webitemInvoked');
-      $(function(){
+      waitUntilReadyNextTick(() => {
         $('.ap-dialog').click();
         var extensionObj = WebItemActions.webitemInvoked.calls.first().args[1].extension;
         expect(extensionObj.options.productContext).toEqual({'a.x': 'b'});

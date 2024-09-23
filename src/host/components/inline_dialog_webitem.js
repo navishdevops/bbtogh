@@ -10,7 +10,6 @@ import IframeCreate from '../iframe-create';
 import Util from '../util';
 import urlUtils from '../utils/url';
 import { getAccessNarrowingSpaceContext } from '../utils/access-narrowing-context';
-import {isFixInlineDialogEvents} from '../utils/feature-flag';
 
 const ITEM_NAME = 'inline-dialog';
 const SELECTOR = '.ap-inline-dialog';
@@ -61,7 +60,7 @@ export class InlineDialogWebItem {
       onHover: onHover
     })
 
-    if (isFixInlineDialogEvents() && eventType === 'click' && !onHover) {
+    if (eventType === 'click' && !onHover) {
       if ($target.attr('data-inline-created') === 'true') {
         // Let AUI handle the click event, otherwise we would destroy and recreate the dialog
         // This will lead to the dialog being hidden immediately after it was opened
