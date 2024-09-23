@@ -63,11 +63,3 @@ export default function getBooleanFeatureFlag(flagName, statsig = false) {
 export const Flags = {
   getBooleanFeatureFlag,
 }
-
-export function shouldUseMutationObserverWebItems() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.use-mutationobserver-for-connect-dialog-events')
-    || isFixInlineDialogEvents();
-}
-export function isFixInlineDialogEvents() {
-  return getBooleanFeatureFlag('com.atlassian.connect.acjs.fix-connect-inlinedialog-breaking-after-first-display');
-}
