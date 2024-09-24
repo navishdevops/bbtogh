@@ -8300,7 +8300,7 @@
   }
 
   function isAllowListedFeatureFlag(flagName) {
-    return flagName.indexOf('com.atlassian.connect.acjs.iframe.') === 0 || flagName.indexOf('acjs-iframe-allowlist-') === 0;
+    return flagName.indexOf('acjs-iframe-allowlist') === 0;
   }
   var defined = false;
   function defineFeatureFlagModule() {
@@ -11748,7 +11748,7 @@
 
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist_load_stylesheets_from_cdn', true)
+      isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist-load_stylesheets_from_cdn', true)
     };
   };
   var getSurfaceValue = function getSurfaceValue(extension_id) {

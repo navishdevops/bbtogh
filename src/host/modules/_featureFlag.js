@@ -2,7 +2,7 @@ import simpleXDM from 'simple-xdm/host';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 
 function isAllowListedFeatureFlag(flagName) {
-  return flagName.indexOf('com.atlassian.connect.acjs.iframe.') === 0 || flagName.indexOf('acjs-iframe-allowlist-') === 0;
+  return flagName.indexOf('acjs-iframe-allowlist') === 0;
 }
 
 let defined = false;

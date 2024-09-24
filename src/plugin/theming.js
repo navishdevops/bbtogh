@@ -40,7 +40,7 @@ export async function loadLegacyTextColorStyles() {
   if (AP._data.options.moduleType !== 'dynamicContentMacros') {
     return;
   }
-  if (!(await getBooleanFeatureFlagIframe('acjs-iframe-allowlist_load_stylesheets_from_cdn', true))) {
+  if (!(await getBooleanFeatureFlagIframe('acjs-iframe-allowlist-load_stylesheets_from_cdn', true))) {
     loadLegacyTextColorStylesCSSOM();
   }
   loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
