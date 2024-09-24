@@ -6,7 +6,7 @@ import getBooleanFeatureFlag from '../utils/feature-flag';
 
 
 const getPluginFeatureFlags = () => ({
-  isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist_load_stylesheets_from_cdn', true)
+  isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist-load_stylesheets_from_cdn', true)
 })
 
 const getSurfaceValue = (extension_id) => {

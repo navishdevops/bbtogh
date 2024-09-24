@@ -4927,7 +4927,7 @@ var AP = (function () {
             return _context3.abrupt("return");
           case 2:
             _context3.next = 4;
-            return getBooleanFeatureFlagIframe('acjs-iframe-allowlist_load_stylesheets_from_cdn', true);
+            return getBooleanFeatureFlagIframe('acjs-iframe-allowlist-load_stylesheets_from_cdn', true);
           case 4:
             if (_context3.sent) {
               _context3.next = 6;
