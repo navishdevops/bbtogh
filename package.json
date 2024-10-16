@@ -94,6 +94,9 @@
   },
   "overrides": {
     "saucelabs": "7.2.2",
-    "webdriverio": "8.12.1"
+    "webdriverio": "8.12.1",
+    "@babel/core": {
+      "debug@^4.1.1": "4.3.7"
+    }
   }
 }
