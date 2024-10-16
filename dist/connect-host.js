@@ -3372,11 +3372,11 @@
   function _typeof(o) {
     "@babel/helpers - typeof";
 
-    return (module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
       return typeof o;
     } : function (o) {
       return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, module.exports.__esModule = true, module.exports["default"] = module.exports), _typeof(o);
+    }, module.exports.__esModule = true, module.exports["default"] = module.exports, _typeof(o);
   }
   module.exports = _typeof, module.exports.__esModule = true, module.exports["default"] = module.exports;
   }(_typeof));
@@ -4053,7 +4053,6 @@
       if (error instanceof Errors_1.StatsigUninitializedError || error instanceof Errors_1.StatsigInvalidArgumentError) {
         throw error; // Don't catch these
       }
-
       console.error('[Statsig] An unexpected exception occurred.', error);
       this._logError(tag, error, getExtraData);
       return recover();
@@ -4189,7 +4188,6 @@
       hash = (hash << 5) - hash + character;
       hash = hash & hash; // Convert to 32bit integer
     }
-
     return String(hash >>> 0);
   }
   Hashing.SimpleHash = SimpleHash;
@@ -4797,7 +4795,6 @@
         });
       });
     };
-
     return StatsigNetwork;
   }();
   exports.default = StatsigNetwork;
@@ -5137,7 +5134,6 @@
         });
       });
     };
-
     StatsigLogger.prototype.sendSavedRequests = function () {
       return __awaiter$1(this, void 0, void 0, function () {
         var failedRequests, fireAndForget, requestBodies, _loop_1, this_1, _i, requestBodies_1, requestBody;
@@ -5149,7 +5145,6 @@
             this._clearLocalStorageRequests();
             return [2 /*return*/];
           }
-
           if (failedRequests.length > MAX_LOCAL_STORAGE_SIZE) {
             fireAndForget = true;
           }
@@ -5182,7 +5177,6 @@
         });
       });
     };
-
     StatsigLogger.prototype._init = function () {
       var _this = this;
       if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -5249,14 +5243,12 @@
               this._clearLocalStorageRequests();
               return [2 /*return*/];
             }
-
             StatsigLocalStorage_1$1.default.setItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY, requestsCopy);
           }
           return [2 /*return*/];
         });
       });
     };
-
     StatsigLogger.prototype._addFailedRequest = function (requestBody) {
       if (requestBody.time < Date.now() - MS_RETRY_LOGS_CUTOFF) {
         return;
@@ -5664,7 +5656,6 @@
         });
       });
     };
-
     StatsigStore.prototype.checkGate = function (gateName) {
       var _a;
       var gateNameHash = (0, Hashing_1.getHashValue)(gateName, this._userValues.hash_used);
@@ -6204,7 +6195,6 @@
                     });
                   });
                 });
-
                 return [2 /*return*/, this._pendingInitPromise];
               });
             });
@@ -6494,7 +6484,6 @@
                           if (!(0, ResponseVerification_1.verifySDKKeyUsed)(json, (_a = this._sdkKey) !== null && _a !== void 0 ? _a : '', this._errorBoundary)) {
                             return [2 /*return*/];
                           }
-
                           if (!(json === null || json === void 0 ? void 0 : json.has_updates)) return [3 /*break*/, 2];
                           return [4 /*yield*/, this._store.save(user, json)];
                         case 1:
@@ -6517,7 +6506,6 @@
         });
       });
     };
-
     StatsigClient.prototype._checkGateImpl = function (gateName, callsite) {
       var _this = this;
       return this._errorBoundary._capture(callsite, function () {
@@ -7032,7 +7020,7 @@
       return _super.call(this, message);
     }
     return _createClass(ResponseError);
-  }( /*#__PURE__*/_wrapNativeSuper(Error));
+  }(/*#__PURE__*/_wrapNativeSuper(Error));
 
   function ownKeys$2(e, r) {
     var t = Object.keys(e);
@@ -7069,7 +7057,7 @@
     _createClass(Fetcher, null, [{
       key: "fetchClientSdk",
       value: function () {
-        var _fetchClientSdk = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
+        var _fetchClientSdk = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
           var targetApp, url;
           return regenerator.wrap(function _callee$(_context) {
             while (1) switch (_context.prev = _context.next) {
@@ -7105,7 +7093,7 @@
     }, {
       key: "fetchExperimentValues",
       value: function () {
-        var _fetchExperimentValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
+        var _fetchExperimentValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
           var requestBody;
           return regenerator.wrap(function _callee2$(_context2) {
             while (1) switch (_context2.prev = _context2.next) {
@@ -7144,7 +7132,7 @@
     }, {
       key: "handleResponseError",
       value: function () {
-        var _handleResponseError = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(response) {
+        var _handleResponseError = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee3(response) {
           var body;
           return regenerator.wrap(function _callee3$(_context3) {
             while (1) switch (_context3.prev = _context3.next) {
@@ -7178,7 +7166,7 @@
     }, {
       key: "extractResponseBody",
       value: function () {
-        var _extractResponseBody = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(response) {
+        var _extractResponseBody = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee4(response) {
           var value;
           return regenerator.wrap(function _callee4$(_context4) {
             while (1) switch (_context4.prev = _context4.next) {
@@ -7232,7 +7220,7 @@
     }, {
       key: "fetchRequest",
       value: function () {
-        var _fetchRequest = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
+        var _fetchRequest = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
           var baseUrl, fetchTimeout, abortSignal, abortController, response;
           return regenerator.wrap(function _callee5$(_context5) {
             while (1) switch (_context5.prev = _context5.next) {
@@ -7323,7 +7311,7 @@
     }
     _createClass(FeatureGates, null, [{
       key: "initialize",
-      value:
+      value: (
       /**
        * @description
        * This method initializes the client using a network call to fetch the bootstrap values.
@@ -7341,7 +7329,7 @@
        * @returns {Promise<void>}
        */
       function () {
-        var _initialize = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
+        var _initialize = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
           var startTime;
           return regenerator.wrap(function _callee$(_context) {
             while (1) switch (_context.prev = _context.next) {
@@ -7376,7 +7364,7 @@
           return _initialize.apply(this, arguments);
         }
         return initialize;
-      }()
+      }())
     }, {
       key: "fireClientEvent",
       value: function fireClientEvent(startTime, totalTime, action, success) {
@@ -7409,7 +7397,7 @@
     }, {
       key: "initializeFromValues",
       value: function () {
-        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, identifiers, customAttributes) {
+        var _initializeFromValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee2(clientOptions, identifiers, customAttributes) {
           var initializeValues,
             startTime,
             _args2 = arguments;
@@ -7457,7 +7445,7 @@
     }, {
       key: "updateUser",
       value: function () {
-        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(fetchOptions, identifiers, customAttributes) {
+        var _updateUser = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee3(fetchOptions, identifiers, customAttributes) {
           var initializeValuesProducer;
           return regenerator.wrap(function _callee3$(_context3) {
             while (1) switch (_context3.prev = _context3.next) {
@@ -7495,7 +7483,7 @@
     }, {
       key: "updateUserWithValues",
       value: function () {
-        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(identifiers, customAttributes) {
+        var _updateUserWithValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee4(identifiers, customAttributes) {
           var initializeValues,
             initializeValuesProducer,
             _args4 = arguments;
@@ -7817,7 +7805,7 @@
     }, {
       key: "init",
       value: function () {
-        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(clientOptions, identifiers, customAttributes) {
+        var _init = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee5(clientOptions, identifiers, customAttributes) {
           var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all, _yield$Promise$all2, experimentValuesResult;
           return regenerator.wrap(function _callee5$(_context5) {
             while (1) switch (_context5.prev = _context5.next) {
@@ -7882,7 +7870,7 @@
     }, {
       key: "initFromValues",
       value: function () {
-        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(clientOptions, identifiers, customAttributes) {
+        var _initFromValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee6(clientOptions, identifiers, customAttributes) {
           var initializeValues,
             user,
             sdkKey,
@@ -7972,7 +7960,7 @@
     }, {
       key: "updateUserUsingInitializeValuesProducer",
       value: function () {
-        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(getInitializeValues, identifiers, customAttributes) {
+        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee7(getInitializeValues, identifiers, customAttributes) {
           var originalInitPromise, initializeValuesPromise, updateUserPromise;
           return regenerator.wrap(function _callee7$(_context7) {
             while (1) switch (_context7.prev = _context7.next) {
@@ -8031,7 +8019,7 @@
     }, {
       key: "updateStatsigClientUser",
       value: function () {
-        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(initializeValuesPromise, identifiers, customAttributes) {
+        var _updateStatsigClientUser = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee8(initializeValuesPromise, identifiers, customAttributes) {
           var initializeValues, user, _FeatureGates$initOpt2, _FeatureGates$initOpt3, errMsg, success;
           return regenerator.wrap(function _callee8$(_context8) {
             while (1) switch (_context8.prev = _context8.next) {
@@ -8661,9 +8649,9 @@
     }
   };
 
-  function _createForOfIteratorHelperLoose(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (it) return (it = it.call(o)).next.bind(it); if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-  function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
-  function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+  function _createForOfIteratorHelperLoose(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (t) return (t = t.call(r)).next.bind(t); if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var o = 0; return function () { return o >= r.length ? { done: !0 } : { done: !1, value: r[o++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+  function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+  function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
   function sanitizeTriggers(triggers) {
     var onTriggers;
     if (Array.isArray(triggers)) {
@@ -8904,7 +8892,6 @@
       // var simpleXdmDefinition = module.getSimpleXdmDefinition(props);
       // this.registerModuleWithHost(moduleRegistrationName, simpleXdmDefinition);
     };
-
     ACJSFrameworkAdaptor.prototype.getModuleByName = function (moduleName) {
       return this.moduleNamesToModules.get(moduleName);
     };
@@ -11215,7 +11202,6 @@
     if (lastScrollEventTriggered === type) {
       return; // only once per scroll.
     }
-
     EventActions.broadcast('scroll.' + type, {
       id: activeGeneralPageAddon
     }, {});
@@ -11596,7 +11582,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
