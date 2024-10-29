@@ -2,8 +2,6 @@ import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
 
-const EVENT_NAME_PREFIX = 'connect.addon.';
-
 /**
  * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
  * @const
@@ -35,6 +33,10 @@ const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
 // Only send 0.1% of iframe load events
 const IFRAME_LOAD_SAMPLE_RATE = 0.1;
+
+const ALLOWLISTED_METHODS = [
+  'saveMacro',
+]
 
 class AnalyticsDispatcher {
 
@@ -233,15 +235,29 @@ class AnalyticsDispatcher {
     });
   }
 
-  trackGasV3InvokeMethod(extension, module, method) {
-    if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
+  trackGasV3InvokeMethod(extension, module, method, args) {
+    if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
       return;
     }
+    // Count the number of arguments, excluding the callback context function
+    const methodArgs = Array.isArray(args)
+      ? args.filter(arg => typeof arg !== 'undefined' && !(typeof arg === 'function' && Boolean(arg._context)))
+      : [];
+    const argTypes = methodArgs.map(arg => {
+      if (Array.isArray(arg)) {
+        return 'array'
+      } else if (arg === null) {
+        return 'null'
+      }
+      return typeof arg;
+    })
     this._trackAndForwardGasV3('operational', {
       action: 'invokeMethod',
       actionSubject: 'connectAddon',
       actionSubjectId: extension['addon_key'],
       attributes: {
+        argCount: methodArgs.length,
+        argTypes,
         module: module,
         method: method,
         moduleType: this._getModuleType(extension),
@@ -378,7 +394,7 @@ if ($.fn) {
 }
 
 EventDispatcher.register('method-invoked', function (data) {
-  analytics.trackGasV3InvokeMethod(data.extension, data.module, data.fn);
+  analytics.trackGasV3InvokeMethod(data.extension, data.module, data.fn, data.args);
 });
 
 EventDispatcher.register('iframe-bridge-start', function (data) {

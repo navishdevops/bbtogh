@@ -990,6 +990,7 @@
               module: data.mod,
               fn: data.fn,
               type: data.type,
+              args: methodArgs,
               addon_key: reg.extension.addon_key,
               key: reg.extension.key,
               extension_id: reg.extension_id
@@ -1389,7 +1390,11 @@
         name: JSON.stringify(data),
         src: extension.url
       };
-    };
+    }
+
+    // This is called from ACJS
+    // noinspection JSUnusedGlobalSymbols
+    ;
     _proto.registerRequestNotifier = function registerRequestNotifier(callback) {
       this._xdm.registerRequestNotifier(callback);
     };
@@ -1758,6 +1763,7 @@
 
   // Only send 0.1% of iframe load events
   var IFRAME_LOAD_SAMPLE_RATE = 0.1;
+  var ALLOWLISTED_METHODS = ['saveMacro'];
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
@@ -1938,15 +1944,29 @@
         source: extension.addon_key
       });
     };
-    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method) {
-      if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
+    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method, args) {
+      if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
         return;
       }
+      // Count the number of arguments, excluding the callback context function
+      var methodArgs = Array.isArray(args) ? args.filter(function (arg) {
+        return typeof arg !== 'undefined' && !(typeof arg === 'function' && Boolean(arg._context));
+      }) : [];
+      var argTypes = methodArgs.map(function (arg) {
+        if (Array.isArray(arg)) {
+          return 'array';
+        } else if (arg === null) {
+          return 'null';
+        }
+        return typeof arg;
+      });
       this._trackAndForwardGasV3('operational', {
         action: 'invokeMethod',
         actionSubject: 'connectAddon',
         actionSubjectId: extension['addon_key'],
         attributes: {
+          argCount: methodArgs.length,
+          argTypes: argTypes,
           module: module,
           method: method,
           moduleType: this._getModuleType(extension),
@@ -2079,7 +2099,7 @@
     });
   }
   EventDispatcher$1.register('method-invoked', function (data) {
-    analytics$1.trackGasV3InvokeMethod(data.extension, data.module, data.fn);
+    analytics$1.trackGasV3InvokeMethod(data.extension, data.module, data.fn, data.args);
   });
   EventDispatcher$1.register('iframe-bridge-start', function (data) {
     analytics$1.trackLoadingStarted(data.extension);

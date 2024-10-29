@@ -444,6 +444,7 @@ var AP = (function () {
               module: data.mod,
               fn: data.fn,
               type: data.type,
+              args: methodArgs,
               addon_key: reg.extension.addon_key,
               key: reg.extension.key,
               extension_id: reg.extension_id
@@ -843,7 +844,11 @@ var AP = (function () {
         name: JSON.stringify(data),
         src: extension.url
       };
-    };
+    }
+
+    // This is called from ACJS
+    // noinspection JSUnusedGlobalSymbols
+    ;
     _proto.registerRequestNotifier = function registerRequestNotifier(callback) {
       this._xdm.registerRequestNotifier(callback);
     };
