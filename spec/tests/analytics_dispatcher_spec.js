@@ -154,6 +154,55 @@ describe('Analytics Dispatcher', () => {
     };
     const module = 'foo';
     const fn = 'bar';
+
+    const contextFn = () => {};
+    contextFn._context = {};
+
+    const args = [
+      undefined, null, 'some string', 1234, {}, [], () => {},
+      // Undefined and the context function should be ignored, only at the end
+      undefined, contextFn
+    ]
+    AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn, args);
+
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith(
+      'operational',
+      {
+        action: 'invokeMethod',
+        actionSubject: 'connectAddon',
+        actionSubjectId: 'some-addon-key',
+        attributes: {
+          argCount: 7,
+          argTypes: ['undefined', 'null', 'string', 'number', 'object', 'array', 'function'],
+          method: 'bar',
+          module: 'foo',
+          moduleKey: 'some-module-key',
+          moduleType: 'some-module-type',
+          moduleLocation: 'some-module-location',
+          pearApp: false,
+        },
+        source: 'some-addon-key',
+      }
+    );
+  });
+
+  it('should always trigger a gasv3 analytics call for allowlisted methods', () => {
+    // Should still be called even with sampling returning false
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(false);
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
+    const extension = {
+      addon_key: 'some-addon-key',
+      key: 'some-module-key',
+      options: {
+        moduleType: 'some-module-type',
+        moduleLocation: 'some-module-location',
+        pearApp: 'false',
+      },
+      id: 'some-addon-key__some-module-key_1y28nd',
+    };
+    const module = 'foo';
+    const fn = 'saveMacro';
+
     AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn);
 
     expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith(
@@ -163,7 +212,9 @@ describe('Analytics Dispatcher', () => {
         actionSubject: 'connectAddon',
         actionSubjectId: 'some-addon-key',
         attributes: {
-          method: 'bar',
+          argCount: 0,
+          argTypes: [],
+          method: 'saveMacro',
           module: 'foo',
           moduleKey: 'some-module-key',
           moduleType: 'some-module-type',

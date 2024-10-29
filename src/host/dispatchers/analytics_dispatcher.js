@@ -2,8 +2,6 @@ import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
 
-const EVENT_NAME_PREFIX = 'connect.addon.';
-
 /**
  * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
  * @const
@@ -35,6 +33,10 @@ const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
 // Only send 0.1% of iframe load events
 const IFRAME_LOAD_SAMPLE_RATE = 0.1;
+
+const ALLOWLISTED_METHODS = [
+  'saveMacro',
+]
 
 class AnalyticsDispatcher {
 
@@ -233,15 +235,35 @@ class AnalyticsDispatcher {
     });
   }
 
-  trackGasV3InvokeMethod(extension, module, method) {
-    if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE)) {
+  trackGasV3InvokeMethod(extension, module, method, methodArgs) {
+    if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
       return;
     }
+
+    const args = Array.isArray(methodArgs) ? [...methodArgs] : [];
+    const isContextFn = (arg) => typeof arg === 'function' && Boolean(arg._context);
+
+    // Remove undefined values, or the callback context function only at the very end of the array
+    while (args.length > 0 && (args[args.length - 1] === undefined || isContextFn(args[args.length - 1]))) {
+      args.pop();
+    }
+
+    const argTypes = args.map(arg => {
+      if (Array.isArray(arg)) {
+        return 'array'
+      } else if (arg === null) {
+        return 'null'
+      }
+      return typeof arg;
+    })
+
     this._trackAndForwardGasV3('operational', {
       action: 'invokeMethod',
       actionSubject: 'connectAddon',
       actionSubjectId: extension['addon_key'],
       attributes: {
+        argCount: args.length,
+        argTypes,
         module: module,
         method: method,
         moduleType: this._getModuleType(extension),
@@ -378,7 +400,7 @@ if ($.fn) {
 }
 
 EventDispatcher.register('method-invoked', function (data) {
-  analytics.trackGasV3InvokeMethod(data.extension, data.module, data.fn);
+  analytics.trackGasV3InvokeMethod(data.extension, data.module, data.fn, data.args);
 });
 
 EventDispatcher.register('iframe-bridge-start', function (data) {
