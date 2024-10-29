@@ -155,11 +155,14 @@ describe('Analytics Dispatcher', () => {
     const module = 'foo';
     const fn = 'bar';
 
-    // This function should not be included in the arg count
     const contextFn = () => {};
     contextFn._context = {};
 
-    const args = [undefined, null, 'some string', 1234, {}, [], () => {}, contextFn]
+    const args = [
+      undefined, null, 'some string', 1234, {}, [], () => {},
+      // Undefined and the context function should be ignored, only at the end
+      undefined, contextFn
+    ]
     AnalyticsDispatcher.trackGasV3InvokeMethod(extension, module, fn, args);
 
     expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith(
@@ -169,8 +172,8 @@ describe('Analytics Dispatcher', () => {
         actionSubject: 'connectAddon',
         actionSubjectId: 'some-addon-key',
         attributes: {
-          argCount: 6,
-          argTypes: ['null', 'string', 'number', 'object', 'array', 'function'],
+          argCount: 7,
+          argTypes: ['undefined', 'null', 'string', 'number', 'object', 'array', 'function'],
           method: 'bar',
           module: 'foo',
           moduleKey: 'some-module-key',

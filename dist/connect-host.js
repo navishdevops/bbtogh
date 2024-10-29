@@ -1944,15 +1944,20 @@
         source: extension.addon_key
       });
     };
-    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method, args) {
+    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method, methodArgs) {
       if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
         return;
       }
-      // Count the number of arguments, excluding the callback context function
-      var methodArgs = Array.isArray(args) ? args.filter(function (arg) {
-        return typeof arg !== 'undefined' && !(typeof arg === 'function' && Boolean(arg._context));
-      }) : [];
-      var argTypes = methodArgs.map(function (arg) {
+      var args = Array.isArray(methodArgs) ? [].concat(methodArgs) : [];
+      var isContextFn = function isContextFn(arg) {
+        return typeof arg === 'function' && Boolean(arg._context);
+      };
+
+      // Remove undefined values, or the callback context function only at the very end of the array
+      while (args.length > 0 && (args[args.length - 1] === undefined || isContextFn(args[args.length - 1]))) {
+        args.pop();
+      }
+      var argTypes = args.map(function (arg) {
         if (Array.isArray(arg)) {
           return 'array';
         } else if (arg === null) {
@@ -1965,7 +1970,7 @@
         actionSubject: 'connectAddon',
         actionSubjectId: extension['addon_key'],
         attributes: {
-          argCount: methodArgs.length,
+          argCount: args.length,
           argTypes: argTypes,
           module: module,
           method: method,

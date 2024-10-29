@@ -235,15 +235,20 @@ class AnalyticsDispatcher {
     });
   }
 
-  trackGasV3InvokeMethod(extension, module, method, args) {
+  trackGasV3InvokeMethod(extension, module, method, methodArgs) {
     if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
       return;
     }
-    // Count the number of arguments, excluding the callback context function
-    const methodArgs = Array.isArray(args)
-      ? args.filter(arg => typeof arg !== 'undefined' && !(typeof arg === 'function' && Boolean(arg._context)))
-      : [];
-    const argTypes = methodArgs.map(arg => {
+
+    const args = Array.isArray(methodArgs) ? [...methodArgs] : [];
+    const isContextFn = (arg) => typeof arg === 'function' && Boolean(arg._context);
+
+    // Remove undefined values, or the callback context function only at the very end of the array
+    while (args.length > 0 && (args[args.length - 1] === undefined || isContextFn(args[args.length - 1]))) {
+      args.pop();
+    }
+
+    const argTypes = args.map(arg => {
       if (Array.isArray(arg)) {
         return 'array'
       } else if (arg === null) {
@@ -251,12 +256,13 @@ class AnalyticsDispatcher {
       }
       return typeof arg;
     })
+
     this._trackAndForwardGasV3('operational', {
       action: 'invokeMethod',
       actionSubject: 'connectAddon',
       actionSubjectId: extension['addon_key'],
       attributes: {
-        argCount: methodArgs.length,
+        argCount: args.length,
         argTypes,
         module: module,
         method: method,
