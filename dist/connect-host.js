@@ -854,15 +854,25 @@
         });
       }
       check(trustedSpec, untrustedTargets);
-      event.source.postMessage({
-        type: 'api_tamper',
-        tampered: tampered
-      }, reg.extension.url);
+      if (event.source && event.source.postMessage) {
+        // only post a message if the source of the event still exists
+        event.source.postMessage({
+          type: 'api_tamper',
+          tampered: tampered
+        }, reg.extension.url);
+      } else {
+        console.warn("_verifyAPI postMessage skipped as event source missing.");
+      }
     };
     _proto._handleInit = function _handleInit(event, reg) {
-      event.source.postMessage({
-        type: 'init_received'
-      }, reg.extension.url);
+      if (event.source && event.source.postMessage) {
+        // only post a message if the source of the event still exists
+        event.source.postMessage({
+          type: 'init_received'
+        }, reg.extension.url);
+      } else {
+        console.warn("_handleInit postMessage skipped as event source missing.");
+      }
       this._registeredExtensions[reg.extension_id].source = event.source;
       if (reg.initCallback) {
         reg.initCallback(event.data.eid);
@@ -889,9 +899,14 @@
           hostWindow = hostWindow.parent;
         }
       }
-      event.source.postMessage({
-        hostFrameOffset: hostFrameOffset
-      }, event.origin);
+      if (event.source && event.source.postMessage) {
+        // only post a message if the source of the event still exists
+        event.source.postMessage({
+          hostFrameOffset: hostFrameOffset
+        }, event.origin);
+      } else {
+        console.warn("_getHostOffset postMessage skipped as event source missing.");
+      }
     };
     _proto._hasSameOrigin = function _hasSameOrigin(window) {
       if (window === window.top) {
@@ -923,12 +938,17 @@
     _proto._handleRequest = function _handleRequest(event, reg) {
       function sendResponse() {
         var args = util.sanitizeStructuredClone(util.argumentsToArray(arguments));
-        event.source.postMessage({
-          mid: event.data.mid,
-          type: 'resp',
-          forPlugin: true,
-          args: args
-        }, reg.extension.url);
+        if (event.source && event.source.postMessage) {
+          // only post a message if the source of the event still exists
+          event.source.postMessage({
+            mid: event.data.mid,
+            type: 'resp',
+            forPlugin: true,
+            args: args
+          }, reg.extension.url);
+        } else {
+          console.warn("_handleRequest postMessage skipped as event source missing.");
+        }
       }
       var data = event.data;
       var module = this._registeredAPIModules[data.mod];
