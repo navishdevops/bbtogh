@@ -3,7 +3,6 @@ import plugin from 'simple-xdm/combined';
 import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
 import ThemingPlugin, {
   loadLegacyTextColorStylesCdn,
-  loadLegacyTextColorStylesCSSOM
 } from '../../src/plugin/theming';
 import {
   resetFeatureFlags,
@@ -66,7 +65,7 @@ describe('theming module', () => {
       expect(spy).toHaveBeenCalledWith(
         'theme_initialized',
         { id: fakeCallback._context.extension_id },
-        { initialTheme, forceNoCleanup: false, featureFlags: { isLoadCdnStylesOnlyEnabled: false }, surface: undefined }
+        { initialTheme, forceNoCleanup: false, featureFlags: {}, surface: undefined }
       );
     });
 
@@ -92,9 +91,7 @@ describe('theming module', () => {
           initialTheme,
           forceNoCleanup: true,
           surface: undefined,
-          featureFlags: {
-            isLoadCdnStylesOnlyEnabled: false,
-          },
+          featureFlags: {},
         }
       );
     });
@@ -160,9 +157,7 @@ describe('theming module', () => {
           { id: fakeCallback._context.extension_id },
           {
             newTheme,
-            featureFlags: {
-              isLoadCdnStylesOnlyEnabled: false,
-            },
+            featureFlags: {},
             surface: undefined,
           }
         );
@@ -196,9 +191,7 @@ describe('theming module', () => {
           { id: fakeCallback1._context.extension_id },
           {
             newTheme,
-            featureFlags: {
-              isLoadCdnStylesOnlyEnabled: false,
-            },
+            featureFlags: {},
             surface: undefined,
           }
         );
@@ -207,9 +200,7 @@ describe('theming module', () => {
           { id: fakeCallback2._context.extension_id },
           {
             newTheme,
-            featureFlags: {
-              isLoadCdnStylesOnlyEnabled: false,
-            },
+            featureFlags: {},
             surface: undefined,
           }
         );
@@ -377,13 +368,13 @@ describe('theming module', () => {
       });
     });
 
-    describe('Feature flag: isLoadCdnStylesOnlyEnabled', () => {
+    describe('should load stylesheets from the Connect CDN', () => {
       it('should set default themes on the DOM', async (done) => {
         const initialTheme = lightTheme;
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
+          featureFlags: {},
         });
 
         expect(
@@ -404,7 +395,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
+          featureFlags: {},
         });
 
         expect(
@@ -421,7 +412,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeChanged({
           newTheme,
-          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
+          featureFlags: {},
         });
 
         expect(
@@ -442,7 +433,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeInitialized({
           initialTheme,
-          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
+          featureFlags: {},
         });
 
         expect(
@@ -459,7 +450,7 @@ describe('theming module', () => {
 
         await ThemingPlugin.onThemeChanged({
           newTheme,
-          featureFlags: { isLoadCdnStylesOnlyEnabled: true },
+          featureFlags: {},
         });
 
         expect(document.documentElement.dataset.theme).toBeUndefined();
@@ -594,12 +585,6 @@ describe('theming module', () => {
   });
 
   describe('legacy text colors', () => {
-    it('should append legacy text colors styles via CSSOM', async (done) => {
-      await loadLegacyTextColorStylesCSSOM()
-      expect(document.adoptedStyleSheets.length).toBe(1)
-      expect(document.adoptedStyleSheets[0].cssRules.length).toBe(80)
-      done()
-    });
     it('should append legacy text colors styles tag', async (done) => {
       await loadLegacyTextColorStylesCdn()
       expect(document.querySelector('link[data-legacy-text-colors]')).toBeTruthy()

@@ -78,7 +78,6 @@
     "qunitjs": "2.0.1",
     "raw-loader": "^4.0.2",
     "rollup": "^2.60.0",
-    "rollup-plugin-less-modules": "^0.1.11",
     "rollup-plugin-node-builtins": "2.1.2",
     "rollup-plugin-visualizer": "^5.5.2",
     "sinon": "1.17.6",

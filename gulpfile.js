@@ -11,7 +11,6 @@ const rollup = require('rollup');
 const { babel } = require('@rollup/plugin-babel');
 const commonjs = require('@rollup/plugin-commonjs');
 const { nodeResolve } = require('@rollup/plugin-node-resolve');
-const lessModules = require('rollup-plugin-less-modules');
 const builtins = require('rollup-plugin-node-builtins');
 const replace = require('@rollup/plugin-replace');
 const { visualizer } = require('rollup-plugin-visualizer');
@@ -26,9 +25,6 @@ function build(entryModule, distModule, options) {
   return rollup.rollup({
     input: entryModule,
     plugins: [
-      lessModules({
-        sourcemap: false
-      }),
       {
         name: 'output-theme-css',
         generateBundle: async function (outputOptions, bundle) {
