@@ -2,11 +2,10 @@ import simpleXDM from 'simple-xdm/host';
 import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 import util from '../util';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 
 const getPluginFeatureFlags = () => ({
-  isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist-load_stylesheets_from_cdn', true)
+  // Add feature flags sent to the plugin on theming bootstrap here
 })
 
 const getSurfaceValue = (extension_id) => {

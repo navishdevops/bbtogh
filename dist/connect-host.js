@@ -11793,7 +11793,7 @@
 
   var getPluginFeatureFlags = function getPluginFeatureFlags() {
     return {
-      isLoadCdnStylesOnlyEnabled: getBooleanFeatureFlag('acjs-iframe-allowlist-load_stylesheets_from_cdn', true)
+      // Add feature flags sent to the plugin on theming bootstrap here
     };
   };
   var getSurfaceValue = function getSurfaceValue(extension_id) {

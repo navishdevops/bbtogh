@@ -4,7 +4,7 @@ import $ from './dollar';
 import consumerOptions from 'simple-xdm/src/plugin/consumer-options';
 import EventsInstance from './events-instance';
 import PublicEventsInstance from './public-events';
-import DialogCompat from './dialog';
+import './dialog';
 import AMD from './amd';
 import Meta from './meta';
 import Theming, {loadLegacyTextColorStyles} from './theming';

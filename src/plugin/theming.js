@@ -1,7 +1,5 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
-import legacyTextColors from '../css/plugin/legacy-text-colors.less'
-import {getBooleanFeatureFlagIframe} from './featureFlag';
 
 function appendStyle(id, url, attr = 'theme') {
   const link = document.createElement('link');
@@ -40,9 +38,6 @@ export async function loadLegacyTextColorStyles() {
   if (AP._data.options.moduleType !== 'dynamicContentMacros') {
     return;
   }
-  if (!(await getBooleanFeatureFlagIframe('acjs-iframe-allowlist-load_stylesheets_from_cdn', true))) {
-    loadLegacyTextColorStylesCSSOM();
-  }
   loadLegacyTextColorStylesCdn(); // Load via Connect CDN stylesheet
 }
 
@@ -53,29 +48,7 @@ export function loadLegacyTextColorStylesCdn() {
   appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
 }
 
-export function loadLegacyTextColorStylesCSSOM() {
-  if (!('adoptedStyleSheets' in document)) {
-    // Browser does not support constructable stylesheets
-    return;
-  }
-  /** @type {string} */
-  const rawCss = legacyTextColors;
-  const matches = rawCss.match(/.+\{\n.+\n}/g)
-  if (!matches) {
-    return;
-  }
-  const sheet = new CSSStyleSheet();
-  matches.forEach((match) => {
-    sheet.insertRule(match);
-  })
-  document.adoptedStyleSheets.push(sheet);
-}
-
-async function setTheme(options, data) {
-  const isLoadCdnStylesOnlyEnabled = data && data.featureFlags && data.featureFlags.isLoadCdnStylesOnlyEnabled;
-  if (!isLoadCdnStylesOnlyEnabled) {
-    await setGlobalTheme(options, undefined); // Load via inline styles
-  }
+async function setTheme(options) {
   await setGlobalTheme(options, themeLoader); // Load via Connect CDN stylesheet
 }
 
@@ -119,7 +92,7 @@ const Theming = {
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
-        await setTheme({ colorMode: 'light' }, data);
+        await setTheme({ colorMode: 'light' });
         removeSurface();
         return;
       }
@@ -130,7 +103,7 @@ const Theming = {
       return;
     }
 
-    await setTheme(newTheme, data);
+    await setTheme(newTheme);
 
     // Remove existing surface styles.
     removeSurface();
