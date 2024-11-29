@@ -1,6 +1,7 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
+import HostApi from '../host-api';
 
 /**
  * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -38,10 +39,42 @@ const ALLOWLISTED_METHODS = [
   'saveMacro',
 ]
 
+export function observeIframes() {
+  const scopedObserver = new MutationObserver((mutationsList) => {
+    mutationsList.forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        mutation.removedNodes.forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) {
+            return;
+          }
+          const onDisconnect = (node) => {
+            // Check if the node is an iframe and has an ID
+            if (node.tagName === 'IFRAME' && node.id) {
+              HostApi.destroy(node.id);
+            }
+          };
+          // Check if the node itself is an iframe
+          if (node.tagName === 'IFRAME') {
+            onDisconnect(node);
+          } else {
+            // Check if any iframes exist within the removed node's subtree
+            node.querySelectorAll('iframe').forEach((childNode) => {
+              onDisconnect(childNode);
+            });
+          }
+        });
+      }
+    });
+  });
+
+  scopedObserver.observe(document.body, { childList: true, subtree: true });
+}
+
 class AnalyticsDispatcher {
 
   constructor() {
     this._addons = {};
+    observeIframes();
   }
 
   /**

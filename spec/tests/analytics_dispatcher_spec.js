@@ -1,6 +1,7 @@
-import AnalyticsDispatcher from 'src/host/dispatchers/analytics_dispatcher';
+import AnalyticsDispatcher, { observeIframes } from 'src/host/dispatchers/analytics_dispatcher';
 import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
+import HostApi from '../../src/host/host-api';
 
 const extension = {
   id: 'xxxewjkd',
@@ -293,4 +294,69 @@ describe('Analytics Dispatcher', () => {
     });
   });
 
+});
+
+describe('observeIframes', () => {
+  beforeEach(() => {
+    // Mocking HostApi.destroy method
+    spyOn(HostApi, 'destroy');
+
+    // Pass the mockHostApi to the observeIframes function
+    observeIframes();
+  });
+
+  afterEach(() => {
+    // Clean up after each test
+    document.body.innerHTML = '';
+  });
+
+  it('should call HostApi.destroy when an iframe is removed', (done) => {
+    // Create a test iframe with an ID and append it to the document
+    const iframe = document.createElement('iframe');
+    iframe.id = 'test-iframe';
+    document.body.appendChild(iframe);
+
+    // Remove the iframe and check if HostApi.destroy is called
+    document.body.removeChild(iframe);
+
+    // MutationObserver works asynchronously, so we need to wait for it
+    setTimeout(() => {
+      expect(HostApi.destroy).toHaveBeenCalledWith('test-iframe');
+      done();
+    }, 50);
+  });
+
+  it('should call HostApi.destroy for iframes within a removed node', (done) => {
+    // Create a div containing an iframe
+    const container = document.createElement('div');
+    const nestedIframe = document.createElement('iframe');
+    nestedIframe.id = 'nested-iframe';
+    container.appendChild(nestedIframe);
+    document.body.appendChild(container);
+
+    // Remove the container div
+    document.body.removeChild(container);
+
+    // MutationObserver works asynchronously, so we need to wait for it
+    setTimeout(() => {
+      expect(HostApi.destroy).toHaveBeenCalledWith('nested-iframe');
+      done();
+    }, 50);
+  });
+
+  it('should not call HostApi.destroy if a non-iframe node is removed', (done) => {
+    // Create a non-iframe element and append it to the document
+    const div = document.createElement('div');
+    div.id = 'test-div';
+    document.body.appendChild(div);
+
+    // Remove the non-iframe element
+    document.body.removeChild(div);
+
+    // MutationObserver works asynchronously, so we need to wait to ensure no calls were made
+    setTimeout(() => {
+      expect(HostApi.destroy).not.toHaveBeenCalled();
+      done();
+    }, 50);
+  });
 });
