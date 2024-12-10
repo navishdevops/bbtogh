@@ -17,6 +17,7 @@ const { visualizer } = require('rollup-plugin-visualizer');
 const { getThemeStyles } = require('@atlaskit/tokens');
 
 const deployPath = argv.deployPath || '../atlassian-connect/jsapi-v5/src/main/resources/v5';
+const dest = 'dist';
 
 function build(entryModule, distModule, options) {
   // Required for transform-inline-environment-variables plugin
@@ -129,6 +130,12 @@ function watchHost() {
   }, buildHost);
 }
 
+function clean(cb) {
+  fs.rmSync(dest, { recursive: true });
+  fs.mkdirSync(dest, { recursive: true });
+  cb();
+}
+
 function buildCss(options) {
   options = options || {};
   options.dest = options.dest || 'dist';
@@ -170,6 +177,7 @@ gulp.task('plugin:watch', watchPlugin);
 gulp.task('host:build', buildHost);
 gulp.task('host:watch', watchHost);
 
+gulp.task('clean', clean);
 gulp.task('css:build', buildCss);
 gulp.task('css:minify', buildCss.bind(null, {minify: true}));
 
@@ -178,4 +186,4 @@ gulp.task('build', gulp.series(['plugin:build', 'host:build']));
 
 gulp.task('deploy', deploy);
 
-gulp.task('default', gulp.series(['build', 'css:minify']));
+gulp.task('default', gulp.series(['clean', 'build', 'css:minify']));
