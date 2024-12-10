@@ -1781,8 +1781,8 @@
   // Only send 0.1% of invoke method events
   var INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
-  // Only send 0.1% of iframe load events
-  var IFRAME_LOAD_SAMPLE_RATE = 0.1;
+  // Only send 0.01% of iframe load events
+  var IFRAME_LOAD_SAMPLE_RATE = 0.01;
   var ALLOWLISTED_METHODS = ['saveMacro'];
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {

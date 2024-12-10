@@ -31,8 +31,8 @@ const CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 // Only send 0.1% of invoke method events
 const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
-// Only send 0.1% of iframe load events
-const IFRAME_LOAD_SAMPLE_RATE = 0.1;
+// Only send 0.01% of iframe load events
+const IFRAME_LOAD_SAMPLE_RATE = 0.01;
 
 const ALLOWLISTED_METHODS = [
   'saveMacro',
