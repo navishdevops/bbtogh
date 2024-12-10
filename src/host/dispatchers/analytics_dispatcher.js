@@ -68,6 +68,7 @@ export function observeIframes() {
   });
 
   scopedObserver.observe(document.body, { childList: true, subtree: true });
+  return scopedObserver;
 }
 
 class AnalyticsDispatcher {

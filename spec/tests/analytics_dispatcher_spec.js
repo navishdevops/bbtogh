@@ -297,17 +297,18 @@ describe('Analytics Dispatcher', () => {
 });
 
 describe('observeIframes', () => {
+  let observer;
   beforeEach(() => {
     // Mocking HostApi.destroy method
     spyOn(HostApi, 'destroy');
 
     // Pass the mockHostApi to the observeIframes function
-    observeIframes();
+    observer = observeIframes();
   });
 
   afterEach(() => {
     // Clean up after each test
-    document.body.innerHTML = '';
+    observer.disconnect();
   });
 
   it('should call HostApi.destroy when an iframe is removed', (done) => {

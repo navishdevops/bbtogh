@@ -9424,6 +9424,7 @@
       childList: true,
       subtree: true
     });
+    return scopedObserver;
   }
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
