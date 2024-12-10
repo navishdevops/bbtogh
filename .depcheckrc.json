@@ -5,10 +5,12 @@
     "babel-loader",
     "babel-plugin-istanbul",
     "eslint",
+    "husky",
     "jasmine-core",
     "karma-*",
-    "qunitjs",
-    "sinon"
+    "less-loader",
+    "lint-staged",
+    "raw-loader"
   ],
   "skip-missing": false
 }
