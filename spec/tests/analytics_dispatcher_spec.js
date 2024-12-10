@@ -236,7 +236,8 @@ describe('Analytics Dispatcher', () => {
       options: {
         moduleType: 'some-module-type',
         pearApp: 'true',
-        moduleLocation: 'some-module-location'
+        moduleLocation: 'some-module-location',
+        noDom: true,
       },
       id: 'some-addon-key__some-module-key_1y28nd',
       startLoading: Date.now()
