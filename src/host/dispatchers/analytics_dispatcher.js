@@ -48,17 +48,14 @@ export function observeIframes() {
             return;
           }
           const onDisconnect = (node) => {
-            // Check if the node is an iframe and has an ID
-            if (node.tagName === 'IFRAME' && node.id) {
-              HostApi.destroy(node.id);
-            }
+            HostApi.destroy(node.id);
           };
           // Check if the node itself is an iframe
-          if (node.tagName === 'IFRAME') {
+          if (node.tagName === 'IFRAME' && node.id) {
             onDisconnect(node);
           } else {
             // Check if any iframes exist within the removed node's subtree
-            node.querySelectorAll('iframe').forEach((childNode) => {
+            node.querySelectorAll('iframe[id]').forEach((childNode) => {
               onDisconnect(childNode);
             });
           }
