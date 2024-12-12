@@ -8803,7 +8803,9 @@
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
-      observeIframes();
+      if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+        observeIframes();
+      }
     }
 
     /**

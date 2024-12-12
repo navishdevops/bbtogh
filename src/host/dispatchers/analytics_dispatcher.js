@@ -2,6 +2,7 @@ import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
 import HostApi from '../host-api';
+import getBooleanFeatureFlag from '../utils/feature-flag';
 
 /**
  * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -72,7 +73,9 @@ class AnalyticsDispatcher {
 
   constructor() {
     this._addons = {};
-    observeIframes();
+    if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+      observeIframes();
+    }
   }
 
   /**
