@@ -1,7 +1,8 @@
-import AnalyticsDispatcher, { observeIframes } from 'src/host/dispatchers/analytics_dispatcher';
+import AnalyticsDispatcher from 'src/host/dispatchers/analytics_dispatcher';
 import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
 import HostApi from '../../src/host/host-api';
+import { observeIframeRemoval } from 'src/host/utils/removal-observer';
 
 const extension = {
   id: 'xxxewjkd',
@@ -305,7 +306,7 @@ describe('observeIframes', () => {
     spyOn(HostApi, 'destroy');
 
     // Pass the mockHostApi to the observeIframes function
-    observer = observeIframes();
+    observer = observeIframeRemoval();
   });
 
   afterEach(() => {

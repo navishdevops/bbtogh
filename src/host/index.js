@@ -1,5 +1,5 @@
 import EventDispatcher from './dispatchers/event_dispatcher';
-import loadingIndicator from './components/loading_indicator';
+import './components/loading_indicator';
 import events from './modules/events';
 import dialog from './modules/dialog';
 import env from './modules/env';
@@ -13,11 +13,12 @@ import host from './modules/host';
 import theming from './modules/theming';
 import page from './modules/page';
 import HostApi from './host-api';
-import InlineDialogWebItemComponent from './components/inline_dialog_webitem';
-import DialogWebItemComponent from './components/dialog_webitem';
-import DialogExtensionComponent from './components/dialog_extension';
+import './components/inline_dialog_webitem';
+import './components/dialog_webitem';
+import './components/dialog_extension';
 import simpleXDM from 'simple-xdm/host';
 import getBooleanFeatureFlag from './utils/feature-flag';
+import { observeIframeRemoval } from './utils/removal-observer';
 
 /**
  * Private namespace for host-side code.
@@ -77,5 +78,9 @@ simpleXDM.registerRequestNotifier(function (data) {
 });
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
+
+if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+  observeIframeRemoval();
+}
 
 export default HostApi;

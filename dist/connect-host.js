@@ -1752,6 +1752,629 @@
     }
   });
 
+  /**
+   * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
+   * @const
+   * @type {int}
+   */
+  var LOADING_TIME_THRESHOLD = 20000;
+
+  /**
+   * Trim extra zeros from the load time.
+   * @const
+   * @type {int}
+   */
+  var LOADING_TIME_TRIMP_PRECISION = 100;
+
+  /**
+   * @param {number} value
+   * @returns {number}
+   */
+  function bucketLoadingTime(value) {
+    var bucket = value > LOADING_TIME_THRESHOLD ? LOADING_TIME_THRESHOLD : value;
+    return Math.ceil(bucket / LOADING_TIME_TRIMP_PRECISION) * LOADING_TIME_TRIMP_PRECISION;
+  }
+
+  // Only send 0.1% of content resolver events
+  var CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
+
+  // Only send 0.1% of invoke method events
+  var INVOKE_METHOD_SAMPLE_RATE = 0.1;
+
+  // Only send 0.01% of iframe load events
+  var IFRAME_LOAD_SAMPLE_RATE = 0.01;
+  var ALLOWLISTED_METHODS = ['saveMacro'];
+  var AnalyticsDispatcher = /*#__PURE__*/function () {
+    function AnalyticsDispatcher() {
+      this._addons = {};
+    }
+
+    /**
+     * Determines whether a sampled event should be sent based on given rate.
+     * @param {int} rate Rate as an integer percentage.
+     * @returns {boolean}
+     */
+    var _proto = AnalyticsDispatcher.prototype;
+    _proto._shouldSampleEvent = function _shouldSampleEvent(rate) {
+      return Math.random() * 100 <= rate;
+    }
+
+    /**
+     * Track an event via GasV3.
+     *
+     * Warning! Confluence does not use ac/analytics, we have to manually forward it
+     * The legacy way of doing this was using individual hooks for each event. Many existing events have dedicated hooks.
+     * If you are creating a new event, you can use sendExternal=true to avoid the need for a dedicated hook.
+     *
+     * https://stash.atlassian.com/projects/ATLASSIAN/repos/atlassian-frontend-monorepo/browse/confluence/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
+     * @param eventType {string}
+     * @param event {object}
+     * @param sendExternal {boolean}
+     * @private
+     */;
+    _proto._trackGasV3 = function _trackGasV3(eventType, event, sendExternal) {
+      if (event.attributes) {
+        event.attributes.apVersion = window._AP && window._AP.version ? window._AP.version : undefined;
+      }
+      if (sendExternal) {
+        this._forwardGasV3AnalyticsEvent(eventType, event);
+      }
+      try {
+        var analyticsCrossProduct = window.require('ac/analytics');
+        analyticsCrossProduct.emitGasV3(eventType, event);
+      } catch (e) {
+        if (!window.Confluence && !window.__karma__) {
+          // this is not serious. It usually means the product is doing analytics using another mechanism
+          // Confluence no longer uses ac/analytics so we should stop reporting it as an error
+          console.info('Connect GasV3 catch', e);
+        }
+      }
+    };
+    _proto._trackAndForwardGasV3 = function _trackAndForwardGasV3(eventType, event) {
+      this._trackGasV3(eventType, event, true);
+    };
+    _proto._forwardGasV3AnalyticsEvent = function _forwardGasV3AnalyticsEvent(eventType, event) {
+      EventDispatcher$1.dispatch('analytics-forward-event', eventType, event);
+    };
+    _proto._time = function _time() {
+      return window.performance && window.performance.now ? window.performance.now() : new Date().getTime();
+    };
+    _proto.trackLoadingStarted = function trackLoadingStarted(extension) {
+      if (this._addons && extension && extension.id) {
+        extension.startLoading = this._time();
+        this._addons[extension.id] = extension;
+      } else {
+        console.error('ACJS: cannot track loading analytics', this._addons, extension);
+      }
+    };
+    _proto.trackGasV3UseOfDeprecatedMethod = function trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'deprecatedMethod',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: {
+          moduleKey: extension.key,
+          methodUsed: methodUsed
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3MultipleDialogOpening = function trackGasV3MultipleDialogOpening(dialogType, extension) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'multipleDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: {
+          moduleKey: extension.key,
+          dialogType: dialogType
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
+      this._trackGasV3('operational', {
+        source: extension.addon_key,
+        action: 'iframeRendered',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: {
+          key: extension['key'],
+          pearApp: this._getPearApp(extension),
+          moduleType: this._getModuleType(extension),
+          iframeIsCacheable: this._isCacheable(extension),
+          moduleLocation: this._getModuleLocation(extension),
+          domainLookupTime: metrics.domainLookupTime,
+          connectionTime: metrics.connectionTime,
+          decodedBodySize: metrics.decodedBodySize,
+          domContentLoadedTime: metrics.domContentLoadedTime,
+          fetchTime: metrics.fetchTime
+        }
+      });
+    };
+    _proto.dispatch = function dispatch(name, data) {
+      this._trackGasV3External(name, data);
+    };
+    _proto.trackExternal = function trackExternal(name, data) {
+      this._trackGasV3External(name, data);
+    };
+    _proto._trackGasV3External = function _trackGasV3External(name, data) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'externalEvent',
+        actionSubject: 'connectAddon',
+        actionSubjectId: name,
+        attributes: _extends({
+          eventName: name
+        }, typeof data === 'object' ? data : {
+          values: data
+        }),
+        source: 'connectAddon'
+      });
+    }
+
+    /**
+    * method called when an iframe's loading metrics gets corrupted
+    * to destroy the analytics as they cannot be reliable
+    * this should be called when:
+    * 1. the product calls iframe creation multiple times for the same connect addon
+    * 2. the iframe is moved / repainted causing a window.reload event
+    * 3. user right clicks iframe and reloads it
+    */;
+    _proto._resetAnalyticsDueToUnreliable = function _resetAnalyticsDueToUnreliable(extensionId) {
+      if (!extensionId) {
+        throw new Error('Cannot reset analytics due to no extension id');
+      }
+      if (this._addons[extensionId]) {
+        clearTimeout(this._addons[extensionId]);
+        delete this._addons[extensionId];
+      } else {
+        console.info('Cannot clear analytics, cache does not contain extension id');
+      }
+    };
+    _proto._isCacheable = function _isCacheable(extension) {
+      var href = extension.url;
+      return href !== undefined && href.indexOf('xdm_e=') === -1;
+    };
+    _proto._getModuleType = function _getModuleType(extension) {
+      return extension.options ? extension.options.moduleType : undefined;
+    };
+    _proto._getModuleLocation = function _getModuleLocation(extension) {
+      return extension.options ? extension.options.moduleLocation : undefined;
+    };
+    _proto._getPearApp = function _getPearApp(extension) {
+      return extension.options && extension.options.pearApp === 'true';
+    };
+    _proto.trackGasV3Visible = function trackGasV3Visible(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
+      this._trackGasV3('operational', {
+        action: 'iframeViewed',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleType: this._getModuleType(extension),
+          iframeIsCacheable: this._isCacheable(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension)
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method, methodArgs) {
+      if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
+        return;
+      }
+      var args = Array.isArray(methodArgs) ? [].concat(methodArgs) : [];
+      var isContextFn = function isContextFn(arg) {
+        return typeof arg === 'function' && Boolean(arg._context);
+      };
+
+      // Remove undefined values, or the callback context function only at the very end of the array
+      while (args.length > 0 && (args[args.length - 1] === undefined || isContextFn(args[args.length - 1]))) {
+        args.pop();
+      }
+      var argTypes = args.map(function (arg) {
+        if (Array.isArray(arg)) {
+          return 'array';
+        } else if (arg === null) {
+          return 'null';
+        }
+        return typeof arg;
+      });
+      this._trackAndForwardGasV3('operational', {
+        action: 'invokeMethod',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          argCount: args.length,
+          argTypes: argTypes,
+          module: module,
+          method: method,
+          moduleType: this._getModuleType(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension)
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3ContentResolver = function trackGasV3ContentResolver(isSuccess, extra) {
+      if (!this._shouldSampleEvent(CONTENT_RESOLVER_SAMPLE_RATE)) {
+        return;
+      }
+      var extension = extra.extension;
+      var attrs = extra.attrs;
+      var action = isSuccess ? 'contentResolverSucceeded' : 'contentResolverFailed';
+      this._trackGasV3('operational', {
+        action: action,
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: Object.assign({}, attrs, {
+          moduleType: this._getModuleType(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension)
+        }),
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3LoadingEnded = function trackGasV3LoadingEnded(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
+      var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
+      this._trackGasV3('operational', {
+        action: 'iframeLoaded',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleType: this._getModuleType(extension),
+          iframeIsCacheable: this._isCacheable(extension),
+          iframeLoadMillis: iframeLoadMillis,
+          iframeLoadBucket: bucketLoadingTime(iframeLoadMillis),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension)
+        },
+        source: extension.addon_key
+      });
+    };
+    _proto.trackGasV3LoadingTimeout = function trackGasV3LoadingTimeout(extension) {
+      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+        return;
+      }
+      this._trackGasV3('operational', {
+        action: 'iframeTimeout',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleType: this._getModuleType(extension),
+          iframeIsCacheable: this._isCacheable(extension),
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          pearApp: this._getPearApp(extension),
+          connectedStatus: typeof window.navigator.onLine === 'boolean' ? window.navigator.onLine.toString() : 'not-supported'
+        },
+        source: extension.addon_key
+      });
+    }
+
+    /**
+     * @param {WebItemInvokedEventData} data
+     */;
+    _proto.trackGasV3InlineDialogOpened = function trackGasV3InlineDialogOpened(data) {
+      var extension = data.extension;
+      this._trackAndForwardGasV3('operational', {
+        action: 'inlineDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          eventType: data.eventType,
+          onHoverEnabled: data.onHover
+        },
+        source: extension.addon_key
+      });
+    }
+
+    /**
+     * Track a dialog opened via the legacy event-handler (non-imperative) API
+     */;
+    _proto.trackGasV3LegacyDialogOpened = function trackGasV3LegacyDialogOpened(data) {
+      var extension = data.extension;
+      this._trackAndForwardGasV3('operational', {
+        action: 'legacyDialogOpened',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension['addon_key'],
+        attributes: {
+          moduleKey: extension.key,
+          moduleLocation: this._getModuleLocation(extension),
+          parentIds: data.parentIds
+        },
+        source: extension.addon_key
+      });
+    }
+
+    /**
+     * Tracks when the Statsig client is not initialised before the Statsig feature flag is fetched
+     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67270
+     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
+     */;
+    _proto.trackGasV3FeatureFlagDefaultFalse = function trackGasV3FeatureFlagDefaultFalse(featureFlag) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'returned',
+        actionSubject: 'defaultFalseFeatureFlag',
+        attributes: {
+          featureFlag: featureFlag
+        },
+        source: window.AP ? 'Iframe' : 'Host'
+      });
+    };
+    return AnalyticsDispatcher;
+  }();
+  var analytics$1 = new AnalyticsDispatcher();
+  if ($.fn) {
+    EventDispatcher$1.register('iframe-create', function (data) {
+      analytics$1.trackLoadingStarted(data.extension);
+    });
+  }
+  EventDispatcher$1.register('method-invoked', function (data) {
+    analytics$1.trackGasV3InvokeMethod(data.extension, data.module, data.fn, data.args);
+  });
+  EventDispatcher$1.register('iframe-bridge-start', function (data) {
+    analytics$1.trackLoadingStarted(data.extension);
+  });
+  EventDispatcher$1.register('iframe-bridge-established', function (data) {
+    analytics$1.trackGasV3LoadingEnded(data.extension);
+    observe$1(document.getElementById(data.extension.id), function () {
+      EventDispatcher$1.dispatch('iframe-visible', data.extension);
+      analytics$1.trackGasV3Visible(data.extension);
+    });
+  });
+  EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
+    analytics$1.trackGasV3LoadingTimeout(data.extension);
+  });
+  EventDispatcher$1.register('analytics-deprecated-method-used', function (data) {
+    analytics$1.trackGasV3UseOfDeprecatedMethod(data.methodUsed, data.extension);
+  });
+  EventDispatcher$1.register('analytics-iframe-performance', function (data) {
+    analytics$1.trackIframePerformance(data.metrics, data.extension);
+  });
+  EventDispatcher$1.register('iframe-destroyed', function (data) {
+    analytics$1._resetAnalyticsDueToUnreliable(data.extension.extension_id);
+  });
+  EventDispatcher$1.register('analytics-external-event-track', function (data) {
+    analytics$1.trackExternal(data.eventName, data.values);
+  });
+  EventDispatcher$1.register('analytics-content-resolver-track', function (data) {
+    var success = data.success;
+    var extra = data.extra;
+    analytics$1.trackGasV3ContentResolver(success, extra);
+  });
+  EventDispatcher$1.register('analytics-inline-dialog-opened', function (data) {
+    analytics$1.trackGasV3InlineDialogOpened(data);
+  });
+  EventDispatcher$1.register('analytics-legacy-dialog-opened', function (data) {
+    analytics$1.trackGasV3LegacyDialogOpened(data);
+  });
+
+  var DialogUtils = /*#__PURE__*/function () {
+    function DialogUtils() {}
+    var _proto = DialogUtils.prototype;
+    _proto._maxDimension = function _maxDimension(val, maxPxVal) {
+      var parsed = Util.stringToDimension(val);
+      var parsedInt = parseInt(parsed, 10);
+      var parsedMaxPxVal = parseInt(maxPxVal, 10);
+      if (parsed.indexOf('%') > -1 && parsedInt >= 100 // %
+      || parsedInt > parsedMaxPxVal) {
+        // px
+        return '100%';
+      }
+      return parsed;
+    };
+    _proto._closeOnEscape = function _closeOnEscape(options) {
+      if (options.closeOnEscape === false) {
+        return false;
+      } else {
+        return true;
+      }
+    };
+    _proto._size = function _size(options) {
+      var size = options.size;
+      if (options.size === 'x-large') {
+        size = 'xlarge';
+      }
+      if (options.size !== 'maximum' && options.width === '100%' && options.height === '100%') {
+        size = 'fullscreen';
+      }
+      return size;
+    };
+    _proto._header = function _header(text) {
+      var headerText = '';
+      switch (typeof text) {
+        case 'string':
+          headerText = text;
+          break;
+        case 'object':
+          headerText = text.value;
+          break;
+      }
+      return headerText;
+    };
+    _proto._hint = function _hint(text) {
+      if (typeof text === 'string') {
+        return text;
+      }
+      return '';
+    };
+    _proto._chrome = function _chrome(options) {
+      var returnval = false;
+      if (typeof options.chrome === 'boolean') {
+        returnval = options.chrome;
+      }
+      if (options.size === 'fullscreen') {
+        returnval = true;
+      }
+      if (options.size === 'maximum') {
+        returnval = false;
+      }
+      return returnval;
+    };
+    _proto._width = function _width(options) {
+      if (options.size) {
+        return undefined;
+      }
+      if (options.width) {
+        return this._maxDimension(options.width, $(window).width());
+      }
+      return '50%';
+    };
+    _proto._height = function _height(options) {
+      if (options.size) {
+        return undefined;
+      }
+      if (options.height) {
+        return this._maxDimension(options.height, $(window).height());
+      }
+      return '50%';
+    };
+    _proto._actions = function _actions(options) {
+      var sanitizedActions = [];
+      options = options || {};
+      if (!options.actions) {
+        sanitizedActions = [{
+          name: 'submit',
+          identifier: 'submit',
+          text: options.submitText || 'Submit',
+          type: 'primary',
+          disabled: true // disable submit button by default (until the dialog has loaded).
+        }, {
+          name: 'cancel',
+          identifier: 'cancel',
+          text: options.cancelText || 'Cancel',
+          type: 'link',
+          immutable: true
+        }];
+      }
+      if (options.buttons) {
+        sanitizedActions = sanitizedActions.concat(this._buttons(options));
+      }
+      return sanitizedActions;
+    };
+    _proto._id = function _id(str) {
+      if (typeof str !== 'string') {
+        str = Math.random().toString(36).substring(2, 8);
+      }
+      return str;
+    }
+    // user defined action buttons
+    ;
+    _proto._buttons = function _buttons(options) {
+      var buttons = [];
+      if (options.buttons && Array.isArray(options.buttons)) {
+        options.buttons.forEach(function (button) {
+          var text;
+          var identifier;
+          var disabled = false;
+          if (button.text && typeof button.text === 'string') {
+            text = button.text;
+          }
+          if (button.identifier && typeof button.identifier === 'string') {
+            identifier = button.identifier;
+          } else {
+            identifier = buttonUtilsInstance.randomIdentifier();
+          }
+          if (button.disabled && button.disabled === true) {
+            disabled = true;
+          }
+          buttons.push({
+            text: text,
+            identifier: identifier,
+            type: 'secondary',
+            custom: true,
+            disabled: disabled
+          });
+        });
+      }
+      return buttons;
+    };
+    _proto._onHide = function _onHide(options) {
+      var noop = function noop() {};
+      if (typeof options.onHide === 'function') {
+        return options.onHide;
+      } else {
+        return noop;
+      }
+    };
+    _proto.sanitizeOptions = function sanitizeOptions(options) {
+      options = options || {};
+      var sanitized = {
+        chrome: this._chrome(options),
+        header: this._header(options.header),
+        hint: this._hint(options.hint),
+        width: this._width(options),
+        height: this._height(options),
+        $content: options.$content,
+        extension: options.extension,
+        actions: this._actions(options),
+        id: this._id(options.id),
+        size: options.size,
+        closeOnEscape: this._closeOnEscape(options),
+        onHide: this._onHide(options)
+      };
+      sanitized.size = this._size(sanitized);
+      return sanitized;
+    }
+    // such a bad idea! this entire concept needs rewriting in the p2 plugin.
+    ;
+    _proto.moduleOptionsFromGlobal = function moduleOptionsFromGlobal(addon_key, key) {
+      var defaultOptions = {
+        chrome: true,
+        hostFrameOffset: 1
+      };
+      if (window._AP && window._AP.dialogModules && window._AP.dialogModules[addon_key] && window._AP.dialogModules[addon_key][key]) {
+        return Util.extend({}, defaultOptions, window._AP.dialogModules[addon_key][key].options);
+      }
+      return false;
+    }
+
+    // determines information about dialogs that are about to open and are already open
+    ;
+    _proto.trackMultipleDialogOpening = function trackMultipleDialogOpening(dialogExtension, options) {
+      // check for dialogs that are already open
+      var trackingDescription;
+      var size = this._size(options);
+      if ($('.ap-aui-dialog2:visible').length) {
+        // am i in the confluence editor? first check for macro dialogs opened through macro browser, second is editing an existing macro
+        if ($('#macro-browser-dialog').length || AJS.Confluence && AJS.Confluence.Editor && AJS.Confluence.Editor.currentEditMode) {
+          if (size === 'fullscreen') {
+            trackingDescription = 'connect-macro-multiple-fullscreen';
+          } else {
+            trackingDescription = 'connect-macro-multiple';
+          }
+        } else {
+          trackingDescription = 'connect-multiple';
+        }
+        analytics$1.trackGasV3MultipleDialogOpening(trackingDescription, dialogExtension);
+      }
+    }
+
+    // abstracts and handles a failure to find active dialog
+    ;
+    _proto.assertActiveDialogOrThrow = function assertActiveDialogOrThrow(dialogProvider, addon_key) {
+      if (!dialogProvider.isActiveDialog(addon_key)) {
+        throw new Error('Failed to find an active dialog for: ' + addon_key);
+      }
+    };
+    return DialogUtils;
+  }();
+  var dialogUtilsInstance = new DialogUtils();
+
   var IframeActions = {
     notifyIframeCreated: function notifyIframeCreated($el, extension) {
       EventDispatcher$1.dispatch('iframe-create', {
@@ -7891,6 +8514,119 @@
     }
   });
 
+  var ButtonActions = {
+    clicked: function clicked($el) {
+      EventDispatcher$1.dispatch('button-clicked', {
+        $el: $el
+      });
+    },
+    toggle: function toggle($el, disabled) {
+      EventDispatcher$1.dispatch('button-toggle', {
+        $el: $el,
+        disabled: disabled
+      });
+    },
+    toggleVisibility: function toggleVisibility($el, hidden) {
+      EventDispatcher$1.dispatch('button-toggle-visibility', {
+        $el: $el,
+        hidden: hidden
+      });
+    }
+  };
+
+  var BUTTON_TYPES = ['primary', 'link', 'secondary'];
+  var buttonId = 0;
+  var Button$1 = /*#__PURE__*/function () {
+    function Button() {
+      this.AP_BUTTON_CLASS = 'ap-aui-button';
+    }
+    var _proto = Button.prototype;
+    _proto.setType = function setType($button, type) {
+      if (type && BUTTON_TYPES.indexOf(type) >= 0) {
+        $button.addClass('aui-button-' + type);
+      }
+      return $button;
+    };
+    _proto.setDisabled = function setDisabled($button, disabled) {
+      if (typeof disabled !== 'undefined' && !$button.data('immutable')) {
+        $button.attr('aria-disabled', disabled);
+      }
+      return $button;
+    };
+    _proto.setHidden = function setHidden($button, hidden) {
+      if (typeof hidden !== 'undefined' && !$button.data('immutable')) {
+        $button.toggle(!hidden);
+      }
+      return $button;
+    };
+    _proto._setId = function _setId($button, id) {
+      if (!id) {
+        id = 'ap-button-' + buttonId;
+        buttonId++;
+      }
+      $button.attr('id', id);
+      return $button;
+    };
+    _proto._additionalClasses = function _additionalClasses($button, classes) {
+      if (classes) {
+        if (typeof classes !== 'string') {
+          classes = classes.join(' ');
+        }
+        $button.addClass(classes);
+      }
+      return $button;
+    };
+    _proto.getName = function getName($button) {
+      return $($button).data('name');
+    };
+    _proto.getText = function getText($button) {
+      return $($button).text();
+    };
+    _proto.getIdentifier = function getIdentifier($button) {
+      return $($button).data('identifier');
+    };
+    _proto.isVisible = function isVisible($button) {
+      return $($button).is(':visible');
+    };
+    _proto.isEnabled = function isEnabled($button) {
+      return !($($button).attr('aria-disabled') === 'true');
+    };
+    _proto.render = function render(options) {
+      var $button = $('<button />');
+      options = options || {};
+      $button.addClass('aui-button ' + this.AP_BUTTON_CLASS);
+      $button.text(options.text);
+      $button.data(options.data);
+      $button.data({
+        name: options.name || options.identifier,
+        identifier: options.identifier || buttonUtilsInstance.randomIdentifier(),
+        immutable: options.immutable || false
+      });
+      this._additionalClasses($button, options.additionalClasses);
+      this.setType($button, options.type);
+      this.setDisabled($button, options.disabled || false);
+      this._setId($button, options.id);
+      return $button;
+    };
+    return Button;
+  }();
+  var ButtonComponent = new Button$1();
+  // register 1 button listener globally on dom load
+  $(function () {
+    $('body').on('click', '.' + ButtonComponent.AP_BUTTON_CLASS, function (e) {
+      var $button = $(e.target).closest('.' + ButtonComponent.AP_BUTTON_CLASS);
+      if ($button.attr('aria-disabled') !== 'true') {
+        ButtonActions.clicked($button);
+      }
+    });
+  });
+  EventDispatcher$1.register('button-toggle', function (data) {
+    ButtonComponent.setDisabled(data.$el, data.disabled);
+  });
+  EventDispatcher$1.register('button-toggle-visibility', function (data) {
+    ButtonComponent.setHidden(data.$el, data.hidden);
+  });
+
   var CONTAINER_CLASSES = ['ap-iframe-container'];
   var IframeContainer = /*#__PURE__*/function () {
     function IframeContainer() {}
@@ -8737,775 +9473,6 @@
     return HostApi;
   }();
   var HostApi$1 = new HostApi();
-
-  /**
-   * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
-   * @const
-   * @type {int}
-   */
-  var LOADING_TIME_THRESHOLD = 20000;
-
-  /**
-   * Trim extra zeros from the load time.
-   * @const
-   * @type {int}
-   */
-  var LOADING_TIME_TRIMP_PRECISION = 100;
-
-  /**
-   * @param {number} value
-   * @returns {number}
-   */
-  function bucketLoadingTime(value) {
-    var bucket = value > LOADING_TIME_THRESHOLD ? LOADING_TIME_THRESHOLD : value;
-    return Math.ceil(bucket / LOADING_TIME_TRIMP_PRECISION) * LOADING_TIME_TRIMP_PRECISION;
-  }
-
-  // Only send 0.1% of content resolver events
-  var CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
-
-  // Only send 0.1% of invoke method events
-  var INVOKE_METHOD_SAMPLE_RATE = 0.1;
-
-  // Only send 0.01% of iframe load events
-  var IFRAME_LOAD_SAMPLE_RATE = 0.01;
-  var ALLOWLISTED_METHODS = ['saveMacro'];
-  function observeIframes() {
-    var scopedObserver = new MutationObserver(function (mutationsList) {
-      mutationsList.forEach(function (mutation) {
-        if (mutation.type === 'childList') {
-          mutation.removedNodes.forEach(function (node) {
-            if (node.nodeType !== Node.ELEMENT_NODE) {
-              return;
-            }
-            var onDisconnect = function onDisconnect(node) {
-              HostApi$1.destroy(node.id);
-            };
-            // Check if the node itself is an iframe
-            if (node.tagName === 'IFRAME' && node.id) {
-              onDisconnect(node);
-            } else {
-              // Check if any iframes exist within the removed node's subtree
-              node.querySelectorAll('iframe[id]').forEach(function (childNode) {
-                onDisconnect(childNode);
-              });
-            }
-          });
-        }
-      });
-    });
-    scopedObserver.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
-    return scopedObserver;
-  }
-  var AnalyticsDispatcher = /*#__PURE__*/function () {
-    function AnalyticsDispatcher() {
-      this._addons = {};
-      if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
-        observeIframes();
-      }
-    }
-
-    /**
-     * Determines whether a sampled event should be sent based on given rate.
-     * @param {int} rate Rate as an integer percentage.
-     * @returns {boolean}
-     */
-    var _proto = AnalyticsDispatcher.prototype;
-    _proto._shouldSampleEvent = function _shouldSampleEvent(rate) {
-      return Math.random() * 100 <= rate;
-    }
-
-    /**
-     * Track an event via GasV3.
-     *
-     * Warning! Confluence does not use ac/analytics, we have to manually forward it
-     * The legacy way of doing this was using individual hooks for each event. Many existing events have dedicated hooks.
-     * If you are creating a new event, you can use sendExternal=true to avoid the need for a dedicated hook.
-     *
-     * https://stash.atlassian.com/projects/ATLASSIAN/repos/atlassian-frontend-monorepo/browse/confluence/packages/confluence-connect-support/src/ConnectAnalyticsPublishSupport.js
-     * @param eventType {string}
-     * @param event {object}
-     * @param sendExternal {boolean}
-     * @private
-     */;
-    _proto._trackGasV3 = function _trackGasV3(eventType, event, sendExternal) {
-      if (event.attributes) {
-        event.attributes.apVersion = window._AP && window._AP.version ? window._AP.version : undefined;
-      }
-      if (sendExternal) {
-        this._forwardGasV3AnalyticsEvent(eventType, event);
-      }
-      try {
-        var analyticsCrossProduct = window.require('ac/analytics');
-        analyticsCrossProduct.emitGasV3(eventType, event);
-      } catch (e) {
-        if (!window.Confluence && !window.__karma__) {
-          // this is not serious. It usually means the product is doing analytics using another mechanism
-          // Confluence no longer uses ac/analytics so we should stop reporting it as an error
-          console.info('Connect GasV3 catch', e);
-        }
-      }
-    };
-    _proto._trackAndForwardGasV3 = function _trackAndForwardGasV3(eventType, event) {
-      this._trackGasV3(eventType, event, true);
-    };
-    _proto._forwardGasV3AnalyticsEvent = function _forwardGasV3AnalyticsEvent(eventType, event) {
-      EventDispatcher$1.dispatch('analytics-forward-event', eventType, event);
-    };
-    _proto._time = function _time() {
-      return window.performance && window.performance.now ? window.performance.now() : new Date().getTime();
-    };
-    _proto.trackLoadingStarted = function trackLoadingStarted(extension) {
-      if (this._addons && extension && extension.id) {
-        extension.startLoading = this._time();
-        this._addons[extension.id] = extension;
-      } else {
-        console.error('ACJS: cannot track loading analytics', this._addons, extension);
-      }
-    };
-    _proto.trackGasV3UseOfDeprecatedMethod = function trackGasV3UseOfDeprecatedMethod(methodUsed, extension) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'deprecatedMethod',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension.addon_key,
-        attributes: {
-          moduleKey: extension.key,
-          methodUsed: methodUsed
-        },
-        source: extension.addon_key
-      });
-    };
-    _proto.trackGasV3MultipleDialogOpening = function trackGasV3MultipleDialogOpening(dialogType, extension) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'multipleDialogOpened',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension.addon_key,
-        attributes: {
-          moduleKey: extension.key,
-          dialogType: dialogType
-        },
-        source: extension.addon_key
-      });
-    };
-    _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
-        return;
-      }
-      this._trackGasV3('operational', {
-        source: extension.addon_key,
-        action: 'iframeRendered',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension.addon_key,
-        attributes: {
-          key: extension['key'],
-          pearApp: this._getPearApp(extension),
-          moduleType: this._getModuleType(extension),
-          iframeIsCacheable: this._isCacheable(extension),
-          moduleLocation: this._getModuleLocation(extension),
-          domainLookupTime: metrics.domainLookupTime,
-          connectionTime: metrics.connectionTime,
-          decodedBodySize: metrics.decodedBodySize,
-          domContentLoadedTime: metrics.domContentLoadedTime,
-          fetchTime: metrics.fetchTime
-        }
-      });
-    };
-    _proto.dispatch = function dispatch(name, data) {
-      this._trackGasV3External(name, data);
-    };
-    _proto.trackExternal = function trackExternal(name, data) {
-      this._trackGasV3External(name, data);
-    };
-    _proto._trackGasV3External = function _trackGasV3External(name, data) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'externalEvent',
-        actionSubject: 'connectAddon',
-        actionSubjectId: name,
-        attributes: _extends({
-          eventName: name
-        }, typeof data === 'object' ? data : {
-          values: data
-        }),
-        source: 'connectAddon'
-      });
-    }
-
-    /**
-    * method called when an iframe's loading metrics gets corrupted
-    * to destroy the analytics as they cannot be reliable
-    * this should be called when:
-    * 1. the product calls iframe creation multiple times for the same connect addon
-    * 2. the iframe is moved / repainted causing a window.reload event
-    * 3. user right clicks iframe and reloads it
-    */;
-    _proto._resetAnalyticsDueToUnreliable = function _resetAnalyticsDueToUnreliable(extensionId) {
-      if (!extensionId) {
-        throw new Error('Cannot reset analytics due to no extension id');
-      }
-      if (this._addons[extensionId]) {
-        clearTimeout(this._addons[extensionId]);
-        delete this._addons[extensionId];
-      } else {
-        console.info('Cannot clear analytics, cache does not contain extension id');
-      }
-    };
-    _proto._isCacheable = function _isCacheable(extension) {
-      var href = extension.url;
-      return href !== undefined && href.indexOf('xdm_e=') === -1;
-    };
-    _proto._getModuleType = function _getModuleType(extension) {
-      return extension.options ? extension.options.moduleType : undefined;
-    };
-    _proto._getModuleLocation = function _getModuleLocation(extension) {
-      return extension.options ? extension.options.moduleLocation : undefined;
-    };
-    _proto._getPearApp = function _getPearApp(extension) {
-      return extension.options && extension.options.pearApp === 'true';
-    };
-    _proto.trackGasV3Visible = function trackGasV3Visible(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
-        return;
-      }
-      this._trackGasV3('operational', {
-        action: 'iframeViewed',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          moduleType: this._getModuleType(extension),
-          iframeIsCacheable: this._isCacheable(extension),
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
-        },
-        source: extension.addon_key
-      });
-    };
-    _proto.trackGasV3InvokeMethod = function trackGasV3InvokeMethod(extension, module, method, methodArgs) {
-      if (!this._shouldSampleEvent(INVOKE_METHOD_SAMPLE_RATE) && !ALLOWLISTED_METHODS.includes(method)) {
-        return;
-      }
-      var args = Array.isArray(methodArgs) ? [].concat(methodArgs) : [];
-      var isContextFn = function isContextFn(arg) {
-        return typeof arg === 'function' && Boolean(arg._context);
-      };
-
-      // Remove undefined values, or the callback context function only at the very end of the array
-      while (args.length > 0 && (args[args.length - 1] === undefined || isContextFn(args[args.length - 1]))) {
-        args.pop();
-      }
-      var argTypes = args.map(function (arg) {
-        if (Array.isArray(arg)) {
-          return 'array';
-        } else if (arg === null) {
-          return 'null';
-        }
-        return typeof arg;
-      });
-      this._trackAndForwardGasV3('operational', {
-        action: 'invokeMethod',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          argCount: args.length,
-          argTypes: argTypes,
-          module: module,
-          method: method,
-          moduleType: this._getModuleType(extension),
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
-        },
-        source: extension.addon_key
-      });
-    };
-    _proto.trackGasV3ContentResolver = function trackGasV3ContentResolver(isSuccess, extra) {
-      if (!this._shouldSampleEvent(CONTENT_RESOLVER_SAMPLE_RATE)) {
-        return;
-      }
-      var extension = extra.extension;
-      var attrs = extra.attrs;
-      var action = isSuccess ? 'contentResolverSucceeded' : 'contentResolverFailed';
-      this._trackGasV3('operational', {
-        action: action,
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: Object.assign({}, attrs, {
-          moduleType: this._getModuleType(extension),
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
-        }),
-        source: extension.addon_key
-      });
-    };
-    _proto.trackGasV3LoadingEnded = function trackGasV3LoadingEnded(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
-        return;
-      }
-      var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
-      this._trackGasV3('operational', {
-        action: 'iframeLoaded',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          moduleType: this._getModuleType(extension),
-          iframeIsCacheable: this._isCacheable(extension),
-          iframeLoadMillis: iframeLoadMillis,
-          iframeLoadBucket: bucketLoadingTime(iframeLoadMillis),
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension)
-        },
-        source: extension.addon_key
-      });
-    };
-    _proto.trackGasV3LoadingTimeout = function trackGasV3LoadingTimeout(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
-        return;
-      }
-      this._trackGasV3('operational', {
-        action: 'iframeTimeout',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          moduleType: this._getModuleType(extension),
-          iframeIsCacheable: this._isCacheable(extension),
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          pearApp: this._getPearApp(extension),
-          connectedStatus: typeof window.navigator.onLine === 'boolean' ? window.navigator.onLine.toString() : 'not-supported'
-        },
-        source: extension.addon_key
-      });
-    }
-
-    /**
-     * @param {WebItemInvokedEventData} data
-     */;
-    _proto.trackGasV3InlineDialogOpened = function trackGasV3InlineDialogOpened(data) {
-      var extension = data.extension;
-      this._trackAndForwardGasV3('operational', {
-        action: 'inlineDialogOpened',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          eventType: data.eventType,
-          onHoverEnabled: data.onHover
-        },
-        source: extension.addon_key
-      });
-    }
-
-    /**
-     * Track a dialog opened via the legacy event-handler (non-imperative) API
-     */;
-    _proto.trackGasV3LegacyDialogOpened = function trackGasV3LegacyDialogOpened(data) {
-      var extension = data.extension;
-      this._trackAndForwardGasV3('operational', {
-        action: 'legacyDialogOpened',
-        actionSubject: 'connectAddon',
-        actionSubjectId: extension['addon_key'],
-        attributes: {
-          moduleKey: extension.key,
-          moduleLocation: this._getModuleLocation(extension),
-          parentIds: data.parentIds
-        },
-        source: extension.addon_key
-      });
-    }
-
-    /**
-     * Tracks when the Statsig client is not initialised before the Statsig feature flag is fetched
-     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/67270
-     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
-     */;
-    _proto.trackGasV3FeatureFlagDefaultFalse = function trackGasV3FeatureFlagDefaultFalse(featureFlag) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'returned',
-        actionSubject: 'defaultFalseFeatureFlag',
-        attributes: {
-          featureFlag: featureFlag
-        },
-        source: window.AP ? 'Iframe' : 'Host'
-      });
-    };
-    return AnalyticsDispatcher;
-  }();
-  var analytics$1 = new AnalyticsDispatcher();
-  if ($.fn) {
-    EventDispatcher$1.register('iframe-create', function (data) {
-      analytics$1.trackLoadingStarted(data.extension);
-    });
-  }
-  EventDispatcher$1.register('method-invoked', function (data) {
-    analytics$1.trackGasV3InvokeMethod(data.extension, data.module, data.fn, data.args);
-  });
-  EventDispatcher$1.register('iframe-bridge-start', function (data) {
-    analytics$1.trackLoadingStarted(data.extension);
-  });
-  EventDispatcher$1.register('iframe-bridge-established', function (data) {
-    analytics$1.trackGasV3LoadingEnded(data.extension);
-    observe$1(document.getElementById(data.extension.id), function () {
-      EventDispatcher$1.dispatch('iframe-visible', data.extension);
-      analytics$1.trackGasV3Visible(data.extension);
-    });
-  });
-  EventDispatcher$1.register('iframe-bridge-timeout', function (data) {
-    analytics$1.trackGasV3LoadingTimeout(data.extension);
-  });
-  EventDispatcher$1.register('analytics-deprecated-method-used', function (data) {
-    analytics$1.trackGasV3UseOfDeprecatedMethod(data.methodUsed, data.extension);
-  });
-  EventDispatcher$1.register('analytics-iframe-performance', function (data) {
-    analytics$1.trackIframePerformance(data.metrics, data.extension);
-  });
-  EventDispatcher$1.register('iframe-destroyed', function (data) {
-    analytics$1._resetAnalyticsDueToUnreliable(data.extension.extension_id);
-  });
-  EventDispatcher$1.register('analytics-external-event-track', function (data) {
-    analytics$1.trackExternal(data.eventName, data.values);
-  });
-  EventDispatcher$1.register('analytics-content-resolver-track', function (data) {
-    var success = data.success;
-    var extra = data.extra;
-    analytics$1.trackGasV3ContentResolver(success, extra);
-  });
-  EventDispatcher$1.register('analytics-inline-dialog-opened', function (data) {
-    analytics$1.trackGasV3InlineDialogOpened(data);
-  });
-  EventDispatcher$1.register('analytics-legacy-dialog-opened', function (data) {
-    analytics$1.trackGasV3LegacyDialogOpened(data);
-  });
-
-  var DialogUtils = /*#__PURE__*/function () {
-    function DialogUtils() {}
-    var _proto = DialogUtils.prototype;
-    _proto._maxDimension = function _maxDimension(val, maxPxVal) {
-      var parsed = Util.stringToDimension(val);
-      var parsedInt = parseInt(parsed, 10);
-      var parsedMaxPxVal = parseInt(maxPxVal, 10);
-      if (parsed.indexOf('%') > -1 && parsedInt >= 100 // %
-      || parsedInt > parsedMaxPxVal) {
-        // px
-        return '100%';
-      }
-      return parsed;
-    };
-    _proto._closeOnEscape = function _closeOnEscape(options) {
-      if (options.closeOnEscape === false) {
-        return false;
-      } else {
-        return true;
-      }
-    };
-    _proto._size = function _size(options) {
-      var size = options.size;
-      if (options.size === 'x-large') {
-        size = 'xlarge';
-      }
-      if (options.size !== 'maximum' && options.width === '100%' && options.height === '100%') {
-        size = 'fullscreen';
-      }
-      return size;
-    };
-    _proto._header = function _header(text) {
-      var headerText = '';
-      switch (typeof text) {
-        case 'string':
-          headerText = text;
-          break;
-        case 'object':
-          headerText = text.value;
-          break;
-      }
-      return headerText;
-    };
-    _proto._hint = function _hint(text) {
-      if (typeof text === 'string') {
-        return text;
-      }
-      return '';
-    };
-    _proto._chrome = function _chrome(options) {
-      var returnval = false;
-      if (typeof options.chrome === 'boolean') {
-        returnval = options.chrome;
-      }
-      if (options.size === 'fullscreen') {
-        returnval = true;
-      }
-      if (options.size === 'maximum') {
-        returnval = false;
-      }
-      return returnval;
-    };
-    _proto._width = function _width(options) {
-      if (options.size) {
-        return undefined;
-      }
-      if (options.width) {
-        return this._maxDimension(options.width, $(window).width());
-      }
-      return '50%';
-    };
-    _proto._height = function _height(options) {
-      if (options.size) {
-        return undefined;
-      }
-      if (options.height) {
-        return this._maxDimension(options.height, $(window).height());
-      }
-      return '50%';
-    };
-    _proto._actions = function _actions(options) {
-      var sanitizedActions = [];
-      options = options || {};
-      if (!options.actions) {
-        sanitizedActions = [{
-          name: 'submit',
-          identifier: 'submit',
-          text: options.submitText || 'Submit',
-          type: 'primary',
-          disabled: true // disable submit button by default (until the dialog has loaded).
-        }, {
-          name: 'cancel',
-          identifier: 'cancel',
-          text: options.cancelText || 'Cancel',
-          type: 'link',
-          immutable: true
-        }];
-      }
-      if (options.buttons) {
-        sanitizedActions = sanitizedActions.concat(this._buttons(options));
-      }
-      return sanitizedActions;
-    };
-    _proto._id = function _id(str) {
-      if (typeof str !== 'string') {
-        str = Math.random().toString(36).substring(2, 8);
-      }
-      return str;
-    }
-    // user defined action buttons
-    ;
-    _proto._buttons = function _buttons(options) {
-      var buttons = [];
-      if (options.buttons && Array.isArray(options.buttons)) {
-        options.buttons.forEach(function (button) {
-          var text;
-          var identifier;
-          var disabled = false;
-          if (button.text && typeof button.text === 'string') {
-            text = button.text;
-          }
-          if (button.identifier && typeof button.identifier === 'string') {
-            identifier = button.identifier;
-          } else {
-            identifier = buttonUtilsInstance.randomIdentifier();
-          }
-          if (button.disabled && button.disabled === true) {
-            disabled = true;
-          }
-          buttons.push({
-            text: text,
-            identifier: identifier,
-            type: 'secondary',
-            custom: true,
-            disabled: disabled
-          });
-        });
-      }
-      return buttons;
-    };
-    _proto._onHide = function _onHide(options) {
-      var noop = function noop() {};
-      if (typeof options.onHide === 'function') {
-        return options.onHide;
-      } else {
-        return noop;
-      }
-    };
-    _proto.sanitizeOptions = function sanitizeOptions(options) {
-      options = options || {};
-      var sanitized = {
-        chrome: this._chrome(options),
-        header: this._header(options.header),
-        hint: this._hint(options.hint),
-        width: this._width(options),
-        height: this._height(options),
-        $content: options.$content,
-        extension: options.extension,
-        actions: this._actions(options),
-        id: this._id(options.id),
-        size: options.size,
-        closeOnEscape: this._closeOnEscape(options),
-        onHide: this._onHide(options)
-      };
-      sanitized.size = this._size(sanitized);
-      return sanitized;
-    }
-    // such a bad idea! this entire concept needs rewriting in the p2 plugin.
-    ;
-    _proto.moduleOptionsFromGlobal = function moduleOptionsFromGlobal(addon_key, key) {
-      var defaultOptions = {
-        chrome: true,
-        hostFrameOffset: 1
-      };
-      if (window._AP && window._AP.dialogModules && window._AP.dialogModules[addon_key] && window._AP.dialogModules[addon_key][key]) {
-        return Util.extend({}, defaultOptions, window._AP.dialogModules[addon_key][key].options);
-      }
-      return false;
-    }
-
-    // determines information about dialogs that are about to open and are already open
-    ;
-    _proto.trackMultipleDialogOpening = function trackMultipleDialogOpening(dialogExtension, options) {
-      // check for dialogs that are already open
-      var trackingDescription;
-      var size = this._size(options);
-      if ($('.ap-aui-dialog2:visible').length) {
-        // am i in the confluence editor? first check for macro dialogs opened through macro browser, second is editing an existing macro
-        if ($('#macro-browser-dialog').length || AJS.Confluence && AJS.Confluence.Editor && AJS.Confluence.Editor.currentEditMode) {
-          if (size === 'fullscreen') {
-            trackingDescription = 'connect-macro-multiple-fullscreen';
-          } else {
-            trackingDescription = 'connect-macro-multiple';
-          }
-        } else {
-          trackingDescription = 'connect-multiple';
-        }
-        analytics$1.trackGasV3MultipleDialogOpening(trackingDescription, dialogExtension);
-      }
-    }
-
-    // abstracts and handles a failure to find active dialog
-    ;
-    _proto.assertActiveDialogOrThrow = function assertActiveDialogOrThrow(dialogProvider, addon_key) {
-      if (!dialogProvider.isActiveDialog(addon_key)) {
-        throw new Error('Failed to find an active dialog for: ' + addon_key);
-      }
-    };
-    return DialogUtils;
-  }();
-  var dialogUtilsInstance = new DialogUtils();
-
-  var ButtonActions = {
-    clicked: function clicked($el) {
-      EventDispatcher$1.dispatch('button-clicked', {
-        $el: $el
-      });
-    },
-    toggle: function toggle($el, disabled) {
-      EventDispatcher$1.dispatch('button-toggle', {
-        $el: $el,
-        disabled: disabled
-      });
-    },
-    toggleVisibility: function toggleVisibility($el, hidden) {
-      EventDispatcher$1.dispatch('button-toggle-visibility', {
-        $el: $el,
-        hidden: hidden
-      });
-    }
-  };
-
-  var BUTTON_TYPES = ['primary', 'link', 'secondary'];
-  var buttonId = 0;
-  var Button$1 = /*#__PURE__*/function () {
-    function Button() {
-      this.AP_BUTTON_CLASS = 'ap-aui-button';
-    }
-    var _proto = Button.prototype;
-    _proto.setType = function setType($button, type) {
-      if (type && BUTTON_TYPES.indexOf(type) >= 0) {
-        $button.addClass('aui-button-' + type);
-      }
-      return $button;
-    };
-    _proto.setDisabled = function setDisabled($button, disabled) {
-      if (typeof disabled !== 'undefined' && !$button.data('immutable')) {
-        $button.attr('aria-disabled', disabled);
-      }
-      return $button;
-    };
-    _proto.setHidden = function setHidden($button, hidden) {
-      if (typeof hidden !== 'undefined' && !$button.data('immutable')) {
-        $button.toggle(!hidden);
-      }
-      return $button;
-    };
-    _proto._setId = function _setId($button, id) {
-      if (!id) {
-        id = 'ap-button-' + buttonId;
-        buttonId++;
-      }
-      $button.attr('id', id);
-      return $button;
-    };
-    _proto._additionalClasses = function _additionalClasses($button, classes) {
-      if (classes) {
-        if (typeof classes !== 'string') {
-          classes = classes.join(' ');
-        }
-        $button.addClass(classes);
-      }
-      return $button;
-    };
-    _proto.getName = function getName($button) {
-      return $($button).data('name');
-    };
-    _proto.getText = function getText($button) {
-      return $($button).text();
-    };
-    _proto.getIdentifier = function getIdentifier($button) {
-      return $($button).data('identifier');
-    };
-    _proto.isVisible = function isVisible($button) {
-      return $($button).is(':visible');
-    };
-    _proto.isEnabled = function isEnabled($button) {
-      return !($($button).attr('aria-disabled') === 'true');
-    };
-    _proto.render = function render(options) {
-      var $button = $('<button />');
-      options = options || {};
-      $button.addClass('aui-button ' + this.AP_BUTTON_CLASS);
-      $button.text(options.text);
-      $button.data(options.data);
-      $button.data({
-        name: options.name || options.identifier,
-        identifier: options.identifier || buttonUtilsInstance.randomIdentifier(),
-        immutable: options.immutable || false
-      });
-      this._additionalClasses($button, options.additionalClasses);
-      this.setType($button, options.type);
-      this.setDisabled($button, options.disabled || false);
-      this._setId($button, options.id);
-      return $button;
-    };
-    return Button;
-  }();
-  var ButtonComponent = new Button$1();
-  // register 1 button listener globally on dom load
-  $(function () {
-    $('body').on('click', '.' + ButtonComponent.AP_BUTTON_CLASS, function (e) {
-      var $button = $(e.target).closest('.' + ButtonComponent.AP_BUTTON_CLASS);
-      if ($button.attr('aria-disabled') !== 'true') {
-        ButtonActions.clicked($button);
-      }
-    });
-  });
-  EventDispatcher$1.register('button-toggle', function (data) {
-    ButtonComponent.setDisabled(data.$el, data.disabled);
-  });
-  EventDispatcher$1.register('button-toggle-visibility', function (data) {
-    ButtonComponent.setHidden(data.$el, data.hidden);
-  });
 
   var DLGID_PREFIX = 'ap-dialog-';
   var DIALOG_CLASS = 'ap-aui-dialog2';
@@ -12232,6 +12199,37 @@
   EventDispatcher$1.register('before:webitem-invoked:' + webitem.name, dialogInstance.createIfNotExists);
   WebItemActions.addWebItem(webitem);
 
+  function observeIframeRemoval() {
+    var scopedObserver = new MutationObserver(function (mutationsList) {
+      mutationsList.forEach(function (mutation) {
+        if (mutation.type === 'childList') {
+          mutation.removedNodes.forEach(function (node) {
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+              return;
+            }
+            var onDisconnect = function onDisconnect(node) {
+              HostApi$1.destroy(node.id);
+            };
+            // Check if the node itself is an iframe
+            if (node.tagName === 'IFRAME' && node.id) {
+              onDisconnect(node);
+            } else {
+              // Check if any iframes exist within the removed node's subtree
+              node.querySelectorAll('iframe[id]').forEach(function (childNode) {
+                onDisconnect(childNode);
+              });
+            }
+          });
+        }
+      });
+    });
+    scopedObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+    return scopedObserver;
+  }
+
   /**
    * Private namespace for host-side code.
    * @type {*|{}}
@@ -12286,6 +12284,9 @@
     }
   });
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
+  if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+    observeIframeRemoval();
+  }
 
   return HostApi$1;
 
