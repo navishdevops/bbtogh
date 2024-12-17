@@ -38,6 +38,7 @@ const ALLOWLISTED_METHODS = [
   'saveMacro',
 ]
 
+
 class AnalyticsDispatcher {
 
   constructor() {

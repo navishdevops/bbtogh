@@ -165,7 +165,10 @@ describe('Iframe component', () => {
       var extension = {
         addon_key: 'some-addon-key',
         key: 'some-module-key',
-        url: 'https://www.example2.com'
+        url: 'https://www.example2.com',
+        options: {
+          noDom: true,
+        }
       };
       var $container = $('<div />');
 

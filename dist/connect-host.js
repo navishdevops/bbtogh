@@ -12199,6 +12199,37 @@
   EventDispatcher$1.register('before:webitem-invoked:' + webitem.name, dialogInstance.createIfNotExists);
   WebItemActions.addWebItem(webitem);
 
+  function observeIframeRemoval() {
+    var scopedObserver = new MutationObserver(function (mutationsList) {
+      mutationsList.forEach(function (mutation) {
+        if (mutation.type === 'childList') {
+          mutation.removedNodes.forEach(function (node) {
+            if (node.nodeType !== Node.ELEMENT_NODE) {
+              return;
+            }
+            var onDisconnect = function onDisconnect(node) {
+              HostApi$1.destroy(node.id);
+            };
+            // Check if the node itself is an iframe
+            if (node.tagName === 'IFRAME' && node.id) {
+              onDisconnect(node);
+            } else {
+              // Check if any iframes exist within the removed node's subtree
+              node.querySelectorAll('iframe[id]').forEach(function (childNode) {
+                onDisconnect(childNode);
+              });
+            }
+          });
+        }
+      });
+    });
+    scopedObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+    return scopedObserver;
+  }
+
   /**
    * Private namespace for host-side code.
    * @type {*|{}}
@@ -12253,6 +12284,9 @@
     }
   });
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
+  if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+    observeIframeRemoval();
+  }
 
   return HostApi$1;
 
