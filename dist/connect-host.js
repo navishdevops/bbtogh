@@ -2109,10 +2109,28 @@
       this._trackAndForwardGasV3('operational', {
         action: 'returned',
         actionSubject: 'defaultFalseFeatureFlag',
+        actionSubjectId: featureFlag,
         attributes: {
           featureFlag: featureFlag
         },
-        source: window.AP ? 'Iframe' : 'Host'
+        source: 'Host'
+      });
+    }
+
+    /**
+     * Tracks when a LaunchDarkly feature flag is fetched
+     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/75104
+     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/75105
+     */;
+    _proto.trackGasV3FetchedLegacyFlag = function trackGasV3FetchedLegacyFlag(featureFlag) {
+      this._trackAndForwardGasV3('operational', {
+        action: 'fetchedLegacyFlag',
+        actionSubject: 'connectAddon',
+        actionSubjectId: featureFlag,
+        attributes: {
+          featureFlag: featureFlag
+        },
+        source: 'getBooleanFeatureFlag'
       });
     };
     return AnalyticsDispatcher;
@@ -8242,7 +8260,7 @@
   /**
    *
    * @param {string} key Key of the meta property to get
-   * @returns {string=}
+   * @returns {string | undefined} The content of the meta tag or undefined if it doesn't exist
    */
   var getMeta = function getMeta(key) {
     var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
@@ -8291,6 +8309,7 @@
     if (statsig) {
       return getBooleanFeatureFlagStatsig(flagName);
     }
+    analytics$1.trackGasV3FetchedLegacyFlag(flagName);
     return getBooleanFeatureFlagOld(flagName);
   }
 

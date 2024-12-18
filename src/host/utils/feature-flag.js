@@ -1,11 +1,11 @@
-/**
- *
- * @param {string} key Key of the meta property to get
- * @returns {string=}
- */
 import FeatureGates from '@atlaskit/feature-gate-js-client';
 import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
 
+/**
+ *
+ * @param {string} key Key of the meta property to get
+ * @returns {string | undefined} The content of the meta tag or undefined if it doesn't exist
+ */
 const getMeta = (key) => {
   const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
   return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
@@ -57,6 +57,7 @@ export default function getBooleanFeatureFlag(flagName, statsig = false) {
   if (statsig) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
+  AnalyticsDispatcher.trackGasV3FetchedLegacyFlag(flagName);
   return getBooleanFeatureFlagOld(flagName);
 }
 
