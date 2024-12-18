@@ -118,7 +118,11 @@ class HostApi {
       });
     };
     callback._wrapper = wrapper.bind(this);
-    EventDispatcher.register('after:iframe-bridge-established', callback._wrapper);
+    if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+      EventDispatcher.once('after:iframe-bridge-established', callback._wrapper);
+    } else {
+      EventDispatcher.register('after:iframe-bridge-established', callback._wrapper);
+    }
   }
 
   offIframeEstablished (callback) {

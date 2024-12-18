@@ -9307,7 +9307,11 @@
         });
       };
       callback._wrapper = wrapper.bind(this);
-      EventDispatcher$1.register('after:iframe-bridge-established', callback._wrapper);
+      if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
+        EventDispatcher$1.once('after:iframe-bridge-established', callback._wrapper);
+      } else {
+        EventDispatcher$1.register('after:iframe-bridge-established', callback._wrapper);
+      }
     };
     _proto.offIframeEstablished = function offIframeEstablished(callback) {
       if (callback._wrapper) {
