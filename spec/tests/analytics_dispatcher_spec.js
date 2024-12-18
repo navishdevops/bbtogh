@@ -3,6 +3,7 @@ import IframeActions from 'src/host/actions/iframe_actions';
 import LoadingIndicatorActions from 'src/host/actions/loading_indicator_actions';
 import HostApi from '../../src/host/host-api';
 import { observeIframeRemoval } from 'src/host/utils/removal-observer';
+import getBooleanFeatureFlag from '../../src/host/utils/feature-flag';
 
 const extension = {
   id: 'xxxewjkd',
@@ -297,6 +298,33 @@ describe('Analytics Dispatcher', () => {
     });
   });
 
+  it('should trigger analytics when legacy feature flag is requested', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
+    getBooleanFeatureFlag('some-flag', false);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'fetchedLegacyFlag',
+      actionSubject: 'connectAddon',
+      actionSubjectId: 'some-flag',
+      attributes: {
+        featureFlag: 'some-flag',
+      },
+      source: 'getBooleanFeatureFlag',
+    });
+  });
+
+  it('should trigger analytics when statsig client is not initialized', () => {
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
+    getBooleanFeatureFlag('some-flag', true);
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      action: 'returned',
+      actionSubject: 'defaultFalseFeatureFlag',
+      actionSubjectId: 'some-flag',
+      attributes: {
+        featureFlag: 'some-flag',
+      },
+      source: 'Host',
+    });
+  });
 });
 
 describe('observeIframes', () => {

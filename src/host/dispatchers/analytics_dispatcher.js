@@ -385,10 +385,28 @@ class AnalyticsDispatcher {
     this._trackAndForwardGasV3('operational', {
       action: 'returned',
       actionSubject: 'defaultFalseFeatureFlag',
+      actionSubjectId: featureFlag,
       attributes: {
         featureFlag
       },
-      source: window.AP ? 'Iframe' : 'Host'
+      source: 'Host'
+    });
+  }
+
+  /**
+   * Tracks when a LaunchDarkly feature flag is fetched
+   * Jira - https://data-portal.internal.atlassian.com/analytics/registry/75104
+   * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/75105
+   */
+  trackGasV3FetchedLegacyFlag(featureFlag) {
+    this._trackAndForwardGasV3('operational', {
+      action: 'fetchedLegacyFlag',
+      actionSubject: 'connectAddon',
+      actionSubjectId: featureFlag,
+      attributes: {
+        featureFlag
+      },
+      source: 'getBooleanFeatureFlag'
     });
   }
 }
