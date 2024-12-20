@@ -6,5 +6,6 @@
   "enabledManagers": [
     "npm",
     "nvm"
-  ]
+  ],
+  "prConcurrentLimit": 4
 }
