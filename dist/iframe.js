@@ -5079,6 +5079,206 @@ var AP = (function () {
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
 
+  var o = -1,
+    a = function a(e) {
+      addEventListener("pageshow", function (n) {
+        n.persisted && (o = n.timeStamp, e(n));
+      }, !0);
+    },
+    c = function c() {
+      var e = self.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (e && e.responseStart > 0 && e.responseStart < performance.now()) return e;
+    },
+    u = function u() {
+      var e = c();
+      return e && e.activationStart || 0;
+    },
+    f = function f(e, n) {
+      var t = c(),
+        r = "navigate";
+      o >= 0 ? r = "back-forward-cache" : t && (document.prerendering || u() > 0 ? r = "prerender" : document.wasDiscarded ? r = "restore" : t.type && (r = t.type.replace(/_/g, "-")));
+      return {
+        name: e,
+        value: void 0 === n ? -1 : n,
+        rating: "good",
+        delta: 0,
+        entries: [],
+        id: "v4-".concat(Date.now(), "-").concat(Math.floor(8999999999999 * Math.random()) + 1e12),
+        navigationType: r
+      };
+    },
+    s = function s(e, n, t) {
+      try {
+        if (PerformanceObserver.supportedEntryTypes.includes(e)) {
+          var r = new PerformanceObserver(function (e) {
+            Promise.resolve().then(function () {
+              n(e.getEntries());
+            });
+          });
+          return r.observe(Object.assign({
+            type: e,
+            buffered: !0
+          }, t || {})), r;
+        }
+      } catch (e) {}
+    },
+    d = function d(e, n, t, r) {
+      var i, o;
+      return function (a) {
+        n.value >= 0 && (a || r) && ((o = n.value - (i || 0)) || void 0 === i) && (i = n.value, n.delta = o, n.rating = function (e, n) {
+          return e > n[1] ? "poor" : e > n[0] ? "needs-improvement" : "good";
+        }(n.value, t), e(n));
+      };
+    },
+    l = function l(e) {
+      requestAnimationFrame(function () {
+        return requestAnimationFrame(function () {
+          return e();
+        });
+      });
+    },
+    p = function p(e) {
+      document.addEventListener("visibilitychange", function () {
+        "hidden" === document.visibilityState && e();
+      });
+    },
+    v = function v(e) {
+      var n = !1;
+      return function () {
+        n || (e(), n = !0);
+      };
+    },
+    m = -1,
+    h = function h() {
+      return "hidden" !== document.visibilityState || document.prerendering ? 1 / 0 : 0;
+    },
+    g = function g(e) {
+      "hidden" === document.visibilityState && m > -1 && (m = "visibilitychange" === e.type ? e.timeStamp : 0, T());
+    },
+    y = function y() {
+      addEventListener("visibilitychange", g, !0), addEventListener("prerenderingchange", g, !0);
+    },
+    T = function T() {
+      removeEventListener("visibilitychange", g, !0), removeEventListener("prerenderingchange", g, !0);
+    },
+    E = function E() {
+      return m < 0 && (m = h(), y(), a(function () {
+        setTimeout(function () {
+          m = h(), y();
+        }, 0);
+      })), {
+        get firstHiddenTime() {
+          return m;
+        }
+      };
+    },
+    C = function C(e) {
+      document.prerendering ? addEventListener("prerenderingchange", function () {
+        return e();
+      }, !0) : e();
+    },
+    b = [1800, 3e3],
+    S = function S(e, n) {
+      n = n || {}, C(function () {
+        var t,
+          r = E(),
+          i = f("FCP"),
+          o = s("paint", function (e) {
+            e.forEach(function (e) {
+              "first-contentful-paint" === e.name && (o.disconnect(), e.startTime < r.firstHiddenTime && (i.value = Math.max(e.startTime - u(), 0), i.entries.push(e), t(!0)));
+            });
+          });
+        o && (t = d(e, i, b, n.reportAllChanges), a(function (r) {
+          i = f("FCP"), t = d(e, i, b, n.reportAllChanges), l(function () {
+            i.value = performance.now() - r.timeStamp, t(!0);
+          });
+        }));
+      });
+    },
+    L = [.1, .25],
+    w = function w(e, n) {
+      n = n || {}, S(v(function () {
+        var t,
+          r = f("CLS", 0),
+          i = 0,
+          o = [],
+          c = function c(e) {
+            e.forEach(function (e) {
+              if (!e.hadRecentInput) {
+                var n = o[0],
+                  t = o[o.length - 1];
+                i && e.startTime - t.startTime < 1e3 && e.startTime - n.startTime < 5e3 ? (i += e.value, o.push(e)) : (i = e.value, o = [e]);
+              }
+            }), i > r.value && (r.value = i, r.entries = o, t());
+          },
+          u = s("layout-shift", c);
+        u && (t = d(e, r, L, n.reportAllChanges), p(function () {
+          c(u.takeRecords()), t(!0);
+        }), a(function () {
+          i = 0, r = f("CLS", 0), t = d(e, r, L, n.reportAllChanges), l(function () {
+            return t();
+          });
+        }), setTimeout(t, 0));
+      }));
+    },
+    O = function O(e) {
+      var n = self.requestIdleCallback || self.setTimeout,
+        t = -1;
+      return e = v(e), "hidden" === document.visibilityState ? e() : (t = n(e), p(e)), t;
+    },
+    _ = [2500, 4e3],
+    z = {},
+    G = function G(e, n) {
+      n = n || {}, C(function () {
+        var t,
+          r = E(),
+          i = f("LCP"),
+          o = function o(e) {
+            n.reportAllChanges || (e = e.slice(-1)), e.forEach(function (e) {
+              e.startTime < r.firstHiddenTime && (i.value = Math.max(e.startTime - u(), 0), i.entries = [e], t());
+            });
+          },
+          c = s("largest-contentful-paint", o);
+        if (c) {
+          t = d(e, i, _, n.reportAllChanges);
+          var m = v(function () {
+            z[i.id] || (o(c.takeRecords()), c.disconnect(), z[i.id] = !0, t(!0));
+          });
+          ["keydown", "click"].forEach(function (e) {
+            addEventListener(e, function () {
+              return O(m);
+            }, {
+              once: !0,
+              capture: !0
+            });
+          }), p(m), a(function (r) {
+            i = f("LCP"), t = d(e, i, _, n.reportAllChanges), l(function () {
+              i.value = performance.now() - r.timeStamp, z[i.id] = !0, t(!0);
+            });
+          });
+        }
+      });
+    },
+    J = [800, 1800],
+    K = function e(n) {
+      document.prerendering ? C(function () {
+        return e(n);
+      }) : "complete" !== document.readyState ? addEventListener("load", function () {
+        return e(n);
+      }, !0) : setTimeout(n, 0);
+    },
+    Q = function Q(e, n) {
+      n = n || {};
+      var t = f("TTFB"),
+        r = d(e, t, J, n.reportAllChanges);
+      K(function () {
+        var i = c();
+        i && (t.value = Math.max(i.responseStart - u(), 0), t.entries = [i], r(!0), a(function () {
+          t = f("TTFB", 0), (r = d(e, t, J, n.reportAllChanges))(!0);
+        }));
+      });
+    };
+
   function getMetrics() {
     if (window.performance && window.performance.getEntries) {
       var navigationEntries = window.performance.getEntriesByType('navigation');
@@ -5115,8 +5315,52 @@ var AP = (function () {
       combined._analytics.trackIframePerformanceMetrics(metrics);
     }
   }
+  function setupWebVitals() {
+    var metrics = {};
+    var collectMetrics = function collectMetrics(source) {
+      if (Object.keys(metrics).length > 0) {
+        console.log("[web-vitals] Sending metrics triggered by: " + source, metrics);
+        if (combined._analytics && combined._analytics.trackWebVitals) {
+          combined._analytics.trackWebVitals(metrics);
+          metrics = {};
+        }
+      }
+    };
+
+    // Report all available metrics whenever the page is backgrounded or unloaded.
+    // https://github.com/GoogleChrome/web-vitals/blob/main/README.md#batch-multiple-reports-together
+    addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        collectMetrics('visibilitychange');
+      }
+    });
+    Promise.all([w, S, G, Q].map(function (collector) {
+      return new Promise(function (resolve) {
+        collector(function (metric) {
+          var name = metric.name,
+            value = metric.value;
+          // Copied from https://bitbucket.org/atlassian/atlassian-frontend-monorepo/src/master/platform/packages/performance/browser-metrics/src/observer/web-vitals-observer.ts#web-vitals-observer.ts-36
+          // round FCP, LCP, TTFB to nearest integer.
+          // CLS is rounded to two decimal places.
+          var metricName = name.toLowerCase();
+          metrics["metric:" + metricName] = metricName === 'cls' ? parseFloat(value.toFixed(2)) : Math.round(value);
+          resolve();
+        });
+      });
+    })).then(function () {
+      return collectMetrics('promise.all');
+    });
+
+    // Collect any metrics we can after the timeout, if they haven't already been collected.
+    new Promise(function (resolve) {
+      return setTimeout(resolve, 10000);
+    }).then(function () {
+      return collectMetrics('timeout');
+    });
+  }
   var analytics = {
-    sendMetrics: sendMetrics
+    sendMetrics: sendMetrics,
+    setupWebVitals: setupWebVitals
   };
 
   combined._hostModules._dollar = $$1;
@@ -5194,6 +5438,7 @@ var AP = (function () {
       }
     });
   }
+  analytics.setupWebVitals();
 
   // Sets up theme-related event listeners but DOES NOT react to them.
   // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.

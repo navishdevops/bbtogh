@@ -1894,6 +1894,22 @@
         }
       });
     };
+    _proto.trackGasV3WebVitals = function trackGasV3WebVitals(metrics, extension) {
+      console.log('[web-vitals] Host received metrics', metrics);
+      this._trackAndForwardGasV3('operational', {
+        source: extension.addon_key,
+        action: 'webVitals',
+        actionSubject: 'connectAddon',
+        actionSubjectId: extension.addon_key,
+        attributes: Object.assign({}, metrics, {
+          key: extension['key'],
+          pearApp: this._getPearApp(extension),
+          moduleType: this._getModuleType(extension),
+          iframeIsCacheable: this._isCacheable(extension),
+          moduleLocation: this._getModuleLocation(extension)
+        })
+      });
+    };
     _proto.dispatch = function dispatch(name, data) {
       this._trackGasV3External(name, data);
     };
@@ -2162,6 +2178,9 @@
   });
   EventDispatcher$1.register('analytics-iframe-performance', function (data) {
     analytics$1.trackIframePerformance(data.metrics, data.extension);
+  });
+  EventDispatcher$1.register('analytics-web-vitals', function (data) {
+    analytics$1.trackGasV3WebVitals(data.metrics, data.extension);
   });
   EventDispatcher$1.register('iframe-destroyed', function (data) {
     analytics$1._resetAnalyticsDueToUnreliable(data.extension.extension_id);
@@ -8722,6 +8741,14 @@
           extension: extension
         });
       }
+    },
+    trackWebVitals: function trackWebVitals(metrics, extension) {
+      if (metrics && Object.keys(metrics).length > 0) {
+        EventDispatcher$1.dispatch('analytics-web-vitals', {
+          metrics: metrics,
+          extension: extension
+        });
+      }
     }
   };
 
@@ -11239,6 +11266,13 @@
     trackIframePerformanceMetrics: function trackIframePerformanceMetrics(metrics, callback) {
       callback = Util.last(arguments);
       AnalyticsAction.trackIframePerformanceMetrics(metrics, callback._context.extension);
+    },
+    trackWebVitals: function trackWebVitals(metrics, callback) {
+      if (!getBooleanFeatureFlag('acjs-iframe-allowlist_core_web_vitals', true)) {
+        return;
+      }
+      callback = Util.last(arguments);
+      AnalyticsAction.trackWebVitals(metrics, callback._context.extension);
     }
   };
 

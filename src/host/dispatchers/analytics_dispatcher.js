@@ -156,7 +156,23 @@ class AnalyticsDispatcher {
         fetchTime: metrics.fetchTime
       }
     });
+  }
 
+  trackGasV3WebVitals(metrics, extension) {
+    console.log('[web-vitals] Host received metrics', metrics);
+    this._trackAndForwardGasV3('operational', {
+      source: extension.addon_key,
+      action: 'webVitals',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension.addon_key,
+      attributes: Object.assign({}, metrics, {
+        key: extension['key'],
+        pearApp: this._getPearApp(extension),
+        moduleType: this._getModuleType(extension),
+        iframeIsCacheable: this._isCacheable(extension),
+        moduleLocation: this._getModuleLocation(extension),
+      })
+    })
   }
 
   dispatch(name, data) {
@@ -442,6 +458,9 @@ EventDispatcher.register('analytics-deprecated-method-used', function (data) {
 });
 EventDispatcher.register('analytics-iframe-performance', function (data) {
   analytics.trackIframePerformance(data.metrics, data.extension);
+});
+EventDispatcher.register('analytics-web-vitals', function (data) {
+  analytics.trackGasV3WebVitals(data.metrics, data.extension);
 });
 
 EventDispatcher.register('iframe-destroyed', function (data) {

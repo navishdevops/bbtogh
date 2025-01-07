@@ -24,4 +24,9 @@ export default {
       EventDispatcher.dispatch('analytics-iframe-performance', {metrics, extension});
     }
   },
+  trackWebVitals(metrics, extension) {
+    if (metrics && Object.keys(metrics).length > 0) {
+      EventDispatcher.dispatch('analytics-web-vitals', {metrics, extension});
+    }
+  }
 };
