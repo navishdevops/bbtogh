@@ -89,6 +89,9 @@ if (AP._data && AP._data.origin) {
   });
 }
 
+// Load browser metrics before page load completes
+const onBrowserMetricsLoaded = analytics.setupBrowserMetrics();
+
 // Sets up theme-related event listeners but DOES NOT react to them.
 // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.
 Theming.initializeThemeListeners();
@@ -99,13 +102,18 @@ loadLegacyTextColorStyles()
 ExtensionConfigurationOptionsStore.set(AP._data.options.globalOptions);
 
 if (document.readyState === 'complete') {
+  onBrowserMetricsLoaded();
+
   if (typeof window.requestIdleCallback === 'function') {
     window.requestIdleCallback(analytics.sendMetrics, { timeout: 1000 });
   } else {
     analytics.sendMetrics();
   }
 } else {
-  window.addEventListener('load', analytics.sendMetrics);
+  window.addEventListener('load', () => {
+    onBrowserMetricsLoaded();
+    analytics.sendMetrics()
+  });
 }
 
 export default AP;

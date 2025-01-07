@@ -1,4 +1,6 @@
 import AP from 'simple-xdm/combined';
+import {browserMetrics, metrics} from '@atlassian/browser-metrics';
+import {BMEventsType} from '@atlassian/browser-metrics/types';
 
 function getMetrics() {
   if (window.performance && window.performance.getEntries) {
@@ -39,6 +41,59 @@ function sendMetrics() {
   }
 }
 
+function setupBrowserMetrics() {
+  browserMetrics.init({
+    debug: true,
+    info: {
+      app: {
+        framework: 'atlassian-connect-js',
+        product: 'TODO',
+        version: 'TODO' // Get AP version
+      },
+      region: 'unknown',
+    },
+    endpoints: {
+      eventPipelineClient: Promise.resolve({
+        sendOperationalEvent: (event) => {
+          console.log(':: browserMetrics event', event);
+        }
+      })
+    },
+    events: {
+      [BMEventsType.WEB_VITALS]: {
+        enabled: true,
+        timeout: 30000, // default 30 seconds
+        ttciEnabled: true,
+      }
+    },
+    plugins: {
+      featureFlags: {
+        client: Promise.resolve({
+          // We can't access feature flags from the parent from within the iframe
+          getFeatureFlags: () => false
+        })
+      },
+      resourceTimings: {
+        mapResources: (url) => url,
+        sanitiseEndpoints: (url) => url,
+      },
+    }
+  });
+  browserMetrics.startPageLoad({ isInitial: true })
+  const pageLoadMetric = metrics.pageLoad({
+    debug: true,
+    key: 'page-load',
+  })
+  pageLoadMetric.startPageLoad({ isInitial: true });
+  window.pageLoadMetaMetric = browserMetrics.getPageLoadMetric();
+  window.pageLoadMetric = pageLoadMetric;
+
+  return () => {
+    pageLoadMetric.stop()
+  }
+}
+
 export default {
-  sendMetrics
+  sendMetrics,
+  setupBrowserMetrics
 }

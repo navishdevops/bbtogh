@@ -1,6 +1,21 @@
 var AP = (function () {
   'use strict';
 
+  function _mergeNamespaces(n, m) {
+    m.forEach(function (e) {
+      e && typeof e !== 'string' && !Array.isArray(e) && Object.keys(e).forEach(function (k) {
+        if (k !== 'default' && !(k in n)) {
+          var d = Object.getOwnPropertyDescriptor(e, k);
+          Object.defineProperty(n, k, d.get ? d : {
+            enumerable: true,
+            get: function () { return e[k]; }
+          });
+        }
+      });
+    });
+    return Object.freeze(n);
+  }
+
   function _assertThisInitialized(self) {
     if (self === void 0) {
       throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
@@ -22,7 +37,7 @@ var AP = (function () {
     _setPrototypeOf(subClass, superClass);
   }
 
-  function _isNativeReflectConstruct() {
+  function _isNativeReflectConstruct$6() {
     if (typeof Reflect === "undefined" || !Reflect.construct) return false;
     if (Reflect.construct.sham) return false;
     if (typeof Proxy === "function") return true;
@@ -35,7 +50,7 @@ var AP = (function () {
   }
 
   function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct()) {
+    if (_isNativeReflectConstruct$6()) {
       _construct = Reflect.construct.bind();
     } else {
       _construct = function _construct(Parent, args, Class) {
@@ -2686,6 +2701,10 @@ var AP = (function () {
 
   var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 
+  function getDefaultExportFromCjs (x) {
+  	return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
+  }
+
   var regeneratorRuntime$1 = {exports: {}};
 
   var _typeof$1 = {exports: {}};
@@ -3964,19 +3983,19 @@ var AP = (function () {
     }
   }
 
-  function _arrayLikeToArray$1(arr, len) {
+  function _arrayLikeToArray$2(arr, len) {
     if (len == null || len > arr.length) len = arr.length;
     for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
     return arr2;
   }
 
-  function _unsupportedIterableToArray$1(o, minLen) {
+  function _unsupportedIterableToArray$2(o, minLen) {
     if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray$1(o, minLen);
+    if (typeof o === "string") return _arrayLikeToArray$2(o, minLen);
     var n = Object.prototype.toString.call(o).slice(8, -1);
     if (n === "Object" && o.constructor) n = o.constructor.name;
     if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$2(o, minLen);
   }
 
   function _nonIterableRest() {
@@ -3984,7 +4003,7 @@ var AP = (function () {
   }
 
   function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$1(arr, i) || _nonIterableRest();
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$2(arr, i) || _nonIterableRest();
   }
 
   function _typeof(o) {
@@ -4084,7 +4103,7 @@ var AP = (function () {
     return new Uint32Array([hash])[0].toString(36);
   };
 
-  function ownKeys$1(e, r) {
+  function ownKeys$h(e, r) {
     var t = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
       var o = Object.getOwnPropertySymbols(e);
@@ -4094,12 +4113,12 @@ var AP = (function () {
     }
     return t;
   }
-  function _objectSpread$1(e) {
+  function _objectSpread$h(e) {
     for (var r = 1; r < arguments.length; r++) {
       var t = null != arguments[r] ? arguments[r] : {};
-      r % 2 ? ownKeys$1(Object(t), !0).forEach(function (r) {
+      r % 2 ? ownKeys$h(Object(t), !0).forEach(function (r) {
         _defineProperty(e, r, t[r]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function (r) {
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$h(Object(t)).forEach(function (r) {
         Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
       });
     }
@@ -4150,7 +4169,7 @@ var AP = (function () {
     });
     var result = (_result = {}, _defineProperty(_result, THEME_DATA_ATTRIBUTE, themeAttribute), _defineProperty(_result, COLOR_MODE_ATTRIBUTE, colorMode === 'auto' ? defaultColorMode : colorMode), _result);
     if (getBooleanFF('platform.design-system-team.increased-contrast-themes')) {
-      result = _objectSpread$1(_objectSpread$1({}, result), {}, _defineProperty({}, CONTRAST_MODE_ATTRIBUTE, contrastMode === 'auto' ? defaultContrastMode : contrastMode));
+      result = _objectSpread$h(_objectSpread$h({}, result), {}, _defineProperty({}, CONTRAST_MODE_ATTRIBUTE, contrastMode === 'auto' ? defaultContrastMode : contrastMode));
     }
     if (UNSAFE_themeOptions && isValidBrandHex(UNSAFE_themeOptions.brandColor)) {
       var optionString = JSON.stringify(UNSAFE_themeOptions);
@@ -4543,7 +4562,7 @@ var AP = (function () {
   }
 
   function _arrayWithoutHoles(arr) {
-    if (Array.isArray(arr)) return _arrayLikeToArray$1(arr);
+    if (Array.isArray(arr)) return _arrayLikeToArray$2(arr);
   }
 
   function _iterableToArray(iter) {
@@ -4555,7 +4574,7 @@ var AP = (function () {
   }
 
   function _toConsumableArray(arr) {
-    return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray$1(arr) || _nonIterableSpread();
+    return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray$2(arr) || _nonIterableSpread();
   }
 
   function findMissingCustomStyleElements(UNSAFE_themeOptions, mode) {
@@ -4645,10 +4664,10 @@ var AP = (function () {
     return _toConsumableArray(new Set(themeOverridePreferences));
   };
 
-  function _createForOfIteratorHelper(o, allowArrayLike) {
+  function _createForOfIteratorHelper$1(o, allowArrayLike) {
     var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
     if (!it) {
-      if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
+      if (Array.isArray(o) || (it = _unsupportedIterableToArray$1(o)) || allowArrayLike && o && typeof o.length === "number") {
         if (it) o = it;
         var i = 0;
         var F = function F() {};
@@ -4696,15 +4715,15 @@ var AP = (function () {
       }
     };
   }
-  function _unsupportedIterableToArray(o, minLen) {
+  function _unsupportedIterableToArray$1(o, minLen) {
     if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+    if (typeof o === "string") return _arrayLikeToArray$1(o, minLen);
     var n = Object.prototype.toString.call(o).slice(8, -1);
     if (n === "Object" && o.constructor) n = o.constructor.name;
     if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen);
   }
-  function _arrayLikeToArray(arr, len) {
+  function _arrayLikeToArray$1(arr, len) {
     if (len == null || len > arr.length) len = arr.length;
     for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
     return arr2;
@@ -4843,7 +4862,7 @@ var AP = (function () {
           case 10:
             // Load override themes after standard themes
             themeOverridePreferences = getThemeOverridePreferences(themeState);
-            _iterator = _createForOfIteratorHelper(themeOverridePreferences);
+            _iterator = _createForOfIteratorHelper$1(themeOverridePreferences);
             _context3.prev = 12;
             _iterator.s();
           case 14:
@@ -4882,6 +4901,358 @@ var AP = (function () {
     };
   }();
   var setGlobalTheme$1 = setGlobalTheme;
+
+  var react_production_min = {};
+
+  /**
+   * @license React
+   * react.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   */
+
+  var l$1 = Symbol.for("react.element"),
+    n$1 = Symbol.for("react.portal"),
+    p$1 = Symbol.for("react.fragment"),
+    q = Symbol.for("react.strict_mode"),
+    r$1 = Symbol.for("react.profiler"),
+    t$1 = Symbol.for("react.provider"),
+    u$1 = Symbol.for("react.context"),
+    v$1 = Symbol.for("react.forward_ref"),
+    w$1 = Symbol.for("react.suspense"),
+    x = Symbol.for("react.memo"),
+    y$1 = Symbol.for("react.lazy"),
+    z = Symbol.iterator;
+  function A(a) {
+    if (null === a || "object" !== typeof a) return null;
+    a = z && a[z] || a["@@iterator"];
+    return "function" === typeof a ? a : null;
+  }
+  var B = {
+      isMounted: function isMounted() {
+        return !1;
+      },
+      enqueueForceUpdate: function enqueueForceUpdate() {},
+      enqueueReplaceState: function enqueueReplaceState() {},
+      enqueueSetState: function enqueueSetState() {}
+    },
+    C = Object.assign,
+    D = {};
+  function E$1(a, b, e) {
+    this.props = a;
+    this.context = b;
+    this.refs = D;
+    this.updater = e || B;
+  }
+  E$1.prototype.isReactComponent = {};
+  E$1.prototype.setState = function (a, b) {
+    if ("object" !== typeof a && "function" !== typeof a && null != a) throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");
+    this.updater.enqueueSetState(this, a, b, "setState");
+  };
+  E$1.prototype.forceUpdate = function (a) {
+    this.updater.enqueueForceUpdate(this, a, "forceUpdate");
+  };
+  function F$1() {}
+  F$1.prototype = E$1.prototype;
+  function G(a, b, e) {
+    this.props = a;
+    this.context = b;
+    this.refs = D;
+    this.updater = e || B;
+  }
+  var H = G.prototype = new F$1();
+  H.constructor = G;
+  C(H, E$1.prototype);
+  H.isPureReactComponent = !0;
+  var I = Array.isArray,
+    J = Object.prototype.hasOwnProperty,
+    K = {
+      current: null
+    },
+    L$1 = {
+      key: !0,
+      ref: !0,
+      __self: !0,
+      __source: !0
+    };
+  function M(a, b, e) {
+    var d,
+      c = {},
+      k = null,
+      h = null;
+    if (null != b) for (d in void 0 !== b.ref && (h = b.ref), void 0 !== b.key && (k = "" + b.key), b) J.call(b, d) && !L$1.hasOwnProperty(d) && (c[d] = b[d]);
+    var g = arguments.length - 2;
+    if (1 === g) c.children = e;else if (1 < g) {
+      for (var f = Array(g), m = 0; m < g; m++) f[m] = arguments[m + 2];
+      c.children = f;
+    }
+    if (a && a.defaultProps) for (d in g = a.defaultProps, g) void 0 === c[d] && (c[d] = g[d]);
+    return {
+      $$typeof: l$1,
+      type: a,
+      key: k,
+      ref: h,
+      props: c,
+      _owner: K.current
+    };
+  }
+  function N(a, b) {
+    return {
+      $$typeof: l$1,
+      type: a.type,
+      key: b,
+      ref: a.ref,
+      props: a.props,
+      _owner: a._owner
+    };
+  }
+  function O(a) {
+    return "object" === typeof a && null !== a && a.$$typeof === l$1;
+  }
+  function escape(a) {
+    var b = {
+      "=": "=0",
+      ":": "=2"
+    };
+    return "$" + a.replace(/[=:]/g, function (a) {
+      return b[a];
+    });
+  }
+  var P$1 = /\/+/g;
+  function Q(a, b) {
+    return "object" === typeof a && null !== a && null != a.key ? escape("" + a.key) : b.toString(36);
+  }
+  function R(a, b, e, d, c) {
+    var k = typeof a;
+    if ("undefined" === k || "boolean" === k) a = null;
+    var h = !1;
+    if (null === a) h = !0;else switch (k) {
+      case "string":
+      case "number":
+        h = !0;
+        break;
+      case "object":
+        switch (a.$$typeof) {
+          case l$1:
+          case n$1:
+            h = !0;
+        }
+    }
+    if (h) return h = a, c = c(h), a = "" === d ? "." + Q(h, 0) : d, I(c) ? (e = "", null != a && (e = a.replace(P$1, "$&/") + "/"), R(c, b, e, "", function (a) {
+      return a;
+    })) : null != c && (O(c) && (c = N(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P$1, "$&/") + "/") + a)), b.push(c)), 1;
+    h = 0;
+    d = "" === d ? "." : d + ":";
+    if (I(a)) for (var g = 0; g < a.length; g++) {
+      k = a[g];
+      var f = d + Q(k, g);
+      h += R(k, b, e, f, c);
+    } else if (f = A(a), "function" === typeof f) for (a = f.call(a), g = 0; !(k = a.next()).done;) k = k.value, f = d + Q(k, g++), h += R(k, b, e, f, c);else if ("object" === k) throw b = String(a), Error("Objects are not valid as a React child (found: " + ("[object Object]" === b ? "object with keys {" + Object.keys(a).join(", ") + "}" : b) + "). If you meant to render a collection of children, use an array instead.");
+    return h;
+  }
+  function S$1(a, b, e) {
+    if (null == a) return a;
+    var d = [],
+      c = 0;
+    R(a, d, "", "", function (a) {
+      return b.call(e, a, c++);
+    });
+    return d;
+  }
+  function T$1(a) {
+    if (-1 === a._status) {
+      var b = a._result;
+      b = b();
+      b.then(function (b) {
+        if (0 === a._status || -1 === a._status) a._status = 1, a._result = b;
+      }, function (b) {
+        if (0 === a._status || -1 === a._status) a._status = 2, a._result = b;
+      });
+      -1 === a._status && (a._status = 0, a._result = b);
+    }
+    if (1 === a._status) return a._result.default;
+    throw a._result;
+  }
+  var U = {
+      current: null
+    },
+    V = {
+      transition: null
+    },
+    W = {
+      ReactCurrentDispatcher: U,
+      ReactCurrentBatchConfig: V,
+      ReactCurrentOwner: K
+    };
+  react_production_min.Children = {
+    map: S$1,
+    forEach: function forEach(a, b, e) {
+      S$1(a, function () {
+        b.apply(this, arguments);
+      }, e);
+    },
+    count: function count(a) {
+      var b = 0;
+      S$1(a, function () {
+        b++;
+      });
+      return b;
+    },
+    toArray: function toArray(a) {
+      return S$1(a, function (a) {
+        return a;
+      }) || [];
+    },
+    only: function only(a) {
+      if (!O(a)) throw Error("React.Children.only expected to receive a single React element child.");
+      return a;
+    }
+  };
+  react_production_min.Component = E$1;
+  react_production_min.Fragment = p$1;
+  react_production_min.Profiler = r$1;
+  react_production_min.PureComponent = G;
+  react_production_min.StrictMode = q;
+  react_production_min.Suspense = w$1;
+  react_production_min.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = W;
+  react_production_min.cloneElement = function (a, b, e) {
+    if (null === a || void 0 === a) throw Error("React.cloneElement(...): The argument must be a React element, but you passed " + a + ".");
+    var d = C({}, a.props),
+      c = a.key,
+      k = a.ref,
+      h = a._owner;
+    if (null != b) {
+      void 0 !== b.ref && (k = b.ref, h = K.current);
+      void 0 !== b.key && (c = "" + b.key);
+      if (a.type && a.type.defaultProps) var g = a.type.defaultProps;
+      for (f in b) J.call(b, f) && !L$1.hasOwnProperty(f) && (d[f] = void 0 === b[f] && void 0 !== g ? g[f] : b[f]);
+    }
+    var f = arguments.length - 2;
+    if (1 === f) d.children = e;else if (1 < f) {
+      g = Array(f);
+      for (var m = 0; m < f; m++) g[m] = arguments[m + 2];
+      d.children = g;
+    }
+    return {
+      $$typeof: l$1,
+      type: a.type,
+      key: c,
+      ref: k,
+      props: d,
+      _owner: h
+    };
+  };
+  react_production_min.createContext = function (a) {
+    a = {
+      $$typeof: u$1,
+      _currentValue: a,
+      _currentValue2: a,
+      _threadCount: 0,
+      Provider: null,
+      Consumer: null,
+      _defaultValue: null,
+      _globalName: null
+    };
+    a.Provider = {
+      $$typeof: t$1,
+      _context: a
+    };
+    return a.Consumer = a;
+  };
+  react_production_min.createElement = M;
+  react_production_min.createFactory = function (a) {
+    var b = M.bind(null, a);
+    b.type = a;
+    return b;
+  };
+  react_production_min.createRef = function () {
+    return {
+      current: null
+    };
+  };
+  react_production_min.forwardRef = function (a) {
+    return {
+      $$typeof: v$1,
+      render: a
+    };
+  };
+  react_production_min.isValidElement = O;
+  react_production_min.lazy = function (a) {
+    return {
+      $$typeof: y$1,
+      _payload: {
+        _status: -1,
+        _result: a
+      },
+      _init: T$1
+    };
+  };
+  react_production_min.memo = function (a, b) {
+    return {
+      $$typeof: x,
+      type: a,
+      compare: void 0 === b ? null : b
+    };
+  };
+  react_production_min.startTransition = function (a) {
+    var b = V.transition;
+    V.transition = {};
+    try {
+      a();
+    } finally {
+      V.transition = b;
+    }
+  };
+  react_production_min.unstable_act = function () {
+    throw Error("act(...) is not supported in production builds of React.");
+  };
+  react_production_min.useCallback = function (a, b) {
+    return U.current.useCallback(a, b);
+  };
+  react_production_min.useContext = function (a) {
+    return U.current.useContext(a);
+  };
+  react_production_min.useDebugValue = function () {};
+  react_production_min.useDeferredValue = function (a) {
+    return U.current.useDeferredValue(a);
+  };
+  react_production_min.useEffect = function (a, b) {
+    return U.current.useEffect(a, b);
+  };
+  react_production_min.useId = function () {
+    return U.current.useId();
+  };
+  react_production_min.useImperativeHandle = function (a, b, e) {
+    return U.current.useImperativeHandle(a, b, e);
+  };
+  react_production_min.useInsertionEffect = function (a, b) {
+    return U.current.useInsertionEffect(a, b);
+  };
+  react_production_min.useLayoutEffect = function (a, b) {
+    return U.current.useLayoutEffect(a, b);
+  };
+  react_production_min.useMemo = function (a, b) {
+    return U.current.useMemo(a, b);
+  };
+  react_production_min.useReducer = function (a, b, e) {
+    return U.current.useReducer(a, b, e);
+  };
+  react_production_min.useRef = function (a) {
+    return U.current.useRef(a);
+  };
+  react_production_min.useState = function (a) {
+    return U.current.useState(a);
+  };
+  react_production_min.useSyncExternalStore = function (a, b, e) {
+    return U.current.useSyncExternalStore(a, b, e);
+  };
+  react_production_min.useTransition = function () {
+    return U.current.useTransition();
+  };
+  react_production_min.version = "18.2.0";
 
   function appendStyle(id, url, attr) {
     if (attr === void 0) {
@@ -5079,6 +5450,7152 @@ var AP = (function () {
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
 
+  var SSRGetDoneMark = {
+    getDoneMark: function getDoneMark() {
+      return null;
+    },
+    setGetDoneMark: function setGetDoneMark(fn) {
+      SSRGetDoneMark.getDoneMark = fn;
+    }
+  };
+
+  var logger = {
+    enabled: false,
+    enable: function enable() {
+      this.enabled = true;
+    },
+    log: function log() {
+      if (this.enabled) {
+        var _console;
+        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+          args[_key] = arguments[_key];
+        }
+        // eslint-disable-next-line no-console
+        (_console = console).log.apply(_console, ['BM log: '].concat(args));
+      }
+    },
+    logCond: function logCond(condition) {
+      for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
+        args[_key2 - 1] = arguments[_key2];
+      }
+      if (this.enabled && condition && args.length > 1) {
+        this.log.apply(this, args);
+      }
+    }
+  };
+
+  function _objectWithoutPropertiesLoose(source, excluded) {
+    if (source == null) return {};
+    var target = {};
+    var sourceKeys = Object.keys(source);
+    var key, i;
+    for (i = 0; i < sourceKeys.length; i++) {
+      key = sourceKeys[i];
+      if (excluded.indexOf(key) >= 0) continue;
+      target[key] = source[key];
+    }
+    return target;
+  }
+
+  function _objectWithoutProperties(source, excluded) {
+    if (source == null) return {};
+    var target = _objectWithoutPropertiesLoose(source, excluded);
+    var key, i;
+    if (Object.getOwnPropertySymbols) {
+      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+      for (i = 0; i < sourceSymbolKeys.length; i++) {
+        key = sourceSymbolKeys[i];
+        if (excluded.indexOf(key) >= 0) continue;
+        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  function _getPrototypeOf(o) {
+    _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
+      return o.__proto__ || Object.getPrototypeOf(o);
+    };
+    return _getPrototypeOf(o);
+  }
+
+  function _superPropBase(object, property) {
+    while (!Object.prototype.hasOwnProperty.call(object, property)) {
+      object = _getPrototypeOf(object);
+      if (object === null) break;
+    }
+    return object;
+  }
+
+  function _get() {
+    if (typeof Reflect !== "undefined" && Reflect.get) {
+      _get = Reflect.get.bind();
+    } else {
+      _get = function _get(target, property, receiver) {
+        var base = _superPropBase(target, property);
+        if (!base) return;
+        var desc = Object.getOwnPropertyDescriptor(base, property);
+        if (desc.get) {
+          return desc.get.call(arguments.length < 3 ? target : receiver);
+        }
+        return desc.value;
+      };
+    }
+    return _get.apply(this, arguments);
+  }
+
+  function _inherits(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function");
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        writable: true,
+        configurable: true
+      }
+    });
+    Object.defineProperty(subClass, "prototype", {
+      writable: false
+    });
+    if (superClass) _setPrototypeOf(subClass, superClass);
+  }
+
+  function _possibleConstructorReturn(self, call) {
+    if (call && (_typeof(call) === "object" || typeof call === "function")) {
+      return call;
+    } else if (call !== void 0) {
+      throw new TypeError("Derived constructors may only return object or undefined");
+    }
+    return _assertThisInitialized(self);
+  }
+
+  var restrictedTimingKeys = ['ssr'];
+  var clsWaitTimeMs = 7500;
+
+  var VisibilityChangeObserver = /*#__PURE__*/function () {
+    function VisibilityChangeObserver() {
+      var _this = this;
+      _classCallCheck(this, VisibilityChangeObserver);
+      _defineProperty(this, "observers", []);
+      _defineProperty(this, "broadcast", function () {
+        _this.observers.forEach(function (fn) {
+          return fn();
+        });
+        _this.observers = [];
+      });
+    }
+    _createClass(VisibilityChangeObserver, [{
+      key: "start",
+      value: function start() {
+        document.addEventListener('visibilitychange', this.broadcast);
+        /**
+         * According to https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event
+         * Safari doesn’t fire visibilitychange as expected when the value of the visibilityState property transitions to hidden;
+         * so for that case, you need to also include code to listen for the pagehide event.
+         */
+        window.addEventListener('pagehide', this.broadcast);
+      }
+    }, {
+      key: "subscribe",
+      value: function subscribe(callback) {
+        this.observers.push(callback);
+      }
+    }, {
+      key: "unsubscribe",
+      value: function unsubscribe(callback) {
+        this.observers = this.observers.filter(function (fn) {
+          return fn !== callback;
+        });
+      }
+    }]);
+    return VisibilityChangeObserver;
+  }();
+  var visibilityChangeObserver = new VisibilityChangeObserver();
+
+  var UntilExperience = /*#__PURE__*/function () {
+    function UntilExperience(experience, useFmpAsUntilStopTime) {
+      _classCallCheck(this, UntilExperience);
+      this.experience = experience;
+      this.useFmpAsUntilStopTime = useFmpAsUntilStopTime;
+    }
+
+    /**
+     * If FMP mark is present, return that
+     * otherwise return the eventual load
+     */
+    _createClass(UntilExperience, [{
+      key: "getFmp",
+      value: function getFmp() {
+        var _marks$UntilExperienc;
+        var _this$experience$getD = this.experience.getData(),
+          marks = _this$experience$getD.marks,
+          stop = _this$experience$getD.stop;
+        return (_marks$UntilExperienc = marks[UntilExperience.FMP]) !== null && _marks$UntilExperienc !== void 0 ? _marks$UntilExperienc : stop;
+      }
+    }, {
+      key: "getDependencyStopTime",
+      value: function getDependencyStopTime() {
+        if (this.useFmpAsUntilStopTime) {
+          return this.getFmp();
+        }
+        return this.experience.getData().stop;
+      }
+
+      /**
+       * Get the time it takes for a segment to become fully interactable,
+       * regardless of whether it uses the FMP as the stop time. (Eventual load)
+       */
+    }, {
+      key: "getFullyInteractiveStopTime",
+      value: function getFullyInteractiveStopTime() {
+        return this.experience.getData().stop;
+      }
+    }, {
+      key: "getIsSegmentLoadOverrided",
+      value: function getIsSegmentLoadOverrided() {
+        if (this.useFmpAsUntilStopTime) {
+          var _this$experience$getD2 = this.experience.getData(),
+            marks = _this$experience$getD2.marks;
+          return marks[UntilExperience.FMP] ? true : false;
+        }
+        return false;
+      }
+    }, {
+      key: "getKey",
+      value: function getKey() {
+        return this.experience.getData().key;
+      }
+    }], [{
+      key: "fromConfig",
+      value: function fromConfig(config) {
+        return new UntilExperience(config.experience, config.useFmpAsUntilStopTime);
+      }
+    }, {
+      key: "fromMetric",
+      value: function fromMetric(metric) {
+        return new UntilExperience(metric);
+      }
+    }]);
+    return UntilExperience;
+  }();
+  _defineProperty(UntilExperience, "FMP", 'fmp');
+
+  function ownKeys$g(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$g(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$g(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$g(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var MetricState = /*#__PURE__*/function (MetricState) {
+    MetricState["NOT_STARTED"] = "not-started";
+    MetricState["STARTED"] = "started";
+    MetricState["FINISHED"] = "finished";
+    MetricState["CANCELLED"] = "cancelled";
+    return MetricState;
+  }({});
+  var PageVisibleState = /*#__PURE__*/function (PageVisibleState) {
+    PageVisibleState["VISIBLE"] = "visible";
+    PageVisibleState["MIXED"] = "mixed";
+    PageVisibleState["HIDDEN"] = "hidden";
+    return PageVisibleState;
+  }({});
+  function getPageVisibleState() {
+    return typeof document !== 'undefined' && document.visibilityState === 'visible' ? PageVisibleState.VISIBLE : PageVisibleState.HIDDEN;
+  }
+  var BaseMetric = /*#__PURE__*/function () {
+    function BaseMetric(config) {
+      var _this = this,
+        _this$config$timings;
+      _classCallCheck(this, BaseMetric);
+      _defineProperty(this, "state", MetricState.NOT_STARTED);
+      _defineProperty(this, "startTime", null);
+      _defineProperty(this, "stopTime", null);
+      _defineProperty(this, "marks", {});
+      _defineProperty(this, "onStopCallbacks", []);
+      _defineProperty(this, "custom", null);
+      _defineProperty(this, "submetrics", []);
+      _defineProperty(this, "route", null);
+      _defineProperty(this, "untilOnStopCallback", null);
+      _defineProperty(this, "pageVisibleState", getPageVisibleState());
+      _defineProperty(this, "setPageVisibleStateToMixed", function () {
+        _this.pageVisibleState = PageVisibleState.MIXED;
+      });
+      this.config = config;
+      this.key = config.key.replace(/ /gi, '-');
+      this.type = config.type;
+      (_this$config$timings = this.config.timings) === null || _this$config$timings === void 0 || _this$config$timings.forEach(function (entry) {
+        if (restrictedTimingKeys.includes(entry.key)) {
+          // eslint-disable-next-line no-console
+          console.warn("Entry ".concat(entry.key, " is restricted and has been renamed to custom__").concat(entry.key));
+          entry.key = "custom__".concat(entry.key);
+        }
+      });
+    }
+    _createClass(BaseMetric, [{
+      key: "untilMetrics",
+      get: function get() {
+        var until = this.config.until;
+        if (!until) {
+          return [];
+        } else if (Array.isArray(until)) {
+          return this.getConfiguredUntilMetricArray(until);
+        }
+        return this.getConfiguredUntilMetricArray([until]);
+      }
+    }, {
+      key: "start",
+      value: function start() {
+        var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          _ref$startTime = _ref.startTime,
+          startTime = _ref$startTime === void 0 ? window.performance.now() : _ref$startTime;
+        this.clear();
+        logger.logCond(!!this.config.debug, this.key, startTime);
+        this.state = MetricState.STARTED;
+        this.startTime = startTime;
+        this.pageVisibleState = getPageVisibleState();
+        visibilityChangeObserver.subscribe(this.setPageVisibleStateToMixed);
+        this.watchUntil();
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        var stopArguments = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var _stopArguments$stopTi = stopArguments.stopTime,
+          stopTime = _stopArguments$stopTi === void 0 ? window.performance.now() : _stopArguments$stopTi;
+        if (this.state !== MetricState.STARTED || this.startTime === null) {
+          logger.log("metric ".concat(this.config.key, " has been stopped while not being started before; current state: ").concat(this.state));
+          return false;
+        }
+        if (stopTime < this.startTime) {
+          logger.log("metric ".concat(this.config.key, " has been stopped with stopTime lower than startTime; startTime: ").concat(this.startTime, "; stopTime: ").concat(stopTime));
+          return false;
+        }
+        this.stopTime = stopTime;
+        this.state = MetricState.FINISHED;
+        this.handleStop(stopArguments);
+        visibilityChangeObserver.unsubscribe(this.setPageVisibleStateToMixed);
+        return true;
+      }
+    }, {
+      key: "handleStop",
+      value: function handleStop(stopArguments) {
+        var _this2 = this;
+        var _stopArguments$custom = stopArguments.customData,
+          customData = _stopArguments$custom === void 0 ? null : _stopArguments$custom;
+        if (customData) {
+          this.custom = _objectSpread$g(_objectSpread$g({}, this.custom), customData);
+        }
+        this.config.include && this.config.include.forEach(function (metric) {
+          var included = metric.getData();
+          if (included.state === MetricState.FINISHED && included.start !== null && included.start >= (_this2.startTime || 0)) {
+            _this2.addSubMetric(metric.getData());
+          }
+        });
+        this.onStopCallbacks.forEach(function (_ref2) {
+          var _ref3 = _slicedToArray(_ref2, 1),
+            success = _ref3[0];
+          success(stopArguments);
+        });
+        this.onStopCallbacks = [];
+        logger.logCond(!!this.config.debug, this.key, this.config.debug && this.getData());
+      }
+    }, {
+      key: "mark",
+      value: function mark(_mark) {
+        var timestamp = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : window.performance.now();
+        this.marks[_mark] = timestamp;
+      }
+    }, {
+      key: "cancel",
+      value: function cancel() {
+        if (this.state !== MetricState.STARTED) {
+          return;
+        }
+        this.state = MetricState.CANCELLED;
+        this.cancelUntil();
+        this.onStopCallbacks.forEach(function (_ref4) {
+          var _ref5 = _slicedToArray(_ref4, 2),
+            cancel = _ref5[1];
+          cancel();
+        });
+        this.onStopCallbacks = [];
+        visibilityChangeObserver.unsubscribe(this.setPageVisibleStateToMixed);
+      }
+    }, {
+      key: "merge",
+      value: function merge(mergeData) {
+        this.state = mergeData.state;
+        this.pageVisibleState = mergeData.pageVisibleState;
+        this.startTime = mergeData.start;
+        this.stopTime = mergeData.stop;
+        this.marks = _objectSpread$g(_objectSpread$g({}, this.marks), mergeData.marks);
+        this.submetrics = [].concat(_toConsumableArray(this.submetrics), _toConsumableArray(mergeData.submetrics));
+        this.onStopCallbacks = [].concat(_toConsumableArray(this.onStopCallbacks), _toConsumableArray(mergeData.onStopCallbacks));
+      }
+    }, {
+      key: "onStop",
+      value: function onStop(success, cancel) {
+        this.onStopCallbacks.push([success, cancel]);
+      }
+    }, {
+      key: "removeOnStopCallback",
+      value: function removeOnStopCallback(success) {
+        var index = this.onStopCallbacks.findIndex(function (_ref6) {
+          var _ref7 = _slicedToArray(_ref6, 1),
+            successCallback = _ref7[0];
+          return success === successCallback;
+        });
+        if (index > -1) {
+          this.onStopCallbacks.splice(index, 1);
+        }
+      }
+    }, {
+      key: "getData",
+      value: function getData() {
+        return {
+          key: this.key,
+          state: this.state,
+          start: this.startTime,
+          stop: this.stopTime,
+          //todo ranges
+          // ranges: this.makeRanges()
+          marks: this.marks,
+          // todo make copy
+          custom: this.custom,
+          submetrics: this.submetrics,
+          config: this.config,
+          route: this.route,
+          pageVisibleState: this.pageVisibleState,
+          type: this.config.type
+        };
+      }
+    }, {
+      key: "getDataToMerge",
+      value: function getDataToMerge() {
+        return _objectSpread$g(_objectSpread$g({}, this.getData()), {}, {
+          onStopCallbacks: this.onStopCallbacks
+        });
+      }
+    }, {
+      key: "addSubMetric",
+      value: function addSubMetric(data) {
+        this.submetrics.push(data);
+      }
+
+      /**
+       *
+       * @param metric
+       * The array of Until metrics can be of two types
+       * This function returns an UntilExperience
+       */
+    }, {
+      key: "getConfiguredUntilMetric",
+      value: function getConfiguredUntilMetric(metricOrConfig) {
+        return metricOrConfig instanceof BaseMetric ? UntilExperience.fromMetric(metricOrConfig) : UntilExperience.fromConfig(metricOrConfig);
+      }
+    }, {
+      key: "getConfiguredUntilMetricArray",
+      value: function getConfiguredUntilMetricArray(metricArray) {
+        var _this3 = this;
+        if (!metricArray.length) {
+          return [];
+        }
+        return metricArray.map(function (metric) {
+          return _this3.getConfiguredUntilMetric(metric);
+        });
+      }
+    }, {
+      key: "isUntilFinished",
+      value: function isUntilFinished() {
+        return this.untilMetrics.every(function (metric) {
+          return metric.experience.getData().state === MetricState.FINISHED;
+        });
+      }
+    }, {
+      key: "handleAllUntilFinished",
+      value: function handleAllUntilFinished() {
+        // Order by ascending stop time
+        var sorted = _toConsumableArray(this.untilMetrics).sort(function (m1, m2) {
+          return m1.getDependencyStopTime() - m2.getDependencyStopTime();
+        });
+
+        // Find the latest page segment to become fully interactive
+        var latestFullyInteractiveSegment = _toConsumableArray(this.untilMetrics).reduce(function (currentLatestSegment, metric) {
+          var _currentLatestSegment, _metric$getFullyInter;
+          var currentLatestStopTime = (_currentLatestSegment = currentLatestSegment === null || currentLatestSegment === void 0 ? void 0 : currentLatestSegment.getFullyInteractiveStopTime()) !== null && _currentLatestSegment !== void 0 ? _currentLatestSegment : 0;
+          var metricStopTime = (_metric$getFullyInter = metric.getFullyInteractiveStopTime()) !== null && _metric$getFullyInter !== void 0 ? _metric$getFullyInter : 0;
+          return metricStopTime > currentLatestStopTime ? metric : currentLatestSegment;
+        }, undefined);
+
+        // Accumulate the custom data from each metric, later metrics take priority
+        var accumulatedCustomData = {};
+        sorted.forEach(function (metric) {
+          Object.assign(accumulatedCustomData, metric.experience.getData().custom);
+        });
+        var latestSegment = sorted[sorted.length - 1];
+        var latestFullyInteractiveStopTime = latestFullyInteractiveSegment === null || latestFullyInteractiveSegment === void 0 ? void 0 : latestFullyInteractiveSegment.getFullyInteractiveStopTime();
+        this.stop({
+          stopTime: latestSegment.getDependencyStopTime(),
+          customData: _objectSpread$g(_objectSpread$g({}, accumulatedCustomData), {}, {
+            segment: latestSegment.getKey(),
+            segmentOverrided: latestSegment.getIsSegmentLoadOverrided()
+          }, latestFullyInteractiveStopTime ? {
+            latestFullyInteractiveSegment: latestFullyInteractiveSegment === null || latestFullyInteractiveSegment === void 0 ? void 0 : latestFullyInteractiveSegment.getKey(),
+            latestFullyInteractiveStopTime: latestFullyInteractiveStopTime
+          } : {})
+        });
+      }
+    }, {
+      key: "watchUntil",
+      value: function watchUntil() {
+        var _this4 = this;
+        if (!this.untilMetrics.length) {
+          return;
+        }
+        if (this.isUntilFinished()) {
+          // Already finished, handle it immediately
+          this.handleAllUntilFinished();
+          return;
+        }
+
+        // If not currently finished, register stop callbacks to re-check
+        this.untilOnStopCallback = function () {
+          if (_this4.isUntilFinished()) {
+            _this4.handleAllUntilFinished();
+          }
+        };
+        this.untilMetrics.forEach(function (metric) {
+          if (metric.experience.getData().state !== MetricState.FINISHED) {
+            metric.experience.onStop(_this4.untilOnStopCallback, function () {
+              return _this4.cancel();
+            });
+          }
+        });
+      }
+    }, {
+      key: "cancelUntil",
+      value: function cancelUntil() {
+        var _this5 = this;
+        this.untilMetrics.forEach(function (metric) {
+          if (metric.experience.getData().state !== MetricState.CANCELLED && _this5.untilOnStopCallback) {
+            metric.experience.removeOnStopCallback(_this5.untilOnStopCallback);
+          }
+        });
+      }
+    }, {
+      key: "clear",
+      value: function clear() {
+        // todo before clearing - handle cancelling existing onStop / unsubscribe submetrics
+        this.cancelUntil();
+        this.state = MetricState.NOT_STARTED;
+        this.startTime = null;
+        this.stopTime = null;
+        this.marks = {};
+        this.custom = null;
+        this.submetrics = [];
+        this.route = null;
+        this.pageVisibleState = getPageVisibleState();
+      }
+    }]);
+    return BaseMetric;
+  }();
+  _defineProperty(BaseMetric, "FMP", 'fmp');
+
+  var BMEventsType = /*#__PURE__*/function (BMEventsType) {
+    BMEventsType["PAGE_LOAD"] = "PAGE_LOAD";
+    BMEventsType["PAGE_SEGMENT_LOAD"] = "PAGE_SEGMENT_LOAD";
+    BMEventsType["INLINE_RESULT"] = "INLINE_RESULT";
+    BMEventsType["CUSTOM"] = "CUSTOM";
+    BMEventsType["WEB_VITALS"] = "WEB_VITALS";
+    return BMEventsType;
+  }({});
+  var StorableBMEventsType = /*#__PURE__*/function (StorableBMEventsType) {
+    StorableBMEventsType["PAGE_LOAD"] = "page-load";
+    StorableBMEventsType["PAGE_SEGMENT_LOAD"] = "page-segment-load";
+    StorableBMEventsType["INLINE_RESULT"] = "inline-result";
+    StorableBMEventsType["CUSTOM"] = "custom";
+    StorableBMEventsType["WEB_VITALS"] = "web-vitals";
+    return StorableBMEventsType;
+  }({});
+  var BMPageLoadMetrics = /*#__PURE__*/function (BMPageLoadMetrics) {
+    BMPageLoadMetrics["fmp"] = "fmp";
+    BMPageLoadMetrics["tti"] = "tti";
+    return BMPageLoadMetrics;
+  }({});
+  var BMPageSegmentLoadMetrics = /*#__PURE__*/function (BMPageSegmentLoadMetrics) {
+    BMPageSegmentLoadMetrics["fmp"] = "fmp";
+    BMPageSegmentLoadMetrics["tti"] = "tti";
+    return BMPageSegmentLoadMetrics;
+  }({});
+  var BMInteractionMetrics = /*#__PURE__*/function (BMInteractionMetrics) {
+    BMInteractionMetrics["response"] = "response";
+    BMInteractionMetrics["result"] = "result";
+    return BMInteractionMetrics;
+  }({});
+  var PageSegmentPageLoadMetricsOptions = /*#__PURE__*/function (PageSegmentPageLoadMetricsOptions) {
+    PageSegmentPageLoadMetricsOptions["OFF"] = "OFF";
+    PageSegmentPageLoadMetricsOptions["IF_PRESENT"] = "IF_PRESENT";
+    PageSegmentPageLoadMetricsOptions["WAIT_UNTIL_PRESENT"] = "WAIT_UNTIL_PRESENT";
+    return PageSegmentPageLoadMetricsOptions;
+  }({});
+  var PageVisibleFields = /*#__PURE__*/function (PageVisibleFields) {
+    PageVisibleFields["pageVisibleState"] = "page-visible-state";
+    PageVisibleFields["pageVisibleValue"] = "page-visible-value";
+    return PageVisibleFields;
+  }({});
+  var PageVisibleValueOrigin = /*#__PURE__*/function (PageVisibleValueOrigin) {
+    PageVisibleValueOrigin["documentHidden"] = "document-hidden";
+    PageVisibleValueOrigin["pageVisibleState"] = "page-visible-state";
+    return PageVisibleValueOrigin;
+  }({});
+  var isDetailedPageLoadSlo = function isDetailedPageLoadSlo(data) {
+    return Boolean(data.initial);
+  };
+  var isDetailedPageSegmentLoadSlo = function isDetailedPageSegmentLoadSlo(data) {
+    return Boolean(data.initial);
+  };
+  var isInteractionMetricsSlo = function isInteractionMetricsSlo(data) {
+    var obj = data;
+    return Boolean(obj.result !== undefined || obj.response !== undefined);
+  };
+
+  // Only Used for PageSegmentLoad
+
+  var IncludeSSRFeatureFlagsConfig = /*#__PURE__*/function (IncludeSSRFeatureFlagsConfig) {
+    IncludeSSRFeatureFlagsConfig["NEVER"] = "never";
+    IncludeSSRFeatureFlagsConfig["WHEN_FMP"] = "when-fmp";
+    IncludeSSRFeatureFlagsConfig["WHEN_AVAILABLE"] = "when-available";
+    return IncludeSSRFeatureFlagsConfig;
+  }({});
+
+  function _objectDestructuringEmpty(obj) {
+    if (obj == null) throw new TypeError("Cannot destructure " + obj);
+  }
+
+  function ownKeys$f(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$f(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$f(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$f(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  function _createSuper$5(t) {
+    var r = _isNativeReflectConstruct$5();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct$5() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$5 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var BasePageLoadMetric = /*#__PURE__*/function (_BaseMetric) {
+    _inherits(BasePageLoadMetric, _BaseMetric);
+    var _super = _createSuper$5(BasePageLoadMetric);
+    function BasePageLoadMetric(args) {
+      var _this;
+      _classCallCheck(this, BasePageLoadMetric);
+      _this = _super.call(this, args);
+      _defineProperty(_assertThisInitialized(_this), "isInitial", true);
+      _defineProperty(_assertThisInitialized(_this), "explicitTimings", null);
+      _this.config = args;
+      return _this;
+    }
+    _createClass(BasePageLoadMetric, [{
+      key: "start",
+      value: function start() {
+        _objectDestructuringEmpty(arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {});
+        // please use startPageLoad
+        return;
+      }
+    }, {
+      key: "startPageLoad",
+      value: function startPageLoad() {
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+          isInitial: false
+        };
+        // todo this should update meta page load metric
+        this.isInitial = params.isInitial;
+        if (params.isInitial) {
+          _get(_getPrototypeOf(BasePageLoadMetric.prototype), "start", this).call(this, {
+            startTime: 0
+          });
+        } else {
+          _get(_getPrototypeOf(BasePageLoadMetric.prototype), "start", this).call(this, params);
+        }
+        logger.logCond(!!this.config.debug, this.key, this.startTime);
+      }
+    }, {
+      key: "stopPageLoad",
+      value: function stopPageLoad(pageLoadMetaMetricData) {
+        var stopArguments = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {
+          stopTime: window.performance.now()
+        };
+        if (pageLoadMetaMetricData.state !== MetricState.STARTED || pageLoadMetaMetricData.start === null || stopArguments.stopTime === undefined) {
+          logger.log("meta metric has been stopped while not being started before; current state: ".concat(this.state));
+          return false;
+        }
+        if (stopArguments.stopTime < pageLoadMetaMetricData.start) {
+          logger.log("metric ".concat(this.config.key, " has been stopped with stopTime lower than startTime; startTime: ").concat(pageLoadMetaMetricData.start, "; stopTime: ").concat(stopArguments.stopTime));
+          return false;
+        }
+        this.merge(pageLoadMetaMetricData);
+        this.stopTime = stopArguments.stopTime;
+        this.state = MetricState.FINISHED;
+        this.handleStop(stopArguments);
+        return true;
+      }
+    }, {
+      key: "handleStop",
+      value: function handleStop(stopArguments) {
+        var until = this.config.until;
+        var fmpWasMarked = (BasePageLoadMetric.FMP in this.marks);
+        if (!fmpWasMarked && until) {
+          // Extract the maximum FMP value from the until metrics
+          var untilArr = Array.isArray(until) ? this.getConfiguredUntilMetricArray(until) : this.getConfiguredUntilMetricArray([until]);
+          var untilFmpMarks = untilArr.map(function (metric) {
+            return metric.getFmp();
+          });
+          if (untilFmpMarks.every(Number.isFinite)) {
+            this.markFMP(Math.max.apply(Math, _toConsumableArray(untilFmpMarks)));
+          }
+        }
+        _get(_getPrototypeOf(BasePageLoadMetric.prototype), "handleStop", this).call(this, stopArguments);
+      }
+    }, {
+      key: "mark",
+      value: function mark(_mark) {
+        var timestamp = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : window.performance.now();
+        if (_mark === BasePageLoadMetric.FMP) {
+          return;
+        }
+        _get(_getPrototypeOf(BasePageLoadMetric.prototype), "mark", this).call(this, _mark, timestamp);
+      }
+    }, {
+      key: "merge",
+      value: function merge(mergeData) {
+        _get(_getPrototypeOf(BasePageLoadMetric.prototype), "merge", this).call(this, mergeData);
+        this.isInitial = mergeData.isInitial;
+        this.explicitTimings = this.explicitTimings || mergeData.explicitTimings ? _objectSpread$f(_objectSpread$f({}, mergeData.explicitTimings), this.explicitTimings) : null;
+      }
+    }, {
+      key: "markFMP",
+      value: function markFMP(timestamp) {
+        _get(_getPrototypeOf(BasePageLoadMetric.prototype), "mark", this).call(this, BasePageLoadMetric.FMP, timestamp);
+      }
+    }, {
+      key: "getPageLoadData",
+      value: function getPageLoadData() {
+        return {
+          isInitial: this.isInitial,
+          explicitTimings: this.explicitTimings
+        };
+      }
+    }, {
+      key: "getData",
+      value: function getData() {
+        return _objectSpread$f(_objectSpread$f({}, _get(_getPrototypeOf(BasePageLoadMetric.prototype), "getData", this).call(this)), this.getPageLoadData());
+      }
+    }, {
+      key: "getDataToMerge",
+      value: function getDataToMerge() {
+        return _objectSpread$f(_objectSpread$f({}, _get(_getPrototypeOf(BasePageLoadMetric.prototype), "getDataToMerge", this).call(this)), this.getPageLoadData());
+      }
+    }, {
+      key: "clear",
+      value: function clear() {
+        this.explicitTimings = null;
+        _get(_getPrototypeOf(BasePageLoadMetric.prototype), "clear", this).call(this);
+      }
+    }]);
+    return BasePageLoadMetric;
+  }(BaseMetric);
+  _defineProperty(BasePageLoadMetric, "FMP", 'fmp');
+
+  var _excluded$1 = ["cancelStarted"];
+  function _createSuper$4(t) {
+    var r = _isNativeReflectConstruct$4();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct$4() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$4 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var PageLoadMetaMetric = /*#__PURE__*/function (_BasePageLoadMetric) {
+    _inherits(PageLoadMetaMetric, _BasePageLoadMetric);
+    var _super = _createSuper$4(PageLoadMetaMetric);
+    function PageLoadMetaMetric() {
+      var _this;
+      _classCallCheck(this, PageLoadMetaMetric);
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      _this = _super.call.apply(_super, [this].concat(args));
+      _defineProperty(_assertThisInitialized(_this), "activePageLoadMetric", null);
+      return _this;
+    }
+    _createClass(PageLoadMetaMetric, [{
+      key: "startPageLoad",
+      value: function startPageLoad() {
+        var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+          isInitial: false,
+          cancelStarted: false
+        };
+        var cancelStarted = _ref.cancelStarted,
+          startPageLoadParams = _objectWithoutProperties(_ref, _excluded$1);
+        if (cancelStarted || this.state !== MetricState.STARTED) {
+          _get(_getPrototypeOf(PageLoadMetaMetric.prototype), "startPageLoad", this).call(this, startPageLoadParams);
+        }
+      }
+    }, {
+      key: "setActive",
+      value: function setActive(metric) {
+        this.activePageLoadMetric = metric;
+      }
+    }, {
+      key: "setDebug",
+      value: function setDebug(debug) {
+        this.config.debug = debug;
+      }
+    }, {
+      key: "isDebugMode",
+      value: function isDebugMode() {
+        return this.config.debug;
+      }
+    }, {
+      key: "isInitialLoad",
+      value: function isInitialLoad() {
+        return this.isInitial;
+      }
+    }, {
+      key: "clear",
+      value: function clear() {
+        this.activePageLoadMetric && this.activePageLoadMetric.cancel();
+        _get(_getPrototypeOf(PageLoadMetaMetric.prototype), "clear", this).call(this);
+      }
+    }, {
+      key: "include",
+      value: function include(metric) {
+        if (!this.config.include) {
+          this.config.include = [metric];
+        } else {
+          this.config.include.push(metric);
+        }
+      }
+    }, {
+      key: "experimental__addExplicitTiming",
+      value: function experimental__addExplicitTiming(name, timing) {
+        if (this.explicitTimings === null) {
+          this.explicitTimings = {};
+        }
+        this.explicitTimings[name] = timing;
+      }
+    }]);
+    return PageLoadMetaMetric;
+  }(BasePageLoadMetric);
+  var pageLoadMetaMetric = new PageLoadMetaMetric({
+    type: BMEventsType.PAGE_LOAD,
+    key: 'page_load_meta_metric'
+  });
+
+  var WebVitalsObserver = /*#__PURE__*/function () {
+    function WebVitalsObserver() {
+      _classCallCheck(this, WebVitalsObserver);
+      _defineProperty(this, "data", {
+        'metric:ttci': null,
+        'metric:ttfb': null,
+        'metric:fid': null,
+        'metric:fcp': null,
+        'metric:lcp': null,
+        'metric:cls': null
+      });
+    }
+    _createClass(WebVitalsObserver, [{
+      key: "start",
+      value: function start() {
+        this.ttciDetermined = this.registerTTCI();
+        this.webVitalsDetermined = this.registerWebVitals();
+      }
+    }, {
+      key: "registerWebVitals",
+      value: function () {
+        var _registerWebVitals = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee() {
+          var _this = this;
+          var _yield$import, getCLS, getFCP, getFID, getLCP, getTTFB;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                _context.prev = 0;
+                _context.next = 3;
+                return Promise.resolve().then(function () { return webVitals; });
+              case 3:
+                _yield$import = _context.sent;
+                getCLS = _yield$import.getCLS;
+                getFCP = _yield$import.getFCP;
+                getFID = _yield$import.getFID;
+                getLCP = _yield$import.getLCP;
+                getTTFB = _yield$import.getTTFB;
+                _context.next = 11;
+                return Promise.all([getTTFB, getFID, getFCP, getLCP, getCLS].map(function (fx) {
+                  return new Promise(function (resolve) {
+                    fx(function (_ref) {
+                      var name = _ref.name,
+                        value = _ref.value;
+                      // round FCP, FID, LCP, TTFB to nearest integer.
+                      // CLS is rounded to two decimal places.
+                      var metricName = name.toLowerCase();
+                      var metricValue = metricName === 'cls' ? parseFloat(value.toFixed(2)) : Math.round(value);
+                      _this.data["metric:".concat(metricName)] = metricValue;
+                      resolve();
+                    });
+                  });
+                }));
+              case 11:
+                _context.next = 15;
+                break;
+              case 13:
+                _context.prev = 13;
+                _context.t0 = _context["catch"](0);
+              case 15:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, null, [[0, 13]]);
+        }));
+        function registerWebVitals() {
+          return _registerWebVitals.apply(this, arguments);
+        }
+        return registerWebVitals;
+      }()
+    }, {
+      key: "registerTTCI",
+      value: function () {
+        var _registerTTCI = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
+          var _this2 = this;
+          var ttiPolyfill;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                _context2.prev = 0;
+                _context2.next = 3;
+                return Promise.resolve().then(function () { return ttiPolyfill$1; });
+              case 3:
+                ttiPolyfill = _context2.sent;
+                _context2.next = 6;
+                return ttiPolyfill.getFirstConsistentlyInteractive().then(function (value) {
+                  // according to the docs:
+                  // If no TTI value can be found, or if the browser doesn't support all the APIs required to detect TTI,
+                  // the promise resolves to null.
+                  _this2.data['metric:ttci'] = typeof value === 'number' ? Math.round(value) : value;
+                  return true;
+                });
+              case 6:
+                _context2.next = 10;
+                break;
+              case 8:
+                _context2.prev = 8;
+                _context2.t0 = _context2["catch"](0);
+              case 10:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, null, [[0, 8]]);
+        }));
+        function registerTTCI() {
+          return _registerTTCI.apply(this, arguments);
+        }
+        return registerTTCI;
+      }()
+    }]);
+    return WebVitalsObserver;
+  }();
+  var webVitalsObserver = new WebVitalsObserver();
+
+  var Route = {
+    route: '',
+    setRoute: function setRoute(newRoute) {
+      this.route = newRoute;
+    },
+    getRoute: function getRoute() {
+      return this.route;
+    }
+  };
+
+  // Unique ID creation requires a high quality random # generator.  In the
+  // browser this is a little complicated due to unknown quality of Math.random()
+  // and inconsistent support for the `crypto` API.  We do the best we can via
+  // feature-detection
+
+  // getRandomValues needs to be invoked in a context where "this" is a Crypto implementation.
+  var getRandomValues = typeof crypto != 'undefined' && crypto.getRandomValues.bind(crypto) || typeof msCrypto != 'undefined' && msCrypto.getRandomValues.bind(msCrypto);
+  if (getRandomValues) ; else {
+    // Math.random()-based (RNG)
+    //
+    // If all else fails, use Math.random().  It's fast, but is of unspecified
+    // quality.
+    new Array(16);
+  }
+
+  /**
+   * Convert array of 16 byte values to UUID string format of the form:
+   * XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+   */
+
+  var byteToHex = [];
+  for (var i$1 = 0; i$1 < 256; ++i$1) {
+    byteToHex[i$1] = (i$1 + 0x100).toString(16).substr(1);
+  }
+
+  var config;
+  function getConfig() {
+    return config;
+  }
+
+  // Same structure as react's useRef.
+  // This allows modals to use a ref to scope their value
+  // const id = useRef(null);
+  // <InteractionIDContext.Provider value={id}>...<
+
+  // The default InteractionID object is a global singleton
+  // It's the one that holds the root value used in routing,
+  // and is overwritten when we have new interactions start.
+  var DefaultInteractionID = {
+    current: null
+  };
+  var getInteractionId = function getInteractionId() {
+    return DefaultInteractionID;
+  };
+
+  var AbortEvent = {
+    wheel: 'wheel',
+    keydown: 'keydown',
+    resize: 'resize'
+  };
+
+  function getViewportWidth() {
+    var document = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : window.document;
+    var documentWidth;
+    try {
+      documentWidth = document.documentElement.clientWidth || 0;
+    } catch (e) {
+      documentWidth = 0;
+    }
+    return Math.max(documentWidth, window.innerWidth || 0);
+  }
+  function getViewportHeight() {
+    var document = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : window.document;
+    var documentHeight;
+    try {
+      documentHeight = document.documentElement.clientHeight || 0;
+    } catch (e) {
+      documentHeight = 0;
+    }
+    return Math.max(documentHeight, window.innerHeight || 0);
+  }
+
+  var attachAbortListeners = function attachAbortListeners(window, initialViewPort, callback) {
+    var unbindWheel = dist.bind(window, {
+      type: AbortEvent.wheel,
+      listener: function listener(e) {
+        callback(AbortEvent.wheel, e.timeStamp);
+      },
+      options: {
+        passive: true,
+        once: true
+      }
+    });
+    var unbindKeydown = dist.bind(window, {
+      type: AbortEvent.keydown,
+      listener: function listener(e) {
+        callback(AbortEvent.keydown, e.timeStamp);
+      },
+      options: {
+        once: true
+      }
+    });
+    var unbindResize = dist.bind(window, {
+      type: AbortEvent.resize,
+      listener: function listener(e) {
+        if (getViewportWidth() !== initialViewPort.w || getViewportHeight() !== initialViewPort.h) {
+          callback(AbortEvent.resize, e.timeStamp);
+          unbindResize();
+        }
+      }
+    });
+    return [unbindWheel, unbindKeydown, unbindResize];
+  };
+
+  var MEDIA_WRAPPER_TAG = 'data-media-vc-wrapper';
+  _defineProperty({}, MEDIA_WRAPPER_TAG, true);
+
+  var isContainedWithinMediaWrapper = function isContainedWithinMediaWrapper(node) {
+    while (node) {
+      if (node instanceof Element && node.hasAttribute(MEDIA_WRAPPER_TAG)) {
+        return true;
+      }
+      node = node.parentNode;
+    }
+    return false;
+  };
+
+  var placeholderDataKey = 'editorLnvPlaceholder'; // data-editor-lnv-placeholder
+  var replaceDataKey = 'editorLnvPlaceholderReplace'; // data-editor-lnv-placeholder-replace
+
+  var EditorLnvHandler = /*#__PURE__*/function () {
+    function EditorLnvHandler() {
+      var _this = this;
+      _classCallCheck(this, EditorLnvHandler);
+      _defineProperty(this, "placeholders", new Map());
+      _defineProperty(this, "getSizeCallbacks", new Map());
+      _defineProperty(this, "isAddedPlaceholderMatchingSizeCallbacks", new Map());
+      _defineProperty(this, "isAddedReplaceMatchingSizeCallbacks", new Map());
+      _defineProperty(this, "intersectionObserverCallback", function (_ref) {
+        var _target$dataset, _target$dataset2;
+        var target = _ref.target,
+          boundingClientRect = _ref.boundingClientRect;
+        _this.intersectionObserver.unobserve(target);
+        if (!(target instanceof HTMLElement)) {
+          return;
+        }
+        var placeholderId = (_target$dataset = target.dataset) === null || _target$dataset === void 0 ? void 0 : _target$dataset[placeholderDataKey];
+        if (placeholderId && _this.getSizeCallbacks.has(placeholderId)) {
+          var _resolve = _this.getSizeCallbacks.get(placeholderId);
+          _this.getSizeCallbacks.delete(placeholderId);
+          if (!_resolve) {
+            return;
+          }
+          _resolve({
+            x: boundingClientRect.x,
+            y: boundingClientRect.y,
+            width: boundingClientRect.width,
+            height: boundingClientRect.height
+          });
+          return;
+        }
+        if (placeholderId && _this.isAddedPlaceholderMatchingSizeCallbacks.has(placeholderId)) {
+          var _resolve2 = _this.isAddedPlaceholderMatchingSizeCallbacks.get(placeholderId);
+          _this.isAddedPlaceholderMatchingSizeCallbacks.delete(placeholderId);
+          if (!_resolve2) {
+            return;
+          }
+          var placeholder = _this.placeholders.get(placeholderId);
+          if (!placeholder) {
+            _resolve2(false);
+            return;
+          }
+          _resolve2(_this.areRectsSameSize(placeholder, boundingClientRect));
+          return;
+        }
+        var replaceId = (_target$dataset2 = target.dataset) === null || _target$dataset2 === void 0 ? void 0 : _target$dataset2[replaceDataKey];
+        if (replaceId && _this.isAddedReplaceMatchingSizeCallbacks.has(replaceId)) {
+          var _resolve3 = _this.isAddedReplaceMatchingSizeCallbacks.get(replaceId);
+          _this.isAddedReplaceMatchingSizeCallbacks.delete(replaceId);
+          if (!_resolve3) {
+            return;
+          }
+          var _placeholder = _this.placeholders.get(replaceId);
+          if (!_placeholder) {
+            _resolve3(false);
+            return;
+          }
+          _this.placeholders.delete(replaceId);
+          _resolve3(_this.areRectsSameSize(_placeholder, boundingClientRect));
+          return;
+        }
+      });
+      this.intersectionObserver = new IntersectionObserver(function (entries) {
+        return entries.filter(function (entry) {
+          return entry.intersectionRatio > 0;
+        }).forEach(_this.intersectionObserverCallback);
+      });
+    }
+    return _createClass(EditorLnvHandler, [{
+      key: "shouldHandleAddedNode",
+      value: function shouldHandleAddedNode(el) {
+        var _el$dataset, _el$dataset2;
+        return ((_el$dataset = el.dataset) === null || _el$dataset === void 0 ? void 0 : _el$dataset[placeholderDataKey]) || ((_el$dataset2 = el.dataset) === null || _el$dataset2 === void 0 ? void 0 : _el$dataset2[replaceDataKey]);
+      }
+    }, {
+      key: "handleAddedNode",
+      value: function handleAddedNode(el) {
+        var _el$dataset3, _el$dataset4;
+        // If it placeholder does not already exist, add it to the map
+        var placeholderId = (_el$dataset3 = el.dataset) === null || _el$dataset3 === void 0 ? void 0 : _el$dataset3[placeholderDataKey];
+        if (placeholderId) {
+          return this.handleAddedPlaceholderNode(el, placeholderId);
+        }
+        var replaceId = (_el$dataset4 = el.dataset) === null || _el$dataset4 === void 0 ? void 0 : _el$dataset4[replaceDataKey];
+        if (replaceId) {
+          return this.handleAddedReplaceNode(el, replaceId);
+        }
+        return Promise.resolve({
+          shouldIgnore: false
+        });
+      }
+    }, {
+      key: "clear",
+      value: function clear() {
+        this.placeholders.clear();
+        this.intersectionObserver.disconnect();
+      }
+    }, {
+      key: "handleAddedPlaceholderNode",
+      value: function handleAddedPlaceholderNode(el, placeholderId) {
+        if (this.isExistingPlaceholder(placeholderId)) {
+          return this.isAddedPlaceholderMatchingSize(el, placeholderId).then(function (isMatching) {
+            return {
+              shouldIgnore: isMatching
+            };
+          });
+        }
+        return this.registerPlaceholder(el, placeholderId).then(function () {
+          return {
+            shouldIgnore: false
+          };
+        });
+      }
+    }, {
+      key: "handleAddedReplaceNode",
+      value: function handleAddedReplaceNode(el, placeholderId) {
+        if (this.isExistingPlaceholder(placeholderId)) {
+          return this.isAddedReplaceMatchingSize(el, placeholderId).then(function (isMatching) {
+            return {
+              shouldIgnore: isMatching
+            };
+          });
+        }
+        return Promise.resolve({
+          shouldIgnore: false
+        });
+      }
+    }, {
+      key: "isExistingPlaceholder",
+      value: function isExistingPlaceholder(placeholderId) {
+        return this.placeholders.has(placeholderId);
+      }
+    }, {
+      key: "registerPlaceholder",
+      value: function registerPlaceholder(el, placeholderId) {
+        var _this2 = this;
+        return this.getSize(el, placeholderId).then(function (size) {
+          _this2.placeholders.set(placeholderId, size);
+        });
+      }
+    }, {
+      key: "getSize",
+      value: function getSize(el, placeholderId) {
+        var _this3 = this;
+        return new Promise(function (resolve) {
+          _this3.getSizeCallbacks.set(placeholderId, resolve);
+          _this3.intersectionObserver.observe(el);
+        });
+      }
+    }, {
+      key: "isAddedPlaceholderMatchingSize",
+      value: function isAddedPlaceholderMatchingSize(el, placeholderId) {
+        var _this4 = this;
+        return new Promise(function (resolve) {
+          _this4.isAddedPlaceholderMatchingSizeCallbacks.set(placeholderId, resolve);
+          _this4.intersectionObserver.observe(el);
+        });
+      }
+    }, {
+      key: "isAddedReplaceMatchingSize",
+      value: function isAddedReplaceMatchingSize(el, placeholderId) {
+        var _this5 = this;
+        return new Promise(function (resolve) {
+          _this5.isAddedReplaceMatchingSizeCallbacks.set(placeholderId, resolve);
+          _this5.intersectionObserver.observe(el);
+        });
+      }
+    }, {
+      key: "areRectsSameSize",
+      value: function areRectsSameSize(a, b) {
+        return Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1;
+      }
+    }]);
+  }();
+
+  var EQUALITY_THRESHOLD = 0.1;
+  var ANCESTOR_LOOKUP_LIMIT = 10;
+  var SSRPlaceholderHandlers = /*#__PURE__*/function () {
+    function SSRPlaceholderHandlers() {
+      var _this = this;
+      _classCallCheck(this, SSRPlaceholderHandlers);
+      _defineProperty(this, "staticPlaceholders", new Map());
+      _defineProperty(this, "callbacks", new Map());
+      _defineProperty(this, "getSizeCallbacks", new Map());
+      _defineProperty(this, "reactValidateCallbacks", new Map());
+      _defineProperty(this, "intersectionObserverCallback", function (_ref) {
+        var target = _ref.target,
+          boundingClientRect = _ref.boundingClientRect;
+        _this.intersectionObserver.unobserve(target);
+        if (!(target instanceof HTMLElement)) {
+          // impossible case - keep typescript healthy
+          return;
+        }
+        var staticKey = target.dataset.ssrPlaceholder || '';
+        if (staticKey) {
+          if (_this.staticPlaceholders.has(staticKey) && _this.callbacks.has(staticKey)) {
+            // validation
+            var _resolve = _this.callbacks.get(staticKey);
+            if (!_resolve) {
+              return;
+            }
+            var rect = _this.staticPlaceholders.get(staticKey);
+            if (fg('platform_ufo_ssr_ttvc_use_target_rect')) {
+              var hasSameSizePosition = _this.hasSameSizePosition(rect, boundingClientRect);
+              if (hasSameSizePosition) {
+                _resolve(hasSameSizePosition);
+              } else {
+                requestAnimationFrame(function () {
+                  var targetRect = target.getBoundingClientRect();
+                  var hasSameSizePosition = _this.hasSameSizePosition(rect, targetRect);
+                  _resolve(hasSameSizePosition);
+                });
+              }
+            } else {
+              var _hasSameSizePosition = _this.hasSameSizePosition(rect, boundingClientRect);
+              _resolve(_hasSameSizePosition);
+            }
+            _this.callbacks.delete(staticKey);
+          }
+        } else {
+          var key = target.dataset.ssrPlaceholderReplace || '';
+          var _resolve2 = _this.reactValidateCallbacks.get(key);
+          if (!_resolve2) {
+            return;
+          }
+          var _rect = _this.staticPlaceholders.get(key);
+          if (fg('platform_ufo_ssr_ttvc_use_target_rect')) {
+            var _hasSameSizePosition2 = _this.hasSameSizePosition(_rect, boundingClientRect);
+            if (_hasSameSizePosition2) {
+              _resolve2(_hasSameSizePosition2);
+            } else {
+              requestAnimationFrame(function () {
+                var targetRect = target.getBoundingClientRect();
+                var hasSameSizePosition = _this.hasSameSizePosition(_rect, targetRect);
+                _resolve2(hasSameSizePosition);
+              });
+            }
+          } else {
+            var _hasSameSizePosition3 = _this.hasSameSizePosition(_rect, boundingClientRect);
+            _resolve2(_hasSameSizePosition3);
+          }
+          _this.staticPlaceholders.delete(staticKey);
+          _this.reactValidateCallbacks.delete(staticKey);
+        }
+      });
+      this.intersectionObserver = new IntersectionObserver(function (entries) {
+        return entries.filter(function (entry) {
+          return entry.intersectionRatio > 0;
+        }).forEach(_this.intersectionObserverCallback);
+      });
+      if (window.document) {
+        try {
+          var existingElements = document.querySelectorAll('[data-ssr-placeholder]');
+          existingElements.forEach(function (el) {
+            var _el$dataset;
+            if (el instanceof HTMLElement && el !== null && el !== void 0 && (_el$dataset = el.dataset) !== null && _el$dataset !== void 0 && _el$dataset.ssrPlaceholder) {
+              var _window$__SSR_PLACEHO;
+              var width = -1;
+              var height = -1;
+              var x = -1;
+              var y = -1;
+              var boundingClientRect = (_window$__SSR_PLACEHO = window.__SSR_PLACEHOLDERS_DIMENSIONS__) === null || _window$__SSR_PLACEHO === void 0 ? void 0 : _window$__SSR_PLACEHO[el.dataset.ssrPlaceholder];
+              if (boundingClientRect) {
+                width = boundingClientRect.width;
+                height = boundingClientRect.height;
+                x = boundingClientRect.x;
+                y = boundingClientRect.y;
+              }
+              _this.staticPlaceholders.set(el.dataset.ssrPlaceholder, {
+                width: width,
+                height: height,
+                x: x,
+                y: y
+              });
+              _this.intersectionObserver.observe(el);
+            }
+          });
+        } catch (e) {} finally {
+          delete window.__SSR_PLACEHOLDERS_DIMENSIONS__;
+        }
+      }
+    }
+    return _createClass(SSRPlaceholderHandlers, [{
+      key: "clear",
+      value: function clear() {
+        this.staticPlaceholders = new Map();
+        this.callbacks = new Map();
+        this.getSizeCallbacks = new Map();
+        this.reactValidateCallbacks = new Map();
+      }
+    }, {
+      key: "isPlaceholder",
+      value: function isPlaceholder(element) {
+        return Boolean(element.dataset.ssrPlaceholder);
+      }
+    }, {
+      key: "isPlaceholderReplacement",
+      value: function isPlaceholderReplacement(element) {
+        return Boolean(element.dataset.ssrPlaceholderReplace);
+      }
+    }, {
+      key: "isPlaceholderIgnored",
+      value: function isPlaceholderIgnored(element) {
+        // data-ssr-placeholder-ignored doesn't have a value.
+        return 'ssrPlaceholderIgnored' in element.dataset;
+      }
+    }, {
+      key: "findNearestPlaceholderContainerIfIgnored",
+      value: function findNearestPlaceholderContainerIfIgnored(element) {
+        if (!this.isPlaceholderIgnored(element)) {
+          return element;
+        }
+        var ancestor = element.parentElement;
+        var i = 0;
+        while (ancestor && i < ANCESTOR_LOOKUP_LIMIT) {
+          if (this.isPlaceholder(ancestor) || this.isPlaceholderReplacement(ancestor)) {
+            return ancestor;
+          }
+          ancestor = ancestor.parentElement;
+          i++;
+        }
+        return element;
+      }
+    }, {
+      key: "checkIfExistedAndSizeMatching",
+      value: function checkIfExistedAndSizeMatching(el) {
+        var _this2 = this;
+        el = this.findNearestPlaceholderContainerIfIgnored(el);
+        var id = el.dataset.ssrPlaceholder || '';
+        return new Promise(function (resolve) {
+          if (!_this2.staticPlaceholders.has(id)) {
+            resolve(false);
+            return;
+          } else {
+            _this2.callbacks.set(id, resolve);
+            _this2.intersectionObserver.observe(el);
+          }
+        });
+      }
+    }, {
+      key: "getSize",
+      value: function getSize(el) {
+        var _this3 = this;
+        return new Promise(function (resolve) {
+          _this3.getSizeCallbacks.set(el.dataset.ssrPlaceholder || '', resolve);
+          _this3.intersectionObserver.observe(el);
+        });
+      }
+    }, {
+      key: "validateReactComponentMatchToPlaceholder",
+      value: function validateReactComponentMatchToPlaceholder(el) {
+        var _this4 = this;
+        el = this.findNearestPlaceholderContainerIfIgnored(el);
+        var id = el.dataset.ssrPlaceholderReplace || '';
+        return new Promise(function (resolve) {
+          if (!_this4.staticPlaceholders.has(id)) {
+            resolve(false);
+            return;
+          } else {
+            _this4.reactValidateCallbacks.set(id, resolve);
+            _this4.intersectionObserver.observe(el);
+          }
+        });
+      }
+    }, {
+      key: "hasSameSizePosition",
+      value: function hasSameSizePosition(rect, boundingClientRect) {
+        return rect && Math.abs(rect.x - boundingClientRect.x) < EQUALITY_THRESHOLD && Math.abs(rect.y - boundingClientRect.y) < EQUALITY_THRESHOLD && Math.abs(rect.width - boundingClientRect.width) < EQUALITY_THRESHOLD && Math.abs(rect.height - boundingClientRect.height) < EQUALITY_THRESHOLD || false;
+      }
+    }]);
+  }();
+
+  function ownKeys$e(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$e(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$e(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$e(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var state = {
+    normal: 1,
+    waitingForFirstRender: 2,
+    ignoring: 3
+  };
+  function isInsideEditorContainer(target) {
+    if (!target || typeof target.closest !== 'function') {
+      return false;
+    }
+    return Boolean(target.closest('.ProseMirror'));
+  }
+  var Observers = /*#__PURE__*/function () {
+    function Observers(opts) {
+      var _this = this;
+      _classCallCheck(this, Observers);
+      _defineProperty(this, "observedMutations", new WeakMap());
+      _defineProperty(this, "elementsInView", new Set());
+      _defineProperty(this, "callbacks", new Set());
+      _defineProperty(this, "totalTime", 0);
+      _defineProperty(this, "_startMeasureTimestamp", -1);
+      _defineProperty(this, "ssr", {
+        state: state.normal,
+        reactRootElement: null,
+        renderStart: -1,
+        renderStop: -1
+      });
+      _defineProperty(this, "selectorConfig", {
+        id: false,
+        testId: false,
+        role: false,
+        className: true,
+        dataVC: true
+      });
+      _defineProperty(this, "subscribeResults", function (cb) {
+        _this.callbacks.add(cb);
+      });
+      _defineProperty(this, "observeElement", function (node, mutation, type, ignoreReason) {
+        var _this$intersectionObs;
+        (_this$intersectionObs = _this.intersectionObserver) === null || _this$intersectionObs === void 0 || _this$intersectionObs.observe(node);
+        _this.observedMutations.set(node, {
+          mutation: mutation,
+          ignoreReason: ignoreReason,
+          type: type
+        });
+      });
+      this.selectorConfig = _objectSpread$e(_objectSpread$e({}, this.selectorConfig), opts.selectorConfig);
+      this.intersectionObserver = this.getIntersectionObserver();
+      this.mutationObserver = this.getMutationObserver();
+      this.ssrPlaceholderHandler = new SSRPlaceholderHandlers();
+      this.editorLnvHandler = new EditorLnvHandler();
+    }
+    return _createClass(Observers, [{
+      key: "isBrowserSupported",
+      value: function isBrowserSupported() {
+        return typeof window.IntersectionObserver === 'function' && typeof window.MutationObserver === 'function';
+      }
+    }, {
+      key: "observe",
+      value: function observe() {
+        var _this$mutationObserve;
+        this.totalTime = 0;
+        this.ssr = {
+          state: state.normal,
+          reactRootElement: null,
+          renderStart: -1,
+          renderStop: -1
+        };
+        (_this$mutationObserve = this.mutationObserver) === null || _this$mutationObserve === void 0 || _this$mutationObserve.observe(document.body, {
+          attributeFilter: fg('platform-ufo-vc-observe-attributes') ? ['hidden', 'style', 'src', 'class'] : ['hidden', 'style', 'src'],
+          attributeOldValue: true,
+          attributes: true,
+          childList: true,
+          subtree: true
+        });
+      }
+    }, {
+      key: "disconnect",
+      value: function disconnect() {
+        var _this$mutationObserve2, _this$intersectionObs2;
+        (_this$mutationObserve2 = this.mutationObserver) === null || _this$mutationObserve2 === void 0 || _this$mutationObserve2.disconnect();
+        (_this$intersectionObs2 = this.intersectionObserver) === null || _this$intersectionObs2 === void 0 || _this$intersectionObs2.disconnect();
+        this.observedMutations = new WeakMap();
+        this.elementsInView = new Set();
+        this.callbacks = new Set();
+        this.ssr.reactRootElement = null;
+        this.ssrPlaceholderHandler.clear();
+        this.editorLnvHandler.clear();
+      }
+    }, {
+      key: "getTotalTime",
+      value: function getTotalTime() {
+        return this.totalTime;
+      }
+    }, {
+      key: "setReactRootElement",
+      value: function setReactRootElement(element) {
+        this.ssr.reactRootElement = element;
+      }
+    }, {
+      key: "setReactRootRenderStart",
+      value: function setReactRootRenderStart() {
+        var startTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : performance.now();
+        this.ssr.renderStart = startTime;
+        this.ssr.state = state.waitingForFirstRender;
+      }
+    }, {
+      key: "setReactRootRenderStop",
+      value: function setReactRootRenderStop() {
+        var stopTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : performance.now();
+        this.ssr.renderStop = stopTime;
+      }
+    }, {
+      key: "getMutationObserver",
+      value: function getMutationObserver() {
+        var _this2 = this;
+        return this.isBrowserSupported() ? new MutationObserver(function (mutations) {
+          _this2.measureStart();
+          mutations.forEach(function (mutation) {
+            // patching element if timestamp not automatically added
+            // eslint-disable-next-line no-param-reassign
+            mutation.timestamp = mutation.timestamp === undefined ? performance.now() : mutation.timestamp;
+            var ignoreReason = '';
+            if (_this2.ssr.state === state.waitingForFirstRender && mutation.timestamp > _this2.ssr.renderStart && mutation.target === _this2.ssr.reactRootElement) {
+              _this2.ssr.state = state.ignoring;
+              if (_this2.ssr.renderStop === -1) {
+                // arbitrary 500ms DOM update window
+                _this2.ssr.renderStop = mutation.timestamp + 500;
+              }
+              ignoreReason = 'ssr-hydration';
+            }
+            if (_this2.ssr.state === state.ignoring && mutation.timestamp > _this2.ssr.renderStart && mutation.target === _this2.ssr.reactRootElement) {
+              if (mutation.timestamp <= _this2.ssr.renderStop) {
+                ignoreReason = 'ssr-hydration';
+              } else {
+                _this2.ssr.state = state.normal;
+              }
+            }
+            if (mutation.type === 'childList') {
+              mutation.addedNodes.forEach(function (node) {
+                if (isContainedWithinMediaWrapper(node)) {
+                  ignoreReason = 'image';
+                }
+                if (node instanceof HTMLElement
+                /* && !node instanceof HTMLStyleElement && !node instanceof HTMLScriptElement && !node instanceof HTMLLinkElement */) {
+                  if (_this2.ssrPlaceholderHandler.isPlaceholder(node) || _this2.ssrPlaceholderHandler.isPlaceholderIgnored(node)) {
+                    _this2.ssrPlaceholderHandler.checkIfExistedAndSizeMatching(node).then(function (result) {
+                      if (result === false) {
+                        _this2.observeElement(node, mutation, 'html', ignoreReason);
+                      }
+                    });
+                    return;
+                  }
+                  if (_this2.ssrPlaceholderHandler.isPlaceholderReplacement(node) || _this2.ssrPlaceholderHandler.isPlaceholderIgnored(node)) {
+                    _this2.ssrPlaceholderHandler.validateReactComponentMatchToPlaceholder(node).then(function (result) {
+                      if (result === false) {
+                        _this2.observeElement(node, mutation, 'html', ignoreReason);
+                      }
+                    });
+                    return;
+                  }
+                  if (fg('platform_editor_ed-25557_lnv_add_ssr_placeholder')) {
+                    if (_this2.editorLnvHandler.shouldHandleAddedNode(node)) {
+                      _this2.editorLnvHandler.handleAddedNode(node).then(function (_ref) {
+                        var shouldIgnore = _ref.shouldIgnore;
+                        _this2.observeElement(node, mutation, 'html', shouldIgnore ? 'editor-lazy-node-view' : ignoreReason);
+                      });
+                      return;
+                    }
+                  }
+                  _this2.observeElement(node, mutation, 'html', ignoreReason);
+                }
+                if (node instanceof Text && node.parentElement != null) {
+                  _this2.observeElement(node.parentElement, mutation, 'text', ignoreReason);
+                }
+              });
+              mutation.removedNodes.forEach(function (node) {
+                if (node instanceof Element) {
+                  var _this2$intersectionOb;
+                  _this2.elementsInView.delete(node);
+                  (_this2$intersectionOb = _this2.intersectionObserver) === null || _this2$intersectionOb === void 0 || _this2$intersectionOb.unobserve(node);
+                }
+              });
+            } else if (mutation.type === 'attributes') {
+              if (mutation.target instanceof HTMLElement) {
+                if (fg('platform-ufo-vc-observe-attributes')) {
+                  _this2.observeElement(mutation.target, mutation, 'attr', ignoreReason);
+                }
+              }
+            }
+          });
+          _this2.measureStop();
+        }) : null;
+      }
+    }, {
+      key: "getElementName",
+      value: function getElementName(element) {
+        try {
+          var tagName = element.localName;
+          var dataVCAttr = element.getAttribute('data-vc');
+          var dataVC = this.selectorConfig.dataVC && dataVCAttr ? "[data-vc=\"".concat(dataVCAttr, "\"]") : '';
+          var id = this.selectorConfig.id && element.id ? "#".concat(element.id) : '';
+          var testId = this.selectorConfig.testId ? element.getAttribute('data-testid') || element.getAttribute('data-test-id') : '';
+          testId = testId ? "[testid=".concat(testId, "]") : '';
+          var role = this.selectorConfig.role ? element.getAttribute('role') : '';
+          role = role ? "[role=".concat(role, "]") : '';
+          var classList = this.selectorConfig.className ? Array.from(element.classList).join('.') : '';
+          classList = classList === '' ? '' : ".".concat(classList);
+          var attrs = dataVC ? dataVC : [id, testId, role].join('');
+          var idString = '';
+          if (attrs === '' && classList === '') {
+            var parent = element.parentElement ? this.getElementName(element.parentElement) : 'unknown';
+            idString = "".concat(parent, " > ").concat(tagName);
+          } else {
+            idString = [tagName, attrs || classList].join('');
+          }
+          return idString;
+        } catch (e) {
+          return 'error';
+        }
+      }
+    }, {
+      key: "getIntersectionObserver",
+      value: function getIntersectionObserver() {
+        var _this3 = this;
+        return this.isBrowserSupported() ? new IntersectionObserver(function (entries) {
+          _this3.measureStart();
+          entries.forEach(function (_ref2) {
+            var isIntersecting = _ref2.isIntersecting,
+              ir = _ref2.intersectionRect,
+              target = _ref2.target;
+            var data = _this3.observedMutations.get(target);
+            _this3.observedMutations.delete(target);
+            if (isIntersecting && ir.width > 0 && ir.height > 0) {
+              if (!(target instanceof HTMLElement)) {
+                return;
+              }
+              if (!(data !== null && data !== void 0 && data.mutation)) {
+                // ignore intersection report without recent mutation
+                return;
+              }
+              if (fg('platform-ufo-invisible-element-vc-calculations')) {
+                var isVisible = target.checkVisibility({
+                  contentVisibilityAuto: true,
+                  opacityProperty: true,
+                  visibilityProperty: true
+                });
+                if (!isVisible) {
+                  data.ignoreReason = 'not-visible';
+                }
+              }
+              if (fg('platform_editor_ed-25937_ignore_mutations_for_ttvc')) {
+                if (isInsideEditorContainer(target)) {
+                  data.ignoreReason = 'editor-container-mutation';
+                }
+              }
+              _this3.callbacks.forEach(function (callback) {
+                var elementName;
+                try {
+                  elementName = _this3.getElementName(target);
+                } catch (e) {
+                  elementName = 'error';
+                }
+                callback(data.mutation.timestamp || performance.now(), ir, elementName, target, data.type, data.ignoreReason);
+              });
+              _this3.elementsInView.add(target);
+            } else {
+              _this3.elementsInView.delete(target);
+            }
+          });
+          _this3.measureStop();
+        }) : null;
+      }
+    }, {
+      key: "measureStart",
+      value: function measureStart() {
+        this._startMeasureTimestamp = performance.now();
+      }
+    }, {
+      key: "measureStop",
+      value: function measureStop() {
+        if (this._startMeasureTimestamp === -1) {
+          return;
+        }
+        this.totalTime += performance.now() - this._startMeasureTimestamp;
+        this._startMeasureTimestamp = -1;
+      }
+    }]);
+  }();
+
+  var _excluded = ["__debug__element"];
+  function ownKeys$d(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$d(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$d(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$d(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var abortReason = {
+    scroll: 'scroll',
+    keypress: 'keypress',
+    resize: 'resize',
+    error: 'error'
+  };
+  var UNUSED_SECTOR = 0;
+  function filterComponentsLog(log) {
+    return Object.fromEntries(Object.entries(log).map(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        timestamp = _ref2[0],
+        entries = _ref2[1];
+      return [Number(timestamp), entries.map(function (entry) {
+        entry.__debug__element;
+          var rest = _objectWithoutProperties(entry, _excluded);
+        return rest;
+      })];
+    }));
+  }
+  var VCObserver = /*#__PURE__*/function () {
+    function VCObserver(options) {
+      var _this = this;
+      _classCallCheck(this, VCObserver);
+      /* abort logic */
+      _defineProperty(this, "abortReason", {
+        reason: null,
+        info: '',
+        timestamp: -1,
+        blocking: false
+      });
+      _defineProperty(this, "outOfBoundaryInfo", '');
+      _defineProperty(this, "viewport", {
+        w: 0,
+        h: 0
+      });
+      /* heatmap */
+      _defineProperty(this, "arraySize", 0);
+      _defineProperty(this, "componentsLog", {});
+      _defineProperty(this, "vcRatios", {});
+      _defineProperty(this, "active", false);
+      _defineProperty(this, "totalTime", 0);
+      _defineProperty(this, "startTime", 0);
+      _defineProperty(this, "_startMeasureTimestamp", -1);
+      _defineProperty(this, "ssr", {
+        reactRendered: -1
+      });
+      _defineProperty(this, "unbind", []);
+      _defineProperty(this, "getAbortReasonInfo", function () {
+        if (_this.abortReason.reason === null) {
+          return null;
+        }
+        var info = _this.abortReason.info !== '' ? " ".concat(_this.abortReason.info) : '';
+        return "".concat(_this.abortReason.reason).concat(info);
+      });
+      _defineProperty(this, "getVCRawData", function () {
+        _this.measureStart();
+        if (!_this.active) {
+          _this.measureStop();
+          return null;
+        }
+        _this.stop();
+        var abortReasonInfo = _this.getAbortReasonInfo();
+        _this.measureStop();
+        return {
+          abortReasonInfo: abortReasonInfo,
+          abortReason: _objectSpread$d({}, _this.abortReason),
+          heatmap: _this.heatmap,
+          heatmapNext: _this.heatmapNext,
+          outOfBoundaryInfo: _this.outOfBoundaryInfo,
+          totalTime: Math.round(_this.totalTime + _this.observers.getTotalTime()),
+          componentsLog: _objectSpread$d({}, _this.componentsLog),
+          viewport: _objectSpread$d({}, _this.viewport),
+          oldDomUpdatesEnabled: _this.oldDomUpdatesEnabled,
+          devToolsEnabled: _this.devToolsEnabled,
+          ratios: _this.vcRatios
+        };
+      });
+      _defineProperty(this, "getVCResult", function (_ref3) {
+        var start = _ref3.start,
+          stop = _ref3.stop,
+          tti = _ref3.tti,
+          prefix = _ref3.prefix,
+          ssr = _ref3.ssr,
+          vc = _ref3.vc;
+        var startTime = performance.now();
+        // add local measurement
+        var fullPrefix = prefix !== undefined && prefix !== '' ? "".concat(prefix, ":") : '';
+        var rawData = vc !== undefined ? vc : _this.getVCRawData();
+        if (rawData === null) {
+          return {};
+        }
+        var abortReason = rawData.abortReason,
+          abortReasonInfo = rawData.abortReasonInfo,
+          heatmap = rawData.heatmap,
+          heatmapNext = rawData.heatmapNext,
+          outOfBoundaryInfo = rawData.outOfBoundaryInfo,
+          totalTime = rawData.totalTime,
+          componentsLog = rawData.componentsLog,
+          viewport = rawData.viewport,
+          devToolsEnabled = rawData.devToolsEnabled,
+          ratios = rawData.ratios;
+        if (abortReasonInfo !== null && abortReason.blocking) {
+          // exposing data to devtools
+          try {
+            if (devToolsEnabled && !_this.isPostInteraction) {
+              window.__vcNotAvailableReason = abortReasonInfo;
+            }
+          } catch (e) {}
+          return _defineProperty(_defineProperty(_defineProperty({}, "".concat(fullPrefix, "vc:state"), false), "".concat(fullPrefix, "vc:abort:reason"), abortReasonInfo), "".concat(fullPrefix, "vc:abort:timestamp"), abortReason.timestamp);
+        }
+        var _VCObserver$calculate = VCObserver.calculateVC({
+            heatmap: heatmap,
+            ssr: ssr,
+            componentsLog: _objectSpread$d({}, componentsLog),
+            viewport: viewport
+          }),
+          VC = _VCObserver$calculate.VC,
+          VCBox = _VCObserver$calculate.VCBox,
+          VCEntries = _VCObserver$calculate.VCEntries,
+          totalPainted = _VCObserver$calculate.totalPainted;
+        try {
+          if (!_this.isPostInteraction) {
+            VCObserver.VCParts.forEach(function (key) {
+              var duration = VC[key];
+              if (duration !== null && duration !== undefined) {
+                performance.measure("VC".concat(key), {
+                  start: start,
+                  duration: duration
+                });
+              }
+            });
+          }
+        } catch (e) {
+          /* empty */
+        }
+        var _componentsLog = {};
+        if (fg('ufo-remove-vc-component-observations-after-ttai')) {
+          Object.entries(_this.componentsLog).forEach(function (_ref5) {
+            var _ref6 = _slicedToArray(_ref5, 2),
+              _timestamp = _ref6[0],
+              value = _ref6[1];
+            var timestamp = Number(_timestamp);
+            if (stop > timestamp) {
+              _componentsLog[timestamp] = value;
+            }
+          });
+        } else {
+          _componentsLog = _objectSpread$d({}, componentsLog);
+        }
+        var vcNext = VCObserver.calculateVC({
+          heatmap: heatmapNext,
+          ssr: ssr,
+          componentsLog: _componentsLog,
+          viewport: viewport
+        });
+        var outOfBoundary = outOfBoundaryInfo ? _defineProperty({}, "".concat(fullPrefix, "vc:oob"), outOfBoundaryInfo) : {};
+        //const oldDomUpdates = oldDomUpdatesEnabled ? { [`${fullPrefix}vc:old:dom`]: vcNext.VCBox } : {};
+
+        var stopTime = performance.now();
+
+        // exposing data to devtools
+        try {
+          if (!_this.isPostInteraction && devToolsEnabled) {
+            window.__vc = {
+              entries: VCEntries.rel,
+              log: componentsLog,
+              metrics: {
+                '75': VC['75'],
+                '80': VC['80'],
+                '85': VC['85'],
+                '90': VC['90'],
+                '95': VC['95'],
+                '98': VC['98'],
+                '99': VC['99'],
+                tti: tti,
+                ttai: stop - start
+              },
+              heatmap: heatmap,
+              ratios: ratios
+            };
+
+            // Emitting a custom event to make it available in the Chrome extension
+            window.dispatchEvent(new CustomEvent('vcReady', {
+              detail: {
+                log: filterComponentsLog(componentsLog),
+                entries: VCEntries.rel
+              }
+            }));
+          }
+        } catch (e) {
+          /*  do nothing */
+        }
+        return _objectSpread$d(_objectSpread$d(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty(_defineProperty({
+          'metrics:vc': VC
+        }, "".concat(fullPrefix, "vc:state"), true), "".concat(fullPrefix, "vc:clean"), !abortReasonInfo), "".concat(fullPrefix, "vc:dom"), VCBox), "".concat(fullPrefix, "vc:updates"), VCEntries.rel.slice(0, 50)), "".concat(fullPrefix, "vc:size"), viewport), "".concat(fullPrefix, "vc:time"), Math.round(totalTime + (stopTime - startTime))), "".concat(fullPrefix, "vc:total"), totalPainted), "".concat(fullPrefix, "vc:ratios"), ratios), outOfBoundary), {}, _defineProperty(_defineProperty({}, "".concat(fullPrefix, "vc:next"), vcNext.VC), "".concat(fullPrefix, "vc:ignored"), _this.getIgnoredElements(componentsLog)));
+      });
+      _defineProperty(this, "handleUpdate", function (rawTime, intersectionRect, targetName, element, type, ignoreReason) {
+        _this.measureStart();
+        if (_this.abortReason.reason === null || _this.abortReason.blocking === false) {
+          var time = Math.round(rawTime - _this.startTime);
+          var mappedValues = _this.mapPixelsToHeatmap(intersectionRect.left, intersectionRect.top, intersectionRect.width, intersectionRect.height);
+          _this.vcRatios[targetName] = _this.getElementRatio(mappedValues);
+          if (!ignoreReason) {
+            _this.applyChangesToHeatMap(mappedValues, time, _this.heatmapNext);
+          }
+          if ((!ignoreReason || ignoreReason === 'not-visible') && type !== 'attr') {
+            _this.applyChangesToHeatMap(mappedValues, time, _this.heatmap);
+          }
+          if (!_this.componentsLog[time]) {
+            _this.componentsLog[time] = [];
+          }
+          _this.componentsLog[time].push({
+            __debug__element: _this.devToolsEnabled ? new WeakRef(element) : null,
+            intersectionRect: intersectionRect,
+            targetName: targetName,
+            ignoreReason: ignoreReason
+          });
+        }
+        // devtools export
+        _this.measureStop();
+      });
+      _defineProperty(this, "mapPixelsToHeatmap", function (left, top, width, height) {
+        var _this$viewport = _this.viewport,
+          w = _this$viewport.w,
+          h = _this$viewport.h;
+        var l = Math.floor(left / w * _this.arraySize);
+        var t = Math.floor(top / h * _this.arraySize);
+        var r = Math.ceil((left + width) / w * _this.arraySize);
+        var b = Math.ceil((top + height) / h * _this.arraySize);
+
+        // that info is temporary to get info why it goes over boundary
+        if (_this.outOfBoundaryInfo === '') {
+          var outOfBoundaryInfo = '';
+          if (r > _this.arraySize) {
+            outOfBoundaryInfo += " r ".concat(r, " ! ").concat(left, " ").concat(width);
+          }
+          if (b > _this.arraySize) {
+            outOfBoundaryInfo += " r ".concat(r, " ! ").concat(top, " ").concat(height);
+          }
+          _this.outOfBoundaryInfo = outOfBoundaryInfo;
+        }
+
+        // correct values to min - 0, max - arraySize
+        var result = {
+          l: Math.max(0, l),
+          t: Math.max(0, t),
+          r: Math.min(_this.arraySize, r),
+          b: Math.min(_this.arraySize, b)
+        };
+        return result;
+      });
+      _defineProperty(this, "getElementRatio", function (mappedValues) {
+        var r = mappedValues.r,
+          l = mappedValues.l,
+          b = mappedValues.b,
+          t = mappedValues.t;
+        return (r - l) * (b - t) / (_this.arraySize * _this.arraySize);
+      });
+      _defineProperty(this, "abortReasonCallback", function (key, time) {
+        switch (key) {
+          case 'wheel':
+            _this.setAbortReason(abortReason.scroll, time);
+            break;
+          case 'keydown':
+            _this.setAbortReason(abortReason.keypress, time);
+            break;
+          case 'resize':
+            _this.setAbortReason(abortReason.resize, time);
+            break;
+        }
+      });
+      _defineProperty(this, "attachAbortListeners", function () {
+        var _window;
+        _this.detachAbortListeners();
+        var unbinds = attachAbortListeners(window, _this.viewport, _this.abortReasonCallback);
+        if ((_window = window) !== null && _window !== void 0 && _window.__SSR_ABORT_LISTENERS__) {
+          var _window2;
+          Object.entries(window.__SSR_ABORT_LISTENERS__.aborts).forEach(function (_ref8) {
+            var _ref9 = _slicedToArray(_ref8, 2),
+              key = _ref9[0],
+              time = _ref9[1];
+            if (time) {
+              _this.abortReasonCallback(key, time);
+            }
+          });
+          unbinds = unbinds.concat(window.__SSR_ABORT_LISTENERS__.unbinds);
+          (_window2 = window) === null || _window2 === void 0 || delete _window2.__SSR_ABORT_LISTENERS__;
+        }
+        _this.unbind = unbinds;
+      });
+      this.arraySize = options.heatmapSize || 200;
+      this.devToolsEnabled = options.devToolsEnabled || false;
+      this.oldDomUpdatesEnabled = options.oldDomUpdates || false;
+      this.observers = new Observers({
+        selectorConfig: options.selectorConfig || {
+          id: false,
+          testId: false,
+          role: false,
+          className: true,
+          dataVC: true
+        }
+      });
+      this.heatmap = this.getCleanHeatmap();
+      this.heatmapNext = this.getCleanHeatmap();
+      this.isPostInteraction = options.isPostInteraction || false;
+    }
+    return _createClass(VCObserver, [{
+      key: "start",
+      value: function start(_ref10) {
+        var startTime = _ref10.startTime;
+        this.active = true;
+        if (this.observers.isBrowserSupported()) {
+          this.setViewportSize();
+          this.resetState();
+          this.startTime = startTime;
+          this.attachAbortListeners();
+          this.observers.subscribeResults(this.handleUpdate);
+          this.observers.observe();
+        } else {
+          this.setAbortReason('not-supported', startTime);
+        }
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        this.observers.disconnect();
+        this.detachAbortListeners();
+      }
+    }, {
+      key: "getIgnoredElements",
+      value: function getIgnoredElements(componentsLog) {
+        return Object.values(componentsLog).flat().filter(function (_ref11) {
+          var ignoreReason = _ref11.ignoreReason;
+          return Boolean(ignoreReason);
+        }).map(function (_ref12) {
+          var targetName = _ref12.targetName,
+            ignoreReason = _ref12.ignoreReason;
+          return {
+            targetName: targetName,
+            ignoreReason: ignoreReason
+          };
+        });
+      }
+    }, {
+      key: "setSSRElement",
+      value: function setSSRElement(element) {
+        this.observers.setReactRootElement(element);
+      }
+    }, {
+      key: "setReactRootRenderStart",
+      value: function setReactRootRenderStart() {
+        var startTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : performance.now();
+        this.observers.setReactRootRenderStart(startTime);
+      }
+    }, {
+      key: "setReactRootRenderStop",
+      value: function setReactRootRenderStop() {
+        var stopTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : performance.now();
+        this.observers.setReactRootRenderStop(stopTime);
+      }
+    }, {
+      key: "abortObservation",
+      value: function abortObservation() {
+        var abortReason = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'custom';
+        this.setAbortReason(abortReason, performance.now());
+      }
+    }, {
+      key: "setAbortReason",
+      value: function setAbortReason(abort, timestamp) {
+        var info = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+        if (this.abortReason.reason === null || this.abortReason.blocking === false) {
+          this.abortReason.reason = abort;
+          this.abortReason.info = info;
+          this.abortReason.timestamp = timestamp;
+          this.abortReason.blocking = abort !== abortReason.scroll;
+          if (this.abortReason.blocking) {
+            this.detachAbortListeners();
+          }
+        }
+      }
+    }, {
+      key: "resetState",
+      value: function resetState() {
+        this.abortReason = {
+          reason: null,
+          info: '',
+          timestamp: -1,
+          blocking: false
+        };
+        this.detachAbortListeners();
+        this.heatmap = this.getCleanHeatmap();
+        this.heatmapNext = this.getCleanHeatmap();
+        this.totalTime = 0;
+        this.componentsLog = {};
+        this.vcRatios = {};
+      }
+    }, {
+      key: "getCleanHeatmap",
+      value: function getCleanHeatmap() {
+        var _this2 = this;
+        return Array(this.arraySize).fill('').map(function () {
+          return Array(_this2.arraySize).fill(UNUSED_SECTOR);
+        });
+      }
+    }, {
+      key: "setViewportSize",
+      value: function setViewportSize() {
+        this.viewport.w = getViewportWidth();
+        this.viewport.h = getViewportHeight();
+      }
+    }, {
+      key: "applyChangesToHeatMap",
+      value: function applyChangesToHeatMap(a, time, heatmap) {
+        var l = a.l,
+          t = a.t,
+          r = a.r,
+          b = a.b;
+        var localHeatmap = heatmap;
+        for (var row = t; row < b; row++) {
+          for (var col = l; col < r; col++) {
+            if (localHeatmap[row] === undefined) {
+              try {
+                this.setAbortReason(abortReason.error, time, "index - ".concat(row));
+              } catch (e) {
+                this.setAbortReason(abortReason.error, time, 'row error');
+              }
+              return;
+            } else {
+              localHeatmap[row][col] = time;
+            }
+          }
+        }
+      }
+    }, {
+      key: "detachAbortListeners",
+      value: function detachAbortListeners() {
+        this.unbind.forEach(function (fn) {
+          return fn();
+        });
+        this.unbind = [];
+      }
+    }, {
+      key: "measureStart",
+      value: function measureStart() {
+        this._startMeasureTimestamp = performance.now();
+      }
+    }, {
+      key: "measureStop",
+      value: function measureStop() {
+        if (this._startMeasureTimestamp === -1) {
+          return;
+        }
+        this.totalTime += performance.now() - this._startMeasureTimestamp;
+        this._startMeasureTimestamp = -1;
+      }
+    }], [{
+      key: "calculateVC",
+      value: function calculateVC(_ref13) {
+        var heatmap = _ref13.heatmap,
+          _ref13$ssr = _ref13.ssr,
+          ssr = _ref13$ssr === void 0 ? UNUSED_SECTOR : _ref13$ssr,
+          componentsLog = _ref13.componentsLog,
+          viewport = _ref13.viewport;
+        var lastUpdate = {};
+        var totalPainted = 0;
+        if (ssr !== UNUSED_SECTOR) {
+          var _window$document;
+          var element = {
+            __debug__element: new WeakRef((_window$document = window.document) === null || _window$document === void 0 ? void 0 : _window$document.body),
+            intersectionRect: {
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              x: 0,
+              y: 0,
+              width: viewport.w,
+              height: viewport.h,
+              toJSON: function toJSON() {
+                return {};
+              }
+            },
+            targetName: 'SSR'
+          };
+          if (!componentsLog[ssr]) {
+            componentsLog[ssr] = [];
+          }
+          componentsLog[ssr].push(element);
+        }
+        heatmap.forEach(function (line) {
+          line.forEach(function (entry) {
+            var rounded = Math.floor(entry === UNUSED_SECTOR && ssr !== UNUSED_SECTOR ? ssr : entry);
+            totalPainted += rounded !== UNUSED_SECTOR ? 1 : 0;
+            if (rounded !== UNUSED_SECTOR) {
+              lastUpdate[rounded] = lastUpdate[rounded] ? lastUpdate[rounded] + 1 : 1;
+            }
+          });
+        });
+        var entries = Object.entries(lastUpdate).map(function (a) {
+          return [parseInt(a[0], 10), a[1]];
+        }).sort(function (a, b) {
+          return a[0] > b[0] ? 1 : -1;
+        });
+        var VC = VCObserver.makeVCReturnObj();
+        var VCBox = VCObserver.makeVCReturnObj();
+        entries.reduce(function () {
+          var acc = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
+          var v = arguments.length > 1 ? arguments[1] : undefined;
+          var VCRatio = v[1] / totalPainted + acc;
+          var time = v[0];
+          VCObserver.VCParts.forEach(function (key) {
+            var value = parseInt(key, 10);
+            if ((VC[key] === null || VC[key] === undefined) && VCRatio >= value / 100) {
+              var _componentsLog$time;
+              VC[key] = time;
+              VCBox[key] = (_componentsLog$time = componentsLog[time]) === null || _componentsLog$time === void 0 ? void 0 : _componentsLog$time.map(function (v) {
+                return v.targetName;
+              });
+            }
+          });
+          return VCRatio;
+        }, 0);
+        var VCEntries = entries.reduce(function (acc, _ref14, i) {
+          var _acc$abs, _componentsLog$timest;
+          var _ref15 = _slicedToArray(_ref14, 2),
+            timestamp = _ref15[0],
+            entryPainted = _ref15[1];
+          var currentlyPainted = entryPainted + (((_acc$abs = acc.abs[i - 1]) === null || _acc$abs === void 0 ? void 0 : _acc$abs[1]) || 0);
+          var currentlyPaintedRatio = Math.round(currentlyPainted / totalPainted * 1000) / 10;
+          var logEntry = (_componentsLog$timest = componentsLog[timestamp]) === null || _componentsLog$timest === void 0 ? void 0 : _componentsLog$timest.map(function (v) {
+            return v.targetName;
+          });
+          acc.abs.push([timestamp, currentlyPainted]);
+          acc.rel.push({
+            time: timestamp,
+            vc: currentlyPaintedRatio,
+            elements: logEntry
+          });
+          return acc;
+        }, {
+          abs: [],
+          rel: []
+        });
+        return {
+          VC: VC,
+          VCBox: VCBox,
+          VCEntries: VCEntries,
+          totalPainted: totalPainted
+        };
+      }
+    }, {
+      key: "makeVCReturnObj",
+      value: function makeVCReturnObj() {
+        var vc = {};
+        VCObserver.VCParts.forEach(function (v) {
+          vc[v] = null;
+        });
+        return vc;
+      }
+    }]);
+  }();
+  /** config * */
+  _defineProperty(VCObserver, "VCParts", ['25', '50', '75', '80', '85', '90', '95', '98', '99']);
+
+  var interactions = new Map();
+  var interactions$1 = interactions;
+
+  function ownKeys$c(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$c(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$c(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$c(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var POST_INTERACTION_LOG_SEND_DEFAULT_TIMEOUT = 3000;
+  var PostInteractionLog = /*#__PURE__*/function () {
+    function PostInteractionLog() {
+      _classCallCheck(this, PostInteractionLog);
+      /**
+       * Basic info about interaction that has just finished
+       */
+      _defineProperty(this, "lastInteractionFinish", null);
+      /**
+       * Array of observed react render timings
+       */
+      _defineProperty(this, "reactProfilerTimings", []);
+      /**
+       * Store the scheduled sink timeout Id so that it can be cancelled when needed
+       */
+      _defineProperty(this, "sinkTimeoutId", null);
+      /**
+       * independent VC observer, that observes until `custom.post-interaction-logs` event is sent
+       */
+      _defineProperty(this, "vcObserver", null);
+      _defineProperty(this, "vcObserverSSRConfig", null);
+      /**
+       * Handler function to process / send the observation data
+       */
+      _defineProperty(this, "sinkHandlerFn", function () {});
+    }
+    return _createClass(PostInteractionLog, [{
+      key: "initializeVCObserver",
+      value: function initializeVCObserver(options) {
+        if (this.vcObserver === null) {
+          this.vcObserver = new VCObserver(_objectSpread$c(_objectSpread$c({}, options), {}, {
+            isPostInteraction: true
+          }));
+        }
+      }
+    }, {
+      key: "startVCObserver",
+      value: function startVCObserver(_ref) {
+        var _this$vcObserver;
+        var startTime = _ref.startTime;
+        (_this$vcObserver = this.vcObserver) === null || _this$vcObserver === void 0 || _this$vcObserver.start({
+          startTime: startTime
+        });
+      }
+    }, {
+      key: "setVCObserverSSRConfig",
+      value: function setVCObserverSSRConfig(vcObserverSSRConfig) {
+        this.vcObserverSSRConfig = vcObserverSSRConfig;
+      }
+
+      /**
+       * Set the VC result as per the last interaction
+       * Used to compare diffs of VC updates vs post interaction VC observer
+       * @param result - VC result as calculated by UFO create payload
+       */
+    }, {
+      key: "setLastInteractionFinishVCResult",
+      value: function setLastInteractionFinishVCResult(result) {
+        this.lastInteractionFinishVCResult = result;
+      }
+    }, {
+      key: "sinkHandler",
+      value:
+      /**
+       * Set the fn that would be invoked to process / send the observation data
+       */
+      function sinkHandler(sinkHandlerFn) {
+        this.sinkHandlerFn = sinkHandlerFn;
+      }
+
+      /**
+       * Reset state of the log
+       */
+    }, {
+      key: "reset",
+      value: function reset() {
+        this.lastInteractionFinish = null;
+        this.reactProfilerTimings = [];
+        if (this.sinkTimeoutId != null) {
+          clearTimeout(this.sinkTimeoutId);
+          this.sinkTimeoutId = null;
+        }
+        this.setVCObserverSSRConfig(null);
+      }
+
+      /**
+       * Check if there is data in the log
+       */
+    }, {
+      key: "hasData",
+      value: function hasData() {
+        var _this$reactProfilerTi;
+        return ((_this$reactProfilerTi = this.reactProfilerTimings) === null || _this$reactProfilerTi === void 0 ? void 0 : _this$reactProfilerTi.length) > 0;
+      }
+
+      /**
+       * Send the log if there is data
+       */
+    }, {
+      key: "sendPostInteractionLog",
+      value: function sendPostInteractionLog() {
+        var _this$vcObserver2;
+        if (!this.hasData() || !this.lastInteractionFinish || !this.sinkHandlerFn) {
+          this.reset();
+          return;
+        }
+        this.sinkHandlerFn({
+          lastInteractionFinish: this.lastInteractionFinish,
+          reactProfilerTimings: this.reactProfilerTimings,
+          // NOTE: invoking `getVCResult` at latest possible point in time here (not earlier) to get the most accurate result (from performance.now())
+          postInteractionFinishVCResult: (_this$vcObserver2 = this.vcObserver) === null || _this$vcObserver2 === void 0 ? void 0 : _this$vcObserver2.getVCResult(_objectSpread$c({
+            start: this.lastInteractionFinish.start,
+            stop: performance.now(),
+            tti: -1,
+            // no need for TTI value here
+            prefix: 'ufo'
+          }, this.vcObserverSSRConfig)),
+          lastInteractionFinishVCResult: this.lastInteractionFinishVCResult
+        });
+        this.reset();
+      }
+
+      /**
+       * This fn should be invoked when an interaction has finished
+       * Basic details about the finished interaction will be recorded
+       * A timeout will be setup to send the post interaction observation after some time.
+       */
+    }, {
+      key: "onInteractionComplete",
+      value: function onInteractionComplete(_ref2) {
+        var _getConfig,
+          _this = this;
+        var ufoName = _ref2.ufoName,
+          start = _ref2.start,
+          end = _ref2.end,
+          id = _ref2.id,
+          abortReason = _ref2.abortReason,
+          abortedByInteractionName = _ref2.abortedByInteractionName,
+          routeName = _ref2.routeName,
+          type = _ref2.type,
+          experimentalTTAI = _ref2.experimentalTTAI,
+          experimentalVC90 = _ref2.experimentalVC90;
+        this.lastInteractionFinish = {
+          ufoName: ufoName,
+          start: start,
+          end: end,
+          id: id,
+          abortReason: abortReason,
+          abortedByInteractionName: abortedByInteractionName,
+          routeName: routeName,
+          type: type,
+          experimentalTTAI: experimentalTTAI,
+          experimentalVC90: experimentalVC90
+        };
+        var timeout = ((_getConfig = getConfig()) === null || _getConfig === void 0 ? void 0 : _getConfig.timeWindowForLateMutationsInMilliseconds) || POST_INTERACTION_LOG_SEND_DEFAULT_TIMEOUT;
+        this.sinkTimeoutId = window.setTimeout(function () {
+          _this.sendPostInteractionLog();
+        }, timeout);
+      }
+
+      /**
+       * This fn should be invoked when a React render happens after interaction has finished
+       */
+    }, {
+      key: "addProfilerTimings",
+      value: function addProfilerTimings(labelStack, type, actualDuration, baseDuration, startTime, commitTime) {
+        if (this.lastInteractionFinish != null) {
+          this.reactProfilerTimings.push({
+            type: type,
+            actualDuration: actualDuration,
+            baseDuration: baseDuration,
+            startTime: startTime,
+            commitTime: commitTime,
+            labelStack: labelStack
+          });
+        }
+      }
+    }]);
+  }();
+
+  function ownKeys$b(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$b(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$b(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$b(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  new PostInteractionLog();
+  var CLEANUP_TIMEOUT_AFTER_APDEX = 15 * 1000;
+  function getActiveInteraction() {
+    var interactionId = getInteractionId();
+    if (!interactionId.current) {
+      return;
+    }
+    return interactions$1.get(interactionId.current);
+  }
+  function removeHoldCriterion(id) {
+    var _window$__CRITERION__2;
+    if (!((_window$__CRITERION__2 = window.__CRITERION__) !== null && _window$__CRITERION__2 !== void 0 && _window$__CRITERION__2.removeUFOHold)) {
+      return;
+    }
+    window.__CRITERION__.removeUFOHold(id);
+  }
+  function removeHoldByID(interactionId, id) {
+    var interaction = interactions$1.get(interactionId);
+    if (interaction != null) {
+      var end = performance.now();
+      var currentInteraction = interactions$1.get(interactionId);
+      var currentHold = interaction.holdActive.get(id);
+      if (currentInteraction != null && currentHold != null) {
+        currentInteraction.holdInfo.push(_objectSpread$b(_objectSpread$b({}, currentHold), {}, {
+          end: end
+        }));
+        interaction.holdActive.delete(id);
+        removeHoldCriterion(id);
+      }
+    }
+  }
+  function addBrowserMetricEvent(event) {
+    var interaction = getActiveInteraction();
+    if (interaction) {
+      var _event$config;
+      interaction.legacyMetrics = interaction.legacyMetrics || [];
+      interaction.legacyMetrics.push(event);
+      if ((interaction.type === 'page_load' || interaction.type === 'transition') && ((_event$config = event.config) === null || _event$config === void 0 ? void 0 : _event$config.type) === 'PAGE_LOAD') {
+        interaction.changeTimeout(CLEANUP_TIMEOUT_AFTER_APDEX);
+        removeHoldByID(interaction.id, interaction.ufoName);
+      }
+    }
+  }
+
+  var isPageLoadMetricData = function isPageLoadMetricData(data) {
+    return data.type === BMEventsType.PAGE_LOAD;
+  };
+  var isPageSegmentLoadMetricData = function isPageSegmentLoadMetricData(data) {
+    return data.type === BMEventsType.PAGE_SEGMENT_LOAD;
+  };
+  var isPageLoadConfig = function isPageLoadConfig(data) {
+    return data.type === BMEventsType.PAGE_LOAD;
+  };
+  var isPageSegmentLoadConfig = function isPageSegmentLoadConfig(data) {
+    return data.type === BMEventsType.PAGE_SEGMENT_LOAD;
+  };
+  var isInteractionConfig = function isInteractionConfig(data) {
+    return data.type === BMEventsType.INLINE_RESULT;
+  };
+  var isCustomConfig = function isCustomConfig(data) {
+    return data.type === BMEventsType.CUSTOM;
+  };
+
+  var appFramework = function appFramework(_config, _data, globalConfig) {
+    if (!globalConfig.app.framework) {
+      return null;
+    }
+    return {
+      'app:framework:name': globalConfig.app.framework.name,
+      'app:framework:version': globalConfig.app.framework.version
+    };
+  };
+
+  var appVersion = function appVersion(_config, _data, globalConfig) {
+    var pluginData = {
+      'app:web:version': globalConfig.app.version.web
+    };
+    if (globalConfig.app.version.ssr) {
+      pluginData['app:ssr:version'] = globalConfig.app.version.ssr;
+    }
+    return pluginData;
+  };
+
+  var bmVersion = function bmVersion() {
+    return {
+      'bm:version': 3
+    };
+  };
+
+  var customData = function customData(_config, data) {
+    var custom = {};
+    var changed = false;
+    if (data.custom) {
+      Object.entries(data.custom).forEach(function (_ref) {
+        var _ref2 = _slicedToArray(_ref, 2),
+          key = _ref2[0],
+          value = _ref2[1];
+        changed = true;
+        custom["custom:".concat(key)] = value;
+      });
+    }
+    return changed ? custom : null;
+  };
+
+  var eventId = function eventId(config) {
+    return {
+      'event:id': config.key
+    };
+  };
+
+  var eventInitial = function eventInitial(_config, data) {
+    if (!isPageLoadMetricData(data) && !isPageSegmentLoadMetricData(data)) {
+      return null;
+    }
+    return {
+      'event:initial': data.isInitial
+    };
+  };
+
+  var mapEventType = function mapEventType(type) {
+    switch (type) {
+      case BMEventsType.CUSTOM:
+        return StorableBMEventsType.CUSTOM;
+      case BMEventsType.INLINE_RESULT:
+        return StorableBMEventsType.INLINE_RESULT;
+      case BMEventsType.PAGE_LOAD:
+        return StorableBMEventsType.PAGE_LOAD;
+      case BMEventsType.PAGE_SEGMENT_LOAD:
+        return StorableBMEventsType.PAGE_SEGMENT_LOAD;
+      case BMEventsType.WEB_VITALS:
+        return StorableBMEventsType.WEB_VITALS;
+      default:
+        return 'unknown';
+    }
+  };
+
+  var eventKey = function eventKey(config, _data, globalConfig) {
+    return {
+      'event:key': "".concat(globalConfig.product, ".fe.").concat(mapEventType(config.type), ".").concat(config.key)
+    };
+  };
+
+  function requiredArgs(required, args) {
+    if (args.length < required) {
+      throw new TypeError(required + ' argument' + (required > 1 ? 's' : '') + ' required, but only ' + args.length + ' present');
+    }
+  }
+
+  /**
+   * @name isDate
+   * @category Common Helpers
+   * @summary Is the given value a date?
+   *
+   * @description
+   * Returns true if the given value is an instance of Date. The function works for dates transferred across iframes.
+   *
+   * @param {*} value - the value to check
+   * @returns {boolean} true if the given value is a date
+   * @throws {TypeError} 1 arguments required
+   *
+   * @example
+   * // For a valid date:
+   * const result = isDate(new Date())
+   * //=> true
+   *
+   * @example
+   * // For an invalid date:
+   * const result = isDate(new Date(NaN))
+   * //=> true
+   *
+   * @example
+   * // For some value:
+   * const result = isDate('2014-02-31')
+   * //=> false
+   *
+   * @example
+   * // For an object:
+   * const result = isDate({})
+   * //=> false
+   */
+  function isDate(value) {
+    requiredArgs(1, arguments);
+    return value instanceof Date || _typeof(value) === 'object' && Object.prototype.toString.call(value) === '[object Date]';
+  }
+
+  /**
+   * @name toDate
+   * @category Common Helpers
+   * @summary Convert the given argument to an instance of Date.
+   *
+   * @description
+   * Convert the given argument to an instance of Date.
+   *
+   * If the argument is an instance of Date, the function returns its clone.
+   *
+   * If the argument is a number, it is treated as a timestamp.
+   *
+   * If the argument is none of the above, the function returns Invalid Date.
+   *
+   * **Note**: *all* Date arguments passed to any *date-fns* function is processed by `toDate`.
+   *
+   * @param {Date|Number} argument - the value to convert
+   * @returns {Date} the parsed date in the local time zone
+   * @throws {TypeError} 1 argument required
+   *
+   * @example
+   * // Clone the date:
+   * const result = toDate(new Date(2014, 1, 11, 11, 30, 30))
+   * //=> Tue Feb 11 2014 11:30:30
+   *
+   * @example
+   * // Convert the timestamp to date:
+   * const result = toDate(1392098430000)
+   * //=> Tue Feb 11 2014 11:30:30
+   */
+  function toDate(argument) {
+    requiredArgs(1, arguments);
+    var argStr = Object.prototype.toString.call(argument);
+
+    // Clone the date
+    if (argument instanceof Date || _typeof(argument) === 'object' && argStr === '[object Date]') {
+      // Prevent the date to lose the milliseconds when passed to new Date() in IE10
+      return new Date(argument.getTime());
+    } else if (typeof argument === 'number' || argStr === '[object Number]') {
+      return new Date(argument);
+    } else {
+      if ((typeof argument === 'string' || argStr === '[object String]') && typeof console !== 'undefined') {
+        // eslint-disable-next-line no-console
+        console.warn("Starting with v2.0.0-beta.1 date-fns doesn't accept strings as date arguments. Please use `parseISO` to parse strings. See: https://github.com/date-fns/date-fns/blob/master/docs/upgradeGuide.md#string-arguments");
+        // eslint-disable-next-line no-console
+        console.warn(new Error().stack);
+      }
+      return new Date(NaN);
+    }
+  }
+
+  /**
+   * @name isValid
+   * @category Common Helpers
+   * @summary Is the given date valid?
+   *
+   * @description
+   * Returns false if argument is Invalid Date and true otherwise.
+   * Argument is converted to Date using `toDate`. See [toDate]{@link https://date-fns.org/docs/toDate}
+   * Invalid Date is a Date, whose time value is NaN.
+   *
+   * Time value of Date: http://es5.github.io/#x15.9.1.1
+   *
+   * @param {*} date - the date to check
+   * @returns {Boolean} the date is valid
+   * @throws {TypeError} 1 argument required
+   *
+   * @example
+   * // For the valid date:
+   * const result = isValid(new Date(2014, 1, 31))
+   * //=> true
+   *
+   * @example
+   * // For the value, convertable into a date:
+   * const result = isValid(1393804800000)
+   * //=> true
+   *
+   * @example
+   * // For the invalid date:
+   * const result = isValid(new Date(''))
+   * //=> false
+   */
+  function isValid(dirtyDate) {
+    requiredArgs(1, arguments);
+    if (!isDate(dirtyDate) && typeof dirtyDate !== 'number') {
+      return false;
+    }
+    var date = toDate(dirtyDate);
+    return !isNaN(Number(date));
+  }
+
+  function toInteger(dirtyNumber) {
+    if (dirtyNumber === null || dirtyNumber === true || dirtyNumber === false) {
+      return NaN;
+    }
+    var number = Number(dirtyNumber);
+    if (isNaN(number)) {
+      return number;
+    }
+    return number < 0 ? Math.ceil(number) : Math.floor(number);
+  }
+
+  /**
+   * @name addMilliseconds
+   * @category Millisecond Helpers
+   * @summary Add the specified number of milliseconds to the given date.
+   *
+   * @description
+   * Add the specified number of milliseconds to the given date.
+   *
+   * @param {Date|Number} date - the date to be changed
+   * @param {Number} amount - the amount of milliseconds to be added. Positive decimals will be rounded using `Math.floor`, decimals less than zero will be rounded using `Math.ceil`.
+   * @returns {Date} the new date with the milliseconds added
+   * @throws {TypeError} 2 arguments required
+   *
+   * @example
+   * // Add 750 milliseconds to 10 July 2014 12:45:30.000:
+   * const result = addMilliseconds(new Date(2014, 6, 10, 12, 45, 30, 0), 750)
+   * //=> Thu Jul 10 2014 12:45:30.750
+   */
+  function addMilliseconds(dirtyDate, dirtyAmount) {
+    requiredArgs(2, arguments);
+    var timestamp = toDate(dirtyDate).getTime();
+    var amount = toInteger(dirtyAmount);
+    return new Date(timestamp + amount);
+  }
+
+  /**
+   * @name subMilliseconds
+   * @category Millisecond Helpers
+   * @summary Subtract the specified number of milliseconds from the given date.
+   *
+   * @description
+   * Subtract the specified number of milliseconds from the given date.
+   *
+   * @param {Date|Number} date - the date to be changed
+   * @param {Number} amount - the amount of milliseconds to be subtracted. Positive decimals will be rounded using `Math.floor`, decimals less than zero will be rounded using `Math.ceil`.
+   * @returns {Date} the new date with the milliseconds subtracted
+   * @throws {TypeError} 2 arguments required
+   *
+   * @example
+   * // Subtract 750 milliseconds from 10 July 2014 12:45:30.000:
+   * const result = subMilliseconds(new Date(2014, 6, 10, 12, 45, 30, 0), 750)
+   * //=> Thu Jul 10 2014 12:45:29.250
+   */
+  function subMilliseconds(dirtyDate, dirtyAmount) {
+    requiredArgs(2, arguments);
+    var amount = toInteger(dirtyAmount);
+    return addMilliseconds(dirtyDate, -amount);
+  }
+
+  var MILLISECONDS_IN_DAY = 86400000;
+  function getUTCDayOfYear(dirtyDate) {
+    requiredArgs(1, arguments);
+    var date = toDate(dirtyDate);
+    var timestamp = date.getTime();
+    date.setUTCMonth(0, 1);
+    date.setUTCHours(0, 0, 0, 0);
+    var startOfYearTimestamp = date.getTime();
+    var difference = timestamp - startOfYearTimestamp;
+    return Math.floor(difference / MILLISECONDS_IN_DAY) + 1;
+  }
+
+  function startOfUTCISOWeek(dirtyDate) {
+    requiredArgs(1, arguments);
+    var weekStartsOn = 1;
+    var date = toDate(dirtyDate);
+    var day = date.getUTCDay();
+    var diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
+    date.setUTCDate(date.getUTCDate() - diff);
+    date.setUTCHours(0, 0, 0, 0);
+    return date;
+  }
+
+  function getUTCISOWeekYear(dirtyDate) {
+    requiredArgs(1, arguments);
+    var date = toDate(dirtyDate);
+    var year = date.getUTCFullYear();
+    var fourthOfJanuaryOfNextYear = new Date(0);
+    fourthOfJanuaryOfNextYear.setUTCFullYear(year + 1, 0, 4);
+    fourthOfJanuaryOfNextYear.setUTCHours(0, 0, 0, 0);
+    var startOfNextYear = startOfUTCISOWeek(fourthOfJanuaryOfNextYear);
+    var fourthOfJanuaryOfThisYear = new Date(0);
+    fourthOfJanuaryOfThisYear.setUTCFullYear(year, 0, 4);
+    fourthOfJanuaryOfThisYear.setUTCHours(0, 0, 0, 0);
+    var startOfThisYear = startOfUTCISOWeek(fourthOfJanuaryOfThisYear);
+    if (date.getTime() >= startOfNextYear.getTime()) {
+      return year + 1;
+    } else if (date.getTime() >= startOfThisYear.getTime()) {
+      return year;
+    } else {
+      return year - 1;
+    }
+  }
+
+  function startOfUTCISOWeekYear(dirtyDate) {
+    requiredArgs(1, arguments);
+    var year = getUTCISOWeekYear(dirtyDate);
+    var fourthOfJanuary = new Date(0);
+    fourthOfJanuary.setUTCFullYear(year, 0, 4);
+    fourthOfJanuary.setUTCHours(0, 0, 0, 0);
+    var date = startOfUTCISOWeek(fourthOfJanuary);
+    return date;
+  }
+
+  var MILLISECONDS_IN_WEEK$1 = 604800000;
+  function getUTCISOWeek(dirtyDate) {
+    requiredArgs(1, arguments);
+    var date = toDate(dirtyDate);
+    var diff = startOfUTCISOWeek(date).getTime() - startOfUTCISOWeekYear(date).getTime();
+
+    // Round the number of days to the nearest integer
+    // because the number of milliseconds in a week is not constant
+    // (e.g. it's different in the week of the daylight saving time clock shift)
+    return Math.round(diff / MILLISECONDS_IN_WEEK$1) + 1;
+  }
+
+  var defaultOptions = {};
+  function getDefaultOptions() {
+    return defaultOptions;
+  }
+
+  function startOfUTCWeek(dirtyDate, options) {
+    var _ref, _ref2, _ref3, _options$weekStartsOn, _options$locale, _options$locale$optio, _defaultOptions$local, _defaultOptions$local2;
+    requiredArgs(1, arguments);
+    var defaultOptions = getDefaultOptions();
+    var weekStartsOn = toInteger((_ref = (_ref2 = (_ref3 = (_options$weekStartsOn = options === null || options === void 0 ? void 0 : options.weekStartsOn) !== null && _options$weekStartsOn !== void 0 ? _options$weekStartsOn : options === null || options === void 0 ? void 0 : (_options$locale = options.locale) === null || _options$locale === void 0 ? void 0 : (_options$locale$optio = _options$locale.options) === null || _options$locale$optio === void 0 ? void 0 : _options$locale$optio.weekStartsOn) !== null && _ref3 !== void 0 ? _ref3 : defaultOptions.weekStartsOn) !== null && _ref2 !== void 0 ? _ref2 : (_defaultOptions$local = defaultOptions.locale) === null || _defaultOptions$local === void 0 ? void 0 : (_defaultOptions$local2 = _defaultOptions$local.options) === null || _defaultOptions$local2 === void 0 ? void 0 : _defaultOptions$local2.weekStartsOn) !== null && _ref !== void 0 ? _ref : 0);
+
+    // Test if weekStartsOn is between 0 and 6 _and_ is not NaN
+    if (!(weekStartsOn >= 0 && weekStartsOn <= 6)) {
+      throw new RangeError('weekStartsOn must be between 0 and 6 inclusively');
+    }
+    var date = toDate(dirtyDate);
+    var day = date.getUTCDay();
+    var diff = (day < weekStartsOn ? 7 : 0) + day - weekStartsOn;
+    date.setUTCDate(date.getUTCDate() - diff);
+    date.setUTCHours(0, 0, 0, 0);
+    return date;
+  }
+
+  function getUTCWeekYear(dirtyDate, options) {
+    var _ref, _ref2, _ref3, _options$firstWeekCon, _options$locale, _options$locale$optio, _defaultOptions$local, _defaultOptions$local2;
+    requiredArgs(1, arguments);
+    var date = toDate(dirtyDate);
+    var year = date.getUTCFullYear();
+    var defaultOptions = getDefaultOptions();
+    var firstWeekContainsDate = toInteger((_ref = (_ref2 = (_ref3 = (_options$firstWeekCon = options === null || options === void 0 ? void 0 : options.firstWeekContainsDate) !== null && _options$firstWeekCon !== void 0 ? _options$firstWeekCon : options === null || options === void 0 ? void 0 : (_options$locale = options.locale) === null || _options$locale === void 0 ? void 0 : (_options$locale$optio = _options$locale.options) === null || _options$locale$optio === void 0 ? void 0 : _options$locale$optio.firstWeekContainsDate) !== null && _ref3 !== void 0 ? _ref3 : defaultOptions.firstWeekContainsDate) !== null && _ref2 !== void 0 ? _ref2 : (_defaultOptions$local = defaultOptions.locale) === null || _defaultOptions$local === void 0 ? void 0 : (_defaultOptions$local2 = _defaultOptions$local.options) === null || _defaultOptions$local2 === void 0 ? void 0 : _defaultOptions$local2.firstWeekContainsDate) !== null && _ref !== void 0 ? _ref : 1);
+
+    // Test if weekStartsOn is between 1 and 7 _and_ is not NaN
+    if (!(firstWeekContainsDate >= 1 && firstWeekContainsDate <= 7)) {
+      throw new RangeError('firstWeekContainsDate must be between 1 and 7 inclusively');
+    }
+    var firstWeekOfNextYear = new Date(0);
+    firstWeekOfNextYear.setUTCFullYear(year + 1, 0, firstWeekContainsDate);
+    firstWeekOfNextYear.setUTCHours(0, 0, 0, 0);
+    var startOfNextYear = startOfUTCWeek(firstWeekOfNextYear, options);
+    var firstWeekOfThisYear = new Date(0);
+    firstWeekOfThisYear.setUTCFullYear(year, 0, firstWeekContainsDate);
+    firstWeekOfThisYear.setUTCHours(0, 0, 0, 0);
+    var startOfThisYear = startOfUTCWeek(firstWeekOfThisYear, options);
+    if (date.getTime() >= startOfNextYear.getTime()) {
+      return year + 1;
+    } else if (date.getTime() >= startOfThisYear.getTime()) {
+      return year;
+    } else {
+      return year - 1;
+    }
+  }
+
+  function startOfUTCWeekYear(dirtyDate, options) {
+    var _ref, _ref2, _ref3, _options$firstWeekCon, _options$locale, _options$locale$optio, _defaultOptions$local, _defaultOptions$local2;
+    requiredArgs(1, arguments);
+    var defaultOptions = getDefaultOptions();
+    var firstWeekContainsDate = toInteger((_ref = (_ref2 = (_ref3 = (_options$firstWeekCon = options === null || options === void 0 ? void 0 : options.firstWeekContainsDate) !== null && _options$firstWeekCon !== void 0 ? _options$firstWeekCon : options === null || options === void 0 ? void 0 : (_options$locale = options.locale) === null || _options$locale === void 0 ? void 0 : (_options$locale$optio = _options$locale.options) === null || _options$locale$optio === void 0 ? void 0 : _options$locale$optio.firstWeekContainsDate) !== null && _ref3 !== void 0 ? _ref3 : defaultOptions.firstWeekContainsDate) !== null && _ref2 !== void 0 ? _ref2 : (_defaultOptions$local = defaultOptions.locale) === null || _defaultOptions$local === void 0 ? void 0 : (_defaultOptions$local2 = _defaultOptions$local.options) === null || _defaultOptions$local2 === void 0 ? void 0 : _defaultOptions$local2.firstWeekContainsDate) !== null && _ref !== void 0 ? _ref : 1);
+    var year = getUTCWeekYear(dirtyDate, options);
+    var firstWeek = new Date(0);
+    firstWeek.setUTCFullYear(year, 0, firstWeekContainsDate);
+    firstWeek.setUTCHours(0, 0, 0, 0);
+    var date = startOfUTCWeek(firstWeek, options);
+    return date;
+  }
+
+  var MILLISECONDS_IN_WEEK = 604800000;
+  function getUTCWeek(dirtyDate, options) {
+    requiredArgs(1, arguments);
+    var date = toDate(dirtyDate);
+    var diff = startOfUTCWeek(date, options).getTime() - startOfUTCWeekYear(date, options).getTime();
+
+    // Round the number of days to the nearest integer
+    // because the number of milliseconds in a week is not constant
+    // (e.g. it's different in the week of the daylight saving time clock shift)
+    return Math.round(diff / MILLISECONDS_IN_WEEK) + 1;
+  }
+
+  function addLeadingZeros(number, targetLength) {
+    var sign = number < 0 ? '-' : '';
+    var output = Math.abs(number).toString();
+    while (output.length < targetLength) {
+      output = '0' + output;
+    }
+    return sign + output;
+  }
+
+  /*
+   * |     | Unit                           |     | Unit                           |
+   * |-----|--------------------------------|-----|--------------------------------|
+   * |  a  | AM, PM                         |  A* |                                |
+   * |  d  | Day of month                   |  D  |                                |
+   * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
+   * |  m  | Minute                         |  M  | Month                          |
+   * |  s  | Second                         |  S  | Fraction of second             |
+   * |  y  | Year (abs)                     |  Y  |                                |
+   *
+   * Letters marked by * are not implemented but reserved by Unicode standard.
+   */
+  var formatters$2 = {
+    // Year
+    y: function y(date, token) {
+      // From http://www.unicode.org/reports/tr35/tr35-31/tr35-dates.html#Date_Format_tokens
+      // | Year     |     y | yy |   yyy |  yyyy | yyyyy |
+      // |----------|-------|----|-------|-------|-------|
+      // | AD 1     |     1 | 01 |   001 |  0001 | 00001 |
+      // | AD 12    |    12 | 12 |   012 |  0012 | 00012 |
+      // | AD 123   |   123 | 23 |   123 |  0123 | 00123 |
+      // | AD 1234  |  1234 | 34 |  1234 |  1234 | 01234 |
+      // | AD 12345 | 12345 | 45 | 12345 | 12345 | 12345 |
+
+      var signedYear = date.getUTCFullYear();
+      // Returns 1 for 1 BC (which is year 0 in JavaScript)
+      var year = signedYear > 0 ? signedYear : 1 - signedYear;
+      return addLeadingZeros(token === 'yy' ? year % 100 : year, token.length);
+    },
+    // Month
+    M: function M(date, token) {
+      var month = date.getUTCMonth();
+      return token === 'M' ? String(month + 1) : addLeadingZeros(month + 1, 2);
+    },
+    // Day of the month
+    d: function d(date, token) {
+      return addLeadingZeros(date.getUTCDate(), token.length);
+    },
+    // AM or PM
+    a: function a(date, token) {
+      var dayPeriodEnumValue = date.getUTCHours() / 12 >= 1 ? 'pm' : 'am';
+      switch (token) {
+        case 'a':
+        case 'aa':
+          return dayPeriodEnumValue.toUpperCase();
+        case 'aaa':
+          return dayPeriodEnumValue;
+        case 'aaaaa':
+          return dayPeriodEnumValue[0];
+        case 'aaaa':
+        default:
+          return dayPeriodEnumValue === 'am' ? 'a.m.' : 'p.m.';
+      }
+    },
+    // Hour [1-12]
+    h: function h(date, token) {
+      return addLeadingZeros(date.getUTCHours() % 12 || 12, token.length);
+    },
+    // Hour [0-23]
+    H: function H(date, token) {
+      return addLeadingZeros(date.getUTCHours(), token.length);
+    },
+    // Minute
+    m: function m(date, token) {
+      return addLeadingZeros(date.getUTCMinutes(), token.length);
+    },
+    // Second
+    s: function s(date, token) {
+      return addLeadingZeros(date.getUTCSeconds(), token.length);
+    },
+    // Fraction of second
+    S: function S(date, token) {
+      var numberOfDigits = token.length;
+      var milliseconds = date.getUTCMilliseconds();
+      var fractionalSeconds = Math.floor(milliseconds * Math.pow(10, numberOfDigits - 3));
+      return addLeadingZeros(fractionalSeconds, token.length);
+    }
+  };
+  var lightFormatters = formatters$2;
+
+  var dayPeriodEnum = {
+    am: 'am',
+    pm: 'pm',
+    midnight: 'midnight',
+    noon: 'noon',
+    morning: 'morning',
+    afternoon: 'afternoon',
+    evening: 'evening',
+    night: 'night'
+  };
+  /*
+   * |     | Unit                           |     | Unit                           |
+   * |-----|--------------------------------|-----|--------------------------------|
+   * |  a  | AM, PM                         |  A* | Milliseconds in day            |
+   * |  b  | AM, PM, noon, midnight         |  B  | Flexible day period            |
+   * |  c  | Stand-alone local day of week  |  C* | Localized hour w/ day period   |
+   * |  d  | Day of month                   |  D  | Day of year                    |
+   * |  e  | Local day of week              |  E  | Day of week                    |
+   * |  f  |                                |  F* | Day of week in month           |
+   * |  g* | Modified Julian day            |  G  | Era                            |
+   * |  h  | Hour [1-12]                    |  H  | Hour [0-23]                    |
+   * |  i! | ISO day of week                |  I! | ISO week of year               |
+   * |  j* | Localized hour w/ day period   |  J* | Localized hour w/o day period  |
+   * |  k  | Hour [1-24]                    |  K  | Hour [0-11]                    |
+   * |  l* | (deprecated)                   |  L  | Stand-alone month              |
+   * |  m  | Minute                         |  M  | Month                          |
+   * |  n  |                                |  N  |                                |
+   * |  o! | Ordinal number modifier        |  O  | Timezone (GMT)                 |
+   * |  p! | Long localized time            |  P! | Long localized date            |
+   * |  q  | Stand-alone quarter            |  Q  | Quarter                        |
+   * |  r* | Related Gregorian year         |  R! | ISO week-numbering year        |
+   * |  s  | Second                         |  S  | Fraction of second             |
+   * |  t! | Seconds timestamp              |  T! | Milliseconds timestamp         |
+   * |  u  | Extended year                  |  U* | Cyclic year                    |
+   * |  v* | Timezone (generic non-locat.)  |  V* | Timezone (location)            |
+   * |  w  | Local week of year             |  W* | Week of month                  |
+   * |  x  | Timezone (ISO-8601 w/o Z)      |  X  | Timezone (ISO-8601)            |
+   * |  y  | Year (abs)                     |  Y  | Local week-numbering year      |
+   * |  z  | Timezone (specific non-locat.) |  Z* | Timezone (aliases)             |
+   *
+   * Letters marked by * are not implemented but reserved by Unicode standard.
+   *
+   * Letters marked by ! are non-standard, but implemented by date-fns:
+   * - `o` modifies the previous token to turn it into an ordinal (see `format` docs)
+   * - `i` is ISO day of week. For `i` and `ii` is returns numeric ISO week days,
+   *   i.e. 7 for Sunday, 1 for Monday, etc.
+   * - `I` is ISO week of year, as opposed to `w` which is local week of year.
+   * - `R` is ISO week-numbering year, as opposed to `Y` which is local week-numbering year.
+   *   `R` is supposed to be used in conjunction with `I` and `i`
+   *   for universal ISO week-numbering date, whereas
+   *   `Y` is supposed to be used in conjunction with `w` and `e`
+   *   for week-numbering date specific to the locale.
+   * - `P` is long localized date format
+   * - `p` is long localized time format
+   */
+
+  var formatters = {
+    // Era
+    G: function G(date, token, localize) {
+      var era = date.getUTCFullYear() > 0 ? 1 : 0;
+      switch (token) {
+        // AD, BC
+        case 'G':
+        case 'GG':
+        case 'GGG':
+          return localize.era(era, {
+            width: 'abbreviated'
+          });
+        // A, B
+        case 'GGGGG':
+          return localize.era(era, {
+            width: 'narrow'
+          });
+        // Anno Domini, Before Christ
+        case 'GGGG':
+        default:
+          return localize.era(era, {
+            width: 'wide'
+          });
+      }
+    },
+    // Year
+    y: function y(date, token, localize) {
+      // Ordinal number
+      if (token === 'yo') {
+        var signedYear = date.getUTCFullYear();
+        // Returns 1 for 1 BC (which is year 0 in JavaScript)
+        var year = signedYear > 0 ? signedYear : 1 - signedYear;
+        return localize.ordinalNumber(year, {
+          unit: 'year'
+        });
+      }
+      return lightFormatters.y(date, token);
+    },
+    // Local week-numbering year
+    Y: function Y(date, token, localize, options) {
+      var signedWeekYear = getUTCWeekYear(date, options);
+      // Returns 1 for 1 BC (which is year 0 in JavaScript)
+      var weekYear = signedWeekYear > 0 ? signedWeekYear : 1 - signedWeekYear;
+
+      // Two digit year
+      if (token === 'YY') {
+        var twoDigitYear = weekYear % 100;
+        return addLeadingZeros(twoDigitYear, 2);
+      }
+
+      // Ordinal number
+      if (token === 'Yo') {
+        return localize.ordinalNumber(weekYear, {
+          unit: 'year'
+        });
+      }
+
+      // Padding
+      return addLeadingZeros(weekYear, token.length);
+    },
+    // ISO week-numbering year
+    R: function R(date, token) {
+      var isoWeekYear = getUTCISOWeekYear(date);
+
+      // Padding
+      return addLeadingZeros(isoWeekYear, token.length);
+    },
+    // Extended year. This is a single number designating the year of this calendar system.
+    // The main difference between `y` and `u` localizers are B.C. years:
+    // | Year | `y` | `u` |
+    // |------|-----|-----|
+    // | AC 1 |   1 |   1 |
+    // | BC 1 |   1 |   0 |
+    // | BC 2 |   2 |  -1 |
+    // Also `yy` always returns the last two digits of a year,
+    // while `uu` pads single digit years to 2 characters and returns other years unchanged.
+    u: function u(date, token) {
+      var year = date.getUTCFullYear();
+      return addLeadingZeros(year, token.length);
+    },
+    // Quarter
+    Q: function Q(date, token, localize) {
+      var quarter = Math.ceil((date.getUTCMonth() + 1) / 3);
+      switch (token) {
+        // 1, 2, 3, 4
+        case 'Q':
+          return String(quarter);
+        // 01, 02, 03, 04
+        case 'QQ':
+          return addLeadingZeros(quarter, 2);
+        // 1st, 2nd, 3rd, 4th
+        case 'Qo':
+          return localize.ordinalNumber(quarter, {
+            unit: 'quarter'
+          });
+        // Q1, Q2, Q3, Q4
+        case 'QQQ':
+          return localize.quarter(quarter, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        // 1, 2, 3, 4 (narrow quarter; could be not numerical)
+        case 'QQQQQ':
+          return localize.quarter(quarter, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        // 1st quarter, 2nd quarter, ...
+        case 'QQQQ':
+        default:
+          return localize.quarter(quarter, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // Stand-alone quarter
+    q: function q(date, token, localize) {
+      var quarter = Math.ceil((date.getUTCMonth() + 1) / 3);
+      switch (token) {
+        // 1, 2, 3, 4
+        case 'q':
+          return String(quarter);
+        // 01, 02, 03, 04
+        case 'qq':
+          return addLeadingZeros(quarter, 2);
+        // 1st, 2nd, 3rd, 4th
+        case 'qo':
+          return localize.ordinalNumber(quarter, {
+            unit: 'quarter'
+          });
+        // Q1, Q2, Q3, Q4
+        case 'qqq':
+          return localize.quarter(quarter, {
+            width: 'abbreviated',
+            context: 'standalone'
+          });
+        // 1, 2, 3, 4 (narrow quarter; could be not numerical)
+        case 'qqqqq':
+          return localize.quarter(quarter, {
+            width: 'narrow',
+            context: 'standalone'
+          });
+        // 1st quarter, 2nd quarter, ...
+        case 'qqqq':
+        default:
+          return localize.quarter(quarter, {
+            width: 'wide',
+            context: 'standalone'
+          });
+      }
+    },
+    // Month
+    M: function M(date, token, localize) {
+      var month = date.getUTCMonth();
+      switch (token) {
+        case 'M':
+        case 'MM':
+          return lightFormatters.M(date, token);
+        // 1st, 2nd, ..., 12th
+        case 'Mo':
+          return localize.ordinalNumber(month + 1, {
+            unit: 'month'
+          });
+        // Jan, Feb, ..., Dec
+        case 'MMM':
+          return localize.month(month, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        // J, F, ..., D
+        case 'MMMMM':
+          return localize.month(month, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        // January, February, ..., December
+        case 'MMMM':
+        default:
+          return localize.month(month, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // Stand-alone month
+    L: function L(date, token, localize) {
+      var month = date.getUTCMonth();
+      switch (token) {
+        // 1, 2, ..., 12
+        case 'L':
+          return String(month + 1);
+        // 01, 02, ..., 12
+        case 'LL':
+          return addLeadingZeros(month + 1, 2);
+        // 1st, 2nd, ..., 12th
+        case 'Lo':
+          return localize.ordinalNumber(month + 1, {
+            unit: 'month'
+          });
+        // Jan, Feb, ..., Dec
+        case 'LLL':
+          return localize.month(month, {
+            width: 'abbreviated',
+            context: 'standalone'
+          });
+        // J, F, ..., D
+        case 'LLLLL':
+          return localize.month(month, {
+            width: 'narrow',
+            context: 'standalone'
+          });
+        // January, February, ..., December
+        case 'LLLL':
+        default:
+          return localize.month(month, {
+            width: 'wide',
+            context: 'standalone'
+          });
+      }
+    },
+    // Local week of year
+    w: function w(date, token, localize, options) {
+      var week = getUTCWeek(date, options);
+      if (token === 'wo') {
+        return localize.ordinalNumber(week, {
+          unit: 'week'
+        });
+      }
+      return addLeadingZeros(week, token.length);
+    },
+    // ISO week of year
+    I: function I(date, token, localize) {
+      var isoWeek = getUTCISOWeek(date);
+      if (token === 'Io') {
+        return localize.ordinalNumber(isoWeek, {
+          unit: 'week'
+        });
+      }
+      return addLeadingZeros(isoWeek, token.length);
+    },
+    // Day of the month
+    d: function d(date, token, localize) {
+      if (token === 'do') {
+        return localize.ordinalNumber(date.getUTCDate(), {
+          unit: 'date'
+        });
+      }
+      return lightFormatters.d(date, token);
+    },
+    // Day of year
+    D: function D(date, token, localize) {
+      var dayOfYear = getUTCDayOfYear(date);
+      if (token === 'Do') {
+        return localize.ordinalNumber(dayOfYear, {
+          unit: 'dayOfYear'
+        });
+      }
+      return addLeadingZeros(dayOfYear, token.length);
+    },
+    // Day of week
+    E: function E(date, token, localize) {
+      var dayOfWeek = date.getUTCDay();
+      switch (token) {
+        // Tue
+        case 'E':
+        case 'EE':
+        case 'EEE':
+          return localize.day(dayOfWeek, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        // T
+        case 'EEEEE':
+          return localize.day(dayOfWeek, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        // Tu
+        case 'EEEEEE':
+          return localize.day(dayOfWeek, {
+            width: 'short',
+            context: 'formatting'
+          });
+        // Tuesday
+        case 'EEEE':
+        default:
+          return localize.day(dayOfWeek, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // Local day of week
+    e: function e(date, token, localize, options) {
+      var dayOfWeek = date.getUTCDay();
+      var localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
+      switch (token) {
+        // Numerical value (Nth day of week with current locale or weekStartsOn)
+        case 'e':
+          return String(localDayOfWeek);
+        // Padded numerical value
+        case 'ee':
+          return addLeadingZeros(localDayOfWeek, 2);
+        // 1st, 2nd, ..., 7th
+        case 'eo':
+          return localize.ordinalNumber(localDayOfWeek, {
+            unit: 'day'
+          });
+        case 'eee':
+          return localize.day(dayOfWeek, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        // T
+        case 'eeeee':
+          return localize.day(dayOfWeek, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        // Tu
+        case 'eeeeee':
+          return localize.day(dayOfWeek, {
+            width: 'short',
+            context: 'formatting'
+          });
+        // Tuesday
+        case 'eeee':
+        default:
+          return localize.day(dayOfWeek, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // Stand-alone local day of week
+    c: function c(date, token, localize, options) {
+      var dayOfWeek = date.getUTCDay();
+      var localDayOfWeek = (dayOfWeek - options.weekStartsOn + 8) % 7 || 7;
+      switch (token) {
+        // Numerical value (same as in `e`)
+        case 'c':
+          return String(localDayOfWeek);
+        // Padded numerical value
+        case 'cc':
+          return addLeadingZeros(localDayOfWeek, token.length);
+        // 1st, 2nd, ..., 7th
+        case 'co':
+          return localize.ordinalNumber(localDayOfWeek, {
+            unit: 'day'
+          });
+        case 'ccc':
+          return localize.day(dayOfWeek, {
+            width: 'abbreviated',
+            context: 'standalone'
+          });
+        // T
+        case 'ccccc':
+          return localize.day(dayOfWeek, {
+            width: 'narrow',
+            context: 'standalone'
+          });
+        // Tu
+        case 'cccccc':
+          return localize.day(dayOfWeek, {
+            width: 'short',
+            context: 'standalone'
+          });
+        // Tuesday
+        case 'cccc':
+        default:
+          return localize.day(dayOfWeek, {
+            width: 'wide',
+            context: 'standalone'
+          });
+      }
+    },
+    // ISO day of week
+    i: function i(date, token, localize) {
+      var dayOfWeek = date.getUTCDay();
+      var isoDayOfWeek = dayOfWeek === 0 ? 7 : dayOfWeek;
+      switch (token) {
+        // 2
+        case 'i':
+          return String(isoDayOfWeek);
+        // 02
+        case 'ii':
+          return addLeadingZeros(isoDayOfWeek, token.length);
+        // 2nd
+        case 'io':
+          return localize.ordinalNumber(isoDayOfWeek, {
+            unit: 'day'
+          });
+        // Tue
+        case 'iii':
+          return localize.day(dayOfWeek, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        // T
+        case 'iiiii':
+          return localize.day(dayOfWeek, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        // Tu
+        case 'iiiiii':
+          return localize.day(dayOfWeek, {
+            width: 'short',
+            context: 'formatting'
+          });
+        // Tuesday
+        case 'iiii':
+        default:
+          return localize.day(dayOfWeek, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // AM or PM
+    a: function a(date, token, localize) {
+      var hours = date.getUTCHours();
+      var dayPeriodEnumValue = hours / 12 >= 1 ? 'pm' : 'am';
+      switch (token) {
+        case 'a':
+        case 'aa':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        case 'aaa':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'abbreviated',
+            context: 'formatting'
+          }).toLowerCase();
+        case 'aaaaa':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        case 'aaaa':
+        default:
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // AM, PM, midnight, noon
+    b: function b(date, token, localize) {
+      var hours = date.getUTCHours();
+      var dayPeriodEnumValue;
+      if (hours === 12) {
+        dayPeriodEnumValue = dayPeriodEnum.noon;
+      } else if (hours === 0) {
+        dayPeriodEnumValue = dayPeriodEnum.midnight;
+      } else {
+        dayPeriodEnumValue = hours / 12 >= 1 ? 'pm' : 'am';
+      }
+      switch (token) {
+        case 'b':
+        case 'bb':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        case 'bbb':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'abbreviated',
+            context: 'formatting'
+          }).toLowerCase();
+        case 'bbbbb':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        case 'bbbb':
+        default:
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // in the morning, in the afternoon, in the evening, at night
+    B: function B(date, token, localize) {
+      var hours = date.getUTCHours();
+      var dayPeriodEnumValue;
+      if (hours >= 17) {
+        dayPeriodEnumValue = dayPeriodEnum.evening;
+      } else if (hours >= 12) {
+        dayPeriodEnumValue = dayPeriodEnum.afternoon;
+      } else if (hours >= 4) {
+        dayPeriodEnumValue = dayPeriodEnum.morning;
+      } else {
+        dayPeriodEnumValue = dayPeriodEnum.night;
+      }
+      switch (token) {
+        case 'B':
+        case 'BB':
+        case 'BBB':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'abbreviated',
+            context: 'formatting'
+          });
+        case 'BBBBB':
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'narrow',
+            context: 'formatting'
+          });
+        case 'BBBB':
+        default:
+          return localize.dayPeriod(dayPeriodEnumValue, {
+            width: 'wide',
+            context: 'formatting'
+          });
+      }
+    },
+    // Hour [1-12]
+    h: function h(date, token, localize) {
+      if (token === 'ho') {
+        var hours = date.getUTCHours() % 12;
+        if (hours === 0) hours = 12;
+        return localize.ordinalNumber(hours, {
+          unit: 'hour'
+        });
+      }
+      return lightFormatters.h(date, token);
+    },
+    // Hour [0-23]
+    H: function H(date, token, localize) {
+      if (token === 'Ho') {
+        return localize.ordinalNumber(date.getUTCHours(), {
+          unit: 'hour'
+        });
+      }
+      return lightFormatters.H(date, token);
+    },
+    // Hour [0-11]
+    K: function K(date, token, localize) {
+      var hours = date.getUTCHours() % 12;
+      if (token === 'Ko') {
+        return localize.ordinalNumber(hours, {
+          unit: 'hour'
+        });
+      }
+      return addLeadingZeros(hours, token.length);
+    },
+    // Hour [1-24]
+    k: function k(date, token, localize) {
+      var hours = date.getUTCHours();
+      if (hours === 0) hours = 24;
+      if (token === 'ko') {
+        return localize.ordinalNumber(hours, {
+          unit: 'hour'
+        });
+      }
+      return addLeadingZeros(hours, token.length);
+    },
+    // Minute
+    m: function m(date, token, localize) {
+      if (token === 'mo') {
+        return localize.ordinalNumber(date.getUTCMinutes(), {
+          unit: 'minute'
+        });
+      }
+      return lightFormatters.m(date, token);
+    },
+    // Second
+    s: function s(date, token, localize) {
+      if (token === 'so') {
+        return localize.ordinalNumber(date.getUTCSeconds(), {
+          unit: 'second'
+        });
+      }
+      return lightFormatters.s(date, token);
+    },
+    // Fraction of second
+    S: function S(date, token) {
+      return lightFormatters.S(date, token);
+    },
+    // Timezone (ISO-8601. If offset is 0, output is always `'Z'`)
+    X: function X(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timezoneOffset = originalDate.getTimezoneOffset();
+      if (timezoneOffset === 0) {
+        return 'Z';
+      }
+      switch (token) {
+        // Hours and optional minutes
+        case 'X':
+          return formatTimezoneWithOptionalMinutes(timezoneOffset);
+
+        // Hours, minutes and optional seconds without `:` delimiter
+        // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+        // so this token always has the same output as `XX`
+        case 'XXXX':
+        case 'XX':
+          // Hours and minutes without `:` delimiter
+          return formatTimezone(timezoneOffset);
+
+        // Hours, minutes and optional seconds with `:` delimiter
+        // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+        // so this token always has the same output as `XXX`
+        case 'XXXXX':
+        case 'XXX': // Hours and minutes with `:` delimiter
+        default:
+          return formatTimezone(timezoneOffset, ':');
+      }
+    },
+    // Timezone (ISO-8601. If offset is 0, output is `'+00:00'` or equivalent)
+    x: function x(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timezoneOffset = originalDate.getTimezoneOffset();
+      switch (token) {
+        // Hours and optional minutes
+        case 'x':
+          return formatTimezoneWithOptionalMinutes(timezoneOffset);
+
+        // Hours, minutes and optional seconds without `:` delimiter
+        // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+        // so this token always has the same output as `xx`
+        case 'xxxx':
+        case 'xx':
+          // Hours and minutes without `:` delimiter
+          return formatTimezone(timezoneOffset);
+
+        // Hours, minutes and optional seconds with `:` delimiter
+        // Note: neither ISO-8601 nor JavaScript supports seconds in timezone offsets
+        // so this token always has the same output as `xxx`
+        case 'xxxxx':
+        case 'xxx': // Hours and minutes with `:` delimiter
+        default:
+          return formatTimezone(timezoneOffset, ':');
+      }
+    },
+    // Timezone (GMT)
+    O: function O(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timezoneOffset = originalDate.getTimezoneOffset();
+      switch (token) {
+        // Short
+        case 'O':
+        case 'OO':
+        case 'OOO':
+          return 'GMT' + formatTimezoneShort(timezoneOffset, ':');
+        // Long
+        case 'OOOO':
+        default:
+          return 'GMT' + formatTimezone(timezoneOffset, ':');
+      }
+    },
+    // Timezone (specific non-location)
+    z: function z(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timezoneOffset = originalDate.getTimezoneOffset();
+      switch (token) {
+        // Short
+        case 'z':
+        case 'zz':
+        case 'zzz':
+          return 'GMT' + formatTimezoneShort(timezoneOffset, ':');
+        // Long
+        case 'zzzz':
+        default:
+          return 'GMT' + formatTimezone(timezoneOffset, ':');
+      }
+    },
+    // Seconds timestamp
+    t: function t(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timestamp = Math.floor(originalDate.getTime() / 1000);
+      return addLeadingZeros(timestamp, token.length);
+    },
+    // Milliseconds timestamp
+    T: function T(date, token, _localize, options) {
+      var originalDate = options._originalDate || date;
+      var timestamp = originalDate.getTime();
+      return addLeadingZeros(timestamp, token.length);
+    }
+  };
+  function formatTimezoneShort(offset, dirtyDelimiter) {
+    var sign = offset > 0 ? '-' : '+';
+    var absOffset = Math.abs(offset);
+    var hours = Math.floor(absOffset / 60);
+    var minutes = absOffset % 60;
+    if (minutes === 0) {
+      return sign + String(hours);
+    }
+    var delimiter = dirtyDelimiter || '';
+    return sign + String(hours) + delimiter + addLeadingZeros(minutes, 2);
+  }
+  function formatTimezoneWithOptionalMinutes(offset, dirtyDelimiter) {
+    if (offset % 60 === 0) {
+      var sign = offset > 0 ? '-' : '+';
+      return sign + addLeadingZeros(Math.abs(offset) / 60, 2);
+    }
+    return formatTimezone(offset, dirtyDelimiter);
+  }
+  function formatTimezone(offset, dirtyDelimiter) {
+    var delimiter = dirtyDelimiter || '';
+    var sign = offset > 0 ? '-' : '+';
+    var absOffset = Math.abs(offset);
+    var hours = addLeadingZeros(Math.floor(absOffset / 60), 2);
+    var minutes = addLeadingZeros(absOffset % 60, 2);
+    return sign + hours + delimiter + minutes;
+  }
+  var formatters$1 = formatters;
+
+  var dateLongFormatter = function dateLongFormatter(pattern, formatLong) {
+    switch (pattern) {
+      case 'P':
+        return formatLong.date({
+          width: 'short'
+        });
+      case 'PP':
+        return formatLong.date({
+          width: 'medium'
+        });
+      case 'PPP':
+        return formatLong.date({
+          width: 'long'
+        });
+      case 'PPPP':
+      default:
+        return formatLong.date({
+          width: 'full'
+        });
+    }
+  };
+  var timeLongFormatter = function timeLongFormatter(pattern, formatLong) {
+    switch (pattern) {
+      case 'p':
+        return formatLong.time({
+          width: 'short'
+        });
+      case 'pp':
+        return formatLong.time({
+          width: 'medium'
+        });
+      case 'ppp':
+        return formatLong.time({
+          width: 'long'
+        });
+      case 'pppp':
+      default:
+        return formatLong.time({
+          width: 'full'
+        });
+    }
+  };
+  var dateTimeLongFormatter = function dateTimeLongFormatter(pattern, formatLong) {
+    var matchResult = pattern.match(/(P+)(p+)?/) || [];
+    var datePattern = matchResult[1];
+    var timePattern = matchResult[2];
+    if (!timePattern) {
+      return dateLongFormatter(pattern, formatLong);
+    }
+    var dateTimeFormat;
+    switch (datePattern) {
+      case 'P':
+        dateTimeFormat = formatLong.dateTime({
+          width: 'short'
+        });
+        break;
+      case 'PP':
+        dateTimeFormat = formatLong.dateTime({
+          width: 'medium'
+        });
+        break;
+      case 'PPP':
+        dateTimeFormat = formatLong.dateTime({
+          width: 'long'
+        });
+        break;
+      case 'PPPP':
+      default:
+        dateTimeFormat = formatLong.dateTime({
+          width: 'full'
+        });
+        break;
+    }
+    return dateTimeFormat.replace('{{date}}', dateLongFormatter(datePattern, formatLong)).replace('{{time}}', timeLongFormatter(timePattern, formatLong));
+  };
+  var longFormatters = {
+    p: timeLongFormatter,
+    P: dateTimeLongFormatter
+  };
+  var longFormatters$1 = longFormatters;
+
+  /**
+   * Google Chrome as of 67.0.3396.87 introduced timezones with offset that includes seconds.
+   * They usually appear for dates that denote time before the timezones were introduced
+   * (e.g. for 'Europe/Prague' timezone the offset is GMT+00:57:44 before 1 October 1891
+   * and GMT+01:00:00 after that date)
+   *
+   * Date#getTimezoneOffset returns the offset in minutes and would return 57 for the example above,
+   * which would lead to incorrect calculations.
+   *
+   * This function returns the timezone offset in milliseconds that takes seconds in account.
+   */
+  function getTimezoneOffsetInMilliseconds(date) {
+    var utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds()));
+    utcDate.setUTCFullYear(date.getFullYear());
+    return date.getTime() - utcDate.getTime();
+  }
+
+  var protectedDayOfYearTokens = ['D', 'DD'];
+  var protectedWeekYearTokens = ['YY', 'YYYY'];
+  function isProtectedDayOfYearToken(token) {
+    return protectedDayOfYearTokens.indexOf(token) !== -1;
+  }
+  function isProtectedWeekYearToken(token) {
+    return protectedWeekYearTokens.indexOf(token) !== -1;
+  }
+  function throwProtectedError(token, format, input) {
+    if (token === 'YYYY') {
+      throw new RangeError("Use `yyyy` instead of `YYYY` (in `".concat(format, "`) for formatting years to the input `").concat(input, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
+    } else if (token === 'YY') {
+      throw new RangeError("Use `yy` instead of `YY` (in `".concat(format, "`) for formatting years to the input `").concat(input, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
+    } else if (token === 'D') {
+      throw new RangeError("Use `d` instead of `D` (in `".concat(format, "`) for formatting days of the month to the input `").concat(input, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
+    } else if (token === 'DD') {
+      throw new RangeError("Use `dd` instead of `DD` (in `".concat(format, "`) for formatting days of the month to the input `").concat(input, "`; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md"));
+    }
+  }
+
+  var formatDistanceLocale = {
+    lessThanXSeconds: {
+      one: 'less than a second',
+      other: 'less than {{count}} seconds'
+    },
+    xSeconds: {
+      one: '1 second',
+      other: '{{count}} seconds'
+    },
+    halfAMinute: 'half a minute',
+    lessThanXMinutes: {
+      one: 'less than a minute',
+      other: 'less than {{count}} minutes'
+    },
+    xMinutes: {
+      one: '1 minute',
+      other: '{{count}} minutes'
+    },
+    aboutXHours: {
+      one: 'about 1 hour',
+      other: 'about {{count}} hours'
+    },
+    xHours: {
+      one: '1 hour',
+      other: '{{count}} hours'
+    },
+    xDays: {
+      one: '1 day',
+      other: '{{count}} days'
+    },
+    aboutXWeeks: {
+      one: 'about 1 week',
+      other: 'about {{count}} weeks'
+    },
+    xWeeks: {
+      one: '1 week',
+      other: '{{count}} weeks'
+    },
+    aboutXMonths: {
+      one: 'about 1 month',
+      other: 'about {{count}} months'
+    },
+    xMonths: {
+      one: '1 month',
+      other: '{{count}} months'
+    },
+    aboutXYears: {
+      one: 'about 1 year',
+      other: 'about {{count}} years'
+    },
+    xYears: {
+      one: '1 year',
+      other: '{{count}} years'
+    },
+    overXYears: {
+      one: 'over 1 year',
+      other: 'over {{count}} years'
+    },
+    almostXYears: {
+      one: 'almost 1 year',
+      other: 'almost {{count}} years'
+    }
+  };
+  var formatDistance = function formatDistance(token, count, options) {
+    var result;
+    var tokenValue = formatDistanceLocale[token];
+    if (typeof tokenValue === 'string') {
+      result = tokenValue;
+    } else if (count === 1) {
+      result = tokenValue.one;
+    } else {
+      result = tokenValue.other.replace('{{count}}', count.toString());
+    }
+    if (options !== null && options !== void 0 && options.addSuffix) {
+      if (options.comparison && options.comparison > 0) {
+        return 'in ' + result;
+      } else {
+        return result + ' ago';
+      }
+    }
+    return result;
+  };
+  var formatDistance$1 = formatDistance;
+
+  function buildFormatLongFn(args) {
+    return function () {
+      var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+      // TODO: Remove String()
+      var width = options.width ? String(options.width) : args.defaultWidth;
+      var format = args.formats[width] || args.formats[args.defaultWidth];
+      return format;
+    };
+  }
+
+  var dateFormats = {
+    full: 'EEEE, MMMM do, y',
+    long: 'MMMM do, y',
+    medium: 'MMM d, y',
+    short: 'MM/dd/yyyy'
+  };
+  var timeFormats = {
+    full: 'h:mm:ss a zzzz',
+    long: 'h:mm:ss a z',
+    medium: 'h:mm:ss a',
+    short: 'h:mm a'
+  };
+  var dateTimeFormats = {
+    full: "{{date}} 'at' {{time}}",
+    long: "{{date}} 'at' {{time}}",
+    medium: '{{date}}, {{time}}',
+    short: '{{date}}, {{time}}'
+  };
+  var formatLong = {
+    date: buildFormatLongFn({
+      formats: dateFormats,
+      defaultWidth: 'full'
+    }),
+    time: buildFormatLongFn({
+      formats: timeFormats,
+      defaultWidth: 'full'
+    }),
+    dateTime: buildFormatLongFn({
+      formats: dateTimeFormats,
+      defaultWidth: 'full'
+    })
+  };
+  var formatLong$1 = formatLong;
+
+  var formatRelativeLocale = {
+    lastWeek: "'last' eeee 'at' p",
+    yesterday: "'yesterday at' p",
+    today: "'today at' p",
+    tomorrow: "'tomorrow at' p",
+    nextWeek: "eeee 'at' p",
+    other: 'P'
+  };
+  var formatRelative = function formatRelative(token, _date, _baseDate, _options) {
+    return formatRelativeLocale[token];
+  };
+  var formatRelative$1 = formatRelative;
+
+  function buildLocalizeFn(args) {
+    return function (dirtyIndex, options) {
+      var context = options !== null && options !== void 0 && options.context ? String(options.context) : 'standalone';
+      var valuesArray;
+      if (context === 'formatting' && args.formattingValues) {
+        var defaultWidth = args.defaultFormattingWidth || args.defaultWidth;
+        var width = options !== null && options !== void 0 && options.width ? String(options.width) : defaultWidth;
+        valuesArray = args.formattingValues[width] || args.formattingValues[defaultWidth];
+      } else {
+        var _defaultWidth = args.defaultWidth;
+        var _width = options !== null && options !== void 0 && options.width ? String(options.width) : args.defaultWidth;
+        valuesArray = args.values[_width] || args.values[_defaultWidth];
+      }
+      var index = args.argumentCallback ? args.argumentCallback(dirtyIndex) : dirtyIndex;
+      // @ts-ignore: For some reason TypeScript just don't want to match it, no matter how hard we try. I challenge you to try to remove it!
+      return valuesArray[index];
+    };
+  }
+
+  var eraValues = {
+    narrow: ['B', 'A'],
+    abbreviated: ['BC', 'AD'],
+    wide: ['Before Christ', 'Anno Domini']
+  };
+  var quarterValues = {
+    narrow: ['1', '2', '3', '4'],
+    abbreviated: ['Q1', 'Q2', 'Q3', 'Q4'],
+    wide: ['1st quarter', '2nd quarter', '3rd quarter', '4th quarter']
+  };
+
+  // Note: in English, the names of days of the week and months are capitalized.
+  // If you are making a new locale based on this one, check if the same is true for the language you're working on.
+  // Generally, formatted dates should look like they are in the middle of a sentence,
+  // e.g. in Spanish language the weekdays and months should be in the lowercase.
+  var monthValues = {
+    narrow: ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'],
+    abbreviated: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    wide: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  };
+  var dayValues = {
+    narrow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+    short: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+    abbreviated: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    wide: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  };
+  var dayPeriodValues = {
+    narrow: {
+      am: 'a',
+      pm: 'p',
+      midnight: 'mi',
+      noon: 'n',
+      morning: 'morning',
+      afternoon: 'afternoon',
+      evening: 'evening',
+      night: 'night'
+    },
+    abbreviated: {
+      am: 'AM',
+      pm: 'PM',
+      midnight: 'midnight',
+      noon: 'noon',
+      morning: 'morning',
+      afternoon: 'afternoon',
+      evening: 'evening',
+      night: 'night'
+    },
+    wide: {
+      am: 'a.m.',
+      pm: 'p.m.',
+      midnight: 'midnight',
+      noon: 'noon',
+      morning: 'morning',
+      afternoon: 'afternoon',
+      evening: 'evening',
+      night: 'night'
+    }
+  };
+  var formattingDayPeriodValues = {
+    narrow: {
+      am: 'a',
+      pm: 'p',
+      midnight: 'mi',
+      noon: 'n',
+      morning: 'in the morning',
+      afternoon: 'in the afternoon',
+      evening: 'in the evening',
+      night: 'at night'
+    },
+    abbreviated: {
+      am: 'AM',
+      pm: 'PM',
+      midnight: 'midnight',
+      noon: 'noon',
+      morning: 'in the morning',
+      afternoon: 'in the afternoon',
+      evening: 'in the evening',
+      night: 'at night'
+    },
+    wide: {
+      am: 'a.m.',
+      pm: 'p.m.',
+      midnight: 'midnight',
+      noon: 'noon',
+      morning: 'in the morning',
+      afternoon: 'in the afternoon',
+      evening: 'in the evening',
+      night: 'at night'
+    }
+  };
+  var ordinalNumber = function ordinalNumber(dirtyNumber, _options) {
+    var number = Number(dirtyNumber);
+
+    // If ordinal numbers depend on context, for example,
+    // if they are different for different grammatical genders,
+    // use `options.unit`.
+    //
+    // `unit` can be 'year', 'quarter', 'month', 'week', 'date', 'dayOfYear',
+    // 'day', 'hour', 'minute', 'second'.
+
+    var rem100 = number % 100;
+    if (rem100 > 20 || rem100 < 10) {
+      switch (rem100 % 10) {
+        case 1:
+          return number + 'st';
+        case 2:
+          return number + 'nd';
+        case 3:
+          return number + 'rd';
+      }
+    }
+    return number + 'th';
+  };
+  var localize = {
+    ordinalNumber: ordinalNumber,
+    era: buildLocalizeFn({
+      values: eraValues,
+      defaultWidth: 'wide'
+    }),
+    quarter: buildLocalizeFn({
+      values: quarterValues,
+      defaultWidth: 'wide',
+      argumentCallback: function argumentCallback(quarter) {
+        return quarter - 1;
+      }
+    }),
+    month: buildLocalizeFn({
+      values: monthValues,
+      defaultWidth: 'wide'
+    }),
+    day: buildLocalizeFn({
+      values: dayValues,
+      defaultWidth: 'wide'
+    }),
+    dayPeriod: buildLocalizeFn({
+      values: dayPeriodValues,
+      defaultWidth: 'wide',
+      formattingValues: formattingDayPeriodValues,
+      defaultFormattingWidth: 'wide'
+    })
+  };
+  var localize$1 = localize;
+
+  function buildMatchFn(args) {
+    return function (string) {
+      var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      var width = options.width;
+      var matchPattern = width && args.matchPatterns[width] || args.matchPatterns[args.defaultMatchWidth];
+      var matchResult = string.match(matchPattern);
+      if (!matchResult) {
+        return null;
+      }
+      var matchedString = matchResult[0];
+      var parsePatterns = width && args.parsePatterns[width] || args.parsePatterns[args.defaultParseWidth];
+      var key = Array.isArray(parsePatterns) ? findIndex(parsePatterns, function (pattern) {
+        return pattern.test(matchedString);
+      }) : findKey(parsePatterns, function (pattern) {
+        return pattern.test(matchedString);
+      });
+      var value;
+      value = args.valueCallback ? args.valueCallback(key) : key;
+      value = options.valueCallback ? options.valueCallback(value) : value;
+      var rest = string.slice(matchedString.length);
+      return {
+        value: value,
+        rest: rest
+      };
+    };
+  }
+  function findKey(object, predicate) {
+    for (var key in object) {
+      if (object.hasOwnProperty(key) && predicate(object[key])) {
+        return key;
+      }
+    }
+    return undefined;
+  }
+  function findIndex(array, predicate) {
+    for (var key = 0; key < array.length; key++) {
+      if (predicate(array[key])) {
+        return key;
+      }
+    }
+    return undefined;
+  }
+
+  function buildMatchPatternFn(args) {
+    return function (string) {
+      var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      var matchResult = string.match(args.matchPattern);
+      if (!matchResult) return null;
+      var matchedString = matchResult[0];
+      var parseResult = string.match(args.parsePattern);
+      if (!parseResult) return null;
+      var value = args.valueCallback ? args.valueCallback(parseResult[0]) : parseResult[0];
+      value = options.valueCallback ? options.valueCallback(value) : value;
+      var rest = string.slice(matchedString.length);
+      return {
+        value: value,
+        rest: rest
+      };
+    };
+  }
+
+  var matchOrdinalNumberPattern = /^(\d+)(th|st|nd|rd)?/i;
+  var parseOrdinalNumberPattern = /\d+/i;
+  var matchEraPatterns = {
+    narrow: /^(b|a)/i,
+    abbreviated: /^(b\.?\s?c\.?|b\.?\s?c\.?\s?e\.?|a\.?\s?d\.?|c\.?\s?e\.?)/i,
+    wide: /^(before christ|before common era|anno domini|common era)/i
+  };
+  var parseEraPatterns = {
+    any: [/^b/i, /^(a|c)/i]
+  };
+  var matchQuarterPatterns = {
+    narrow: /^[1234]/i,
+    abbreviated: /^q[1234]/i,
+    wide: /^[1234](th|st|nd|rd)? quarter/i
+  };
+  var parseQuarterPatterns = {
+    any: [/1/i, /2/i, /3/i, /4/i]
+  };
+  var matchMonthPatterns = {
+    narrow: /^[jfmasond]/i,
+    abbreviated: /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i,
+    wide: /^(january|february|march|april|may|june|july|august|september|october|november|december)/i
+  };
+  var parseMonthPatterns = {
+    narrow: [/^j/i, /^f/i, /^m/i, /^a/i, /^m/i, /^j/i, /^j/i, /^a/i, /^s/i, /^o/i, /^n/i, /^d/i],
+    any: [/^ja/i, /^f/i, /^mar/i, /^ap/i, /^may/i, /^jun/i, /^jul/i, /^au/i, /^s/i, /^o/i, /^n/i, /^d/i]
+  };
+  var matchDayPatterns = {
+    narrow: /^[smtwf]/i,
+    short: /^(su|mo|tu|we|th|fr|sa)/i,
+    abbreviated: /^(sun|mon|tue|wed|thu|fri|sat)/i,
+    wide: /^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)/i
+  };
+  var parseDayPatterns = {
+    narrow: [/^s/i, /^m/i, /^t/i, /^w/i, /^t/i, /^f/i, /^s/i],
+    any: [/^su/i, /^m/i, /^tu/i, /^w/i, /^th/i, /^f/i, /^sa/i]
+  };
+  var matchDayPeriodPatterns = {
+    narrow: /^(a|p|mi|n|(in the|at) (morning|afternoon|evening|night))/i,
+    any: /^([ap]\.?\s?m\.?|midnight|noon|(in the|at) (morning|afternoon|evening|night))/i
+  };
+  var parseDayPeriodPatterns = {
+    any: {
+      am: /^a/i,
+      pm: /^p/i,
+      midnight: /^mi/i,
+      noon: /^no/i,
+      morning: /morning/i,
+      afternoon: /afternoon/i,
+      evening: /evening/i,
+      night: /night/i
+    }
+  };
+  var match = {
+    ordinalNumber: buildMatchPatternFn({
+      matchPattern: matchOrdinalNumberPattern,
+      parsePattern: parseOrdinalNumberPattern,
+      valueCallback: function valueCallback(value) {
+        return parseInt(value, 10);
+      }
+    }),
+    era: buildMatchFn({
+      matchPatterns: matchEraPatterns,
+      defaultMatchWidth: 'wide',
+      parsePatterns: parseEraPatterns,
+      defaultParseWidth: 'any'
+    }),
+    quarter: buildMatchFn({
+      matchPatterns: matchQuarterPatterns,
+      defaultMatchWidth: 'wide',
+      parsePatterns: parseQuarterPatterns,
+      defaultParseWidth: 'any',
+      valueCallback: function valueCallback(index) {
+        return index + 1;
+      }
+    }),
+    month: buildMatchFn({
+      matchPatterns: matchMonthPatterns,
+      defaultMatchWidth: 'wide',
+      parsePatterns: parseMonthPatterns,
+      defaultParseWidth: 'any'
+    }),
+    day: buildMatchFn({
+      matchPatterns: matchDayPatterns,
+      defaultMatchWidth: 'wide',
+      parsePatterns: parseDayPatterns,
+      defaultParseWidth: 'any'
+    }),
+    dayPeriod: buildMatchFn({
+      matchPatterns: matchDayPeriodPatterns,
+      defaultMatchWidth: 'any',
+      parsePatterns: parseDayPeriodPatterns,
+      defaultParseWidth: 'any'
+    })
+  };
+  var match$1 = match;
+
+  /**
+   * @type {Locale}
+   * @category Locales
+   * @summary English locale (United States).
+   * @language English
+   * @iso-639-2 eng
+   * @author Sasha Koss [@kossnocorp]{@link https://github.com/kossnocorp}
+   * @author Lesha Koss [@leshakoss]{@link https://github.com/leshakoss}
+   */
+  var locale = {
+    code: 'en-US',
+    formatDistance: formatDistance$1,
+    formatLong: formatLong$1,
+    formatRelative: formatRelative$1,
+    localize: localize$1,
+    match: match$1,
+    options: {
+      weekStartsOn: 0 /* Sunday */,
+      firstWeekContainsDate: 1
+    }
+  };
+  var defaultLocale = locale;
+
+  // - [yYQqMLwIdDecihHKkms]o matches any available ordinal number token
+  //   (one of the certain letters followed by `o`)
+  // - (\w)\1* matches any sequences of the same letter
+  // - '' matches two quote characters in a row
+  // - '(''|[^'])+('|$) matches anything surrounded by two quote characters ('),
+  //   except a single quote symbol, which ends the sequence.
+  //   Two quote characters do not end the sequence.
+  //   If there is no matching single quote
+  //   then the sequence will continue until the end of the string.
+  // - . matches any single character unmatched by previous parts of the RegExps
+  var formattingTokensRegExp = /[yYQqMLwIdDecihHKkms]o|(\w)\1*|''|'(''|[^'])+('|$)|./g;
+
+  // This RegExp catches symbols escaped by quotes, and also
+  // sequences of symbols P, p, and the combinations like `PPPPPPPppppp`
+  var longFormattingTokensRegExp = /P+p+|P+|p+|''|'(''|[^'])+('|$)|./g;
+  var escapedStringRegExp = /^'([^]*?)'?$/;
+  var doubleQuoteRegExp = /''/g;
+  var unescapedLatinCharacterRegExp = /[a-zA-Z]/;
+
+  /**
+   * @name format
+   * @category Common Helpers
+   * @summary Format the date.
+   *
+   * @description
+   * Return the formatted date string in the given format. The result may vary by locale.
+   *
+   * > ⚠️ Please note that the `format` tokens differ from Moment.js and other libraries.
+   * > See: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   *
+   * The characters wrapped between two single quotes characters (') are escaped.
+   * Two single quotes in a row, whether inside or outside a quoted sequence, represent a 'real' single quote.
+   * (see the last example)
+   *
+   * Format of the string is based on Unicode Technical Standard #35:
+   * https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table
+   * with a few additions (see note 7 below the table).
+   *
+   * Accepted patterns:
+   * | Unit                            | Pattern | Result examples                   | Notes |
+   * |---------------------------------|---------|-----------------------------------|-------|
+   * | Era                             | G..GGG  | AD, BC                            |       |
+   * |                                 | GGGG    | Anno Domini, Before Christ        | 2     |
+   * |                                 | GGGGG   | A, B                              |       |
+   * | Calendar year                   | y       | 44, 1, 1900, 2017                 | 5     |
+   * |                                 | yo      | 44th, 1st, 0th, 17th              | 5,7   |
+   * |                                 | yy      | 44, 01, 00, 17                    | 5     |
+   * |                                 | yyy     | 044, 001, 1900, 2017              | 5     |
+   * |                                 | yyyy    | 0044, 0001, 1900, 2017            | 5     |
+   * |                                 | yyyyy   | ...                               | 3,5   |
+   * | Local week-numbering year       | Y       | 44, 1, 1900, 2017                 | 5     |
+   * |                                 | Yo      | 44th, 1st, 1900th, 2017th         | 5,7   |
+   * |                                 | YY      | 44, 01, 00, 17                    | 5,8   |
+   * |                                 | YYY     | 044, 001, 1900, 2017              | 5     |
+   * |                                 | YYYY    | 0044, 0001, 1900, 2017            | 5,8   |
+   * |                                 | YYYYY   | ...                               | 3,5   |
+   * | ISO week-numbering year         | R       | -43, 0, 1, 1900, 2017             | 5,7   |
+   * |                                 | RR      | -43, 00, 01, 1900, 2017           | 5,7   |
+   * |                                 | RRR     | -043, 000, 001, 1900, 2017        | 5,7   |
+   * |                                 | RRRR    | -0043, 0000, 0001, 1900, 2017     | 5,7   |
+   * |                                 | RRRRR   | ...                               | 3,5,7 |
+   * | Extended year                   | u       | -43, 0, 1, 1900, 2017             | 5     |
+   * |                                 | uu      | -43, 01, 1900, 2017               | 5     |
+   * |                                 | uuu     | -043, 001, 1900, 2017             | 5     |
+   * |                                 | uuuu    | -0043, 0001, 1900, 2017           | 5     |
+   * |                                 | uuuuu   | ...                               | 3,5   |
+   * | Quarter (formatting)            | Q       | 1, 2, 3, 4                        |       |
+   * |                                 | Qo      | 1st, 2nd, 3rd, 4th                | 7     |
+   * |                                 | QQ      | 01, 02, 03, 04                    |       |
+   * |                                 | QQQ     | Q1, Q2, Q3, Q4                    |       |
+   * |                                 | QQQQ    | 1st quarter, 2nd quarter, ...     | 2     |
+   * |                                 | QQQQQ   | 1, 2, 3, 4                        | 4     |
+   * | Quarter (stand-alone)           | q       | 1, 2, 3, 4                        |       |
+   * |                                 | qo      | 1st, 2nd, 3rd, 4th                | 7     |
+   * |                                 | qq      | 01, 02, 03, 04                    |       |
+   * |                                 | qqq     | Q1, Q2, Q3, Q4                    |       |
+   * |                                 | qqqq    | 1st quarter, 2nd quarter, ...     | 2     |
+   * |                                 | qqqqq   | 1, 2, 3, 4                        | 4     |
+   * | Month (formatting)              | M       | 1, 2, ..., 12                     |       |
+   * |                                 | Mo      | 1st, 2nd, ..., 12th               | 7     |
+   * |                                 | MM      | 01, 02, ..., 12                   |       |
+   * |                                 | MMM     | Jan, Feb, ..., Dec                |       |
+   * |                                 | MMMM    | January, February, ..., December  | 2     |
+   * |                                 | MMMMM   | J, F, ..., D                      |       |
+   * | Month (stand-alone)             | L       | 1, 2, ..., 12                     |       |
+   * |                                 | Lo      | 1st, 2nd, ..., 12th               | 7     |
+   * |                                 | LL      | 01, 02, ..., 12                   |       |
+   * |                                 | LLL     | Jan, Feb, ..., Dec                |       |
+   * |                                 | LLLL    | January, February, ..., December  | 2     |
+   * |                                 | LLLLL   | J, F, ..., D                      |       |
+   * | Local week of year              | w       | 1, 2, ..., 53                     |       |
+   * |                                 | wo      | 1st, 2nd, ..., 53th               | 7     |
+   * |                                 | ww      | 01, 02, ..., 53                   |       |
+   * | ISO week of year                | I       | 1, 2, ..., 53                     | 7     |
+   * |                                 | Io      | 1st, 2nd, ..., 53th               | 7     |
+   * |                                 | II      | 01, 02, ..., 53                   | 7     |
+   * | Day of month                    | d       | 1, 2, ..., 31                     |       |
+   * |                                 | do      | 1st, 2nd, ..., 31st               | 7     |
+   * |                                 | dd      | 01, 02, ..., 31                   |       |
+   * | Day of year                     | D       | 1, 2, ..., 365, 366               | 9     |
+   * |                                 | Do      | 1st, 2nd, ..., 365th, 366th       | 7     |
+   * |                                 | DD      | 01, 02, ..., 365, 366             | 9     |
+   * |                                 | DDD     | 001, 002, ..., 365, 366           |       |
+   * |                                 | DDDD    | ...                               | 3     |
+   * | Day of week (formatting)        | E..EEE  | Mon, Tue, Wed, ..., Sun           |       |
+   * |                                 | EEEE    | Monday, Tuesday, ..., Sunday      | 2     |
+   * |                                 | EEEEE   | M, T, W, T, F, S, S               |       |
+   * |                                 | EEEEEE  | Mo, Tu, We, Th, Fr, Sa, Su        |       |
+   * | ISO day of week (formatting)    | i       | 1, 2, 3, ..., 7                   | 7     |
+   * |                                 | io      | 1st, 2nd, ..., 7th                | 7     |
+   * |                                 | ii      | 01, 02, ..., 07                   | 7     |
+   * |                                 | iii     | Mon, Tue, Wed, ..., Sun           | 7     |
+   * |                                 | iiii    | Monday, Tuesday, ..., Sunday      | 2,7   |
+   * |                                 | iiiii   | M, T, W, T, F, S, S               | 7     |
+   * |                                 | iiiiii  | Mo, Tu, We, Th, Fr, Sa, Su        | 7     |
+   * | Local day of week (formatting)  | e       | 2, 3, 4, ..., 1                   |       |
+   * |                                 | eo      | 2nd, 3rd, ..., 1st                | 7     |
+   * |                                 | ee      | 02, 03, ..., 01                   |       |
+   * |                                 | eee     | Mon, Tue, Wed, ..., Sun           |       |
+   * |                                 | eeee    | Monday, Tuesday, ..., Sunday      | 2     |
+   * |                                 | eeeee   | M, T, W, T, F, S, S               |       |
+   * |                                 | eeeeee  | Mo, Tu, We, Th, Fr, Sa, Su        |       |
+   * | Local day of week (stand-alone) | c       | 2, 3, 4, ..., 1                   |       |
+   * |                                 | co      | 2nd, 3rd, ..., 1st                | 7     |
+   * |                                 | cc      | 02, 03, ..., 01                   |       |
+   * |                                 | ccc     | Mon, Tue, Wed, ..., Sun           |       |
+   * |                                 | cccc    | Monday, Tuesday, ..., Sunday      | 2     |
+   * |                                 | ccccc   | M, T, W, T, F, S, S               |       |
+   * |                                 | cccccc  | Mo, Tu, We, Th, Fr, Sa, Su        |       |
+   * | AM, PM                          | a..aa   | AM, PM                            |       |
+   * |                                 | aaa     | am, pm                            |       |
+   * |                                 | aaaa    | a.m., p.m.                        | 2     |
+   * |                                 | aaaaa   | a, p                              |       |
+   * | AM, PM, noon, midnight          | b..bb   | AM, PM, noon, midnight            |       |
+   * |                                 | bbb     | am, pm, noon, midnight            |       |
+   * |                                 | bbbb    | a.m., p.m., noon, midnight        | 2     |
+   * |                                 | bbbbb   | a, p, n, mi                       |       |
+   * | Flexible day period             | B..BBB  | at night, in the morning, ...     |       |
+   * |                                 | BBBB    | at night, in the morning, ...     | 2     |
+   * |                                 | BBBBB   | at night, in the morning, ...     |       |
+   * | Hour [1-12]                     | h       | 1, 2, ..., 11, 12                 |       |
+   * |                                 | ho      | 1st, 2nd, ..., 11th, 12th         | 7     |
+   * |                                 | hh      | 01, 02, ..., 11, 12               |       |
+   * | Hour [0-23]                     | H       | 0, 1, 2, ..., 23                  |       |
+   * |                                 | Ho      | 0th, 1st, 2nd, ..., 23rd          | 7     |
+   * |                                 | HH      | 00, 01, 02, ..., 23               |       |
+   * | Hour [0-11]                     | K       | 1, 2, ..., 11, 0                  |       |
+   * |                                 | Ko      | 1st, 2nd, ..., 11th, 0th          | 7     |
+   * |                                 | KK      | 01, 02, ..., 11, 00               |       |
+   * | Hour [1-24]                     | k       | 24, 1, 2, ..., 23                 |       |
+   * |                                 | ko      | 24th, 1st, 2nd, ..., 23rd         | 7     |
+   * |                                 | kk      | 24, 01, 02, ..., 23               |       |
+   * | Minute                          | m       | 0, 1, ..., 59                     |       |
+   * |                                 | mo      | 0th, 1st, ..., 59th               | 7     |
+   * |                                 | mm      | 00, 01, ..., 59                   |       |
+   * | Second                          | s       | 0, 1, ..., 59                     |       |
+   * |                                 | so      | 0th, 1st, ..., 59th               | 7     |
+   * |                                 | ss      | 00, 01, ..., 59                   |       |
+   * | Fraction of second              | S       | 0, 1, ..., 9                      |       |
+   * |                                 | SS      | 00, 01, ..., 99                   |       |
+   * |                                 | SSS     | 000, 001, ..., 999                |       |
+   * |                                 | SSSS    | ...                               | 3     |
+   * | Timezone (ISO-8601 w/ Z)        | X       | -08, +0530, Z                     |       |
+   * |                                 | XX      | -0800, +0530, Z                   |       |
+   * |                                 | XXX     | -08:00, +05:30, Z                 |       |
+   * |                                 | XXXX    | -0800, +0530, Z, +123456          | 2     |
+   * |                                 | XXXXX   | -08:00, +05:30, Z, +12:34:56      |       |
+   * | Timezone (ISO-8601 w/o Z)       | x       | -08, +0530, +00                   |       |
+   * |                                 | xx      | -0800, +0530, +0000               |       |
+   * |                                 | xxx     | -08:00, +05:30, +00:00            | 2     |
+   * |                                 | xxxx    | -0800, +0530, +0000, +123456      |       |
+   * |                                 | xxxxx   | -08:00, +05:30, +00:00, +12:34:56 |       |
+   * | Timezone (GMT)                  | O...OOO | GMT-8, GMT+5:30, GMT+0            |       |
+   * |                                 | OOOO    | GMT-08:00, GMT+05:30, GMT+00:00   | 2     |
+   * | Timezone (specific non-locat.)  | z...zzz | GMT-8, GMT+5:30, GMT+0            | 6     |
+   * |                                 | zzzz    | GMT-08:00, GMT+05:30, GMT+00:00   | 2,6   |
+   * | Seconds timestamp               | t       | 512969520                         | 7     |
+   * |                                 | tt      | ...                               | 3,7   |
+   * | Milliseconds timestamp          | T       | 512969520900                      | 7     |
+   * |                                 | TT      | ...                               | 3,7   |
+   * | Long localized date             | P       | 04/29/1453                        | 7     |
+   * |                                 | PP      | Apr 29, 1453                      | 7     |
+   * |                                 | PPP     | April 29th, 1453                  | 7     |
+   * |                                 | PPPP    | Friday, April 29th, 1453          | 2,7   |
+   * | Long localized time             | p       | 12:00 AM                          | 7     |
+   * |                                 | pp      | 12:00:00 AM                       | 7     |
+   * |                                 | ppp     | 12:00:00 AM GMT+2                 | 7     |
+   * |                                 | pppp    | 12:00:00 AM GMT+02:00             | 2,7   |
+   * | Combination of date and time    | Pp      | 04/29/1453, 12:00 AM              | 7     |
+   * |                                 | PPpp    | Apr 29, 1453, 12:00:00 AM         | 7     |
+   * |                                 | PPPppp  | April 29th, 1453 at ...           | 7     |
+   * |                                 | PPPPpppp| Friday, April 29th, 1453 at ...   | 2,7   |
+   * Notes:
+   * 1. "Formatting" units (e.g. formatting quarter) in the default en-US locale
+   *    are the same as "stand-alone" units, but are different in some languages.
+   *    "Formatting" units are declined according to the rules of the language
+   *    in the context of a date. "Stand-alone" units are always nominative singular:
+   *
+   *    `format(new Date(2017, 10, 6), 'do LLLL', {locale: cs}) //=> '6. listopad'`
+   *
+   *    `format(new Date(2017, 10, 6), 'do MMMM', {locale: cs}) //=> '6. listopadu'`
+   *
+   * 2. Any sequence of the identical letters is a pattern, unless it is escaped by
+   *    the single quote characters (see below).
+   *    If the sequence is longer than listed in table (e.g. `EEEEEEEEEEE`)
+   *    the output will be the same as default pattern for this unit, usually
+   *    the longest one (in case of ISO weekdays, `EEEE`). Default patterns for units
+   *    are marked with "2" in the last column of the table.
+   *
+   *    `format(new Date(2017, 10, 6), 'MMM') //=> 'Nov'`
+   *
+   *    `format(new Date(2017, 10, 6), 'MMMM') //=> 'November'`
+   *
+   *    `format(new Date(2017, 10, 6), 'MMMMM') //=> 'N'`
+   *
+   *    `format(new Date(2017, 10, 6), 'MMMMMM') //=> 'November'`
+   *
+   *    `format(new Date(2017, 10, 6), 'MMMMMMM') //=> 'November'`
+   *
+   * 3. Some patterns could be unlimited length (such as `yyyyyyyy`).
+   *    The output will be padded with zeros to match the length of the pattern.
+   *
+   *    `format(new Date(2017, 10, 6), 'yyyyyyyy') //=> '00002017'`
+   *
+   * 4. `QQQQQ` and `qqqqq` could be not strictly numerical in some locales.
+   *    These tokens represent the shortest form of the quarter.
+   *
+   * 5. The main difference between `y` and `u` patterns are B.C. years:
+   *
+   *    | Year | `y` | `u` |
+   *    |------|-----|-----|
+   *    | AC 1 |   1 |   1 |
+   *    | BC 1 |   1 |   0 |
+   *    | BC 2 |   2 |  -1 |
+   *
+   *    Also `yy` always returns the last two digits of a year,
+   *    while `uu` pads single digit years to 2 characters and returns other years unchanged:
+   *
+   *    | Year | `yy` | `uu` |
+   *    |------|------|------|
+   *    | 1    |   01 |   01 |
+   *    | 14   |   14 |   14 |
+   *    | 376  |   76 |  376 |
+   *    | 1453 |   53 | 1453 |
+   *
+   *    The same difference is true for local and ISO week-numbering years (`Y` and `R`),
+   *    except local week-numbering years are dependent on `options.weekStartsOn`
+   *    and `options.firstWeekContainsDate` (compare [getISOWeekYear]{@link https://date-fns.org/docs/getISOWeekYear}
+   *    and [getWeekYear]{@link https://date-fns.org/docs/getWeekYear}).
+   *
+   * 6. Specific non-location timezones are currently unavailable in `date-fns`,
+   *    so right now these tokens fall back to GMT timezones.
+   *
+   * 7. These patterns are not in the Unicode Technical Standard #35:
+   *    - `i`: ISO day of week
+   *    - `I`: ISO week of year
+   *    - `R`: ISO week-numbering year
+   *    - `t`: seconds timestamp
+   *    - `T`: milliseconds timestamp
+   *    - `o`: ordinal number modifier
+   *    - `P`: long localized date
+   *    - `p`: long localized time
+   *
+   * 8. `YY` and `YYYY` tokens represent week-numbering years but they are often confused with years.
+   *    You should enable `options.useAdditionalWeekYearTokens` to use them. See: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   *
+   * 9. `D` and `DD` tokens represent days of the year but they are often confused with days of the month.
+   *    You should enable `options.useAdditionalDayOfYearTokens` to use them. See: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   *
+   * @param {Date|Number} date - the original date
+   * @param {String} format - the string of tokens
+   * @param {Object} [options] - an object with options.
+   * @param {Locale} [options.locale=defaultLocale] - the locale object. See [Locale]{@link https://date-fns.org/docs/Locale}
+   * @param {0|1|2|3|4|5|6} [options.weekStartsOn=0] - the index of the first day of the week (0 - Sunday)
+   * @param {Number} [options.firstWeekContainsDate=1] - the day of January, which is
+   * @param {Boolean} [options.useAdditionalWeekYearTokens=false] - if true, allows usage of the week-numbering year tokens `YY` and `YYYY`;
+   *   see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @param {Boolean} [options.useAdditionalDayOfYearTokens=false] - if true, allows usage of the day of year tokens `D` and `DD`;
+   *   see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @returns {String} the formatted date string
+   * @throws {TypeError} 2 arguments required
+   * @throws {RangeError} `date` must not be Invalid Date
+   * @throws {RangeError} `options.locale` must contain `localize` property
+   * @throws {RangeError} `options.locale` must contain `formatLong` property
+   * @throws {RangeError} `options.weekStartsOn` must be between 0 and 6
+   * @throws {RangeError} `options.firstWeekContainsDate` must be between 1 and 7
+   * @throws {RangeError} use `yyyy` instead of `YYYY` for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @throws {RangeError} use `yy` instead of `YY` for formatting years using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @throws {RangeError} use `d` instead of `D` for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @throws {RangeError} use `dd` instead of `DD` for formatting days of the month using [format provided] to the input [input provided]; see: https://github.com/date-fns/date-fns/blob/master/docs/unicodeTokens.md
+   * @throws {RangeError} format string contains an unescaped latin alphabet character
+   *
+   * @example
+   * // Represent 11 February 2014 in middle-endian format:
+   * const result = format(new Date(2014, 1, 11), 'MM/dd/yyyy')
+   * //=> '02/11/2014'
+   *
+   * @example
+   * // Represent 2 July 2014 in Esperanto:
+   * import { eoLocale } from 'date-fns/locale/eo'
+   * const result = format(new Date(2014, 6, 2), "do 'de' MMMM yyyy", {
+   *   locale: eoLocale
+   * })
+   * //=> '2-a de julio 2014'
+   *
+   * @example
+   * // Escape string by single quote characters:
+   * const result = format(new Date(2014, 6, 2, 15), "h 'o''clock'")
+   * //=> "3 o'clock"
+   */
+
+  function format(dirtyDate, dirtyFormatStr, options) {
+    var _ref, _options$locale, _ref2, _ref3, _ref4, _options$firstWeekCon, _options$locale2, _options$locale2$opti, _defaultOptions$local, _defaultOptions$local2, _ref5, _ref6, _ref7, _options$weekStartsOn, _options$locale3, _options$locale3$opti, _defaultOptions$local3, _defaultOptions$local4;
+    requiredArgs(2, arguments);
+    var formatStr = String(dirtyFormatStr);
+    var defaultOptions = getDefaultOptions();
+    var locale = (_ref = (_options$locale = options === null || options === void 0 ? void 0 : options.locale) !== null && _options$locale !== void 0 ? _options$locale : defaultOptions.locale) !== null && _ref !== void 0 ? _ref : defaultLocale;
+    var firstWeekContainsDate = toInteger((_ref2 = (_ref3 = (_ref4 = (_options$firstWeekCon = options === null || options === void 0 ? void 0 : options.firstWeekContainsDate) !== null && _options$firstWeekCon !== void 0 ? _options$firstWeekCon : options === null || options === void 0 ? void 0 : (_options$locale2 = options.locale) === null || _options$locale2 === void 0 ? void 0 : (_options$locale2$opti = _options$locale2.options) === null || _options$locale2$opti === void 0 ? void 0 : _options$locale2$opti.firstWeekContainsDate) !== null && _ref4 !== void 0 ? _ref4 : defaultOptions.firstWeekContainsDate) !== null && _ref3 !== void 0 ? _ref3 : (_defaultOptions$local = defaultOptions.locale) === null || _defaultOptions$local === void 0 ? void 0 : (_defaultOptions$local2 = _defaultOptions$local.options) === null || _defaultOptions$local2 === void 0 ? void 0 : _defaultOptions$local2.firstWeekContainsDate) !== null && _ref2 !== void 0 ? _ref2 : 1);
+
+    // Test if weekStartsOn is between 1 and 7 _and_ is not NaN
+    if (!(firstWeekContainsDate >= 1 && firstWeekContainsDate <= 7)) {
+      throw new RangeError('firstWeekContainsDate must be between 1 and 7 inclusively');
+    }
+    var weekStartsOn = toInteger((_ref5 = (_ref6 = (_ref7 = (_options$weekStartsOn = options === null || options === void 0 ? void 0 : options.weekStartsOn) !== null && _options$weekStartsOn !== void 0 ? _options$weekStartsOn : options === null || options === void 0 ? void 0 : (_options$locale3 = options.locale) === null || _options$locale3 === void 0 ? void 0 : (_options$locale3$opti = _options$locale3.options) === null || _options$locale3$opti === void 0 ? void 0 : _options$locale3$opti.weekStartsOn) !== null && _ref7 !== void 0 ? _ref7 : defaultOptions.weekStartsOn) !== null && _ref6 !== void 0 ? _ref6 : (_defaultOptions$local3 = defaultOptions.locale) === null || _defaultOptions$local3 === void 0 ? void 0 : (_defaultOptions$local4 = _defaultOptions$local3.options) === null || _defaultOptions$local4 === void 0 ? void 0 : _defaultOptions$local4.weekStartsOn) !== null && _ref5 !== void 0 ? _ref5 : 0);
+
+    // Test if weekStartsOn is between 0 and 6 _and_ is not NaN
+    if (!(weekStartsOn >= 0 && weekStartsOn <= 6)) {
+      throw new RangeError('weekStartsOn must be between 0 and 6 inclusively');
+    }
+    if (!locale.localize) {
+      throw new RangeError('locale must contain localize property');
+    }
+    if (!locale.formatLong) {
+      throw new RangeError('locale must contain formatLong property');
+    }
+    var originalDate = toDate(dirtyDate);
+    if (!isValid(originalDate)) {
+      throw new RangeError('Invalid time value');
+    }
+
+    // Convert the date in system timezone to the same date in UTC+00:00 timezone.
+    // This ensures that when UTC functions will be implemented, locales will be compatible with them.
+    // See an issue about UTC functions: https://github.com/date-fns/date-fns/issues/376
+    var timezoneOffset = getTimezoneOffsetInMilliseconds(originalDate);
+    var utcDate = subMilliseconds(originalDate, timezoneOffset);
+    var formatterOptions = {
+      firstWeekContainsDate: firstWeekContainsDate,
+      weekStartsOn: weekStartsOn,
+      locale: locale,
+      _originalDate: originalDate
+    };
+    var result = formatStr.match(longFormattingTokensRegExp).map(function (substring) {
+      var firstCharacter = substring[0];
+      if (firstCharacter === 'p' || firstCharacter === 'P') {
+        var longFormatter = longFormatters$1[firstCharacter];
+        return longFormatter(substring, locale.formatLong);
+      }
+      return substring;
+    }).join('').match(formattingTokensRegExp).map(function (substring) {
+      // Replace two single quote characters with one single quote character
+      if (substring === "''") {
+        return "'";
+      }
+      var firstCharacter = substring[0];
+      if (firstCharacter === "'") {
+        return cleanEscapedString(substring);
+      }
+      var formatter = formatters$1[firstCharacter];
+      if (formatter) {
+        if (!(options !== null && options !== void 0 && options.useAdditionalWeekYearTokens) && isProtectedWeekYearToken(substring)) {
+          throwProtectedError(substring, dirtyFormatStr, String(dirtyDate));
+        }
+        if (!(options !== null && options !== void 0 && options.useAdditionalDayOfYearTokens) && isProtectedDayOfYearToken(substring)) {
+          throwProtectedError(substring, dirtyFormatStr, String(dirtyDate));
+        }
+        return formatter(utcDate, substring, locale.localize, formatterOptions);
+      }
+      if (firstCharacter.match(unescapedLatinCharacterRegExp)) {
+        throw new RangeError('Format string contains an unescaped latin alphabet character `' + firstCharacter + '`');
+      }
+      return substring;
+    }).join('');
+    return result;
+  }
+  function cleanEscapedString(input) {
+    var matched = input.match(escapedStringRegExp);
+    if (!matched) {
+      return input;
+    }
+    return matched[1].replace(doubleQuoteRegExp, "'");
+  }
+
+  var eventLocalTime = function eventLocalTime() {
+    return {
+      'event:localHour': parseInt(format(new Date(), 'H'), 10),
+      'event:localDayOfWeek': parseInt(format(new Date(), 'i'), 10)
+    };
+  };
+
+  var eventProduct = function eventProduct(_config, _data, globalConfig) {
+    return {
+      'event:product': "".concat(globalConfig.product)
+    };
+  };
+
+  var eventRegion = function eventRegion(_config, _data, globalConfig) {
+    return {
+      'event:region': "".concat(globalConfig.region)
+    };
+  };
+
+  var eventRoute = function eventRoute(_config, data) {
+    if (!data.route) {
+      return null;
+    }
+    return {
+      'event:route': data.route
+    };
+  };
+
+  var eventType = function eventType(config) {
+    return {
+      'event:type': mapEventType(config.type)
+    };
+  };
+
+  function ownKeys$a(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$a(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$a(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$a(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var featureFlags = function featureFlags(config, _data, globalConfig) {
+    var _config$featureFlags;
+    var localFeatureFlags = ((_config$featureFlags = config.featureFlags) === null || _config$featureFlags === void 0 ? void 0 : _config$featureFlags.reduce(function (acc, ffName) {
+      acc[ffName] = globalConfig.ffClient.getValue(ffName);
+      return acc;
+    }, {})) || null;
+    if ((!globalConfig.featureFlags || Object.keys(globalConfig.featureFlags).length === 0) && (!localFeatureFlags || Object.keys(localFeatureFlags).length === 0)) {
+      return null;
+    }
+    return {
+      featureFlags: _objectSpread$a(_objectSpread$a({}, localFeatureFlags), globalConfig.featureFlags)
+    };
+  };
+
+  var hostname = function hostname(_config, _data, globalConfig) {
+    return {
+      hostname: globalConfig.hostname
+    };
+  };
+
+  var customEventMetrics = function customEventMetrics(config, data, globalConfig) {
+    var _config$slo, _config$histogram;
+    if (!isCustomConfig(config)) {
+      return null;
+    }
+    var payload = {
+      'metric:duration': Math.round(data.stop - data.start)
+    };
+    if (((_config$slo = config.slo) === null || _config$slo === void 0 ? void 0 : _config$slo.threshold) !== undefined) {
+      var _config$slo2, _config$slo3;
+      payload['metric:duration:slo'] = payload['metric:duration'] <= ((_config$slo2 = config.slo) === null || _config$slo2 === void 0 ? void 0 : _config$slo2.threshold);
+      payload['metric:duration:slo:threshold'] = (_config$slo3 = config.slo) === null || _config$slo3 === void 0 ? void 0 : _config$slo3.threshold;
+    }
+    if ((_config$histogram = config.histogram) !== null && _config$histogram !== void 0 && _config$histogram.duration) {
+      payload['metric:duration:histogramBuckets'] = config.histogram.duration;
+    } else if (globalConfig.histogram) {
+      payload['metric:duration:histogramBuckets'] = globalConfig.histogram.duration;
+    }
+    return payload;
+  };
+
+  var initialPageLoadMetrics = function initialPageLoadMetrics() {
+    var metrics = {};
+    performance.getEntriesByType('paint').forEach(function (entry) {
+      if (entry.name === 'first-paint') {
+        metrics['metric:fp'] = Math.round(entry.startTime);
+      }
+      if (entry.name === 'first-contentful-paint') {
+        metrics['metric:fcp'] = Math.round(entry.startTime);
+      }
+    });
+    return metrics;
+  };
+
+  var interactionMetrics = function interactionMetrics(config, data, globalConfig) {
+    var _config$histogram;
+    if (!isInteractionConfig(config)) {
+      return null;
+    }
+    var result = {
+      'metric:result': Math.round(data.stop - data.start)
+    };
+    if ((_config$histogram = config.histogram) !== null && _config$histogram !== void 0 && _config$histogram.result) {
+      result['metric:result:histogramBuckets'] = config.histogram.result;
+    } else if (globalConfig.histogram) {
+      var histogram = globalConfig.histogram;
+      if (histogram.result !== undefined) {
+        result['metric:result:histogramBuckets'] = histogram[BMInteractionMetrics.result];
+      }
+    }
+    if (config.slo && isInteractionMetricsSlo(config.slo) && config.slo.result) {
+      result['metric:result:slo'] = result['metric:result'] <= config.slo.result.threshold;
+      result['metric:result:slo:threshold'] = config.slo.result.threshold;
+    }
+    if (data.marks['feedback']) {
+      var _config$histogram2;
+      result['metric:response'] = Math.round((data.marks['feedback'] || data.stop) - data.start);
+      if ((_config$histogram2 = config.histogram) !== null && _config$histogram2 !== void 0 && _config$histogram2.response) {
+        result['metric:response:histogramBuckets'] = config.histogram[BMInteractionMetrics.response];
+      } else if (globalConfig.histogram) {
+        var _histogram = globalConfig.histogram;
+        if (_histogram.result !== undefined) {
+          result['metric:response:histogramBuckets'] = _histogram[BMInteractionMetrics.response];
+        }
+      }
+      if (config.slo && isInteractionMetricsSlo(config.slo) && config.slo.response) {
+        result['metric:response:slo'] = result['metric:response'] <= config.slo.response.threshold;
+        result['metric:response:slo:threshold'] = config.slo.response.threshold;
+      }
+    }
+    return result;
+  };
+
+  var navigationMetrics = function navigationMetrics() {
+    var entries = performance.getEntriesByType('navigation');
+    if (entries.length === 0) {
+      return null;
+    }
+    var navigation = entries[0];
+    var metrics = {
+      // From https://www.w3.org/TR/resource-timing/
+      redirectStart: Math.round(navigation.redirectStart),
+      redirectEnd: Math.round(navigation.redirectEnd),
+      fetchStart: Math.round(navigation.fetchStart),
+      domainLookupStart: Math.round(navigation.domainLookupStart),
+      domainLookupEnd: Math.round(navigation.domainLookupEnd),
+      connectStart: Math.round(navigation.connectStart),
+      connectEnd: Math.round(navigation.connectEnd),
+      secureConnectionStart: Math.round(navigation.secureConnectionStart),
+      requestStart: Math.round(navigation.requestStart),
+      responseStart: Math.round(navigation.responseStart),
+      responseEnd: Math.round(navigation.responseEnd),
+      encodedBodySize: Math.round(navigation.encodedBodySize),
+      decodedBodySize: Math.round(navigation.decodedBodySize),
+      transferSize: Math.round(navigation.transferSize),
+      // From https://www.w3.org/TR/navigation-timing-2/
+      redirectCount: navigation.redirectCount,
+      type: navigation.type,
+      unloadEventEnd: Math.round(navigation.unloadEventEnd),
+      unloadEventStart: Math.round(navigation.unloadEventStart),
+      workerStart: Math.round(navigation.workerStart)
+
+      // The following properties are ignored because they provided limited value on a modern stack (e.g. the content
+      // is usually rendered and interactive before the dom is fully parsed, dont't play well with streamed content...)
+      //   * domComplete
+      //   * domContentLoadedEventEnd
+      //   * domContentLoadedEventStart
+      //   * domInteractive
+      //   * loadEventEnd
+      //   * loadEventStart
+    };
+
+    return {
+      'metrics:navigation': metrics
+    };
+  };
+
+  var getThreshold$1 = function getThreshold(isInitial, metric) {
+    return isDetailedPageLoadSlo(metric) ? isInitial ? metric.initial.threshold : metric.transition.threshold : metric.threshold;
+  };
+  var getHistogram$1 = function getHistogram(isInitial, metric, histogram) {
+    return isInitial ? histogram.initial[metric] : histogram.transition[metric];
+  };
+  var pageLoadMetrics = function pageLoadMetrics(config, data, globalConfig) {
+    if (!isPageLoadConfig(config)) {
+      throw new Error('Browser Metrics: cannot gather page load data for non-page-load config');
+    }
+    var fmp = data.marks[BMPageLoadMetrics.fmp] || data.stop;
+    var result = {
+      'metric:fmp': Math.round(fmp - data.start),
+      'metric:tti': Math.round(data.stop - data.start)
+    };
+    if (config.histogram) {
+      result['metric:fmp:histogramBuckets'] = getHistogram$1(data.isInitial, BMPageLoadMetrics.fmp, config.histogram);
+      result['metric:tti:histogramBuckets'] = getHistogram$1(data.isInitial, BMPageLoadMetrics.tti, config.histogram);
+    } else if (globalConfig.histogram) {
+      var histogram = globalConfig.histogram;
+      result['metric:fmp:histogramBuckets'] = getHistogram$1(data.isInitial, BMPageLoadMetrics.fmp, histogram);
+      result['metric:tti:histogramBuckets'] = getHistogram$1(data.isInitial, BMPageLoadMetrics.tti, histogram);
+    }
+    if (config.slo && config.slo.fmp) {
+      var threshold = getThreshold$1(data.isInitial, config.slo.fmp);
+      result['metric:fmp:slo'] = result['metric:fmp'] <= threshold;
+      result['metric:fmp:slo:threshold'] = threshold;
+    }
+    if (config.slo && config.slo.tti) {
+      var _threshold = getThreshold$1(data.isInitial, config.slo.tti);
+      result['metric:tti:slo'] = result['metric:tti'] <= _threshold;
+      result['metric:tti:slo:threshold'] = _threshold;
+    }
+    return result;
+  };
+
+  var getThreshold = function getThreshold(isInitial, metric) {
+    return isDetailedPageSegmentLoadSlo(metric) ? isInitial ? metric.initial.threshold : metric.transition.threshold : metric.threshold;
+  };
+  var getHistogram = function getHistogram(isInitial, metric, histogram) {
+    return isInitial ? histogram.initial[metric] : histogram.transition[metric];
+  };
+  var pageSegmentLoadMetrics = function pageSegmentLoadMetrics(config, data, globalConfig) {
+    var _config$slo, _config$slo2;
+    if (!isPageSegmentLoadConfig(config)) {
+      throw new Error('Browser Metrics: cannot gather page segment load data for non-page-segment-load config');
+    }
+    var fmp = data.marks[BMPageSegmentLoadMetrics.fmp] || data.stop;
+    var result = {
+      'metric:fmp': Math.round(fmp - data.start),
+      'metric:tti': Math.round(data.stop - data.start)
+    };
+    if (config.histogram) {
+      result['metric:fmp:histogramBuckets'] = getHistogram(data.isInitial, BMPageSegmentLoadMetrics.fmp, config.histogram);
+      result['metric:tti:histogramBuckets'] = getHistogram(data.isInitial, BMPageSegmentLoadMetrics.tti, config.histogram);
+    } else if (globalConfig.histogram) {
+      var histogram = globalConfig.histogram;
+      result['metric:fmp:histogramBuckets'] = getHistogram(data.isInitial, BMPageSegmentLoadMetrics.fmp, histogram);
+      result['metric:tti:histogramBuckets'] = getHistogram(data.isInitial, BMPageSegmentLoadMetrics.tti, histogram);
+    }
+    if ((_config$slo = config.slo) !== null && _config$slo !== void 0 && _config$slo.fmp) {
+      var threshold = getThreshold(data.isInitial, config.slo.fmp);
+      result['metric:fmp:slo'] = result['metric:fmp'] <= threshold;
+      result['metric:fmp:slo:threshold'] = threshold;
+    }
+    if ((_config$slo2 = config.slo) !== null && _config$slo2 !== void 0 && _config$slo2.tti) {
+      var _threshold = getThreshold(data.isInitial, config.slo.tti);
+      result['metric:tti:slo'] = result['metric:tti'] <= _threshold;
+      result['metric:tti:slo:threshold'] = _threshold;
+    }
+    if (config.includePageLoadTimings === PageSegmentPageLoadMetricsOptions.IF_PRESENT || config.includePageLoadTimings === PageSegmentPageLoadMetricsOptions.WAIT_UNTIL_PRESENT) {
+      var pageLoadData = pageLoadMetaMetric.getData();
+      var _fmp = pageLoadData.stop !== null && pageLoadData.start !== null ? Math.round((pageLoadData.marks[BMPageLoadMetrics.fmp] || pageLoadData.stop) - pageLoadData.start) : null;
+      var tti = pageLoadData.stop !== null && pageLoadData.start !== null ? Math.round(pageLoadData.stop - pageLoadData.start) : null;
+      result['pageLoad'] = {
+        fmp: _fmp,
+        tti: tti
+      };
+    }
+    return result;
+  };
+
+  var pageVisibleValue = function pageVisibleValue(_config, data, globalConfig) {
+    var value = globalConfig.pageVisibleValueOrigin === PageVisibleValueOrigin.documentHidden ? !document.hidden || false : data.pageVisibleState === PageVisibleState.VISIBLE;
+    return {
+      'pageVisible:value': value
+    };
+  };
+
+  function ownKeys$9(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$9(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$9(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$9(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var webVitalsMetrics = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(config, data, globalConfig) {
+      var _globalConfig$webVita, _globalConfig$webVita2, _globalConfig$webVita3;
+      var pageVisibleState, setPageVisibleStateToMixed, ttciEnabled, webVitalMetrics;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            pageVisibleState = data.pageVisibleState;
+            setPageVisibleStateToMixed = function setPageVisibleStateToMixed() {
+              pageVisibleState = PageVisibleState.MIXED;
+            };
+            visibilityChangeObserver.subscribe(setPageVisibleStateToMixed);
+            ttciEnabled = ((_globalConfig$webVita = globalConfig.webVitals) === null || _globalConfig$webVita === void 0 ? void 0 : _globalConfig$webVita.ttciEnabled) !== undefined ? (_globalConfig$webVita2 = globalConfig.webVitals) === null || _globalConfig$webVita2 === void 0 ? void 0 : _globalConfig$webVita2.ttciEnabled : true;
+            _context.next = 6;
+            return webVitalsMetricCustomTimeout(ttciEnabled, ((_globalConfig$webVita3 = globalConfig.webVitals) === null || _globalConfig$webVita3 === void 0 ? void 0 : _globalConfig$webVita3.timeout) || 30000);
+          case 6:
+            webVitalMetrics = _context.sent;
+            visibilityChangeObserver.unsubscribe(setPageVisibleStateToMixed);
+            return _context.abrupt("return", _objectSpread$9(_objectSpread$9({}, webVitalMetrics), {}, {
+              'pageVisible:state': pageVisibleState
+            }, pageVisibleValue(config, data, globalConfig)));
+          case 9:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return function webVitalsMetrics(_x, _x2, _x3) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+
+  // exported to allow testing
+  var webVitalsMetricCustomTimeout = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(ttciEnabled, timeout) {
+      var timeoutWindow;
+      return regenerator.wrap(function _callee2$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            _context2.next = 2;
+            return ttciEnabled ? webVitalsObserver.ttciDetermined : Promise.resolve();
+          case 2:
+            // wait up to $timeout ms longer for web-vitals until returning
+            timeoutWindow = new Promise(function (resolve) {
+              return setTimeout(resolve, timeout);
+            });
+            _context2.next = 5;
+            return Promise.race([timeoutWindow, webVitalsObserver.webVitalsDetermined]);
+          case 5:
+            return _context2.abrupt("return", webVitalsObserver.data);
+          case 6:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2);
+    }));
+    return function webVitalsMetricCustomTimeout(_x4, _x5) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+
+  var pageVisibleState = function pageVisibleState(_config, data) {
+    return {
+      'pageVisible:state': data.pageVisibleState
+    };
+  };
+
+  var productCustomData = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(_config, data, globalConfig) {
+      var result, pluginOutputs;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            if (!(!globalConfig.custom && !globalConfig.plugins)) {
+              _context.next = 2;
+              break;
+            }
+            return _context.abrupt("return", null);
+          case 2:
+            result = {};
+            if (globalConfig.custom) {
+              Object.entries(globalConfig.custom).forEach(function (_ref2) {
+                var _ref3 = _slicedToArray(_ref2, 2),
+                  key = _ref3[0],
+                  value = _ref3[1];
+                result["".concat(globalConfig.product, ":").concat(key)] = value;
+              });
+            }
+            if (!globalConfig.plugins) {
+              _context.next = 9;
+              break;
+            }
+            _context.next = 7;
+            return Promise.all(globalConfig.plugins.map(function (plugin) {
+              return plugin({
+                start: data.start,
+                stop: data.stop,
+                key: data.key
+              });
+            }));
+          case 7:
+            pluginOutputs = _context.sent;
+            pluginOutputs.forEach(function (pluginOutput) {
+              if (pluginOutput === null) {
+                return;
+              }
+              Object.entries(pluginOutput).forEach(function (_ref4) {
+                var _ref5 = _slicedToArray(_ref4, 2),
+                  key = _ref5[0],
+                  value = _ref5[1];
+                result["".concat(globalConfig.product, ":").concat(key)] = value;
+              });
+            });
+          case 9:
+            return _context.abrupt("return", result);
+          case 10:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return function productCustomData(_x, _x2, _x3) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+
+  var retrieveFeatureFlags = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(getFeatureFlags) {
+      var featureFlags;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            _context.prev = 0;
+            _context.next = 3;
+            return getFeatureFlags();
+          case 3:
+            featureFlags = _context.sent;
+            if (!featureFlags) {
+              _context.next = 6;
+              break;
+            }
+            return _context.abrupt("return", {
+              'ssr:featureFlags': featureFlags
+            });
+          case 6:
+            _context.next = 10;
+            break;
+          case 8:
+            _context.prev = 8;
+            _context.t0 = _context["catch"](0);
+          case 10:
+            return _context.abrupt("return", null);
+          case 11:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee, null, [[0, 8]]);
+    }));
+    return function retrieveFeatureFlags(_x) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  var ssrFeatureFlags = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(config, _data, globalConfig) {
+      var _globalConfig$ssr, _config$ssr, _globalConfig$ssr2, _config$ssr2;
+      var includeFeatureFlags;
+      return regenerator.wrap(function _callee2$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            if ((_globalConfig$ssr = globalConfig.ssr) !== null && _globalConfig$ssr !== void 0 && _globalConfig$ssr.getFeatureFlags) {
+              _context2.next = 2;
+              break;
+            }
+            return _context2.abrupt("return", null);
+          case 2:
+            includeFeatureFlags = ((_config$ssr = config.ssr) === null || _config$ssr === void 0 ? void 0 : _config$ssr.includeFeatureFlags) || ((_globalConfig$ssr2 = globalConfig.ssr) === null || _globalConfig$ssr2 === void 0 ? void 0 : _globalConfig$ssr2.includeFeatureFlags) || IncludeSSRFeatureFlagsConfig.WHEN_FMP;
+            if (!(includeFeatureFlags === IncludeSSRFeatureFlagsConfig.WHEN_AVAILABLE || (_config$ssr2 = config.ssr) !== null && _config$ssr2 !== void 0 && _config$ssr2.doneAsFmp && includeFeatureFlags === IncludeSSRFeatureFlagsConfig.WHEN_FMP)) {
+              _context2.next = 7;
+              break;
+            }
+            _context2.next = 6;
+            return retrieveFeatureFlags(globalConfig.ssr.getFeatureFlags);
+          case 6:
+            return _context2.abrupt("return", _context2.sent);
+          case 7:
+            return _context2.abrupt("return", null);
+          case 8:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee2);
+    }));
+    return function ssrFeatureFlags(_x2, _x3, _x4) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+
+  var ssrSuccess = function ssrSuccess(config, _data, globalConfig) {
+    if (config.ssr && config.ssr.doneAsFmp && globalConfig.ssr && globalConfig.ssr.getDoneMark && globalConfig.ssr.getDoneMark()) {
+      return {
+        'ssr:success': true
+      };
+    }
+    return null;
+  };
+
+  var es5 = {exports: {}};
+
+  (function (module, exports) {
+  !function (e, r) {
+    module.exports = r() ;
+  }(commonjsGlobal, function () {
+    return function (e) {
+      var r = {};
+      function t(n) {
+        if (r[n]) return r[n].exports;
+        var i = r[n] = {
+          i: n,
+          l: !1,
+          exports: {}
+        };
+        return e[n].call(i.exports, i, i.exports, t), i.l = !0, i.exports;
+      }
+      return t.m = e, t.c = r, t.d = function (e, r, n) {
+        t.o(e, r) || Object.defineProperty(e, r, {
+          enumerable: !0,
+          get: n
+        });
+      }, t.r = function (e) {
+        "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, {
+          value: "Module"
+        }), Object.defineProperty(e, "__esModule", {
+          value: !0
+        });
+      }, t.t = function (e, r) {
+        if (1 & r && (e = t(e)), 8 & r) return e;
+        if (4 & r && "object" == typeof e && e && e.__esModule) return e;
+        var n = Object.create(null);
+        if (t.r(n), Object.defineProperty(n, "default", {
+          enumerable: !0,
+          value: e
+        }), 2 & r && "string" != typeof e) for (var i in e) t.d(n, i, function (r) {
+          return e[r];
+        }.bind(null, i));
+        return n;
+      }, t.n = function (e) {
+        var r = e && e.__esModule ? function () {
+          return e.default;
+        } : function () {
+          return e;
+        };
+        return t.d(r, "a", r), r;
+      }, t.o = function (e, r) {
+        return Object.prototype.hasOwnProperty.call(e, r);
+      }, t.p = "", t(t.s = 0);
+    }([function (e, r, t) {
+
+      r.__esModule = !0, r.default = void 0;
+      var n,
+        i = (n = t(1)) && n.__esModule ? n : {
+          default: n
+        };
+      /*!
+       * Bowser - a browser detector
+       * https://github.com/lancedikson/bowser
+       * MIT License | (c) Dustin Diaz 2012-2015
+       * MIT License | (c) Denis Demchenko 2015-2019
+       */
+      var o = function () {
+        function e() {}
+        return e.getParser = function (e, r) {
+          if (void 0 === r && (r = !1), "string" != typeof e) throw new Error("UserAgent should be a string");
+          return new i.default(e, r);
+        }, e.parse = function (e) {
+          return new i.default(e).getResult();
+        }, e;
+      }();
+      r.default = o, e.exports = r.default;
+    }, function (e, r, t) {
+
+      r.__esModule = !0, r.default = void 0;
+      var n,
+        i = (n = t(2)) && n.__esModule ? n : {
+          default: n
+        };
+      var o = function () {
+        function e(e, r) {
+          if (void 0 === r && (r = !1), null == e || "" === e) throw new Error("UserAgent parameter can't be empty");
+          this._ua = e, this.parsedResult = {}, !0 !== r && this.parse();
+        }
+        var r = e.prototype;
+        return r.getUA = function () {
+          return this._ua;
+        }, r.test = function (e) {
+          return e.test(this._ua);
+        }, r.parseBrowser = function () {
+          var e = this;
+          this.parsedResult.browser = {};
+          var r = i.default.find(function (r) {
+            if ("function" == typeof r.test) return r.test(e);
+            if (r.test instanceof Array) return r.test.some(function (r) {
+              return e.test(r);
+            });
+            throw new Error("Browser's test function is not valid");
+          });
+          return r && (this.parsedResult.browser = r.describe(this.getUA())), this.parsedResult.browser;
+        }, r.isMobile = function () {
+          return this.test(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i);
+        }, r.getBrowser = function () {
+          return this.parsedResult.browser ? this.parsedResult.browser : this.parseBrowser();
+        }, r.getBrowserName = function (e) {
+          return e ? String(this.getBrowser().name).toLowerCase() || "" : this.getBrowser().name || "";
+        }, r.getBrowserVersion = function () {
+          return this.getBrowser().version;
+        }, r.parse = function () {
+          return this.parseBrowser(), this;
+        }, r.getResult = function () {
+          return Object.assign({}, this.parsedResult);
+        }, e;
+      }();
+      r.default = o, e.exports = r.default;
+    }, function (e, r, t) {
+
+      function n(e, r) {
+        var t = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"];
+        if (t) return (t = t.call(e)).next.bind(t);
+        if (Array.isArray(e) || (t = function (e, r) {
+          if (!e) return;
+          if ("string" == typeof e) return i(e, r);
+          var t = Object.prototype.toString.call(e).slice(8, -1);
+          "Object" === t && e.constructor && (t = e.constructor.name);
+          if ("Map" === t || "Set" === t) return Array.from(e);
+          if ("Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t)) return i(e, r);
+        }(e)) || r && e && "number" == typeof e.length) {
+          t && (e = t);
+          var n = 0;
+          return function () {
+            return n >= e.length ? {
+              done: !0
+            } : {
+              done: !1,
+              value: e[n++]
+            };
+          };
+        }
+        throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+      }
+      function i(e, r) {
+        (null == r || r > e.length) && (r = e.length);
+        for (var t = 0, n = new Array(r); t < r; t++) n[t] = e[t];
+        return n;
+      }
+      r.__esModule = !0, r.default = void 0;
+      var o = function o(e, r) {
+          var t = r.match(e);
+          return t && t.length > 0 && t[1] || "";
+        },
+        s = function s(e, r) {
+          var t = r.match(e);
+          return t && t.length > 1 && t[2] || "";
+        },
+        u = /version\/(\d+(\.?_?\d+)+)/i,
+        a = function a(e, r) {
+          void 0 === e && (e = []);
+          for (var t, i = n(e); !(t = i()).done;) {
+            var s = t.value,
+              u = o(s, r);
+            if (u) return u;
+          }
+          return null;
+        },
+        d = [{
+          test: [/googlebot/i],
+          describe: function describe(e) {
+            return {
+              name: "Googlebot",
+              version: a([/googlebot\/(\d+(\.\d+))/i, u], e)
+            };
+          }
+        }, {
+          test: [/opera/i],
+          describe: function describe(e) {
+            return {
+              name: "Opera",
+              version: a([u, /(?:opera)[\s/](\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/opr\/|opios/i],
+          describe: function describe(e) {
+            return {
+              name: "Opera",
+              version: a([/(?:opr|opios)[\s/](\S+)/i, u], e)
+            };
+          }
+        }, {
+          test: [/SamsungBrowser/i],
+          describe: function describe(e) {
+            return {
+              name: "Samsung Internet for Android",
+              version: a([u, /(?:SamsungBrowser)[\s/](\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/Whale/i],
+          describe: function describe(e) {
+            return {
+              name: "NAVER Whale Browser",
+              version: a([u, /(?:whale)[\s/](\d+(?:\.\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/coast/i],
+          describe: function describe(e) {
+            return {
+              name: "Opera Coast",
+              version: a([u, /(?:coast)[\s/](\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/opt\/\d+(?:.?_?\d+)+/i],
+          describe: function describe(e) {
+            return {
+              name: "Opera Touch",
+              version: a([/(?:opt)[\s/](\d+(\.?_?\d+)+)/i, u], e)
+            };
+          }
+        }, {
+          test: [/msie|trident/i],
+          describe: function describe(e) {
+            return {
+              name: "Internet Explorer",
+              version: a([/(?:msie |rv:)(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/\sedg\//i],
+          describe: function describe(e) {
+            return {
+              name: "Microsoft Edge",
+              version: a([/\sedg\/(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/edg([ea]|ios)/i],
+          describe: function describe(e) {
+            return {
+              name: "Microsoft Edge",
+              version: s(/edg([ea]|ios)\/(\d+(\.?_?\d+)+)/i, e)
+            };
+          }
+        }, {
+          test: [/vivaldi/i],
+          describe: function describe(e) {
+            return {
+              name: "Vivaldi",
+              version: a([/vivaldi\/(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/tizen/i],
+          describe: function describe(e) {
+            return {
+              name: "Tizen",
+              version: a([/(?:tizen\s?)?browser\/(\d+(\.?_?\d+)+)/i, u], e)
+            };
+          }
+        }, {
+          test: [/firefox|iceweasel|fxios/i],
+          describe: function describe(e) {
+            return {
+              name: "Firefox",
+              version: a([/(?:firefox|iceweasel|fxios)[\s/](\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/electron/i],
+          describe: function describe(e) {
+            return {
+              name: "Electron",
+              version: a([/(?:electron)\/(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/chromium/i],
+          describe: function describe(e) {
+            return {
+              name: "Chromium",
+              version: a([/(?:chromium)[\s/](\d+(\.?_?\d+)+)/i, u], e)
+            };
+          }
+        }, {
+          test: [/chrome|crios|crmo/i],
+          describe: function describe(e) {
+            return {
+              name: "Chrome",
+              version: a([/(?:chrome|crios|crmo)\/(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: [/GSA/i],
+          describe: function describe(e) {
+            return {
+              name: "Google Search",
+              version: a([/(?:GSA)\/(\d+(\.?_?\d+)+)/i], e)
+            };
+          }
+        }, {
+          test: function test(e) {
+            var r = !e.test(/like android/i),
+              t = e.test(/android/i);
+            return r && t;
+          },
+          describe: function describe(e) {
+            return {
+              name: "Android Browser",
+              version: a([u], e)
+            };
+          }
+        }, {
+          test: [/safari|applewebkit/i],
+          describe: function describe(e) {
+            return {
+              name: "Safari",
+              version: a([u], e)
+            };
+          }
+        }, {
+          test: [/.*/i],
+          describe: function describe(e) {
+            var r = -1 !== e.search("\\(") ? /^(.*)\/(.*)[ \t]\((.*)/ : /^(.*)\/(.*) /;
+            return {
+              name: o(r, e),
+              version: s(r, e)
+            };
+          }
+        }];
+      r.default = d, e.exports = r.default;
+    }]);
+  });
+  }(es5));
+
+  var Bowser = /*@__PURE__*/getDefaultExportFromCjs(es5.exports);
+
+  var telemetryBrowser = function telemetryBrowser() {
+    if (!Bowser.getParser) {
+      return null;
+    }
+    var browser = Bowser.getParser(window.navigator.userAgent);
+    return {
+      'telemetry:browser:name': browser.getBrowserName(),
+      'telemetry:browser:version': browser.getBrowserVersion()
+    };
+  };
+
+  var telemetryCpu = function telemetryCpu() {
+    if (!navigator.hardwareConcurrency) {
+      return null;
+    }
+    return {
+      'telemetry:cpus': navigator.hardwareConcurrency
+    };
+  };
+
+  var telemetryMemory = function telemetryMemory() {
+    // @ts-ignore: deviceMemory is exposed in some browsers
+    if (!navigator.deviceMemory) {
+      return null;
+    }
+    return {
+      // @ts-ignore
+      'telemetry:memory': navigator.deviceMemory
+    };
+  };
+
+  var telemetryNetwork = function telemetryNetwork() {
+    // @ts-ignore: connection is available in some browsers
+    // eslint-disable-next-line compat/compat
+    if (!navigator.connection) {
+      return null;
+    }
+    return {
+      // @ts-ignore: connection is available in some browsers
+      // eslint-disable-next-line compat/compat
+      'telemetry:network:effectiveType': navigator.connection.effectiveType,
+      // @ts-ignore: connection is available in some browsers
+      // eslint-disable-next-line compat/compat
+      'telemetry:network:rtt': navigator.connection.rtt,
+      // @ts-ignore: connection is available in some browsers
+      // eslint-disable-next-line compat/compat
+      'telemetry:network:downlink': navigator.connection.downlink
+    };
+  };
+
+  var NESTED_METRIC_SEPARATOR = '/';
+
+  var retrieveTimings = function retrieveTimings(config, data) {
+    var relativeTo = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+    var prefix = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : '';
+    var configTimings = config.timings || [];
+    var timings = configTimings.reduce(function (entries, timing) {
+      if (timing.startMark && !data.marks[timing.startMark]) {
+        return entries;
+      }
+      if (timing.endMark && !data.marks[timing.endMark]) {
+        return entries;
+      }
+      if (data.start === null || data.stop === null) {
+        return null;
+      }
+      var startTime = Math.round((data.marks[timing.startMark] !== undefined ? data.marks[timing.startMark] : data.start) - data.start + relativeTo);
+      var duration = Math.round((data.marks[timing.endMark] !== undefined ? data.marks[timing.endMark] : data.stop) - data.start - startTime + relativeTo);
+      entries["".concat(prefix).concat(timing.key)] = {
+        startTime: startTime,
+        duration: duration
+      };
+      return entries;
+    }, {});
+    return timings;
+  };
+  var customTimings = function customTimings(config, data) {
+    if (!config.timings && data.submetrics.length === 0) {
+      return null;
+    }
+    var timings = retrieveTimings(config, data);
+    data.submetrics.forEach(function (submetric) {
+      if (submetric.start !== null && submetric.stop !== null) {
+        var submetricPrefix = "include:".concat(submetric.config.key);
+        timings[submetricPrefix] = {
+          startTime: Math.round(submetric.start - data.start),
+          duration: Math.round(submetric.stop - submetric.start)
+        };
+        Object.assign(timings, retrieveTimings(submetric.config, submetric, submetric.start - data.start, submetricPrefix + NESTED_METRIC_SEPARATOR));
+      }
+    });
+    if (Object.keys(timings).length === 0) {
+      return null;
+    }
+    return timings;
+  };
+
+  var filterEntry = function filterEntry(entry) {
+    return !(!entry || _typeof(entry) !== 'object' || entry.startTime < 0 || entry.duration < 0);
+  };
+  var mapEntry = function mapEntry(entry) {
+    return {
+      startTime: Math.round(entry.startTime),
+      duration: Math.round(entry.duration)
+    };
+  };
+  var SSR_PREFIX = 'ssr';
+  var mapKey = function mapKey(key) {
+    if (key === 'total') {
+      return SSR_PREFIX;
+    }
+    return "".concat(SSR_PREFIX).concat(NESTED_METRIC_SEPARATOR).concat(key);
+  };
+  var ssrTimings = function ssrTimings(_config, _data, globalConfig) {
+    if (!globalConfig.ssr || !globalConfig.ssr.getTimings) {
+      return null;
+    }
+    var timings = globalConfig.ssr.getTimings();
+    if (!timings) {
+      return null;
+    }
+    var ssrTimings = Object.entries(timings).reduce(function (acc, entry) {
+      if (filterEntry(entry[1])) {
+        acc[mapKey(entry[0])] = mapEntry(entry[1]);
+      }
+      return acc;
+    }, {});
+    if (!ssrTimings || Object.keys(ssrTimings).length === 0) {
+      return null;
+    }
+    return ssrTimings;
+  };
+
+  function ownKeys$8(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$8(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$8(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$8(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var appTimings = function appTimings(config, data, globalConfig) {
+    var explicitTimings = config.type === BMEventsType.PAGE_LOAD && data.explicitTimings || null;
+    var timings = customTimings(config, data);
+    var ssr = config.type === BMEventsType.PAGE_LOAD && data.isInitial ? ssrTimings(config, data, globalConfig) : null;
+    var timingsApp = (explicitTimings || timings || ssr) && _objectSpread$8(_objectSpread$8(_objectSpread$8({}, explicitTimings), timings), ssr);
+    if (!timingsApp) {
+      return null;
+    }
+    return {
+      'timings:app': timingsApp
+    };
+  };
+
+  var bundleEvalTimingsInternal = function bundleEvalTimingsInternal(_config, data, globalConfig) {
+    var _globalConfig$enableB;
+    var performance = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : window.performance;
+    var started = {};
+    var timings = {};
+    var enableBundleEvalTimings = (_globalConfig$enableB = globalConfig === null || globalConfig === void 0 ? void 0 : globalConfig.enableBundleEvalTimings) !== null && _globalConfig$enableB !== void 0 ? _globalConfig$enableB : true;
+    performance.getEntriesByType('mark').forEach(function (mark) {
+      if (!globalConfig.bundleEvalTimings) {
+        return;
+      }
+      var result = globalConfig.bundleEvalTimings.mapPerformanceMark(mark.name);
+      if (!result) {
+        return;
+      }
+      var type = result.type,
+        name = result.name;
+      if (type === 'start' && data.start !== null && mark.startTime >= data.start) {
+        started[name] = mark;
+        return;
+      }
+      if (type === 'end' && started[name]) {
+        timings[name] = {
+          startTime: Math.round(started[name].startTime - data.start),
+          duration: Math.round(mark.startTime - started[name].startTime)
+        };
+        delete started[name];
+      }
+    });
+    if (globalConfig.bundleEvalTimings && globalConfig.bundleEvalTimings.additionalTimings && data.start !== null && enableBundleEvalTimings) {
+      var result = globalConfig.bundleEvalTimings.additionalTimings(data.start);
+      if (result) {
+        Object.entries(result).forEach(function (_ref) {
+          var _ref2 = _slicedToArray(_ref, 2),
+            key = _ref2[0],
+            value = _ref2[1];
+          timings[key] = value;
+        });
+      }
+    }
+    if (Object.keys(timings).length === 0) {
+      return null;
+    }
+    return {
+      'timings:bundleEval': timings
+    };
+  };
+  var bundleEvalTimings = function bundleEvalTimings() {
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve(bundleEvalTimingsInternal.apply(void 0, args));
+      });
+    });
+  };
+
+  function ownKeys$7(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$7(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$7(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$7(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var cacheableTypes = ['script', 'link'];
+  var resourceTypes = ['fetch', 'xmlhttprequest'];
+  var CACHE_NETWORK = 'network';
+  var CACHE_MEMORY = 'memory';
+  var CACHE_DISK = 'disk';
+  var calculateTransferType = function calculateTransferType(type, duration, size) {
+    if (!cacheableTypes.includes(type)) {
+      return CACHE_NETWORK;
+    }
+    if ((size === undefined || size === 0) && duration === 0) {
+      return CACHE_MEMORY;
+    }
+    if (size === 0 && duration > 0) {
+      return CACHE_DISK;
+    }
+    if (size === undefined) {
+      return null;
+    }
+    return CACHE_NETWORK;
+  };
+  var hasAccessToResourceSize = function hasAccessToResourceSize(url, type, hasTimingHeaders) {
+    return !cacheableTypes.includes(type) || url.includes('localhost') || url.includes(window.location.hostname) || hasTimingHeaders(url);
+  };
+  var getReportedInitiatorTypes = function getReportedInitiatorTypes(xhrEnabled) {
+    if (xhrEnabled) {
+      return ['script', 'link', 'fetch', 'xmlhttprequest'];
+    }
+    return ['script', 'link', 'fetch'];
+  };
+  var withoutHeaders = function withoutHeaders() {
+    return false;
+  };
+  var evaluateAccessToResourceTimings = function evaluateAccessToResourceTimings(entry) {
+    if (entry.responseStart === 0 && entry.startTime > entry.responseStart) {
+      return false;
+    }
+    return true;
+  };
+  var getEvaluatedTimingHeader = function getEvaluatedTimingHeader(entry) {
+    var enabled = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    var hasTimingHeaders = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : withoutHeaders;
+    if (!enabled) {
+      return null;
+    }
+    var manualResolution = entry.name.includes('localhost') || entry.name.includes(window.location.hostname) || hasTimingHeaders(entry.name);
+    var autoResolution = evaluateAccessToResourceTimings(entry);
+    return {
+      m_h: manualResolution,
+      a_h: autoResolution
+    };
+  };
+  var getSizeObject = function getSizeObject(size) {
+    return size !== undefined ? {
+      size: size
+    } : null;
+  };
+  var getNetworkData = function getNetworkData(item, eventStart) {
+    var hasTimingHeaders = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : withoutHeaders;
+    var name = item.name,
+      duration = item.duration,
+      size = item.transferSize,
+      type = item.initiatorType,
+      responseStart = item.responseStart;
+    var ttfb = Math.round(responseStart - eventStart);
+    if (!hasAccessToResourceSize(name, type, hasTimingHeaders)) {
+      return {};
+    }
+    if (cacheableTypes.includes(type)) {
+      var transferType = calculateTransferType(type, duration, size);
+      if (!transferType) {
+        return _objectSpread$7({
+          ttfb: ttfb
+        }, getSizeObject(size));
+      }
+      if (transferType !== CACHE_NETWORK) {
+        return {
+          transferType: transferType
+        };
+      }
+      return _objectSpread$7({
+        ttfb: ttfb,
+        transferType: transferType
+      }, getSizeObject(size));
+    }
+    return _objectSpread$7({
+      ttfb: ttfb
+    }, getSizeObject(size));
+  };
+  var resourceTimings = function resourceTimings(_config, data, globalConfig) {
+    var performance = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : window.performance;
+    if (data.start === null) {
+      return null;
+    }
+    var resources = performance.getEntriesByType('resource').filter(function (entry) {
+      return entry.startTime >= data.start;
+    });
+    if (!resources.length) {
+      return null;
+    }
+    var resourceTiming = {};
+    var xhrFilter = globalConfig.resourceTimings.xhrFilter;
+    var reportedInitiatorTypes = getReportedInitiatorTypes(!!xhrFilter);
+    resources.forEach(function (item) {
+      if (!reportedInitiatorTypes.includes(item.initiatorType)) {
+        return;
+      }
+      var name = item.name,
+        startTime = item.startTime,
+        duration = item.duration,
+        workerStart = item.workerStart,
+        fetchStart = item.fetchStart,
+        type = item.initiatorType;
+      if (!name) {
+        return;
+      }
+      if (type === 'xmlhttprequest' && (xhrFilter === undefined || xhrFilter(name) === false)) {
+        return;
+      }
+      var url = resourceTypes.includes(type) ? globalConfig.resourceTimings.sanitiseEndpoints(name) : globalConfig.resourceTimings.mapResources(name);
+      if (resourceTiming[url]) {
+        return;
+      }
+      resourceTiming[url] = _objectSpread$7(_objectSpread$7({
+        startTime: Math.round(startTime - data.start),
+        duration: Math.round(duration),
+        workerStart: Math.max(Math.round(workerStart - data.start), 0),
+        fetchStart: Math.max(Math.round(fetchStart - data.start), 0),
+        type: type
+      }, getNetworkData(item, data.start, globalConfig.resourceTimings.hasTimingHeaders)), getEvaluatedTimingHeader(item, globalConfig.resourceTimings.experimental__reportEvaluatedTimingHeaders, globalConfig.resourceTimings.hasTimingHeaders));
+    });
+    return {
+      'timings:resource': resourceTiming
+    };
+  };
+
+  function _createForOfIteratorHelper(r, e) {
+    var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+    if (!t) {
+      if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
+        t && (r = t);
+        var _n = 0,
+          F = function F() {};
+        return {
+          s: F,
+          n: function n() {
+            return _n >= r.length ? {
+              done: !0
+            } : {
+              done: !1,
+              value: r[_n++]
+            };
+          },
+          e: function e(r) {
+            throw r;
+          },
+          f: F
+        };
+      }
+      throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+    }
+    var o,
+      a = !0,
+      u = !1;
+    return {
+      s: function s() {
+        t = t.call(r);
+      },
+      n: function n() {
+        var r = t.next();
+        return a = r.done, r;
+      },
+      e: function e(r) {
+        u = !0, o = r;
+      },
+      f: function f() {
+        try {
+          a || null == t.return || t.return();
+        } finally {
+          if (u) throw o;
+        }
+      }
+    };
+  }
+  function _unsupportedIterableToArray(r, a) {
+    if (r) {
+      if ("string" == typeof r) return _arrayLikeToArray(r, a);
+      var t = {}.toString.call(r).slice(8, -1);
+      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+    }
+  }
+  function _arrayLikeToArray(r, a) {
+    (null == a || a > r.length) && (a = r.length);
+    for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+    return n;
+  }
+  var defaultSet = [eventKey, eventType, eventProduct, eventRoute, eventId, eventLocalTime, eventRegion, appFramework, appVersion, bmVersion, telemetryBrowser, telemetryCpu, telemetryMemory, telemetryNetwork, customData, featureFlags, hostname, productCustomData, appTimings, resourceTimings];
+  var pageLoadCommon = [].concat(defaultSet, [pageVisibleState, pageVisibleValue, eventInitial, pageLoadMetrics, bundleEvalTimings]);
+  var initialPageLoadSet = [].concat(_toConsumableArray(pageLoadCommon), [initialPageLoadMetrics, navigationMetrics, ssrSuccess, ssrFeatureFlags]);
+  var spaTransitionSet = _toConsumableArray(pageLoadCommon);
+  var pageSegmentLoadSet = [].concat(defaultSet, [pageSegmentLoadMetrics, pageVisibleState, pageVisibleValue, eventInitial, bundleEvalTimings]);
+  var interactionSet = [].concat(defaultSet, [pageVisibleState, pageVisibleValue, interactionMetrics]);
+  var customMetricSet = [].concat(defaultSet, [pageVisibleState, pageVisibleValue, customEventMetrics]);
+  // pageVisibleState and pageVisibleValue has been handled within webVitalsMetrics.
+  var webVitalsMetricSet = [].concat(defaultSet, [webVitalsMetrics]);
+
+  // Function that returns a promise which resolves after clsWaitTimeMs + 500ms
+  // so that clsData is guaranteed to be attached to window
+  var waitForCLS = function waitForCLS() {
+    var delay = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : clsWaitTimeMs + 500;
+    return new Promise(function (resolve) {
+      return setTimeout(resolve, delay);
+    });
+  };
+  var eventDataProcessor = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(globalConfig, data) {
+      var set, plugins, _iterator, _step, plugin, result, pluginResults, generated;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            if (!(data.start === null || data.stop === null)) {
+              _context.next = 3;
+              break;
+            }
+            logger.log("eventDataProcessor: Metric \"".concat(data.key, "\" start or stop are incorrect; start: ").concat(data.start, "; stop: ").concat(data.stop));
+            return _context.abrupt("return", null);
+          case 3:
+            set = [];
+            if (data.config.type === BMEventsType.PAGE_LOAD && isPageLoadMetricData(data) && data.isInitial) {
+              set = initialPageLoadSet;
+            }
+            if (data.config.type === BMEventsType.PAGE_LOAD && isPageLoadMetricData(data) && !data.isInitial) {
+              set = spaTransitionSet;
+            }
+            if (data.config.type === BMEventsType.PAGE_SEGMENT_LOAD && isPageSegmentLoadMetricData(data)) {
+              set = pageSegmentLoadSet;
+            }
+            if (data.config.type === BMEventsType.INLINE_RESULT) {
+              set = interactionSet;
+            }
+            if (data.config.type === BMEventsType.CUSTOM) {
+              set = customMetricSet;
+            }
+            if (!(data.config.type === BMEventsType.WEB_VITALS)) {
+              _context.next = 13;
+              break;
+            }
+            set = webVitalsMetricSet;
+
+            // Wait for CLS to be recorded before proceeding to run plugin and attach CLS data
+            _context.next = 13;
+            return waitForCLS();
+          case 13:
+            //TODO if type is different - do not send at all
+            plugins = [];
+            _iterator = _createForOfIteratorHelper(set);
+            _context.prev = 15;
+            _iterator.s();
+          case 17:
+            if ((_step = _iterator.n()).done) {
+              _context.next = 25;
+              break;
+            }
+            plugin = _step.value;
+            _context.next = 21;
+            return plugin(data.config, data,
+            // some plugins support page load specific data with special check
+            globalConfig);
+          case 21:
+            result = _context.sent;
+            if (result) {
+              plugins.push(result);
+            }
+          case 23:
+            _context.next = 17;
+            break;
+          case 25:
+            _context.next = 30;
+            break;
+          case 27:
+            _context.prev = 27;
+            _context.t0 = _context["catch"](15);
+            _iterator.e(_context.t0);
+          case 30:
+            _context.prev = 30;
+            _iterator.f();
+            return _context.finish(30);
+          case 33:
+            _context.next = 35;
+            return Promise.all(plugins);
+          case 35:
+            pluginResults = _context.sent;
+            generated = {};
+            pluginResults.forEach(function (pluginResult) {
+              if (pluginResult === null) {
+                return;
+              }
+              Object.keys(pluginResult).forEach(function (key) {
+                var keyResult = pluginResult[key];
+                if (keyResult !== null && keyResult !== undefined) {
+                  generated[key] = keyResult;
+                }
+              });
+            });
+            return _context.abrupt("return", generated);
+          case 39:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee, null, [[15, 27, 30, 33]]);
+    }));
+    return function eventDataProcessor(_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+
+  function ownKeys$6(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$6(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$6(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$6(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var makeFeatureFlags = function makeFeatureFlags(allFeatureFlags, eventTypeFeatureFlags) {
+    var featureFlagsForType = [];
+    if (allFeatureFlags) {
+      featureFlagsForType.push.apply(featureFlagsForType, _toConsumableArray(allFeatureFlags));
+    }
+    if (eventTypeFeatureFlags) {
+      featureFlagsForType.push.apply(featureFlagsForType, _toConsumableArray(eventTypeFeatureFlags));
+    }
+    return featureFlagsForType;
+  };
+  var makeGlobalConfigPerType = function makeGlobalConfigPerType(global, ffClient, allEventsConfig, eventConfig) {
+    var _ref, _eventConfig$pageVisi;
+    var allEventsConfigCustom = allEventsConfig && allEventsConfig.custom;
+    var eventConfigCustom = eventConfig && eventConfig.custom;
+    var custom = (allEventsConfigCustom || eventConfigCustom) && _objectSpread$6(_objectSpread$6({}, allEventsConfigCustom), eventConfigCustom) || undefined;
+    var allEventsConfigPlugins = allEventsConfig && allEventsConfig.plugins;
+    var eventConfigPlugins = eventConfig && eventConfig.plugins;
+    var plugins = (allEventsConfigPlugins || eventConfigPlugins) && [].concat(_toConsumableArray(allEventsConfigPlugins || []), _toConsumableArray(eventConfigPlugins || [])) || undefined;
+    var pageVisibleValueOrigin = (_ref = (_eventConfig$pageVisi = eventConfig === null || eventConfig === void 0 ? void 0 : eventConfig.pageVisibleValueOrigin) !== null && _eventConfig$pageVisi !== void 0 ? _eventConfig$pageVisi : allEventsConfig === null || allEventsConfig === void 0 ? void 0 : allEventsConfig.pageVisibleValueOrigin) !== null && _ref !== void 0 ? _ref : PageVisibleValueOrigin.documentHidden;
+    return Object.freeze(_objectSpread$6(_objectSpread$6({}, global), {}, {
+      featureFlags: Object.freeze(makeFeatureFlags(allEventsConfig && allEventsConfig.featureFlags, eventConfig && eventConfig.featureFlags).reduce(function (acc, value) {
+        acc[value] = ffClient.getValue(value);
+        return acc;
+      }, {})),
+      custom: custom,
+      plugins: plugins,
+      histogram: eventConfig === null || eventConfig === void 0 ? void 0 : eventConfig.histogram,
+      pageVisibleValueOrigin: pageVisibleValueOrigin,
+      enableBundleEvalTimings: eventConfig === null || eventConfig === void 0 ? void 0 : eventConfig.enableBundleEvalTimings
+    }));
+  };
+  var makeShareableGlobalConfig = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(globalConfig) {
+      var _globalConfig$events$, _globalConfig$events$2, _globalConfig$events$3, _ref3;
+      var ffClient, global;
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            _context.next = 2;
+            return globalConfig.plugins.featureFlags.client;
+          case 2:
+            ffClient = _context.sent;
+            global = {
+              app: globalConfig.info.app,
+              product: globalConfig.info.product,
+              region: globalConfig.info.region,
+              resourceTimings: globalConfig.plugins.resourceTimings,
+              bundleEvalTimings: globalConfig.plugins.bundleEvalTimings,
+              ffClient: ffClient,
+              hostname: globalConfig.info.hostname || window.location.hostname,
+              ssr: globalConfig.ssr,
+              enableReactUFOTracker: globalConfig.enableReactUFOTracker,
+              webVitals: {
+                enabled: (_globalConfig$events$ = globalConfig.events[BMEventsType.WEB_VITALS]) === null || _globalConfig$events$ === void 0 ? void 0 : _globalConfig$events$.enabled,
+                timeout: (_globalConfig$events$2 = globalConfig.events[BMEventsType.WEB_VITALS]) === null || _globalConfig$events$2 === void 0 ? void 0 : _globalConfig$events$2.timeout,
+                ttciEnabled: (_globalConfig$events$3 = globalConfig.events[BMEventsType.WEB_VITALS]) === null || _globalConfig$events$3 === void 0 ? void 0 : _globalConfig$events$3.ttciEnabled
+              }
+            };
+            return _context.abrupt("return", (_ref3 = {}, _defineProperty(_ref3, BMEventsType.PAGE_LOAD, makeGlobalConfigPerType(global, ffClient, globalConfig.events.all, globalConfig.events[BMEventsType.PAGE_LOAD])), _defineProperty(_ref3, BMEventsType.PAGE_SEGMENT_LOAD, makeGlobalConfigPerType(global, ffClient, globalConfig.events.all, globalConfig.events[BMEventsType.PAGE_SEGMENT_LOAD])), _defineProperty(_ref3, BMEventsType.INLINE_RESULT, makeGlobalConfigPerType(global, ffClient, globalConfig.events.all, globalConfig.events[BMEventsType.INLINE_RESULT])), _defineProperty(_ref3, BMEventsType.CUSTOM, makeGlobalConfigPerType(global, ffClient, globalConfig.events.all, globalConfig.events[BMEventsType.CUSTOM])), _defineProperty(_ref3, BMEventsType.WEB_VITALS, makeGlobalConfigPerType(global, ffClient, globalConfig.events.all, globalConfig.events[BMEventsType.WEB_VITALS])), _ref3));
+          case 5:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return function makeShareableGlobalConfig(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+
+  var submitter = {
+    debug: false,
+    config: {
+      gasv3: undefined,
+      configChunk: null,
+      useVisibleState: false,
+      histogram: {},
+      enableReactUFOTracker: false
+    },
+    configure: function configure(config) {
+      this.config.gasv3 = config.endpoints.eventPipelineClient;
+      this.config.enableReactUFOTracker = config.enableReactUFOTracker;
+      this.config.configChunk = makeShareableGlobalConfig(config);
+      if (config.events.all && config.events.all.sfxEvents) {
+        this.config.useVisibleState = config.events.all.sfxEvents.activeTab === PageVisibleFields.pageVisibleState;
+      }
+    },
+    setDebug: function setDebug(debug) {
+      this.debug = debug;
+    },
+    queue: function queue(data) {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee() {
+        var chunk, payload, client, attributes;
+        return regenerator.wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              if (_this.config.enableReactUFOTracker) {
+                addBrowserMetricEvent(data);
+              }
+              if (_this.config.configChunk) {
+                _context.next = 4;
+                break;
+              }
+              // eslint-disable-next-line no-console
+              _this.debug && console.warn('Submitter is not configured');
+              return _context.abrupt("return", null);
+            case 4:
+              _context.next = 6;
+              return _this.config.configChunk;
+            case 6:
+              chunk = _context.sent;
+              _context.next = 9;
+              return eventDataProcessor(chunk[data.config.type], data);
+            case 9:
+              payload = _context.sent;
+              if (!(payload === null)) {
+                _context.next = 12;
+                break;
+              }
+              return _context.abrupt("return");
+            case 12:
+              if (!(_this.config.gasv3 !== undefined)) {
+                _context.next = 18;
+                break;
+              }
+              _context.next = 15;
+              return _this.config.gasv3;
+            case 15:
+              client = _context.sent;
+              attributes = {
+                task: payload['event:key'],
+                properties: payload
+              };
+              client && client.sendOperationalEvent({
+                actionSubject: 'performance',
+                attributes: attributes,
+                source: 'performance',
+                action: 'measured'
+              });
+            case 18:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    }
+  };
+
+  function ownKeys$5(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$5(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$5(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var makeBrowserMetrics = function makeBrowserMetrics() {
+    var bm = {
+      init: function init(config) {
+        var _config$events$BMEven, _config$ssr;
+        visibilityChangeObserver.start();
+        if ((_config$events$BMEven = config.events[BMEventsType.WEB_VITALS]) !== null && _config$events$BMEven !== void 0 && _config$events$BMEven.enabled) {
+          webVitalsObserver.start();
+        }
+        if (config.debug) {
+          logger.enable();
+          submitter.setDebug(true);
+          pageLoadMetaMetric.setDebug(true);
+        }
+        submitter.configure(config);
+        if ((_config$ssr = config.ssr) !== null && _config$ssr !== void 0 && _config$ssr.getDoneMark) {
+          SSRGetDoneMark.setGetDoneMark(config.ssr.getDoneMark);
+        }
+      },
+      setRoute: function setRoute(newRoute) {
+        Route.setRoute(newRoute);
+      },
+      startPageLoad: function startPageLoad(params) {
+        pageLoadMetaMetric.startPageLoad(_objectSpread$5({
+          isInitial: false,
+          cancelStarted: true
+        }, params));
+      },
+      getPageLoadMetric: function getPageLoadMetric() {
+        return pageLoadMetaMetric;
+      },
+      experimental__addPageLoadTimingFromPerformanceMarks: function experimental__addPageLoadTimingFromPerformanceMarks(name, startMark, stopMark) {
+        var initialOnly = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : true;
+        if (initialOnly && !pageLoadMetaMetric.isInitialLoad()) {
+          return;
+        }
+        var start = performance.getEntriesByName(startMark);
+        var stop = performance.getEntriesByName(stopMark);
+        if (start.length > 0 && stop.length > 0) {
+          if (pageLoadMetaMetric.isDebugMode()) {
+            try {
+              performance.measure(name, startMark, stopMark);
+            } catch (e) {}
+          }
+          var pageLoadData = pageLoadMetaMetric.getData();
+          if (pageLoadData.start !== null) {
+            var _startMark = start[start.length - 1];
+            var timing = {
+              startTime: Math.round(_startMark.startTime - pageLoadData.start),
+              duration: Math.round(stop[stop.length - 1].startTime - _startMark.startTime)
+            };
+            pageLoadMetaMetric.experimental__addExplicitTiming(name, timing);
+          }
+        }
+      }
+    };
+    return bm;
+  };
+  var browserMetrics = makeBrowserMetrics();
+
+  function _createSuper$3(t) {
+    var r = _isNativeReflectConstruct$3();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct$3() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$3 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var Metric = /*#__PURE__*/function (_BaseMetric) {
+    _inherits(Metric, _BaseMetric);
+    var _super = _createSuper$3(Metric);
+    function Metric() {
+      _classCallCheck(this, Metric);
+      return _super.apply(this, arguments);
+    }
+    _createClass(Metric, [{
+      key: "start",
+      value: function start() {
+        var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+          startTime = _ref.startTime;
+        _get(_getPrototypeOf(Metric.prototype), "start", this).call(this, {
+          startTime: startTime
+        });
+        this.route = Route.getRoute();
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var stoppedSuccessfully = _get(_getPrototypeOf(Metric.prototype), "stop", this).call(this, params);
+        if (stoppedSuccessfully && !this.config.virtual) {
+          submitter.queue(this.getData());
+        }
+        return stoppedSuccessfully;
+      }
+    }]);
+    return Metric;
+  }(BaseMetric);
+
+  function _createSuper$2(t) {
+    var r = _isNativeReflectConstruct$2();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct$2() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$2 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var WebVitalsMetric = /*#__PURE__*/function (_BaseMetric) {
+    _inherits(WebVitalsMetric, _BaseMetric);
+    var _super = _createSuper$2(WebVitalsMetric);
+    function WebVitalsMetric(_ref) {
+      var _this;
+      var key = _ref.key,
+        route = _ref.route,
+        startTime = _ref.startTime,
+        stopTime = _ref.stopTime,
+        pageVisibleState = _ref.pageVisibleState;
+      _classCallCheck(this, WebVitalsMetric);
+      _this = _super.call(this, {
+        type: BMEventsType.WEB_VITALS,
+        key: key
+      });
+      _this.route = route;
+      _this.startTime = startTime;
+      _this.stopTime = stopTime;
+      _this.state = MetricState.FINISHED;
+      _this.pageVisibleState = pageVisibleState;
+      return _this;
+    }
+    return _createClass(WebVitalsMetric);
+  }(BaseMetric);
+
+  function ownKeys$4(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$4(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$4(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  function _createSuper$1(t) {
+    var r = _isNativeReflectConstruct$1();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct$1() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$1 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var PageLoadMetric = /*#__PURE__*/function (_BasePageLoadMetric) {
+    _inherits(PageLoadMetric, _BasePageLoadMetric);
+    var _super = _createSuper$1(PageLoadMetric);
+    function PageLoadMetric() {
+      _classCallCheck(this, PageLoadMetric);
+      return _super.apply(this, arguments);
+    }
+    _createClass(PageLoadMetric, [{
+      key: "startPageLoad",
+      value: function startPageLoad() {
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+          isInitial: false
+        };
+        pageLoadMetaMetric.startPageLoad(_objectSpread$4(_objectSpread$4({}, params), {}, {
+          cancelStarted: 'startTime' in params
+        }));
+        this.watchUntil();
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        var _this$config$ssr;
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var stopTime = params.stopTime || window.performance.now();
+        var pageLoadData = pageLoadMetaMetric.getDataToMerge();
+        var metaMetricStopped = pageLoadMetaMetric.stop(params);
+        if (!metaMetricStopped) {
+          return false;
+        }
+        if (pageLoadData.isInitial && (_this$config$ssr = this.config.ssr) !== null && _this$config$ssr !== void 0 && _this$config$ssr.doneAsFmp) {
+          if (!this.marks[BasePageLoadMetric.FMP]) {
+            var mark = SSRGetDoneMark.getDoneMark();
+            if (mark) {
+              pageLoadMetaMetric.markFMP(mark);
+            }
+          } else {
+            pageLoadMetaMetric.markFMP(this.marks[BasePageLoadMetric.FMP]);
+          }
+        }
+        this.route = Route.getRoute();
+        var metricStopped = this.stopPageLoad(pageLoadData, _objectSpread$4(_objectSpread$4({}, params), {}, {
+          stopTime: stopTime
+        }));
+        if (!metricStopped) {
+          return false;
+        }
+        var data = this.getData();
+        if (!this.config.virtual) {
+          submitter.queue(data);
+        }
+        logger.logCond(!!this.config.debug, 'page-load', 'stop', this.getData);
+        this.enqueueWebVitals();
+        return true;
+      }
+    }, {
+      key: "mark",
+      value: function mark(_mark) {
+        var timestamp = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : window.performance.now();
+        pageLoadMetaMetric.mark(_mark, timestamp);
+      }
+    }, {
+      key: "markFMP",
+      value: function markFMP(timestamp) {
+        pageLoadMetaMetric.markFMP(timestamp);
+      }
+    }, {
+      key: "getData",
+      value: function getData() {
+        var pageLoadMetaData = pageLoadMetaMetric.getData();
+        return _objectSpread$4(_objectSpread$4({}, _get(_getPrototypeOf(PageLoadMetric.prototype), "getData", this).call(this)), {}, {
+          // marks and explicitTimings are available only in pageLoadMeta
+          marks: pageLoadMetaData.marks,
+          explicitTimings: pageLoadMetaData.explicitTimings
+        });
+      }
+    }, {
+      key: "enqueueWebVitals",
+      value: function () {
+        var _enqueueWebVitals = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee() {
+          var _configChunk$BMEvents;
+          var configChunk, webVitalMetric;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                if (!(this.config.virtual || !this.isInitial)) {
+                  _context.next = 2;
+                  break;
+                }
+                return _context.abrupt("return", false);
+              case 2:
+                _context.next = 4;
+                return submitter.config.configChunk;
+              case 4:
+                configChunk = _context.sent;
+                if (configChunk !== null && configChunk !== void 0 && (_configChunk$BMEvents = configChunk[BMEventsType.WEB_VITALS].webVitals) !== null && _configChunk$BMEvents !== void 0 && _configChunk$BMEvents.enabled) {
+                  _context.next = 7;
+                  break;
+                }
+                return _context.abrupt("return", false);
+              case 7:
+                webVitalMetric = new WebVitalsMetric({
+                  key: this.config.key,
+                  route: this.route,
+                  startTime: this.startTime,
+                  stopTime: this.stopTime,
+                  pageVisibleState: this.pageVisibleState
+                });
+                submitter.queue(webVitalMetric.getData());
+                logger.logCond(!!this.config.debug, 'web-vitals', webVitalMetric.getData);
+                return _context.abrupt("return", true);
+              case 11:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, this);
+        }));
+        function enqueueWebVitals() {
+          return _enqueueWebVitals.apply(this, arguments);
+        }
+        return enqueueWebVitals;
+      }()
+    }]);
+    return PageLoadMetric;
+  }(BasePageLoadMetric);
+
+  function ownKeys$3(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$3(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$3(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  function _createSuper(t) {
+    var r = _isNativeReflectConstruct();
+    return function () {
+      var e,
+        o = _getPrototypeOf(t);
+      if (r) {
+        var s = _getPrototypeOf(this).constructor;
+        e = Reflect.construct(o, arguments, s);
+      } else e = o.apply(this, arguments);
+      return _possibleConstructorReturn(this, e);
+    };
+  }
+  function _isNativeReflectConstruct() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var PageSegmentLoadMetric = /*#__PURE__*/function (_Metric) {
+    _inherits(PageSegmentLoadMetric, _Metric);
+    var _super = _createSuper(PageSegmentLoadMetric);
+    function PageSegmentLoadMetric(config) {
+      var _this;
+      _classCallCheck(this, PageSegmentLoadMetric);
+      _this = _super.call(this, config);
+      _defineProperty(_assertThisInitialized(_this), "isInitial", true);
+      _this.config = config;
+      return _this;
+    }
+    _createClass(PageSegmentLoadMetric, [{
+      key: "startFromPageLoad",
+      value: function startFromPageLoad() {
+        var _pageLoadMetaData$sta;
+        var pageLoadMetaData = pageLoadMetaMetric.getData();
+        this.start({
+          startTime: (_pageLoadMetaData$sta = pageLoadMetaData.start) !== null && _pageLoadMetaData$sta !== void 0 ? _pageLoadMetaData$sta : undefined
+        });
+        this.isInitial = pageLoadMetaData.isInitial;
+        this.pageVisibleState = pageLoadMetaData.pageVisibleState;
+      }
+    }, {
+      key: "mark",
+      value: function mark(_mark) {
+        var timestamp = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : window.performance.now();
+        if (_mark === PageSegmentLoadMetric.FMP) {
+          return;
+        }
+        _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "mark", this).call(this, _mark, timestamp);
+      }
+    }, {
+      key: "markFMP",
+      value: function markFMP(timestamp) {
+        _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "mark", this).call(this, PageSegmentLoadMetric.FMP, timestamp);
+      }
+    }, {
+      key: "getPageSegmentLoadData",
+      value: function getPageSegmentLoadData() {
+        return {
+          isInitial: this.isInitial
+        };
+      }
+    }, {
+      key: "getData",
+      value: function getData() {
+        return _objectSpread$3(_objectSpread$3({}, _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "getData", this).call(this)), this.getPageSegmentLoadData());
+      }
+    }, {
+      key: "getDataToMerge",
+      value: function getDataToMerge() {
+        return _objectSpread$3(_objectSpread$3({}, _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "getDataToMerge", this).call(this)), this.getPageSegmentLoadData());
+      }
+    }, {
+      key: "merge",
+      value: function merge(mergeData) {
+        _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "merge", this).call(this, mergeData);
+        this.isInitial = mergeData.isInitial;
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        var _this$config$ssr,
+          _this2 = this;
+        var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        var pageLoadData = pageLoadMetaMetric.getData();
+        if (pageLoadData.isInitial && (_this$config$ssr = this.config.ssr) !== null && _this$config$ssr !== void 0 && _this$config$ssr.doneAsFmp) {
+          if (!this.marks[PageSegmentLoadMetric.FMP]) {
+            var mark = SSRGetDoneMark.getDoneMark();
+            if (mark) {
+              this.markFMP(mark);
+            }
+          }
+        }
+        if (this.config.includePageLoadTimings !== PageSegmentPageLoadMetricsOptions.WAIT_UNTIL_PRESENT || pageLoadData.state === MetricState.FINISHED) {
+          return _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "stop", this).call(this, params);
+        }
+        var now = performance.now();
+        if (pageLoadData.state === MetricState.STARTED) {
+          pageLoadMetaMetric.onStop(function () {
+            _get(_getPrototypeOf(PageSegmentLoadMetric.prototype), "stop", _this2).call(_this2, _objectSpread$3(_objectSpread$3({}, params), {}, {
+              stopTime: params.stopTime || now
+            }));
+          }, function () {
+            _this2.cancel();
+          });
+        }
+        return true;
+      }
+    }]);
+    return PageSegmentLoadMetric;
+  }(Metric);
+  _defineProperty(PageSegmentLoadMetric, "FMP", 'fmp');
+
+  function ownKeys$2(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$2(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$2(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var pageLoad = function pageLoad(config) {
+    return new PageLoadMetric(_objectSpread$2(_objectSpread$2({}, config), {}, {
+      type: BMEventsType.PAGE_LOAD
+    }));
+  };
+  var pageSegmentLoad = function pageSegmentLoad(config) {
+    return new PageSegmentLoadMetric(_objectSpread$2(_objectSpread$2({}, config), {}, {
+      type: BMEventsType.PAGE_SEGMENT_LOAD
+    }));
+  };
+  var interaction = function interaction(config) {
+    return new Metric(_objectSpread$2(_objectSpread$2({}, config), {}, {
+      type: BMEventsType.INLINE_RESULT
+    }));
+  };
+  var custom = function custom(config) {
+    return new Metric(_objectSpread$2(_objectSpread$2({}, config), {}, {
+      type: BMEventsType.CUSTOM
+    }));
+  };
+
+  function ownKeys$1(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$1(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$1(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var concurrentMetrics = {};
+  var getKey = function getKey(config, type) {
+    return "".concat(type, "--").concat(config.key);
+  };
+  var validateConfig = function validateConfig(config) {
+    if (config.include) {
+      throw new Error('"include" is not supported in concurrent actions');
+    }
+    if (config.until) {
+      throw new Error('"until" is not supported in concurrent actions');
+    }
+  };
+  var ensurePath = function ensurePath(config, type) {
+    var key = getKey(config, type);
+    if (!(key in concurrentMetrics)) {
+      concurrentMetrics[key] = {};
+    }
+  };
+  var getMetricFromCache = function getMetricFromCache(concurrentId, config, type) {
+    var concurrentKey = getKey(config, type);
+    if (concurrentKey in concurrentMetrics && concurrentMetrics[concurrentKey][String(concurrentId)]) {
+      return concurrentMetrics[concurrentKey][String(concurrentId)];
+    }
+    if (!(concurrentKey in concurrentMetrics)) {
+      concurrentMetrics[concurrentKey] = {};
+    }
+  };
+  var makeConcurrentMetric = function makeConcurrentMetric(concurrentId, config, type) {
+    validateConfig(config);
+    ensurePath(config, type);
+    var metricFromCache = getMetricFromCache(concurrentId, config, type);
+    if (metricFromCache) {
+      return metricFromCache;
+    }
+    var metricFactory = type === BMEventsType.INLINE_RESULT ? interaction : custom;
+    var metric = metricFactory(config);
+    concurrentMetrics[getKey(config, type)][String(concurrentId)] = metric;
+    return metric;
+  };
+  var concurrent = {
+    pageSegmentLoad: function pageSegmentLoad(config) {
+      return function (concurrentId) {
+        return makeConcurrentMetric(concurrentId, _objectSpread$1({}, config), BMEventsType.PAGE_SEGMENT_LOAD);
+      };
+    },
+    interaction: function interaction(config) {
+      return function (concurrentId) {
+        return makeConcurrentMetric(concurrentId, _objectSpread$1({}, config), BMEventsType.INLINE_RESULT);
+      };
+    },
+    custom: function custom(config) {
+      return function (concurrentId) {
+        return makeConcurrentMetric(concurrentId, _objectSpread$1({}, config), BMEventsType.CUSTOM);
+      };
+    }
+  };
+
+  var metrics = {
+    pageLoad: pageLoad,
+    pageSegmentLoad: pageSegmentLoad,
+    interaction: interaction,
+    custom: custom,
+    concurrent: concurrent
+  };
+
   function getMetrics() {
     if (window.performance && window.performance.getEntries) {
       var navigationEntries = window.performance.getEntriesByType('navigation');
@@ -5115,8 +12632,70 @@ var AP = (function () {
       combined._analytics.trackIframePerformanceMetrics(metrics);
     }
   }
+  function setupBrowserMetrics() {
+    var _events;
+    browserMetrics.init({
+      debug: true,
+      info: {
+        app: {
+          framework: 'atlassian-connect-js',
+          product: 'TODO',
+          version: 'TODO' // Get AP version
+        },
+
+        region: 'unknown'
+      },
+      endpoints: {
+        eventPipelineClient: Promise.resolve({
+          sendOperationalEvent: function sendOperationalEvent(event) {
+            console.log(':: browserMetrics event', event);
+          }
+        })
+      },
+      events: (_events = {}, _events[BMEventsType.WEB_VITALS] = {
+        enabled: true,
+        timeout: 30000,
+        // default 30 seconds
+        ttciEnabled: true
+      }, _events),
+      plugins: {
+        featureFlags: {
+          client: Promise.resolve({
+            // We can't access feature flags from the parent from within the iframe
+            getFeatureFlags: function getFeatureFlags() {
+              return false;
+            }
+          })
+        },
+        resourceTimings: {
+          mapResources: function mapResources(url) {
+            return url;
+          },
+          sanitiseEndpoints: function sanitiseEndpoints(url) {
+            return url;
+          }
+        }
+      }
+    });
+    browserMetrics.startPageLoad({
+      isInitial: true
+    });
+    var pageLoadMetric = metrics.pageLoad({
+      debug: true,
+      key: 'page-load'
+    });
+    pageLoadMetric.startPageLoad({
+      isInitial: true
+    });
+    window.pageLoadMetaMetric = browserMetrics.getPageLoadMetric();
+    window.pageLoadMetric = pageLoadMetric;
+    return function () {
+      pageLoadMetric.stop();
+    };
+  }
   var analytics = {
-    sendMetrics: sendMetrics
+    sendMetrics: sendMetrics,
+    setupBrowserMetrics: setupBrowserMetrics
   };
 
   combined._hostModules._dollar = $$1;
@@ -5195,6 +12774,9 @@ var AP = (function () {
     });
   }
 
+  // Load browser metrics before page load completes
+  var onBrowserMetricsLoaded = analytics.setupBrowserMetrics();
+
   // Sets up theme-related event listeners but DOES NOT react to them.
   // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.
   Theming.initializeThemeListeners();
@@ -5204,6 +12786,7 @@ var AP = (function () {
   // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
   ExtensionConfigurationOptionsStore$1.set(combined._data.options.globalOptions);
   if (document.readyState === 'complete') {
+    onBrowserMetricsLoaded();
     if (typeof window.requestIdleCallback === 'function') {
       window.requestIdleCallback(analytics.sendMetrics, {
         timeout: 1000
@@ -5212,7 +12795,10 @@ var AP = (function () {
       analytics.sendMetrics();
     }
   } else {
-    window.addEventListener('load', analytics.sendMetrics);
+    window.addEventListener('load', function () {
+      onBrowserMetricsLoaded();
+      analytics.sendMetrics();
+    });
   }
 
   /**
@@ -7329,6 +14915,488 @@ var AP = (function () {
     getCustomThemeStyles: getCustomThemeStyles,
     loadAndAppendCustomThemeCss: loadAndAppendCustomThemeCss
   });
+
+  var e,
+    t,
+    n,
+    i,
+    r = function r(e, t) {
+      return {
+        name: e,
+        value: void 0 === t ? -1 : t,
+        delta: 0,
+        entries: [],
+        id: "v2-".concat(Date.now(), "-").concat(Math.floor(8999999999999 * Math.random()) + 1e12)
+      };
+    },
+    a = function a(e, t) {
+      try {
+        if (PerformanceObserver.supportedEntryTypes.includes(e)) {
+          if ("first-input" === e && !("PerformanceEventTiming" in self)) return;
+          var n = new PerformanceObserver(function (e) {
+            return e.getEntries().map(t);
+          });
+          return n.observe({
+            type: e,
+            buffered: !0
+          }), n;
+        }
+      } catch (e) {}
+    },
+    o = function o(e, t) {
+      var n = function n(i) {
+        "pagehide" !== i.type && "hidden" !== document.visibilityState || (e(i), t && (removeEventListener("visibilitychange", n, !0), removeEventListener("pagehide", n, !0)));
+      };
+      addEventListener("visibilitychange", n, !0), addEventListener("pagehide", n, !0);
+    },
+    u = function u(e) {
+      addEventListener("pageshow", function (t) {
+        t.persisted && e(t);
+      }, !0);
+    },
+    c = function c(e, t, n) {
+      var i;
+      return function (r) {
+        t.value >= 0 && (r || n) && (t.delta = t.value - (i || 0), (t.delta || void 0 === i) && (i = t.value, e(t)));
+      };
+    },
+    f = -1,
+    s = function s() {
+      return "hidden" === document.visibilityState ? 0 : 1 / 0;
+    },
+    m = function m() {
+      o(function (e) {
+        var t = e.timeStamp;
+        f = t;
+      }, !0);
+    },
+    v = function v() {
+      return f < 0 && (f = s(), m(), u(function () {
+        setTimeout(function () {
+          f = s(), m();
+        }, 0);
+      })), {
+        get firstHiddenTime() {
+          return f;
+        }
+      };
+    },
+    d = function d(e, t) {
+      var n,
+        i = v(),
+        o = r("FCP"),
+        f = function f(e) {
+          "first-contentful-paint" === e.name && (m && m.disconnect(), e.startTime < i.firstHiddenTime && (o.value = e.startTime, o.entries.push(e), n(!0)));
+        },
+        s = window.performance && performance.getEntriesByName && performance.getEntriesByName("first-contentful-paint")[0],
+        m = s ? null : a("paint", f);
+      (s || m) && (n = c(e, o, t), s && f(s), u(function (i) {
+        o = r("FCP"), n = c(e, o, t), requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            o.value = performance.now() - i.timeStamp, n(!0);
+          });
+        });
+      }));
+    },
+    p = !1,
+    l = -1,
+    h = function h(e, t) {
+      p || (d(function (e) {
+        l = e.value;
+      }), p = !0);
+      var n,
+        i = function i(t) {
+          l > -1 && e(t);
+        },
+        f = r("CLS", 0),
+        s = 0,
+        m = [],
+        v = function v(e) {
+          if (!e.hadRecentInput) {
+            var t = m[0],
+              i = m[m.length - 1];
+            s && e.startTime - i.startTime < 1e3 && e.startTime - t.startTime < 5e3 ? (s += e.value, m.push(e)) : (s = e.value, m = [e]), s > f.value && (f.value = s, f.entries = m, n());
+          }
+        },
+        h = a("layout-shift", v);
+      h && (n = c(i, f, t), o(function () {
+        h.takeRecords().map(v), n(!0);
+      }), u(function () {
+        s = 0, l = -1, f = r("CLS", 0), n = c(i, f, t);
+      }));
+    },
+    T = {
+      passive: !0,
+      capture: !0
+    },
+    y = new Date(),
+    g = function g(i, r) {
+      e || (e = r, t = i, n = new Date(), w(removeEventListener), E());
+    },
+    E = function E() {
+      if (t >= 0 && t < n - y) {
+        var r = {
+          entryType: "first-input",
+          name: e.type,
+          target: e.target,
+          cancelable: e.cancelable,
+          startTime: e.timeStamp,
+          processingStart: e.timeStamp + t
+        };
+        i.forEach(function (e) {
+          e(r);
+        }), i = [];
+      }
+    },
+    S = function S(e) {
+      if (e.cancelable) {
+        var t = (e.timeStamp > 1e12 ? new Date() : performance.now()) - e.timeStamp;
+        "pointerdown" == e.type ? function (e, t) {
+          var n = function n() {
+              g(e, t), r();
+            },
+            i = function i() {
+              r();
+            },
+            r = function r() {
+              removeEventListener("pointerup", n, T), removeEventListener("pointercancel", i, T);
+            };
+          addEventListener("pointerup", n, T), addEventListener("pointercancel", i, T);
+        }(t, e) : g(t, e);
+      }
+    },
+    w = function w(e) {
+      ["mousedown", "keydown", "touchstart", "pointerdown"].forEach(function (t) {
+        return e(t, S, T);
+      });
+    },
+    L = function L(n, f) {
+      var s,
+        m = v(),
+        d = r("FID"),
+        p = function p(e) {
+          e.startTime < m.firstHiddenTime && (d.value = e.processingStart - e.startTime, d.entries.push(e), s(!0));
+        },
+        l = a("first-input", p);
+      s = c(n, d, f), l && o(function () {
+        l.takeRecords().map(p), l.disconnect();
+      }, !0), l && u(function () {
+        var a;
+        d = r("FID"), s = c(n, d, f), i = [], t = -1, e = null, w(addEventListener), a = p, i.push(a), E();
+      });
+    },
+    b = {},
+    F = function F(e, t) {
+      var n,
+        i = v(),
+        f = r("LCP"),
+        s = function s(e) {
+          var t = e.startTime;
+          t < i.firstHiddenTime && (f.value = t, f.entries.push(e), n());
+        },
+        m = a("largest-contentful-paint", s);
+      if (m) {
+        n = c(e, f, t);
+        var d = function d() {
+          b[f.id] || (m.takeRecords().map(s), m.disconnect(), b[f.id] = !0, n(!0));
+        };
+        ["keydown", "click"].forEach(function (e) {
+          addEventListener(e, d, {
+            once: !0,
+            capture: !0
+          });
+        }), o(d, !0), u(function (i) {
+          f = r("LCP"), n = c(e, f, t), requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              f.value = performance.now() - i.timeStamp, b[f.id] = !0, n(!0);
+            });
+          });
+        });
+      }
+    },
+    P = function P(e) {
+      var t,
+        n = r("TTFB");
+      t = function t() {
+        try {
+          var t = performance.getEntriesByType("navigation")[0] || function () {
+            var e = performance.timing,
+              t = {
+                entryType: "navigation",
+                startTime: 0
+              };
+            for (var n in e) "navigationStart" !== n && "toJSON" !== n && (t[n] = Math.max(e[n] - e.navigationStart, 0));
+            return t;
+          }();
+          if (n.value = n.delta = t.responseStart, n.value < 0 || n.value > performance.now()) return;
+          n.entries = [t], e(n);
+        } catch (e) {}
+      }, "complete" === document.readyState ? setTimeout(t, 0) : addEventListener("load", function () {
+        return setTimeout(t, 0);
+      });
+    };
+
+  var webVitals = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    getCLS: h,
+    getFCP: d,
+    getFID: L,
+    getLCP: F,
+    getTTFB: P
+  });
+
+  var ttiPolyfill$2 = {exports: {}};
+
+  (function (module) {
+  (function () {
+    var h = "undefined" != typeof window && window === this ? this : "undefined" != typeof commonjsGlobal && null != commonjsGlobal ? commonjsGlobal : this,
+      k = "function" == typeof Object.defineProperties ? Object.defineProperty : function (a, b, c) {
+        a != Array.prototype && a != Object.prototype && (a[b] = c.value);
+      };
+    function l() {
+      l = function l() {};
+      h.Symbol || (h.Symbol = m);
+    }
+    var n = 0;
+    function m(a) {
+      return "jscomp_symbol_" + (a || "") + n++;
+    }
+    function p() {
+      l();
+      var a = h.Symbol.iterator;
+      a || (a = h.Symbol.iterator = h.Symbol("iterator"));
+      "function" != typeof Array.prototype[a] && k(Array.prototype, a, {
+        configurable: !0,
+        writable: !0,
+        value: function value() {
+          return q(this);
+        }
+      });
+      p = function p() {};
+    }
+    function q(a) {
+      var b = 0;
+      return r(function () {
+        return b < a.length ? {
+          done: !1,
+          value: a[b++]
+        } : {
+          done: !0
+        };
+      });
+    }
+    function r(a) {
+      p();
+      a = {
+        next: a
+      };
+      a[h.Symbol.iterator] = function () {
+        return this;
+      };
+      return a;
+    }
+    function t(a) {
+      p();
+      var b = a[Symbol.iterator];
+      return b ? b.call(a) : q(a);
+    }
+    function u(a) {
+      if (!(a instanceof Array)) {
+        a = t(a);
+        for (var b, c = []; !(b = a.next()).done;) c.push(b.value);
+        a = c;
+      }
+      return a;
+    }
+    var v = 0;
+    function w(a, b) {
+      var c = XMLHttpRequest.prototype.send,
+        d = v++;
+      XMLHttpRequest.prototype.send = function (f) {
+        for (var e = [], g = 0; g < arguments.length; ++g) e[g - 0] = arguments[g];
+        var E = this;
+        a(d);
+        this.addEventListener("readystatechange", function () {
+          4 === E.readyState && b(d);
+        });
+        return c.apply(this, e);
+      };
+    }
+    function x(a, b) {
+      var c = fetch;
+      fetch = function fetch(d) {
+        for (var f = [], e = 0; e < arguments.length; ++e) f[e - 0] = arguments[e];
+        return new Promise(function (d, e) {
+          var g = v++;
+          a(g);
+          c.apply(null, [].concat(u(f))).then(function (a) {
+            b(g);
+            d(a);
+          }, function (a) {
+            b(a);
+            e(a);
+          });
+        });
+      };
+    }
+    var y = "img script iframe link audio video source".split(" ");
+    function z(a, b) {
+      a = t(a);
+      for (var c = a.next(); !c.done; c = a.next()) if (c = c.value, b.includes(c.nodeName.toLowerCase()) || z(c.children, b)) return !0;
+      return !1;
+    }
+    function A(a) {
+      var b = new MutationObserver(function (c) {
+        c = t(c);
+        for (var b = c.next(); !b.done; b = c.next()) b = b.value, "childList" == b.type && z(b.addedNodes, y) ? a(b) : "attributes" == b.type && y.includes(b.target.tagName.toLowerCase()) && a(b);
+      });
+      b.observe(document, {
+        attributes: !0,
+        childList: !0,
+        subtree: !0,
+        attributeFilter: ["href", "src"]
+      });
+      return b;
+    }
+    function B(a, b) {
+      if (2 < a.length) return performance.now();
+      var c = [];
+      b = t(b);
+      for (var d = b.next(); !d.done; d = b.next()) d = d.value, c.push({
+        timestamp: d.start,
+        type: "requestStart"
+      }), c.push({
+        timestamp: d.end,
+        type: "requestEnd"
+      });
+      b = t(a);
+      for (d = b.next(); !d.done; d = b.next()) c.push({
+        timestamp: d.value,
+        type: "requestStart"
+      });
+      c.sort(function (a, b) {
+        return a.timestamp - b.timestamp;
+      });
+      a = a.length;
+      for (b = c.length - 1; 0 <= b; b--) switch (d = c[b], d.type) {
+        case "requestStart":
+          a--;
+          break;
+        case "requestEnd":
+          a++;
+          if (2 < a) return d.timestamp;
+          break;
+        default:
+          throw Error("Internal Error: This should never happen");
+      }
+      return 0;
+    }
+    function C(a) {
+      a = a ? a : {};
+      this.w = !!a.useMutationObserver;
+      this.u = a.minValue || null;
+      a = window.__tti && window.__tti.e;
+      var b = window.__tti && window.__tti.o;
+      this.a = a ? a.map(function (a) {
+        return {
+          start: a.startTime,
+          end: a.startTime + a.duration
+        };
+      }) : [];
+      b && b.disconnect();
+      this.b = [];
+      this.f = new Map();
+      this.j = null;
+      this.v = -Infinity;
+      this.i = !1;
+      this.h = this.c = this.s = null;
+      w(this.m.bind(this), this.l.bind(this));
+      x(this.m.bind(this), this.l.bind(this));
+      D(this);
+      this.w && (this.h = A(this.B.bind(this)));
+    }
+    C.prototype.getFirstConsistentlyInteractive = function () {
+      var a = this;
+      return new Promise(function (b) {
+        a.s = b;
+        "complete" == document.readyState ? F(a) : window.addEventListener("load", function () {
+          F(a);
+        });
+      });
+    };
+    function F(a) {
+      a.i = !0;
+      var b = 0 < a.a.length ? a.a[a.a.length - 1].end : 0,
+        c = B(a.g, a.b);
+      G(a, Math.max(c + 5E3, b));
+    }
+    function G(a, b) {
+      !a.i || a.v > b || (clearTimeout(a.j), a.j = setTimeout(function () {
+        var b = performance.timing.navigationStart,
+          d = B(a.g, a.b),
+          b = (window.a && window.a.A ? 1E3 * window.a.A().C - b : 0) || performance.timing.domContentLoadedEventEnd - b;
+        if (a.u) var f = a.u;else performance.timing.domContentLoadedEventEnd ? (f = performance.timing, f = f.domContentLoadedEventEnd - f.navigationStart) : f = null;
+        var e = performance.now();
+        null === f && G(a, Math.max(d + 5E3, e + 1E3));
+        var g = a.a;
+        5E3 > e - d ? d = null : (d = g.length ? g[g.length - 1].end : b, d = 5E3 > e - d ? null : Math.max(d, f));
+        d && (a.s(d), clearTimeout(a.j), a.i = !1, a.c && a.c.disconnect(), a.h && a.h.disconnect());
+        G(a, performance.now() + 1E3);
+      }, b - performance.now()), a.v = b);
+    }
+    function D(a) {
+      a.c = new PerformanceObserver(function (b) {
+        b = t(b.getEntries());
+        for (var c = b.next(); !c.done; c = b.next()) if (c = c.value, "resource" === c.entryType && (a.b.push({
+          start: c.fetchStart,
+          end: c.responseEnd
+        }), G(a, B(a.g, a.b) + 5E3)), "longtask" === c.entryType) {
+          var d = c.startTime + c.duration;
+          a.a.push({
+            start: c.startTime,
+            end: d
+          });
+          G(a, d + 5E3);
+        }
+      });
+      a.c.observe({
+        entryTypes: ["longtask", "resource"]
+      });
+    }
+    C.prototype.m = function (a) {
+      this.f.set(a, performance.now());
+    };
+    C.prototype.l = function (a) {
+      this.f.delete(a);
+    };
+    C.prototype.B = function () {
+      G(this, performance.now() + 5E3);
+    };
+    h.Object.defineProperties(C.prototype, {
+      g: {
+        configurable: !0,
+        enumerable: !0,
+        get: function get() {
+          return [].concat(u(this.f.values()));
+        }
+      }
+    });
+    var H = {
+      getFirstConsistentlyInteractive: function getFirstConsistentlyInteractive(a) {
+        a = a ? a : {};
+        return "PerformanceLongTaskTiming" in window ? new C(a).getFirstConsistentlyInteractive() : Promise.resolve(null);
+      }
+    };
+    module.exports ? module.exports = H : window.ttiPolyfill = H;
+  })();
+  }(ttiPolyfill$2));
+
+  var ttiPolyfill = ttiPolyfill$2.exports;
+
+  var ttiPolyfill$1 = /*#__PURE__*/Object.freeze(/*#__PURE__*/_mergeNamespaces({
+    __proto__: null,
+    'default': ttiPolyfill
+  }, [ttiPolyfill$2.exports]));
 
   return combined;
 
