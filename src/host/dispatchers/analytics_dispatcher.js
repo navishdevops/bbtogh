@@ -31,8 +31,6 @@ const CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 // Only send 0.1% of invoke method events
 const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
-// Only send 0.01% of iframe load events
-const IFRAME_LOAD_SAMPLE_RATE = 0.01;
 
 const ALLOWLISTED_METHODS = [
   'saveMacro',
@@ -43,6 +41,7 @@ class AnalyticsDispatcher {
 
   constructor() {
     this._addons = {};
+    this._sampleLoadEvent = new Map();
   }
 
   /**
@@ -52,6 +51,23 @@ class AnalyticsDispatcher {
    */
   _shouldSampleEvent(rate) {
     return Math.random() * 100 <= rate
+  }
+
+  /**
+   * We want to keep sampling consistent across the various events that are sent for a single iframe load.
+   * @param extension
+   * @returns {boolean}
+   * @private
+   */
+  _shouldSampleLoadEvent(extension) {
+    // Only send 0.01% of iframe load events
+    const IFRAME_LOAD_SAMPLE_RATE = 0.01;
+    if (this._sampleLoadEvent.has(extension.id)) {
+      return this._sampleLoadEvent.get(extension.id);
+    }
+    const shouldSample = this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE);
+    this._sampleLoadEvent.set(extension.id, shouldSample);
+    return shouldSample;
   }
 
   /**
@@ -135,7 +151,7 @@ class AnalyticsDispatcher {
   }
 
   trackIframePerformance(metrics, extension) {
-    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+    if (!this._shouldSampleLoadEvent(extension)) {
       return;
     }
     this._trackGasV3('operational', {
@@ -159,7 +175,9 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3WebVitals(metrics, extension) {
-    console.log('[web-vitals] Host received metrics', metrics);
+    if (!this._shouldSampleLoadEvent(extension)) {
+      return;
+    }
     this._trackAndForwardGasV3('operational', {
       source: extension.addon_key,
       action: 'webVitals',
@@ -234,7 +252,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3Visible (extension) {
-    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+    if (!this._shouldSampleLoadEvent(extension)) {
       return;
     }
     this._trackGasV3('operational', {
@@ -314,7 +332,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3LoadingEnded (extension) {
-    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+    if (!this._shouldSampleLoadEvent(extension)) {
       return;
     }
     var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
@@ -336,7 +354,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3LoadingTimeout (extension) {
-    if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+    if (!this._shouldSampleLoadEvent(extension)) {
       return;
     }
     this._trackGasV3('operational', {

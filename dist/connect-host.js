@@ -1780,13 +1780,11 @@
 
   // Only send 0.1% of invoke method events
   var INVOKE_METHOD_SAMPLE_RATE = 0.1;
-
-  // Only send 0.01% of iframe load events
-  var IFRAME_LOAD_SAMPLE_RATE = 0.01;
   var ALLOWLISTED_METHODS = ['saveMacro'];
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
+      this._sampleLoadEvent = new Map();
     }
 
     /**
@@ -1797,6 +1795,23 @@
     var _proto = AnalyticsDispatcher.prototype;
     _proto._shouldSampleEvent = function _shouldSampleEvent(rate) {
       return Math.random() * 100 <= rate;
+    }
+
+    /**
+     * We want to keep sampling consistent across the various events that are sent for a single iframe load.
+     * @param extension
+     * @returns {boolean}
+     * @private
+     */;
+    _proto._shouldSampleLoadEvent = function _shouldSampleLoadEvent(extension) {
+      // Only send 0.01% of iframe load events
+      var IFRAME_LOAD_SAMPLE_RATE = 0.01;
+      if (this._sampleLoadEvent.has(extension.id)) {
+        return this._sampleLoadEvent.get(extension.id);
+      }
+      var shouldSample = this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE);
+      this._sampleLoadEvent.set(extension.id, shouldSample);
+      return shouldSample;
     }
 
     /**
@@ -1872,7 +1887,7 @@
       });
     };
     _proto.trackIframePerformance = function trackIframePerformance(metrics, extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      if (!this._shouldSampleLoadEvent(extension)) {
         return;
       }
       this._trackGasV3('operational', {
@@ -1895,7 +1910,9 @@
       });
     };
     _proto.trackGasV3WebVitals = function trackGasV3WebVitals(metrics, extension) {
-      console.log('[web-vitals] Host received metrics', metrics);
+      if (!this._shouldSampleLoadEvent(extension)) {
+        return;
+      }
       this._trackAndForwardGasV3('operational', {
         source: extension.addon_key,
         action: 'webVitals',
@@ -1963,7 +1980,7 @@
       return extension.options && extension.options.pearApp === 'true';
     };
     _proto.trackGasV3Visible = function trackGasV3Visible(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      if (!this._shouldSampleLoadEvent(extension)) {
         return;
       }
       this._trackGasV3('operational', {
@@ -2039,7 +2056,7 @@
       });
     };
     _proto.trackGasV3LoadingEnded = function trackGasV3LoadingEnded(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      if (!this._shouldSampleLoadEvent(extension)) {
         return;
       }
       var iframeLoadMillis = this._time() - this._addons[extension.id].startLoading;
@@ -2060,7 +2077,7 @@
       });
     };
     _proto.trackGasV3LoadingTimeout = function trackGasV3LoadingTimeout(extension) {
-      if (!this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE)) {
+      if (!this._shouldSampleLoadEvent(extension)) {
         return;
       }
       this._trackGasV3('operational', {
