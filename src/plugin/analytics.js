@@ -41,7 +41,7 @@ function sendMetrics() {
 }
 
 
-function setupWebVitals() {
+function setupWebVitals(timeout) {
   let metrics = {};
 
   const collectMetrics = (source) => {
@@ -58,7 +58,7 @@ function setupWebVitals() {
   // https://github.com/GoogleChrome/web-vitals/blob/main/README.md#batch-multiple-reports-together
   addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
-      collectMetrics('visibilitychange');
+      collectMetrics('visibility change');
     }
   });
 
@@ -72,10 +72,10 @@ function setupWebVitals() {
       metrics[`metric:${metricName}`] = metricName === 'cls' ? parseFloat(value.toFixed(2)) : Math.round(value);
       resolve();
     });
-  }))).then(() => collectMetrics('promise.all'));
+  }))).then(() => collectMetrics('all collected'));
 
   // Collect any metrics we can after the timeout, if they haven't already been collected.
-  new Promise(resolve => setTimeout(resolve, 10000)).then(() => collectMetrics('timeout'));
+  setTimeout(() => collectMetrics('timeout'), timeout);
 }
 
 export default {

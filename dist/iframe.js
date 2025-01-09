@@ -5315,7 +5315,7 @@ var AP = (function () {
       combined._analytics.trackIframePerformanceMetrics(metrics);
     }
   }
-  function setupWebVitals() {
+  function setupWebVitals(timeout) {
     var metrics = {};
     var collectMetrics = function collectMetrics(source) {
       if (Object.keys(metrics).length > 0) {
@@ -5331,7 +5331,7 @@ var AP = (function () {
     // https://github.com/GoogleChrome/web-vitals/blob/main/README.md#batch-multiple-reports-together
     addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') {
-        collectMetrics('visibilitychange');
+        collectMetrics('visibility change');
       }
     });
     Promise.all([w, S, G, Q].map(function (collector) {
@@ -5348,15 +5348,13 @@ var AP = (function () {
         });
       });
     })).then(function () {
-      return collectMetrics('promise.all');
+      return collectMetrics('all collected');
     });
 
     // Collect any metrics we can after the timeout, if they haven't already been collected.
-    new Promise(function (resolve) {
-      return setTimeout(resolve, 10000);
-    }).then(function () {
+    setTimeout(function () {
       return collectMetrics('timeout');
-    });
+    }, timeout);
   }
   var analytics = {
     sendMetrics: sendMetrics,
@@ -5438,7 +5436,8 @@ var AP = (function () {
       }
     });
   }
-  analytics.setupWebVitals();
+  var WEB_VITALS_TIMEOUT = 10000; // 10 seconds
+  analytics.setupWebVitals(WEB_VITALS_TIMEOUT);
 
   // Sets up theme-related event listeners but DOES NOT react to them.
   // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.

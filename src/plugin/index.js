@@ -89,7 +89,8 @@ if (AP._data && AP._data.origin) {
   });
 }
 
-analytics.setupWebVitals();
+const WEB_VITALS_TIMEOUT = 10000; // 10 seconds
+analytics.setupWebVitals(WEB_VITALS_TIMEOUT);
 
 // Sets up theme-related event listeners but DOES NOT react to them.
 // The Connect app has to call AP.theming.initializeTheming() to start reacting to theme changes in the host.

@@ -1801,7 +1801,6 @@
      * We want to keep sampling consistent across the various events that are sent for a single iframe load.
      * @param extension
      * @returns {boolean}
-     * @private
      */;
     _proto._shouldSampleLoadEvent = function _shouldSampleLoadEvent(extension) {
       // Only send 0.01% of iframe load events
