@@ -4,7 +4,8 @@ import analytics from 'src/plugin/analytics';
 describe('Plugin Performance Analytics', () => {
   beforeEach(() => {
     AP._analytics = {
-      trackIframePerformanceMetrics: jasmine.createSpy('testFunction')
+      trackIframePerformanceMetrics: jasmine.createSpy('testFunction'),
+      trackWebVitals: jasmine.createSpy('trackWebVitals')
     };
   });
 
@@ -12,7 +13,7 @@ describe('Plugin Performance Analytics', () => {
     window.AP = null;
   });
 
-  it('sends metrics', () => {
+  it('sends performance metrics', () => {
     analytics.sendMetrics();
     expect(AP._analytics.trackIframePerformanceMetrics).toHaveBeenCalled();
     const firstCallArg = AP._analytics.trackIframePerformanceMetrics.calls.first().args[0];
@@ -26,4 +27,15 @@ describe('Plugin Performance Analytics', () => {
       expect(firstCallArg.fetchTime).toEqual(jasmine.any(Number));
     }
   });
+
+  it('sends web vitals', (done) => {
+    analytics.setupWebVitals(1000);
+    setTimeout(() => {
+      expect(AP._analytics.trackWebVitals).toHaveBeenCalled();
+      const firstCallArg = AP._analytics.trackWebVitals.calls.first().args[0];
+      expect(Object.keys(firstCallArg).length).toBeGreaterThan(0);
+      expect(Object.values(firstCallArg).every(value => typeof value === 'number')).toBe(true);
+      done()
+    }, 1001);
+  })
 });

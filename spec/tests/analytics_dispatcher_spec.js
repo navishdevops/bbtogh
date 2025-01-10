@@ -24,6 +24,17 @@ describe('Analytics Dispatcher', () => {
     expect(AnalyticsDispatcher._addons[extension.id].startLoading).toEqual(jasmine.any(Number));
   });
 
+  it('should consistently sample load events', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
+    expect(AnalyticsDispatcher._shouldSampleLoadEvent({ id: '1234' })).toBe(true);
+
+    AnalyticsDispatcher._shouldSampleEvent.and.returnValue(false);
+    // Remember the result for the same ID
+    expect(AnalyticsDispatcher._shouldSampleLoadEvent({ id: '1234' })).toBe(true);
+    // A new ID should return false
+    expect(AnalyticsDispatcher._shouldSampleLoadEvent({ id: '5678' })).toBe(false);
+  })
+
   it('trackUseOfDeprecatedMethod triggers a gasV3 analytics call', () => {
     spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     var methodUsed = 'someDeprecatedMethodName';
@@ -297,6 +308,44 @@ describe('Analytics Dispatcher', () => {
       }
     });
   });
+
+  it('web-vitals analytics call should be triggered', () => {
+    spyOn(AnalyticsDispatcher, '_shouldSampleEvent').and.returnValue(true);
+    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
+    const extension = {
+      addon_key: 'some-addon-key',
+      key: 'some-module-key',
+      options: {
+        moduleType: 'some-module-type',
+        pearApp: 'true',
+        moduleLocation: 'some-module-location'
+      },
+    }
+
+    AnalyticsDispatcher.trackGasV3WebVitals({
+      'metric:cls': 0.1,
+      'metric:fcp': 1000,
+      'metric:lcp': 2000,
+      'metric:ttfb': 3000,
+    }, extension);
+
+    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
+      source: 'some-addon-key',
+      action: 'webVitals',
+      actionSubject: 'connectAddon',
+      actionSubjectId: 'some-addon-key',
+      attributes: {
+        'metric:cls': 0.1,
+        'metric:fcp': 1000,
+        'metric:lcp': 2000,
+        'metric:ttfb': 3000,
+        iframeIsCacheable: false,
+        moduleType: 'some-module-type',
+        key: 'some-module-key',
+        moduleLocation: 'some-module-location',
+        pearApp: true
+      }});
+  })
 
   it('should trigger analytics when legacy feature flag is requested', () => {
     spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
