@@ -54,7 +54,7 @@ function getBooleanFeatureFlagStatsig(flagName) {
  * @returns {boolean}
  */
 export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (statsig) {
+  if (statsig || getBooleanFeatureFlagStatsig('acjs-deprecate-launchdarkly')) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
   AnalyticsDispatcher.trackGasV3FetchedLegacyFlag(flagName);

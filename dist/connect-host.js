@@ -8341,7 +8341,7 @@
     if (statsig === void 0) {
       statsig = false;
     }
-    if (statsig) {
+    if (statsig || getBooleanFeatureFlagStatsig('acjs-deprecate-launchdarkly')) {
       return getBooleanFeatureFlagStatsig(flagName);
     }
     analytics$1.trackGasV3FetchedLegacyFlag(flagName);
