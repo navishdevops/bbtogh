@@ -1,40 +1,6 @@
 import FeatureGates from '@atlaskit/feature-gate-js-client';
 import AnalyticsDispatcher from '../dispatchers/analytics_dispatcher';
 
-/**
- *
- * @param {string} key Key of the meta property to get
- * @returns {string | undefined} The content of the meta tag or undefined if it doesn't exist
- */
-const getMeta = (key) => {
-  const metaTag = document.querySelector(`meta[name='ajs-${key}']`);
-  return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
-};
-
-function getBooleanFeatureFlagOld(flagName) {
-  if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-    return true;
-  }
-
-  const flagContent = window.featureFlags || getMeta('fe-feature-flags');
-
-  if (!flagContent) {
-    return false;
-  }
-
-  let flagJson = {};
-  try {
-    flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-  } catch (err) {
-    return false;
-  }
-
-  if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-    return false;
-  }
-  return flagJson[flagName].value;
-}
-
 function getBooleanFeatureFlagStatsig(flagName) {
   if (FeatureGates.initializeCompleted()) {
     return FeatureGates.checkGate(flagName);
@@ -50,15 +16,10 @@ function getBooleanFeatureFlagStatsig(flagName) {
  * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
  *
  * @param {string} flagName Feature flag name
- * @param {boolean} statsig Toggle for whether to fetch the feature flag from Statsig or LaunchDarkly.
  * @returns {boolean}
  */
-export default function getBooleanFeatureFlag(flagName, statsig = false) {
-  if (statsig || getBooleanFeatureFlagStatsig('acjs-deprecate-launchdarkly')) {
-    return getBooleanFeatureFlagStatsig(flagName);
-  }
-  AnalyticsDispatcher.trackGasV3FetchedLegacyFlag(flagName);
-  return getBooleanFeatureFlagOld(flagName);
+export default function getBooleanFeatureFlag(flagName) {
+  return getBooleanFeatureFlagStatsig(flagName);
 }
 
 export const Flags = {

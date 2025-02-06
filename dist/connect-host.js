@@ -2147,23 +2147,6 @@
         },
         source: 'Host'
       });
-    }
-
-    /**
-     * Tracks when a LaunchDarkly feature flag is fetched
-     * Jira - https://data-portal.internal.atlassian.com/analytics/registry/75104
-     * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/75105
-     */;
-    _proto.trackGasV3FetchedLegacyFlag = function trackGasV3FetchedLegacyFlag(featureFlag) {
-      this._trackAndForwardGasV3('operational', {
-        action: 'fetchedLegacyFlag',
-        actionSubject: 'connectAddon',
-        actionSubjectId: featureFlag,
-        attributes: {
-          featureFlag: featureFlag
-        },
-        source: 'getBooleanFeatureFlag'
-      });
     };
     return AnalyticsDispatcher;
   }();
@@ -8292,34 +8275,6 @@
    */
   var FeatureGates$1 = boundFGJS;
 
-  /**
-   *
-   * @param {string} key Key of the meta property to get
-   * @returns {string | undefined} The content of the meta tag or undefined if it doesn't exist
-   */
-  var getMeta = function getMeta(key) {
-    var metaTag = document.querySelector("meta[name='ajs-" + key + "']");
-    return metaTag === null ? undefined : metaTag.getAttribute('content') || undefined;
-  };
-  function getBooleanFeatureFlagOld(flagName) {
-    if (AJS && AJS.DarkFeatures && AJS.DarkFeatures.isEnabled && AJS.DarkFeatures.isEnabled(flagName)) {
-      return true;
-    }
-    var flagContent = window.featureFlags || getMeta('fe-feature-flags');
-    if (!flagContent) {
-      return false;
-    }
-    var flagJson = {};
-    try {
-      flagJson = typeof flagContent === 'object' ? flagContent : JSON.parse(flagContent);
-    } catch (err) {
-      return false;
-    }
-    if (!flagJson[flagName] || typeof flagJson[flagName].value !== 'boolean') {
-      return false;
-    }
-    return flagJson[flagName].value;
-  }
   function getBooleanFeatureFlagStatsig(flagName) {
     if (FeatureGates$1.initializeCompleted()) {
       return FeatureGates$1.checkGate(flagName);
@@ -8334,18 +8289,10 @@
    * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
    *
    * @param {string} flagName Feature flag name
-   * @param {boolean} statsig Toggle for whether to fetch the feature flag from Statsig or LaunchDarkly.
    * @returns {boolean}
    */
-  function getBooleanFeatureFlag(flagName, statsig) {
-    if (statsig === void 0) {
-      statsig = false;
-    }
-    if (statsig || getBooleanFeatureFlagStatsig('acjs-deprecate-launchdarkly')) {
-      return getBooleanFeatureFlagStatsig(flagName);
-    }
-    analytics$1.trackGasV3FetchedLegacyFlag(flagName);
-    return getBooleanFeatureFlagOld(flagName);
+  function getBooleanFeatureFlag(flagName) {
+    return getBooleanFeatureFlagStatsig(flagName);
   }
 
   var performanceModuleDefined = false;
@@ -8408,13 +8355,13 @@
     }
     defined = true;
     var featureFlagModule = {
-      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName, statsig) {
+      getBooleanFeatureFlag: function getBooleanFeatureFlag$1(flagName) {
         return new Promise(function (resolve, reject) {
           if (!isAllowListedFeatureFlag(flagName)) {
             reject(new Error('Only allowlisted flags can be accessed from the iframe.'));
             return;
           }
-          resolve(getBooleanFeatureFlag(flagName, statsig));
+          resolve(getBooleanFeatureFlag(flagName));
         });
       }
     };
@@ -9449,8 +9396,8 @@
     _proto.hasJwt = function hasJwt(url) {
       return urlUtils.hasJwt(url);
     };
-    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName, statsig) {
-      return getBooleanFeatureFlag(flagName, statsig);
+    _proto.getBooleanFeatureFlag = function getBooleanFeatureFlag$1(flagName) {
+      return getBooleanFeatureFlag(flagName);
     }
 
     // set configuration option system wide for all extensions
@@ -11284,9 +11231,6 @@
       AnalyticsAction.trackIframePerformanceMetrics(metrics, callback._context.extension);
     },
     trackWebVitals: function trackWebVitals(metrics, callback) {
-      if (!getBooleanFeatureFlag('acjs-iframe-allowlist_core_web_vitals', true)) {
-        return;
-      }
       callback = Util.last(arguments);
       AnalyticsAction.trackWebVitals(metrics, callback._context.extension);
     }
@@ -12353,9 +12297,7 @@
     }
   });
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
-  if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
-    observeIframeRemoval();
-  }
+  observeIframeRemoval();
 
   return HostApi$1;
 
