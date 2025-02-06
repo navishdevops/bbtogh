@@ -347,20 +347,6 @@ describe('Analytics Dispatcher', () => {
       }});
   })
 
-  it('should trigger analytics when legacy feature flag is requested', () => {
-    spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
-    getBooleanFeatureFlag('some-flag', false);
-    expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
-      action: 'fetchedLegacyFlag',
-      actionSubject: 'connectAddon',
-      actionSubjectId: 'some-flag',
-      attributes: {
-        featureFlag: 'some-flag',
-      },
-      source: 'getBooleanFeatureFlag',
-    });
-  });
-
   it('should trigger analytics when statsig client is not initialized', () => {
     spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
     getBooleanFeatureFlag('some-flag', true);

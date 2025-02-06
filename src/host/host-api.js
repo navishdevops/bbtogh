@@ -224,8 +224,8 @@ class HostApi {
     return UrlUtils.hasJwt(url);
   }
 
-  getBooleanFeatureFlag(flagName, statsig) {
-    return getBooleanFeatureFlag(flagName, statsig);
+  getBooleanFeatureFlag(flagName) {
+    return getBooleanFeatureFlag(flagName);
   }
 
   // set configuration option system wide for all extensions
