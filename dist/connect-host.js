@@ -2164,6 +2164,25 @@
         },
         source: 'getBooleanFeatureFlag'
       });
+    }
+
+    /**
+     * Tracks when a Connect iframe is clicked
+     */;
+    _proto.trackGasV3IframeClicked = function trackGasV3IframeClicked(data) {
+      var extension = data.data || {};
+      var options = extension.options || {};
+      this._trackAndForwardGasV3('operational', {
+        action: 'iframeClicked',
+        actionSubject: 'connectAddon',
+        source: 'host',
+        attributes: {
+          appId: extension.addon_key,
+          moduleType: options.moduleType,
+          moduleKey: extension.key,
+          moduleLocation: options.moduleLocation
+        }
+      });
     };
     return AnalyticsDispatcher;
   }();
@@ -2214,6 +2233,9 @@
   });
   EventDispatcher$1.register('analytics-legacy-dialog-opened', function (data) {
     analytics$1.trackGasV3LegacyDialogOpened(data);
+  });
+  EventDispatcher$1.register('analytics-track-iframe-clicked', function (data) {
+    analytics$1.trackGasV3IframeClicked(data);
   });
 
   var DialogUtils = /*#__PURE__*/function () {
@@ -8506,7 +8528,7 @@
     _proto._simpleXdmCreate = function _simpleXdmCreate(extension) {
       var simpleXdmAttributes = simpleXdmUtils.createSimpleXdmExtension(extension);
       extension.id = simpleXdmAttributes.iframeAttributes.id;
-      extension.$el = this.render(simpleXdmAttributes.iframeAttributes);
+      extension.$el = this.render(simpleXdmAttributes.iframeAttributes, extension);
       return extension;
     };
     _proto._appendExtension = function _appendExtension($container, extension) {
@@ -8540,10 +8562,18 @@
     _proto.resolverFailResponse = function resolverFailResponse(data) {
       this._appendExtensionError(data.$container, data.errorText);
     };
-    _proto.render = function render(attributes) {
+    _proto.addAnalyticsClickHandler = function addAnalyticsClickHandler(extension) {
+      EventDispatcher$1.dispatch('analytics-track-iframe-clicked', extension);
+    };
+    _proto.render = function render(attributes, extension) {
       attributes = attributes || {};
       attributes.referrerpolicy = 'no-referrer';
-      return $('<iframe />').attr(attributes).addClass('ap-iframe');
+      extension = extension || {};
+      var iframe = $('<iframe />').attr(attributes).addClass('ap-iframe');
+      if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
+        iframe.on('click', extension, this.addAnalyticsClickHandler);
+      }
+      return iframe;
     };
     return Iframe;
   }();

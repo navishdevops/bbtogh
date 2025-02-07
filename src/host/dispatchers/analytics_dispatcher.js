@@ -442,6 +442,25 @@ class AnalyticsDispatcher {
       source: 'getBooleanFeatureFlag'
     });
   }
+
+  /**
+   * Tracks when a Connect iframe is clicked
+   */
+  trackGasV3IframeClicked(data) {
+    var extension = data.data || {};
+    var options = extension.options || {};
+    this._trackAndForwardGasV3('operational', {
+      action: 'iframeClicked',
+      actionSubject: 'connectAddon',
+      source: 'host',
+      attributes: {
+        appId: extension.addon_key,
+        moduleType: options.moduleType,
+        moduleKey: extension.key,
+        moduleLocation: options.moduleLocation,
+      }
+    })
+  }
 }
 
 var analytics = new AnalyticsDispatcher();
@@ -501,6 +520,10 @@ EventDispatcher.register('analytics-inline-dialog-opened', function (data) {
 EventDispatcher.register('analytics-legacy-dialog-opened', function (data) {
   analytics.trackGasV3LegacyDialogOpened(data);
 });
+
+EventDispatcher.register('analytics-track-iframe-clicked', function (data) {
+  analytics.trackGasV3IframeClicked(data);
+})
 
 
 

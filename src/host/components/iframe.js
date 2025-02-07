@@ -7,6 +7,7 @@ import urlUtil from '../utils/url';
 import JwtActions from '../actions/jwt_actions';
 import iframeUtils from '../utils/iframe';
 import simpleXdmUtils from '../utils/simplexdm';
+import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const CONTAINER_CLASSES = ['ap-container'];
 
@@ -46,10 +47,10 @@ class Iframe {
     }
   }
 
-  _simpleXdmCreate(extension){
+  _simpleXdmCreate(extension) {
     var simpleXdmAttributes = simpleXdmUtils.createSimpleXdmExtension(extension);
     extension.id = simpleXdmAttributes.iframeAttributes.id;
-    extension.$el = this.render(simpleXdmAttributes.iframeAttributes);
+    extension.$el = this.render(simpleXdmAttributes.iframeAttributes, extension);
     return extension;
   }
 
@@ -87,10 +88,21 @@ class Iframe {
     this._appendExtensionError(data.$container, data.errorText);
   }
 
-  render(attributes){
+  addAnalyticsClickHandler(extension) {
+    EventDispatcher.dispatch('analytics-track-iframe-clicked', extension)
+  }
+
+  render(attributes, extension) {
     attributes = attributes || {};
     attributes.referrerpolicy = 'no-referrer';
-    return $('<iframe />').attr(attributes).addClass('ap-iframe');
+
+    extension = extension || {}
+    var iframe = $('<iframe />').attr(attributes).addClass('ap-iframe');
+    if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
+      iframe.on('click', extension, this.addAnalyticsClickHandler)
+    }
+
+    return iframe
   }
 }
 
