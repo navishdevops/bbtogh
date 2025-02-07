@@ -1,5 +1,14 @@
 import simpleXDM from 'simple-xdm/host';
 import getBooleanFeatureFlag from '../utils/feature-flag';
+import { fg } from '@atlaskit/platform-feature-flags';
+
+const allowedPlatformFeatureFlags = [
+  'platform-visual-refresh-icons'
+]
+
+function isPlatformAllowedFeatureFlag(flagName) {
+  return allowedPlatformFeatureFlags.includes(flagName);
+}
 
 function isAllowListedFeatureFlag(flagName) {
   return flagName.indexOf('acjs-iframe-allowlist') === 0;
@@ -15,11 +24,15 @@ export default function defineFeatureFlagModule() {
   const featureFlagModule = {
     getBooleanFeatureFlag(flagName) {
       return new Promise((resolve, reject) => {
-        if (!isAllowListedFeatureFlag(flagName)) {
-          reject(new Error('Only allowlisted flags can be accessed from the iframe.'))
-          return;
+        if(isPlatformAllowedFeatureFlag(flagName)) {
+          resolve(fg(flagName))
+        } else {
+          if (!isAllowListedFeatureFlag(flagName)) {
+            reject(new Error('Only allowlisted flags can be accessed from the iframe.'))
+            return;
+          }
+          resolve(getBooleanFeatureFlag(flagName))
         }
-        resolve(getBooleanFeatureFlag(flagName))
       })
     }
   }

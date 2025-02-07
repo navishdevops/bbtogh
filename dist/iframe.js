@@ -5361,6 +5361,25 @@ var AP = (function () {
     setupWebVitals: setupWebVitals
   };
 
+  var ECOSYSTEM_PFF_GLOBAL_KEY = '__ECOSYSTEM_PLATFORM_FEATURE_FLAGS__';
+  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
+
+  // Sets feature flags in the iframe
+  var setPlatformFeatureFlags = function setPlatformFeatureFlags() {
+    window[ECOSYSTEM_PFF_GLOBAL_KEY] = {};
+    if (combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag) {
+      var _loop = function _loop() {
+        var flag = _allowedPlatformFeatu[_i];
+        combined._featureFlag.getBooleanFeatureFlag(flag).then(function (value) {
+          window[ECOSYSTEM_PFF_GLOBAL_KEY][flag] = value;
+        });
+      };
+      for (var _i = 0, _allowedPlatformFeatu = allowedPlatformFeatureFlags; _i < _allowedPlatformFeatu.length; _i++) {
+        _loop();
+      }
+    }
+  };
+
   combined._hostModules._dollar = $$1;
   combined._hostModules['inline-dialog'] = combined._hostModules.inlineDialog;
   if (consumerOptions.get('sizeToParent') === true) {
@@ -5444,6 +5463,9 @@ var AP = (function () {
   Theming.initializeThemeListeners();
   // Also load in the confluence macro body stylesheet
   loadLegacyTextColorStyles();
+
+  // Reads platform feature flags from the parent and sets them as global variables.
+  setPlatformFeatureFlags();
 
   // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
   ExtensionConfigurationOptionsStore$1.set(combined._data.options.globalOptions);
