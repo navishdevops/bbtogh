@@ -13,13 +13,13 @@ export default function defineFeatureFlagModule() {
   defined = true;
 
   const featureFlagModule = {
-    getBooleanFeatureFlag(flagName, statsig) {
+    getBooleanFeatureFlag(flagName) {
       return new Promise((resolve, reject) => {
         if (!isAllowListedFeatureFlag(flagName)) {
           reject(new Error('Only allowlisted flags can be accessed from the iframe.'))
           return;
         }
-        resolve(getBooleanFeatureFlag(flagName, statsig))
+        resolve(getBooleanFeatureFlag(flagName))
       })
     }
   }

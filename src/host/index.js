@@ -79,8 +79,6 @@ simpleXDM.registerRequestNotifier(function (data) {
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
 
-if (getBooleanFeatureFlag('acjs_fix_analytics_dispatcher_memory_leak', true)) {
-  observeIframeRemoval();
-}
+observeIframeRemoval();
 
 export default HostApi;
