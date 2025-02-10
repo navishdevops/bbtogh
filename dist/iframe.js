@@ -5372,6 +5372,8 @@ var AP = (function () {
         var flag = _allowedPlatformFeatu[_i];
         combined._featureFlag.getBooleanFeatureFlag(flag).then(function (value) {
           window[ECOSYSTEM_PFF_GLOBAL_KEY][flag] = value;
+        }).catch(function (err) {
+          console.error(err);
         });
       };
       for (var _i = 0, _allowedPlatformFeatu = allowedPlatformFeatureFlags; _i < _allowedPlatformFeatu.length; _i++) {

@@ -11,6 +11,8 @@ export const setPlatformFeatureFlags = () => {
     for (const flag of allowedPlatformFeatureFlags) {
       AP._featureFlag.getBooleanFeatureFlag(flag).then((value) => {
         window[ECOSYSTEM_PFF_GLOBAL_KEY][flag] = value;
+      }).catch((err) => {
+        console.error(err);
       })
     }
   }
