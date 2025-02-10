@@ -430,17 +430,14 @@ class AnalyticsDispatcher {
    * Tracks when a Connect iframe is clicked
    */
   trackGasV3IframeClicked(data) {
-    var extension = data.data || {};
-    var options = extension.options || {};
     this._trackAndForwardGasV3('operational', {
       action: 'iframeClicked',
       actionSubject: 'connectAddon',
       source: 'host',
       attributes: {
-        appId: extension.addon_key,
-        moduleType: options.moduleType,
-        moduleKey: extension.key,
-        moduleLocation: options.moduleLocation,
+        appId: data.addonKey,
+        moduleType: data.moduleType,
+        moduleLocation: data.moduleLocation,
       }
     })
   }

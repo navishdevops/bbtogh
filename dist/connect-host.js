@@ -1693,7 +1693,7 @@
       host$1.registerClickHandler(function (data) {
         var iframe = document.getElementById(data.extension_id);
         if (iframe) {
-          handleIframeClick(iframe);
+          handleIframeClick(iframe, data);
         }
       });
     },
@@ -2153,17 +2153,14 @@
      * Tracks when a Connect iframe is clicked
      */;
     _proto.trackGasV3IframeClicked = function trackGasV3IframeClicked(data) {
-      var extension = data.data || {};
-      var options = extension.options || {};
       this._trackAndForwardGasV3('operational', {
         action: 'iframeClicked',
         actionSubject: 'connectAddon',
         source: 'host',
         attributes: {
-          appId: extension.addon_key,
-          moduleType: options.moduleType,
-          moduleKey: extension.key,
-          moduleLocation: options.moduleLocation
+          appId: data.addonKey,
+          moduleType: data.moduleType,
+          moduleLocation: data.moduleLocation
         }
       });
     };
@@ -8509,18 +8506,10 @@
     _proto.resolverFailResponse = function resolverFailResponse(data) {
       this._appendExtensionError(data.$container, data.errorText);
     };
-    _proto.addAnalyticsClickHandler = function addAnalyticsClickHandler(extension) {
-      EventDispatcher$1.dispatch('analytics-track-iframe-clicked', extension);
-    };
     _proto.render = function render(attributes, extension) {
       attributes = attributes || {};
       attributes.referrerpolicy = 'no-referrer';
-      extension = extension || {};
-      var iframe = $('<iframe />').attr(attributes).addClass('ap-iframe');
-      if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-        iframe.on('click', extension, this.addAnalyticsClickHandler);
-      }
-      return iframe;
+      return $('<iframe />').attr(attributes).addClass('ap-iframe');
     };
     return Iframe;
   }();
@@ -8742,6 +8731,9 @@
           extension: extension
         });
       }
+    },
+    trackIframeClick: function trackIframeClick(data) {
+      EventDispatcher$1.dispatch('analytics-track-iframe-clicked', data);
     }
   };
 
@@ -9380,10 +9372,28 @@
       });
     };
     _proto.onFrameClick = function onFrameClick(handleIframeClick) {
-      if (typeof handleIframeClick !== 'function') {
+      var clickHandlerEvent = handleIframeClick;
+      if (this.getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
+        if (typeof handleIframeClick !== 'function') {
+          clickHandlerEvent = AnalyticsAction.trackIframeClick;
+        } else {
+          clickHandlerEvent = function clickHandlerEvent(iframe, data) {
+            var iframeInfo = JSON.parse(iframe.name || '{}');
+            var iframeInfoOptions = iframeInfo.options || {};
+            var analyticsData = {
+              moduleLocation: iframeInfoOptions.moduleLocation,
+              moduleType: iframeInfoOptions.moduleType,
+              addonKey: data.addon_key
+            };
+            handleIframeClick(iframe);
+            AnalyticsAction.trackIframeClick(analyticsData);
+          };
+        }
+      }
+      if (typeof clickHandlerEvent !== 'function') {
         throw new Error('handleIframeClick must be a function');
       }
-      DomEventActions.registerClickHandler(handleIframeClick);
+      DomEventActions.registerClickHandler(clickHandlerEvent);
     };
     _proto.offFrameClick = function offFrameClick() {
       DomEventActions.unregisterClickHandler();

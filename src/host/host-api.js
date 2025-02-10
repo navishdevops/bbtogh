@@ -166,11 +166,32 @@ class HostApi {
     DomEventActions.unregisterKeyEvent({extension_id, key, modifiers, callback});
   }
 
-  onFrameClick (handleIframeClick) {
-    if (typeof handleIframeClick !== 'function') {
+  onFrameClick(handleIframeClick) {
+    var clickHandlerEvent = handleIframeClick
+
+    if (this.getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
+      if (typeof handleIframeClick !== 'function') {
+        clickHandlerEvent = AnalyticsAction.trackIframeClick
+      } else {
+        clickHandlerEvent = function (iframe, data) {
+          var iframeInfo = JSON.parse(iframe.name || '{}')
+          var iframeInfoOptions = iframeInfo.options || {}
+          var analyticsData = {
+            moduleLocation: iframeInfoOptions.moduleLocation,
+            moduleType: iframeInfoOptions.moduleType,
+            addonKey: data.addon_key,
+          };
+
+          handleIframeClick(iframe);
+          AnalyticsAction.trackIframeClick(analyticsData);
+        }
+      }
+    }
+
+    if (typeof clickHandlerEvent !== 'function') {
       throw new Error('handleIframeClick must be a function');
     }
-    DomEventActions.registerClickHandler(handleIframeClick);
+    DomEventActions.registerClickHandler(clickHandlerEvent);
   }
 
   offFrameClick () {

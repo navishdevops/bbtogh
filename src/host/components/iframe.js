@@ -7,7 +7,6 @@ import urlUtil from '../utils/url';
 import JwtActions from '../actions/jwt_actions';
 import iframeUtils from '../utils/iframe';
 import simpleXdmUtils from '../utils/simplexdm';
-import getBooleanFeatureFlag from '../utils/feature-flag';
 
 const CONTAINER_CLASSES = ['ap-container'];
 
@@ -88,21 +87,12 @@ class Iframe {
     this._appendExtensionError(data.$container, data.errorText);
   }
 
-  addAnalyticsClickHandler(extension) {
-    EventDispatcher.dispatch('analytics-track-iframe-clicked', extension)
-  }
-
   render(attributes, extension) {
     attributes = attributes || {};
     attributes.referrerpolicy = 'no-referrer';
 
     extension = extension || {}
-    var iframe = $('<iframe />').attr(attributes).addClass('ap-iframe');
-    if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-      iframe.on('click', extension, this.addAnalyticsClickHandler)
-    }
-
-    return iframe
+    return $('<iframe />').attr(attributes).addClass('ap-iframe');
   }
 }
 
