@@ -8472,7 +8472,7 @@
     _proto._simpleXdmCreate = function _simpleXdmCreate(extension) {
       var simpleXdmAttributes = simpleXdmUtils.createSimpleXdmExtension(extension);
       extension.id = simpleXdmAttributes.iframeAttributes.id;
-      extension.$el = this.render(simpleXdmAttributes.iframeAttributes, extension);
+      extension.$el = this.render(simpleXdmAttributes.iframeAttributes);
       return extension;
     };
     _proto._appendExtension = function _appendExtension($container, extension) {
@@ -8506,7 +8506,7 @@
     _proto.resolverFailResponse = function resolverFailResponse(data) {
       this._appendExtensionError(data.$container, data.errorText);
     };
-    _proto.render = function render(attributes, extension) {
+    _proto.render = function render(attributes) {
       attributes = attributes || {};
       attributes.referrerpolicy = 'no-referrer';
       return $('<iframe />').attr(attributes).addClass('ap-iframe');

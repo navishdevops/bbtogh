@@ -46,10 +46,10 @@ class Iframe {
     }
   }
 
-  _simpleXdmCreate(extension) {
+  _simpleXdmCreate(extension){
     var simpleXdmAttributes = simpleXdmUtils.createSimpleXdmExtension(extension);
     extension.id = simpleXdmAttributes.iframeAttributes.id;
-    extension.$el = this.render(simpleXdmAttributes.iframeAttributes, extension);
+    extension.$el = this.render(simpleXdmAttributes.iframeAttributes);
     return extension;
   }
 
@@ -87,11 +87,10 @@ class Iframe {
     this._appendExtensionError(data.$container, data.errorText);
   }
 
-  render(attributes, extension) {
+  render(attributes) {
     attributes = attributes || {};
     attributes.referrerpolicy = 'no-referrer';
 
-    extension = extension || {}
     return $('<iframe />').attr(attributes).addClass('ap-iframe');
   }
 }
