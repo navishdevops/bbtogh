@@ -87,10 +87,9 @@ class Iframe {
     this._appendExtensionError(data.$container, data.errorText);
   }
 
-  render(attributes) {
+  render(attributes){
     attributes = attributes || {};
     attributes.referrerpolicy = 'no-referrer';
-
     return $('<iframe />').attr(attributes).addClass('ap-iframe');
   }
 }
