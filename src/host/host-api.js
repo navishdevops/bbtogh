@@ -166,14 +166,14 @@ class HostApi {
     DomEventActions.unregisterKeyEvent({extension_id, key, modifiers, callback});
   }
 
-  onFrameClick(handleIframeClick) {
+  onFrameClick (handleIframeClick) {
     if (typeof handleIframeClick !== 'function') {
       throw new Error('handleIframeClick must be a function');
     }
     DomEventActions.registerClickHandler(handleIframeClick);
   }
 
-  offFrameClick() {
+  offFrameClick () {
     DomEventActions.unregisterClickHandler();
   }
 
