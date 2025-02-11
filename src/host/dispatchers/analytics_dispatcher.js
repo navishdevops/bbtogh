@@ -430,7 +430,7 @@ class AnalyticsDispatcher {
    * Tracks when a Connect iframe is clicked
    */
   trackGasV3IframeClicked(data) {
-    this._trackAndForwardGasV3('operational', {
+    this._trackAndForwardGasV3('ui', {
       action: 'iframeClicked',
       actionSubject: 'connectAddon',
       source: 'host',
