@@ -19,10 +19,10 @@ export default {
     });
   },
   registerClickHandler: function(handleIframeClick) {
-    SimpleXDM.registerClickHandler(function(data) {
+    SimpleXDM.registerClickHandler(function (data) {
       var iframe = document.getElementById(data.extension_id);
       if (iframe) {
-        handleIframeClick(iframe);
+        handleIframeClick(iframe, data);
       }
     });
   },

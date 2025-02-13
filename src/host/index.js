@@ -19,6 +19,8 @@ import './components/dialog_extension';
 import simpleXDM from 'simple-xdm/host';
 import getBooleanFeatureFlag from './utils/feature-flag';
 import { observeIframeRemoval } from './utils/removal-observer';
+import DomEventActions from './actions/dom_event_actions';
+import AnalyticsAction from './actions/analytics_action';
 
 /**
  * Private namespace for host-side code.
@@ -76,6 +78,19 @@ simpleXDM.registerRequestNotifier(function (data) {
     dispatchEvent();
   }
 });
+
+if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
+  DomEventActions.registerClickHandler(function (iframe, data) {
+    var iframeInfo = JSON.parse(iframe.name || '{}')
+    var iframeInfoOptions = iframeInfo.options || {}
+    var analyticsData = {
+      moduleLocation: iframeInfoOptions.moduleLocation,
+      moduleType: iframeInfoOptions.moduleType,
+      addonKey: data.addon_key,
+    };
+    AnalyticsAction.trackIframeClick(analyticsData);
+  });
+}
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
 

@@ -28,5 +28,8 @@ export default {
     if (metrics && Object.keys(metrics).length > 0) {
       EventDispatcher.dispatch('analytics-web-vitals', {metrics, extension});
     }
+  },
+  trackIframeClick(data) {
+    EventDispatcher.dispatch('analytics-track-iframe-clicked', data)
   }
 };

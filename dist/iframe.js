@@ -274,7 +274,7 @@ var AP = (function () {
       _this._registeredAPIModules._globals = {};
       _this._pendingCallbacks = {};
       _this._keycodeCallbacks = {};
-      _this._clickHandler = null;
+      _this._clickHandlers = [];
       _this._pendingEvents = {};
       _this._messageHandlers = {
         init: _this._handleInit,
@@ -685,22 +685,21 @@ var AP = (function () {
       if (typeof callback !== 'function') {
         throw new Error('callback must be a function');
       }
-      if (this._clickHandler !== null) {
-        throw new Error('ClickHandler already registered');
-      }
-      this._clickHandler = callback;
+      this._clickHandlers.push(callback);
     };
     _proto._handleAddonClick = function _handleAddonClick(event, reg) {
-      if (typeof this._clickHandler === 'function') {
-        this._clickHandler({
-          addon_key: reg.extension.addon_key,
-          key: reg.extension.key,
-          extension_id: reg.extension_id
-        });
+      for (var i = 0; i < this._clickHandlers.length; i++) {
+        if (typeof this._clickHandlers[i] === 'function') {
+          this._clickHandlers[i]({
+            addon_key: reg.extension.addon_key,
+            key: reg.extension.key,
+            extension_id: reg.extension_id
+          });
+        }
       }
     };
     _proto.unregisterClickHandler = function unregisterClickHandler() {
-      this._clickHandler = null;
+      this._clickHandlers = [];
     };
     _proto.getApiSpec = function getApiSpec(addonKey) {
       var _this5 = this;
