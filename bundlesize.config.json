@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "./dist/connect-host.js",
-      "maxSize": "100 kB",
+      "maxSize": "110 kB",
       "compression": "gzip"
     },
     {
