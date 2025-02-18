@@ -12350,6 +12350,7 @@
   if (!window._AP) {
     window._AP = {};
   }
+
   /*
    * Add version
    */
