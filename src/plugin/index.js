@@ -11,7 +11,7 @@ import Theming, {loadLegacyTextColorStyles} from './theming';
 import _util from './util';
 import ExtensionConfigurationOptionsStore from './extension_configuration_options_store';
 import analytics from './analytics';
-import { setPlatformFeatureFlags } from './featureFlag';
+import { setBooleanFeatureFlagResolver } from '@atlaskit/platform-feature-flags';
 
 AP._hostModules._dollar = $;
 AP._hostModules['inline-dialog'] = AP._hostModules.inlineDialog;
@@ -100,7 +100,7 @@ Theming.initializeThemeListeners();
 loadLegacyTextColorStyles()
 
 // Reads platform feature flags from the parent and sets them as global variables.
-setPlatformFeatureFlags();
+setBooleanFeatureFlagResolver((flagName) => AP._data.options.platformFeatureFlags?.[flagName] || false);
 
 // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
 ExtensionConfigurationOptionsStore.set(AP._data.options.globalOptions);
