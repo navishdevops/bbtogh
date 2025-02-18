@@ -3296,20 +3296,69 @@
   }();
   var ExtensionConfigurationOptionsStore$1 = new ExtensionConfigurationOptionsStore();
 
-  function _objectWithoutProperties(source, excluded) {
-    if (source == null) return {};
-    var target = _objectWithoutPropertiesLoose(source, excluded);
-    var key, i;
-    if (Object.getOwnPropertySymbols) {
-      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
-      for (i = 0; i < sourceSymbolKeys.length; i++) {
-        key = sourceSymbolKeys[i];
-        if (excluded.indexOf(key) >= 0) continue;
-        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
-        target[key] = source[key];
-      }
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
     }
-    return target;
+  }
+
+  function _typeof$1(o) {
+    "@babel/helpers - typeof";
+
+    return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+      return typeof o;
+    } : function (o) {
+      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+    }, _typeof$1(o);
+  }
+
+  function _toPrimitive(input, hint) {
+    if (_typeof$1(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof$1(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
+
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof$1(key) === "symbol" ? key : String(key);
+  }
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
   }
 
   function _arrayWithHoles(arr) {
@@ -3396,71 +3445,6 @@
         _next(undefined);
       });
     };
-  }
-
-  function _classCallCheck(instance, Constructor) {
-    if (!(instance instanceof Constructor)) {
-      throw new TypeError("Cannot call a class as a function");
-    }
-  }
-
-  function _typeof$1(o) {
-    "@babel/helpers - typeof";
-
-    return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
-      return typeof o;
-    } : function (o) {
-      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, _typeof$1(o);
-  }
-
-  function _toPrimitive(input, hint) {
-    if (_typeof$1(input) !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (_typeof$1(res) !== "object") return res;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return (hint === "string" ? String : Number)(input);
-  }
-
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return _typeof$1(key) === "symbol" ? key : String(key);
-  }
-
-  function _defineProperties(target, props) {
-    for (var i = 0; i < props.length; i++) {
-      var descriptor = props[i];
-      descriptor.enumerable = descriptor.enumerable || false;
-      descriptor.configurable = true;
-      if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-    }
-  }
-  function _createClass(Constructor, protoProps, staticProps) {
-    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-    if (staticProps) _defineProperties(Constructor, staticProps);
-    Object.defineProperty(Constructor, "prototype", {
-      writable: false
-    });
-    return Constructor;
-  }
-
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
   }
 
   var regeneratorRuntime$1 = {exports: {}};
@@ -4396,7 +4380,7 @@
   });
   SDKVersion.version = void 0;
   // Generated by genversion.
-  SDKVersion.version = '1.3.0';
+  SDKVersion.version = '1.6.0';
 
   var __importDefault$2 = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
     return mod && mod.__esModule ? mod : {
@@ -4671,12 +4655,15 @@
       }
       return navigator.sendBeacon(url.toString(), stringPayload);
     };
-    StatsigNetwork.prototype.postToEndpoint = function (endpointName, body, retries, backoff, useKeepalive) {
+    StatsigNetwork.prototype.postToEndpoint = function (endpointName, body, retries, backoff, retryAttempt, useKeepalive) {
       if (retries === void 0) {
         retries = 0;
       }
       if (backoff === void 0) {
         backoff = 1000;
+      }
+      if (retryAttempt === void 0) {
+        retryAttempt = 0;
       }
       if (useKeepalive === void 0) {
         useKeepalive = false;
@@ -4696,7 +4683,7 @@
             // by default, dont issue requests from the server
             return [2 /*return*/, Promise.reject('window is not defined')];
           }
-          api = [StatsigEndpoint.Initialize].includes(endpointName) ? this._options.api : this._options.eventLoggingApi;
+          api = [StatsigEndpoint.Initialize].includes(endpointName) ? this._options.api : retryAttempt > 0 ? this._options.eventLoggingApiForRetries : this._options.eventLoggingApi;
           url = api + endpointName;
           counter = this.leakyBucket[url];
           if (counter != null && counter >= 30) {
@@ -4761,7 +4748,7 @@
               return new Promise(function (resolve, reject) {
                 setTimeout(function () {
                   _this.leakyBucket[url] = Math.max(_this.leakyBucket[url] - 1, 0);
-                  _this.postToEndpoint(endpointName, body, retries - 1, backoff * 2, useKeepalive).then(resolve).catch(reject);
+                  _this.postToEndpoint(endpointName, body, retries - 1, backoff * 2, retryAttempt + 1, useKeepalive).then(resolve).catch(reject);
                 }, backoff);
               });
             }
@@ -5081,7 +5068,7 @@
     StatsigLogger.prototype.resetDedupeKeys = function () {
       this._exposureDedupeKeys = {};
     };
-    StatsigLogger.prototype.logGateExposure = function (user, gateName, gateValue, ruleID, secondaryExposures, details, isManualExposure) {
+    StatsigLogger.prototype.logGateExposure = function (user, gateName, gateValue, ruleID, secondaryExposures, details, isManualExposure, bootstrapMetadata) {
       var dedupeKey = gateName + String(gateValue) + ruleID + details.reason;
       if (!this._shouldLogExposure(dedupeKey)) {
         return;
@@ -5096,10 +5083,13 @@
       if (isManualExposure) {
         metadata['isManualExposure'] = 'true';
       }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
+      }
       var gateExposure = (0, LogEvent_1$1.default)(GATE_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
       this.log(gateExposure);
     };
-    StatsigLogger.prototype.logConfigExposure = function (user, configName, ruleID, secondaryExposures, details, isManualExposure) {
+    StatsigLogger.prototype.logConfigExposure = function (user, configName, ruleID, secondaryExposures, details, isManualExposure, bootstrapMetadata) {
       var dedupeKey = configName + ruleID + details.reason;
       if (!this._shouldLogExposure(dedupeKey)) {
         return;
@@ -5113,10 +5103,13 @@
       if (isManualExposure) {
         metadata['isManualExposure'] = 'true';
       }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
+      }
       var configExposure = (0, LogEvent_1$1.default)(CONFIG_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
       this.log(configExposure);
     };
-    StatsigLogger.prototype.logLayerExposure = function (user, configName, ruleID, secondaryExposures, allocatedExperiment, parameterName, isExplicitParameter, details, isManualExposure) {
+    StatsigLogger.prototype.logLayerExposure = function (user, configName, ruleID, secondaryExposures, allocatedExperiment, parameterName, isExplicitParameter, details, isManualExposure, bootstrapMetadata) {
       var dedupeKey = [configName, ruleID, allocatedExperiment, parameterName, String(isExplicitParameter), details.reason].join('|');
       if (!this._shouldLogExposure(dedupeKey)) {
         return;
@@ -5132,6 +5125,9 @@
       };
       if (isManualExposure) {
         metadata['isManualExposure'] = 'true';
+      }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
       }
       var configExposure = (0, LogEvent_1$1.default)(LAYER_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
       this.log(configExposure);
@@ -5179,7 +5175,7 @@
       this._network.postToEndpoint(StatsigNetwork_1$1.StatsigEndpoint.Rgstr, {
         events: oldQueue,
         statsigMetadata: statsigMetadata
-      }, 3 /* retries */, 1000 /* backoff */, isClosing /* useKeepalive */).then(function (response) {
+      }, 3 /* retries */, 1000 /* backoff */, 0 /* retry attempt */, isClosing /* useKeepalive */).then(function (response) {
         if (!response.ok) {
           throw response;
         }
@@ -5402,7 +5398,7 @@
   exports.INIT_TIMEOUT_DEFAULT_MS = 3000;
   var StatsigSDKOptions = /** @class */function () {
     function StatsigSDKOptions(options) {
-      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
       if (options == null) {
         options = {};
       }
@@ -5429,10 +5425,12 @@
       this.initializeValues = (_j = options.initializeValues) !== null && _j !== void 0 ? _j : null;
       var eventLoggingApi = (_l = (_k = options.eventLoggingApi) !== null && _k !== void 0 ? _k : options.api) !== null && _l !== void 0 ? _l : DEFAULT_EVENT_LOGGING_API;
       this.eventLoggingApi = eventLoggingApi.endsWith('/') ? eventLoggingApi : eventLoggingApi + '/';
-      this.disableLocalStorage = (_m = options.disableLocalStorage) !== null && _m !== void 0 ? _m : false;
-      this.ignoreWindowUndefined = (_o = options === null || options === void 0 ? void 0 : options.ignoreWindowUndefined) !== null && _o !== void 0 ? _o : false;
-      this.updateUserCompletionCallback = (_p = options === null || options === void 0 ? void 0 : options.updateUserCompletionCallback) !== null && _p !== void 0 ? _p : null;
-      this.disableAllLogging = (_q = options === null || options === void 0 ? void 0 : options.disableAllLogging) !== null && _q !== void 0 ? _q : false;
+      var eventLoggingApiForRetries = (_m = options.eventLoggingApiForRetries) !== null && _m !== void 0 ? _m : eventLoggingApi;
+      this.eventLoggingApiForRetries = eventLoggingApiForRetries.endsWith('/') ? eventLoggingApiForRetries : eventLoggingApiForRetries + '/';
+      this.disableLocalStorage = (_o = options.disableLocalStorage) !== null && _o !== void 0 ? _o : false;
+      this.ignoreWindowUndefined = (_p = options === null || options === void 0 ? void 0 : options.ignoreWindowUndefined) !== null && _p !== void 0 ? _p : false;
+      this.updateUserCompletionCallback = (_q = options === null || options === void 0 ? void 0 : options.updateUserCompletionCallback) !== null && _q !== void 0 ? _q : null;
+      this.disableAllLogging = (_r = options === null || options === void 0 ? void 0 : options.disableAllLogging) !== null && _r !== void 0 ? _r : false;
     }
     StatsigSDKOptions.prototype.normalizeNumberInput = function (input, bounds) {
       if (input == null) {
@@ -5467,6 +5465,16 @@
     BootstrapValidator.isValid = function (user, values) {
       try {
         var evaluatedKeys = values['evaluated_keys'];
+        if (!evaluatedKeys) {
+          var user_1 = values['user'];
+          if (user_1) {
+            evaluatedKeys = {};
+            evaluatedKeys['userID'] = user_1['userID'];
+            if (user_1['customIDs']) {
+              evaluatedKeys['customIDs'] = user_1['customIDs'];
+            }
+          }
+        }
         if (!evaluatedKeys || typeof evaluatedKeys !== 'object') {
           return true;
         }
@@ -5693,7 +5701,7 @@
       return this._setUserValueFromCache();
     };
     StatsigStore.prototype.bootstrap = function (initializeValues) {
-      var _a, _b, _c;
+      var _a, _b, _c, _d, _f, _g, _h;
       var key = this._identity.getUserCacheKey();
       var user = this._identity._user;
       var reason = BootstrapValidator_1.default.isValid(user, initializeValues) ? EvaluationReason.Bootstrap : EvaluationReason.InvalidBootstrap;
@@ -5706,12 +5714,29 @@
         this._userValues.dynamic_configs = (_b = initializeValues.dynamic_configs) !== null && _b !== void 0 ? _b : {};
         this._userValues.layer_configs = (_c = initializeValues.layer_configs) !== null && _c !== void 0 ? _c : {};
         this._userValues.evaluation_time = Date.now();
-        this._userValues.time = Date.now();
+        this._userValues.time = (_d = initializeValues.time) !== null && _d !== void 0 ? _d : Date.now();
+        this._userValues.exposures = (_f = initializeValues.exposures) !== null && _f !== void 0 ? _f : [];
+        this._userValues.hash_used = (_g = initializeValues.hash_used) !== null && _g !== void 0 ? _g : 'djb2';
         this._values[key] = this._userValues;
         this._reason = reason;
+        var generatorSDKInfo = (_h = initializeValues.sdkInfo) !== null && _h !== void 0 ? _h : initializeValues.sdk_info;
+        this._userValues.bootstrapMetadata = {};
+        if (generatorSDKInfo != null) {
+          this._userValues.bootstrapMetadata.generatorSDKInfo = generatorSDKInfo;
+        }
+        if (initializeValues.user != null) {
+          this._userValues.bootstrapMetadata.user = initializeValues.user;
+        }
+        if (initializeValues.time != null) {
+          this._userValues.bootstrapMetadata.lcut = initializeValues.time;
+        }
       } catch (_e) {
         return;
       }
+    };
+    StatsigStore.prototype.getBootstrapMetadata = function () {
+      var _a;
+      return (_a = this._userValues.bootstrapMetadata) !== null && _a !== void 0 ? _a : null;
     };
     StatsigStore.prototype.isLoaded = function () {
       return this._loaded;
@@ -5765,7 +5790,7 @@
     };
 
     StatsigStore.prototype.checkGate = function (gateName) {
-      var _a;
+      var _a, _b;
       var gateNameHash = (0, Hashing_1.getHashValue)(gateName, this._userValues.hash_used);
       var gateValue = {
         name: gateName,
@@ -5778,11 +5803,22 @@
       if (value) {
         gateValue = value;
       }
+      gateValue.secondary_exposures = this.mapExposures((_b = gateValue.secondary_exposures) !== null && _b !== void 0 ? _b : []);
       details = this._getEvaluationDetails(value != null);
       return {
         evaluationDetails: details,
         gate: gateValue
       };
+    };
+    StatsigStore.prototype.mapExposures = function (exposures) {
+      var _this = this;
+      return exposures.map(function (exposure) {
+        var _a;
+        if (typeof exposure === 'string') {
+          return ((_a = _this._userValues.exposures) !== null && _a !== void 0 ? _a : {})[exposure];
+        }
+        return exposure;
+      });
     };
     StatsigStore.prototype.getConfig = function (configName) {
       var _a, _b;
@@ -5800,10 +5836,10 @@
       return configValue;
     };
     StatsigStore.prototype.getLayer = function (logParameterFunction, layerName) {
-      var _a, _b, _c;
+      var _a, _b, _c, _d, _f;
       var latestValue = this._getLatestValue(layerName, 'layer_configs');
       var details = this._getEvaluationDetails(latestValue != null);
-      return Layer_1.default._create(layerName, (_a = latestValue === null || latestValue === void 0 ? void 0 : latestValue.value) !== null && _a !== void 0 ? _a : {}, (_b = latestValue === null || latestValue === void 0 ? void 0 : latestValue.rule_id) !== null && _b !== void 0 ? _b : '', details, logParameterFunction, latestValue === null || latestValue === void 0 ? void 0 : latestValue.secondary_exposures, latestValue === null || latestValue === void 0 ? void 0 : latestValue.undelegated_secondary_exposures, (_c = latestValue === null || latestValue === void 0 ? void 0 : latestValue.allocated_experiment_name) !== null && _c !== void 0 ? _c : '', latestValue === null || latestValue === void 0 ? void 0 : latestValue.explicit_parameters);
+      return Layer_1.default._create(layerName, (_a = latestValue === null || latestValue === void 0 ? void 0 : latestValue.value) !== null && _a !== void 0 ? _a : {}, (_b = latestValue === null || latestValue === void 0 ? void 0 : latestValue.rule_id) !== null && _b !== void 0 ? _b : '', details, logParameterFunction, this.mapExposures((_c = latestValue === null || latestValue === void 0 ? void 0 : latestValue.secondary_exposures) !== null && _c !== void 0 ? _c : []), this.mapExposures((_d = latestValue === null || latestValue === void 0 ? void 0 : latestValue.undelegated_secondary_exposures) !== null && _d !== void 0 ? _d : []), (_f = latestValue === null || latestValue === void 0 ? void 0 : latestValue.allocated_experiment_name) !== null && _f !== void 0 ? _f : '', latestValue === null || latestValue === void 0 ? void 0 : latestValue.explicit_parameters);
     };
     StatsigStore.prototype.getGlobalEvaluationDetails = function () {
       var _a, _b;
@@ -5896,8 +5932,8 @@
       return (_c = (_b = (_a = this._userValues) === null || _a === void 0 ? void 0 : _a[topLevelKey]) === null || _b === void 0 ? void 0 : _b[hash]) !== null && _c !== void 0 ? _c : (_f = (_d = this._userValues) === null || _d === void 0 ? void 0 : _d[topLevelKey]) === null || _f === void 0 ? void 0 : _f[name];
     };
     StatsigStore.prototype._createDynamicConfig = function (name, apiConfig, details) {
-      var _a, _b, _c;
-      return new DynamicConfig_1.default(name, (_a = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.value) !== null && _a !== void 0 ? _a : {}, (_b = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.rule_id) !== null && _b !== void 0 ? _b : '', details, apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.secondary_exposures, (_c = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.allocated_experiment_name) !== null && _c !== void 0 ? _c : '', this._makeOnConfigDefaultValueFallback(this._identity._user));
+      var _a, _b, _c, _d;
+      return new DynamicConfig_1.default(name, (_a = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.value) !== null && _a !== void 0 ? _a : {}, (_b = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.rule_id) !== null && _b !== void 0 ? _b : '', details, this.mapExposures((_c = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.secondary_exposures) !== null && _c !== void 0 ? _c : []), (_d = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.allocated_experiment_name) !== null && _d !== void 0 ? _d : '', this._makeOnConfigDefaultValueFallback(this._identity._user));
     };
     StatsigStore.prototype._getEvaluationDetails = function (valueExists, reasonOverride) {
       var _a;
@@ -6220,7 +6256,7 @@
           allocatedExperiment = layer._allocatedExperimentName;
           exposures = layer._secondaryExposures;
         }
-        _this._logger.logLayerExposure(_this._identity._user, layer._name, layer._ruleID, exposures, allocatedExperiment, parameterName, isExplicit, layer._evaluationDetails, isManualExposure);
+        _this._logger.logLayerExposure(_this._identity._user, layer._name, layer._ruleID, exposures, allocatedExperiment, parameterName, isExplicit, layer._evaluationDetails, isManualExposure, _this._store.getBootstrapMetadata());
       };
       if ((options === null || options === void 0 ? void 0 : options.localMode) !== true && (typeof sdkKey !== 'string' || !sdkKey.startsWith('client-'))) {
         throw new Errors_1.StatsigInvalidArgumentError('Invalid key provided.  You must use a Client SDK Key from the Statsig console to initialize the sdk');
@@ -6417,6 +6453,7 @@
         };
         _this._identity._user = _this._normalizeUser(user);
         _this._store.bootstrap(values);
+        _this._logger.resetDedupeKeys();
         fireCompletionCallback(true, null);
         return true;
       }, function () {
@@ -6640,10 +6677,11 @@
       return this._store.checkGate(gateName);
     };
     StatsigClient.prototype._logGateExposureImpl = function (gateName, fetchResult) {
+      var _a;
       var isManualExposure = !fetchResult;
       var result = fetchResult !== null && fetchResult !== void 0 ? fetchResult : this._getGateFromStore(gateName);
       var gate = result.gate;
-      this._logger.logGateExposure(this._identity._user, gateName, gate.value, gate.rule_id, gate.secondary_exposures, result.evaluationDetails, isManualExposure);
+      this._logger.logGateExposure(this._identity._user, gateName, gate.value, gate.rule_id, this._store.mapExposures((_a = gate.secondary_exposures) !== null && _a !== void 0 ? _a : []), result.evaluationDetails, isManualExposure, this._store.getBootstrapMetadata());
     };
     StatsigClient.prototype._getConfigImpl = function (configName, callsite) {
       var _this = this;
@@ -6673,7 +6711,7 @@
     StatsigClient.prototype._logConfigExposureImpl = function (configName, config) {
       var isManualExposure = !config;
       var localConfig = config !== null && config !== void 0 ? config : this._getConfigFromStore(configName);
-      this._logger.logConfigExposure(this._identity._user, configName, localConfig._ruleID, localConfig._secondaryExposures, localConfig._evaluationDetails, isManualExposure);
+      this._logger.logConfigExposure(this._identity._user, configName, localConfig._ruleID, localConfig._secondaryExposures, localConfig._evaluationDetails, isManualExposure, this._store.getBootstrapMetadata());
     };
     StatsigClient.prototype._getLayerImpl = function (layerName, callsite) {
       var _this = this;
@@ -6837,7 +6875,7 @@
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-  exports.EvaluationReason = exports.DynamicConfig = void 0;
+  exports.EvaluationReason = exports.Layer = exports.DynamicConfig = void 0;
   var Errors_1 = Errors;
   var StatsigClient_1 = __importDefault(StatsigClient$1);
   var StatsigStore_1 = StatsigStore;
@@ -6846,6 +6884,13 @@
     enumerable: true,
     get: function get() {
       return __importDefault(DynamicConfig_1).default;
+    }
+  });
+  var Layer_1 = Layer$1;
+  Object.defineProperty(exports, "Layer", {
+    enumerable: true,
+    get: function get() {
+      return __importDefault(Layer_1).default;
     }
   });
   var StatsigStore_2 = StatsigStore;
@@ -6986,12 +7031,782 @@
 
   var Statsig = /*@__PURE__*/getDefaultExportFromCjs(dist);
 
+  var eventemitter2 = {exports: {}};
+
+  /*!
+   * EventEmitter2
+   * https://github.com/hij1nx/EventEmitter2
+   *
+   * Copyright (c) 2013 hij1nx
+   * Licensed under the MIT license.
+   */
+
+  (function (module, exports) {
+  !function (undefined$1) {
+    var isArray = Array.isArray ? Array.isArray : function _isArray(obj) {
+      return Object.prototype.toString.call(obj) === "[object Array]";
+    };
+    var defaultMaxListeners = 10;
+    function init() {
+      this._events = {};
+      if (this._conf) {
+        configure.call(this, this._conf);
+      }
+    }
+    function configure(conf) {
+      if (conf) {
+        this._conf = conf;
+        conf.delimiter && (this.delimiter = conf.delimiter);
+        this._maxListeners = conf.maxListeners !== undefined$1 ? conf.maxListeners : defaultMaxListeners;
+        conf.wildcard && (this.wildcard = conf.wildcard);
+        conf.newListener && (this.newListener = conf.newListener);
+        conf.verboseMemoryLeak && (this.verboseMemoryLeak = conf.verboseMemoryLeak);
+        if (this.wildcard) {
+          this.listenerTree = {};
+        }
+      } else {
+        this._maxListeners = defaultMaxListeners;
+      }
+    }
+    function logPossibleMemoryLeak(count, eventName) {
+      var errorMsg = '(node) warning: possible EventEmitter memory ' + 'leak detected. ' + count + ' listeners added. ' + 'Use emitter.setMaxListeners() to increase limit.';
+      if (this.verboseMemoryLeak) {
+        errorMsg += ' Event name: ' + eventName + '.';
+      }
+      if (typeof process !== 'undefined' && process.emitWarning) {
+        var e = new Error(errorMsg);
+        e.name = 'MaxListenersExceededWarning';
+        e.emitter = this;
+        e.count = count;
+        process.emitWarning(e);
+      } else {
+        console.error(errorMsg);
+        if (console.trace) {
+          console.trace();
+        }
+      }
+    }
+    function EventEmitter(conf) {
+      this._events = {};
+      this.newListener = false;
+      this.verboseMemoryLeak = false;
+      configure.call(this, conf);
+    }
+    EventEmitter.EventEmitter2 = EventEmitter; // backwards compatibility for exporting EventEmitter property
+
+    //
+    // Attention, function return type now is array, always !
+    // It has zero elements if no any matches found and one or more
+    // elements (leafs) if there are matches
+    //
+    function searchListenerTree(handlers, type, tree, i) {
+      if (!tree) {
+        return [];
+      }
+      var listeners = [],
+        leaf,
+        len,
+        branch,
+        xTree,
+        xxTree,
+        isolatedBranch,
+        endReached,
+        typeLength = type.length,
+        currentType = type[i],
+        nextType = type[i + 1];
+      if (i === typeLength && tree._listeners) {
+        //
+        // If at the end of the event(s) list and the tree has listeners
+        // invoke those listeners.
+        //
+        if (typeof tree._listeners === 'function') {
+          handlers && handlers.push(tree._listeners);
+          return [tree];
+        } else {
+          for (leaf = 0, len = tree._listeners.length; leaf < len; leaf++) {
+            handlers && handlers.push(tree._listeners[leaf]);
+          }
+          return [tree];
+        }
+      }
+      if (currentType === '*' || currentType === '**' || tree[currentType]) {
+        //
+        // If the event emitted is '*' at this part
+        // or there is a concrete match at this patch
+        //
+        if (currentType === '*') {
+          for (branch in tree) {
+            if (branch !== '_listeners' && tree.hasOwnProperty(branch)) {
+              listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i + 1));
+            }
+          }
+          return listeners;
+        } else if (currentType === '**') {
+          endReached = i + 1 === typeLength || i + 2 === typeLength && nextType === '*';
+          if (endReached && tree._listeners) {
+            // The next element has a _listeners, add it to the handlers.
+            listeners = listeners.concat(searchListenerTree(handlers, type, tree, typeLength));
+          }
+          for (branch in tree) {
+            if (branch !== '_listeners' && tree.hasOwnProperty(branch)) {
+              if (branch === '*' || branch === '**') {
+                if (tree[branch]._listeners && !endReached) {
+                  listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], typeLength));
+                }
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i));
+              } else if (branch === nextType) {
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i + 2));
+              } else {
+                // No match on this one, shift into the tree but not in the type array.
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i));
+              }
+            }
+          }
+          return listeners;
+        }
+        listeners = listeners.concat(searchListenerTree(handlers, type, tree[currentType], i + 1));
+      }
+      xTree = tree['*'];
+      if (xTree) {
+        //
+        // If the listener tree will allow any match for this part,
+        // then recursively explore all branches of the tree
+        //
+        searchListenerTree(handlers, type, xTree, i + 1);
+      }
+      xxTree = tree['**'];
+      if (xxTree) {
+        if (i < typeLength) {
+          if (xxTree._listeners) {
+            // If we have a listener on a '**', it will catch all, so add its handler.
+            searchListenerTree(handlers, type, xxTree, typeLength);
+          }
+
+          // Build arrays of matching next branches and others.
+          for (branch in xxTree) {
+            if (branch !== '_listeners' && xxTree.hasOwnProperty(branch)) {
+              if (branch === nextType) {
+                // We know the next element will match, so jump twice.
+                searchListenerTree(handlers, type, xxTree[branch], i + 2);
+              } else if (branch === currentType) {
+                // Current node matches, move into the tree.
+                searchListenerTree(handlers, type, xxTree[branch], i + 1);
+              } else {
+                isolatedBranch = {};
+                isolatedBranch[branch] = xxTree[branch];
+                searchListenerTree(handlers, type, {
+                  '**': isolatedBranch
+                }, i + 1);
+              }
+            }
+          }
+        } else if (xxTree._listeners) {
+          // We have reached the end and still on a '**'
+          searchListenerTree(handlers, type, xxTree, typeLength);
+        } else if (xxTree['*'] && xxTree['*']._listeners) {
+          searchListenerTree(handlers, type, xxTree['*'], typeLength);
+        }
+      }
+      return listeners;
+    }
+    function growListenerTree(type, listener) {
+      type = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+
+      //
+      // Looks for two consecutive '**', if so, don't add the event at all.
+      //
+      for (var i = 0, len = type.length; i + 1 < len; i++) {
+        if (type[i] === '**' && type[i + 1] === '**') {
+          return;
+        }
+      }
+      var tree = this.listenerTree;
+      var name = type.shift();
+      while (name !== undefined$1) {
+        if (!tree[name]) {
+          tree[name] = {};
+        }
+        tree = tree[name];
+        if (type.length === 0) {
+          if (!tree._listeners) {
+            tree._listeners = listener;
+          } else {
+            if (typeof tree._listeners === 'function') {
+              tree._listeners = [tree._listeners];
+            }
+            tree._listeners.push(listener);
+            if (!tree._listeners.warned && this._maxListeners > 0 && tree._listeners.length > this._maxListeners) {
+              tree._listeners.warned = true;
+              logPossibleMemoryLeak.call(this, tree._listeners.length, name);
+            }
+          }
+          return true;
+        }
+        name = type.shift();
+      }
+      return true;
+    }
+
+    // By default EventEmitters will print a warning if more than
+    // 10 listeners are added to it. This is a useful default which
+    // helps finding memory leaks.
+    //
+    // Obviously not all Emitters should be limited to 10. This function allows
+    // that to be increased. Set to zero for unlimited.
+
+    EventEmitter.prototype.delimiter = '.';
+    EventEmitter.prototype.setMaxListeners = function (n) {
+      if (n !== undefined$1) {
+        this._maxListeners = n;
+        if (!this._conf) this._conf = {};
+        this._conf.maxListeners = n;
+      }
+    };
+    EventEmitter.prototype.event = '';
+    EventEmitter.prototype.once = function (event, fn) {
+      return this._once(event, fn, false);
+    };
+    EventEmitter.prototype.prependOnceListener = function (event, fn) {
+      return this._once(event, fn, true);
+    };
+    EventEmitter.prototype._once = function (event, fn, prepend) {
+      this._many(event, 1, fn, prepend);
+      return this;
+    };
+    EventEmitter.prototype.many = function (event, ttl, fn) {
+      return this._many(event, ttl, fn, false);
+    };
+    EventEmitter.prototype.prependMany = function (event, ttl, fn) {
+      return this._many(event, ttl, fn, true);
+    };
+    EventEmitter.prototype._many = function (event, ttl, fn, prepend) {
+      var self = this;
+      if (typeof fn !== 'function') {
+        throw new Error('many only accepts instances of Function');
+      }
+      function listener() {
+        if (--ttl === 0) {
+          self.off(event, listener);
+        }
+        return fn.apply(this, arguments);
+      }
+      listener._origin = fn;
+      this._on(event, listener, prepend);
+      return self;
+    };
+    EventEmitter.prototype.emit = function () {
+      this._events || init.call(this);
+      var type = arguments[0];
+      if (type === 'newListener' && !this.newListener) {
+        if (!this._events.newListener) {
+          return false;
+        }
+      }
+      var al = arguments.length;
+      var args, l, i, j;
+      var handler;
+      if (this._all && this._all.length) {
+        handler = this._all.slice();
+        if (al > 3) {
+          args = new Array(al);
+          for (j = 0; j < al; j++) args[j] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler[i].call(this, type);
+              break;
+            case 2:
+              handler[i].call(this, type, arguments[1]);
+              break;
+            case 3:
+              handler[i].call(this, type, arguments[1], arguments[2]);
+              break;
+            default:
+              handler[i].apply(this, args);
+          }
+        }
+      }
+      if (this.wildcard) {
+        handler = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handler, ns, this.listenerTree, 0);
+      } else {
+        handler = this._events[type];
+        if (typeof handler === 'function') {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler.call(this);
+              break;
+            case 2:
+              handler.call(this, arguments[1]);
+              break;
+            case 3:
+              handler.call(this, arguments[1], arguments[2]);
+              break;
+            default:
+              args = new Array(al - 1);
+              for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+              handler.apply(this, args);
+          }
+          return true;
+        } else if (handler) {
+          // need to make copy of handlers because list can change in the middle
+          // of emit call
+          handler = handler.slice();
+        }
+      }
+      if (handler && handler.length) {
+        if (al > 3) {
+          args = new Array(al - 1);
+          for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler[i].call(this);
+              break;
+            case 2:
+              handler[i].call(this, arguments[1]);
+              break;
+            case 3:
+              handler[i].call(this, arguments[1], arguments[2]);
+              break;
+            default:
+              handler[i].apply(this, args);
+          }
+        }
+        return true;
+      } else if (!this._all && type === 'error') {
+        if (arguments[1] instanceof Error) {
+          throw arguments[1]; // Unhandled 'error' event
+        } else {
+          throw new Error("Uncaught, unspecified 'error' event.");
+        }
+      }
+      return !!this._all;
+    };
+    EventEmitter.prototype.emitAsync = function () {
+      this._events || init.call(this);
+      var type = arguments[0];
+      if (type === 'newListener' && !this.newListener) {
+        if (!this._events.newListener) {
+          return Promise.resolve([false]);
+        }
+      }
+      var promises = [];
+      var al = arguments.length;
+      var args, l, i, j;
+      var handler;
+      if (this._all) {
+        if (al > 3) {
+          args = new Array(al);
+          for (j = 1; j < al; j++) args[j] = arguments[j];
+        }
+        for (i = 0, l = this._all.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              promises.push(this._all[i].call(this, type));
+              break;
+            case 2:
+              promises.push(this._all[i].call(this, type, arguments[1]));
+              break;
+            case 3:
+              promises.push(this._all[i].call(this, type, arguments[1], arguments[2]));
+              break;
+            default:
+              promises.push(this._all[i].apply(this, args));
+          }
+        }
+      }
+      if (this.wildcard) {
+        handler = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handler, ns, this.listenerTree, 0);
+      } else {
+        handler = this._events[type];
+      }
+      if (typeof handler === 'function') {
+        this.event = type;
+        switch (al) {
+          case 1:
+            promises.push(handler.call(this));
+            break;
+          case 2:
+            promises.push(handler.call(this, arguments[1]));
+            break;
+          case 3:
+            promises.push(handler.call(this, arguments[1], arguments[2]));
+            break;
+          default:
+            args = new Array(al - 1);
+            for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+            promises.push(handler.apply(this, args));
+        }
+      } else if (handler && handler.length) {
+        handler = handler.slice();
+        if (al > 3) {
+          args = new Array(al - 1);
+          for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              promises.push(handler[i].call(this));
+              break;
+            case 2:
+              promises.push(handler[i].call(this, arguments[1]));
+              break;
+            case 3:
+              promises.push(handler[i].call(this, arguments[1], arguments[2]));
+              break;
+            default:
+              promises.push(handler[i].apply(this, args));
+          }
+        }
+      } else if (!this._all && type === 'error') {
+        if (arguments[1] instanceof Error) {
+          return Promise.reject(arguments[1]); // Unhandled 'error' event
+        } else {
+          return Promise.reject("Uncaught, unspecified 'error' event.");
+        }
+      }
+      return Promise.all(promises);
+    };
+    EventEmitter.prototype.on = function (type, listener) {
+      return this._on(type, listener, false);
+    };
+    EventEmitter.prototype.prependListener = function (type, listener) {
+      return this._on(type, listener, true);
+    };
+    EventEmitter.prototype.onAny = function (fn) {
+      return this._onAny(fn, false);
+    };
+    EventEmitter.prototype.prependAny = function (fn) {
+      return this._onAny(fn, true);
+    };
+    EventEmitter.prototype.addListener = EventEmitter.prototype.on;
+    EventEmitter.prototype._onAny = function (fn, prepend) {
+      if (typeof fn !== 'function') {
+        throw new Error('onAny only accepts instances of Function');
+      }
+      if (!this._all) {
+        this._all = [];
+      }
+
+      // Add the function to the event listener collection.
+      if (prepend) {
+        this._all.unshift(fn);
+      } else {
+        this._all.push(fn);
+      }
+      return this;
+    };
+    EventEmitter.prototype._on = function (type, listener, prepend) {
+      if (typeof type === 'function') {
+        this._onAny(type, listener);
+        return this;
+      }
+      if (typeof listener !== 'function') {
+        throw new Error('on only accepts instances of Function');
+      }
+      this._events || init.call(this);
+
+      // To avoid recursion in the case that type == "newListeners"! Before
+      // adding it to the listeners, first emit "newListeners".
+      this.emit('newListener', type, listener);
+      if (this.wildcard) {
+        growListenerTree.call(this, type, listener);
+        return this;
+      }
+      if (!this._events[type]) {
+        // Optimize the case of one listener. Don't need the extra array object.
+        this._events[type] = listener;
+      } else {
+        if (typeof this._events[type] === 'function') {
+          // Change to array.
+          this._events[type] = [this._events[type]];
+        }
+
+        // If we've already got an array, just add
+        if (prepend) {
+          this._events[type].unshift(listener);
+        } else {
+          this._events[type].push(listener);
+        }
+
+        // Check for listener leak
+        if (!this._events[type].warned && this._maxListeners > 0 && this._events[type].length > this._maxListeners) {
+          this._events[type].warned = true;
+          logPossibleMemoryLeak.call(this, this._events[type].length, type);
+        }
+      }
+      return this;
+    };
+    EventEmitter.prototype.off = function (type, listener) {
+      if (typeof listener !== 'function') {
+        throw new Error('removeListener only takes instances of Function');
+      }
+      var handlers,
+        leafs = [];
+      if (this.wildcard) {
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        leafs = searchListenerTree.call(this, null, ns, this.listenerTree, 0);
+      } else {
+        // does not use listeners(), so no side effect of creating _events[type]
+        if (!this._events[type]) return this;
+        handlers = this._events[type];
+        leafs.push({
+          _listeners: handlers
+        });
+      }
+      for (var iLeaf = 0; iLeaf < leafs.length; iLeaf++) {
+        var leaf = leafs[iLeaf];
+        handlers = leaf._listeners;
+        if (isArray(handlers)) {
+          var position = -1;
+          for (var i = 0, length = handlers.length; i < length; i++) {
+            if (handlers[i] === listener || handlers[i].listener && handlers[i].listener === listener || handlers[i]._origin && handlers[i]._origin === listener) {
+              position = i;
+              break;
+            }
+          }
+          if (position < 0) {
+            continue;
+          }
+          if (this.wildcard) {
+            leaf._listeners.splice(position, 1);
+          } else {
+            this._events[type].splice(position, 1);
+          }
+          if (handlers.length === 0) {
+            if (this.wildcard) {
+              delete leaf._listeners;
+            } else {
+              delete this._events[type];
+            }
+          }
+          this.emit("removeListener", type, listener);
+          return this;
+        } else if (handlers === listener || handlers.listener && handlers.listener === listener || handlers._origin && handlers._origin === listener) {
+          if (this.wildcard) {
+            delete leaf._listeners;
+          } else {
+            delete this._events[type];
+          }
+          this.emit("removeListener", type, listener);
+        }
+      }
+      function recursivelyGarbageCollect(root) {
+        if (root === undefined$1) {
+          return;
+        }
+        var keys = Object.keys(root);
+        for (var i in keys) {
+          var key = keys[i];
+          var obj = root[key];
+          if (obj instanceof Function || typeof obj !== "object" || obj === null) continue;
+          if (Object.keys(obj).length > 0) {
+            recursivelyGarbageCollect(root[key]);
+          }
+          if (Object.keys(obj).length === 0) {
+            delete root[key];
+          }
+        }
+      }
+      recursivelyGarbageCollect(this.listenerTree);
+      return this;
+    };
+    EventEmitter.prototype.offAny = function (fn) {
+      var i = 0,
+        l = 0,
+        fns;
+      if (fn && this._all && this._all.length > 0) {
+        fns = this._all;
+        for (i = 0, l = fns.length; i < l; i++) {
+          if (fn === fns[i]) {
+            fns.splice(i, 1);
+            this.emit("removeListenerAny", fn);
+            return this;
+          }
+        }
+      } else {
+        fns = this._all;
+        for (i = 0, l = fns.length; i < l; i++) this.emit("removeListenerAny", fns[i]);
+        this._all = [];
+      }
+      return this;
+    };
+    EventEmitter.prototype.removeListener = EventEmitter.prototype.off;
+    EventEmitter.prototype.removeAllListeners = function (type) {
+      if (arguments.length === 0) {
+        !this._events || init.call(this);
+        return this;
+      }
+      if (this.wildcard) {
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        var leafs = searchListenerTree.call(this, null, ns, this.listenerTree, 0);
+        for (var iLeaf = 0; iLeaf < leafs.length; iLeaf++) {
+          var leaf = leafs[iLeaf];
+          leaf._listeners = null;
+        }
+      } else if (this._events) {
+        this._events[type] = null;
+      }
+      return this;
+    };
+    EventEmitter.prototype.listeners = function (type) {
+      if (this.wildcard) {
+        var handlers = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handlers, ns, this.listenerTree, 0);
+        return handlers;
+      }
+      this._events || init.call(this);
+      if (!this._events[type]) this._events[type] = [];
+      if (!isArray(this._events[type])) {
+        this._events[type] = [this._events[type]];
+      }
+      return this._events[type];
+    };
+    EventEmitter.prototype.eventNames = function () {
+      return Object.keys(this._events);
+    };
+    EventEmitter.prototype.listenerCount = function (type) {
+      return this.listeners(type).length;
+    };
+    EventEmitter.prototype.listenersAny = function () {
+      if (this._all) {
+        return this._all;
+      } else {
+        return [];
+      }
+    };
+    if (typeof undefined$1 === 'function' && undefined$1.amd) {
+      // AMD. Register as an anonymous module.
+      undefined$1(function () {
+        return EventEmitter;
+      });
+    } else {
+      // CommonJS
+      module.exports = EventEmitter;
+    }
+  }();
+  }(eventemitter2));
+
+  function ownKeys$4(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$4(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$4(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var ALL_FEATURE_VALUES = '@all-features';
+  var Subscriptions = /*#__PURE__*/function () {
+    function Subscriptions() {
+      _classCallCheck(this, Subscriptions);
+      _defineProperty(this, "eventToValue", new Map());
+      this.emitter = new eventemitter2.exports.EventEmitter2();
+    }
+    return _createClass(Subscriptions, [{
+      key: "onGateUpdated",
+      value: function onGateUpdated(gateName, callback, checkGate, options) {
+        var _this = this;
+        var value = checkGate(gateName, _objectSpread$4(_objectSpread$4({}, options), {}, {
+          fireGateExposure: false
+        }));
+        if (this.eventToValue.get(callback) === undefined) {
+          this.eventToValue.set(callback, value);
+        }
+        var wrapCallback = function wrapCallback() {
+          var value = checkGate(gateName, _objectSpread$4(_objectSpread$4({}, options), {}, {
+            fireGateExposure: false
+          }));
+          var existingValue = _this.eventToValue.get(callback);
+          if (existingValue !== value) {
+            _this.eventToValue.set(callback, value);
+            callback(value);
+          }
+        };
+        this.emitter.on(gateName, wrapCallback);
+        return function () {
+          _this.emitter.off(gateName, wrapCallback);
+        };
+      }
+    }, {
+      key: "onExperimentValueUpdated",
+      value: function onExperimentValueUpdated(experimentName, parameterName, defaultValue, callback, getExperimentValue, options) {
+        var _this2 = this;
+        var experimentEventName = "".concat(experimentName, ".").concat(parameterName);
+        var value = getExperimentValue(experimentName, parameterName, defaultValue, _objectSpread$4(_objectSpread$4({}, options), {}, {
+          fireExperimentExposure: false
+        }));
+        if (this.eventToValue.get(callback) === undefined) {
+          this.eventToValue.set(callback, value);
+        }
+        var wrapCallback = function wrapCallback() {
+          var value = getExperimentValue(experimentName, parameterName, defaultValue, _objectSpread$4(_objectSpread$4({}, options), {}, {
+            fireExperimentExposure: false
+          }));
+          var existingValue = _this2.eventToValue.get(callback);
+          if (existingValue !== value) {
+            _this2.eventToValue.set(callback, value);
+            callback(value);
+          }
+        };
+        this.emitter.on(experimentEventName, wrapCallback);
+        return function () {
+          _this2.emitter.off(experimentEventName, wrapCallback);
+        };
+      }
+    }, {
+      key: "onAnyUpdated",
+      value: function onAnyUpdated(callback) {
+        var _this3 = this;
+        this.emitter.on(ALL_FEATURE_VALUES, callback);
+        return function () {
+          _this3.emitter.off(ALL_FEATURE_VALUES, callback);
+        };
+      }
+    }, {
+      key: "anyUpdated",
+      value: function anyUpdated() {
+        var _this4 = this;
+        this.emitter.emit(ALL_FEATURE_VALUES);
+        this.emitter.eventNames().filter(function (name) {
+          return name !== ALL_FEATURE_VALUES;
+        }).forEach(function (event) {
+          _this4.emitter.emit(event);
+        });
+      }
+    }]);
+  }();
+
   /**
    * The identifiers for the user. Options are restricted to the set that is currently supported.
    */
 
   /**
-   * Base client options.
+   * Base client options. Does not include any options specific to providers
    * @interface BaseClientOptions
    * @property {FeatureGateEnvironment} environment - The environment for the client.
    * @property {string} targetApp - The target app for the client.
@@ -7018,30 +7833,19 @@
     FeatureGateEnvironment["Production"] = "production";
     return FeatureGateEnvironment;
   }({});
+
+  // If adding new values here, please check FeatureGates.getDefaultPerimeter to make sure it still returns something sensible.
   var PerimeterType = /*#__PURE__*/function (PerimeterType) {
     PerimeterType["COMMERCIAL"] = "commercial";
     PerimeterType["FEDRAMP_MODERATE"] = "fedramp-moderate";
     return PerimeterType;
   }({});
 
-  var CLIENT_VERSION = "4.17.0";
+  // Type magic to get the JSDoc comments from the Client class methods to appear on the static
+  // methods in FeatureGates where the property name and function type are identical
 
-  function _inherits(subClass, superClass) {
-    if (typeof superClass !== "function" && superClass !== null) {
-      throw new TypeError("Super expression must either be null or a function");
-    }
-    subClass.prototype = Object.create(superClass && superClass.prototype, {
-      constructor: {
-        value: subClass,
-        writable: true,
-        configurable: true
-      }
-    });
-    Object.defineProperty(subClass, "prototype", {
-      writable: false
-    });
-    if (superClass) _setPrototypeOf(subClass, superClass);
-  }
+  /// <reference types="node" />
+  var CLIENT_VERSION = "4.23.4";
 
   function _assertThisInitialized(self) {
     if (self === void 0) {
@@ -7064,6 +7868,23 @@
       return o.__proto__ || Object.getPrototypeOf(o);
     };
     return _getPrototypeOf(o);
+  }
+
+  function _inherits(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function");
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        writable: true,
+        configurable: true
+      }
+    });
+    Object.defineProperty(subClass, "prototype", {
+      writable: false
+    });
+    if (superClass) _setPrototypeOf(subClass, superClass);
   }
 
   function _isNativeFunction(fn) {
@@ -7101,19 +7922,8 @@
     return _wrapNativeSuper(Class);
   }
 
-  function _createSuper(Derived) {
-    var hasNativeReflectConstruct = _isNativeReflectConstruct();
-    return function _createSuperInternal() {
-      var Super = _getPrototypeOf(Derived),
-        result;
-      if (hasNativeReflectConstruct) {
-        var NewTarget = _getPrototypeOf(this).constructor;
-        result = Reflect.construct(Super, arguments, NewTarget);
-      } else {
-        result = Super.apply(this, arguments);
-      }
-      return _possibleConstructorReturn(this, result);
-    };
+  function _callSuper(t, o, e) {
+    return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
   }
   function _isNativeReflectConstruct() {
     try {
@@ -7124,16 +7934,15 @@
     })();
   }
   var ResponseError = /*#__PURE__*/function (_Error) {
-    _inherits(ResponseError, _Error);
-    var _super = _createSuper(ResponseError);
     function ResponseError(message) {
       _classCallCheck(this, ResponseError);
-      return _super.call(this, message);
+      return _callSuper(this, ResponseError, [message]);
     }
+    _inherits(ResponseError, _Error);
     return _createClass(ResponseError);
   }( /*#__PURE__*/_wrapNativeSuper(Error));
 
-  function ownKeys$2(e, r) {
+  function ownKeys$3(e, r) {
     var t = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
       var o = Object.getOwnPropertySymbols(e);
@@ -7143,12 +7952,12 @@
     }
     return t;
   }
-  function _objectSpread$2(e) {
+  function _objectSpread$3(e) {
     for (var r = 1; r < arguments.length; r++) {
       var t = null != arguments[r] ? arguments[r] : {};
-      r % 2 ? ownKeys$2(Object(t), !0).forEach(function (r) {
+      r % 2 ? ownKeys$3(Object(t), !0).forEach(function (r) {
         _defineProperty(e, r, t[r]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) {
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function (r) {
         Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
       });
     }
@@ -7165,7 +7974,7 @@
     function Fetcher() {
       _classCallCheck(this, Fetcher);
     }
-    _createClass(Fetcher, null, [{
+    return _createClass(Fetcher, null, [{
       key: "fetchClientSdk",
       value: function () {
         var _fetchClientSdk = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
@@ -7302,7 +8111,7 @@
       key: "getBaseUrl",
       value: function getBaseUrl(serviceEnv) {
         var useGatewayUrl = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
-        var perimeter = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : PerimeterType.COMMERCIAL;
+        var perimeter = arguments.length > 2 ? arguments[2] : undefined;
         if (useGatewayUrl) {
           return GATEWAY_BASE_URL;
         }
@@ -7348,7 +8157,7 @@
                   }, fetchTimeout);
                 }
                 _context5.next = 5;
-                return fetch("".concat(baseUrl).concat(path), _objectSpread$2({
+                return fetch("".concat(baseUrl).concat(path), _objectSpread$3({
                   method: method,
                   headers: {
                     'Content-Type': 'application/json',
@@ -7381,10 +8190,159 @@
         return fetchRequest;
       }()
     }]);
-    return Fetcher;
   }();
 
+  function _objectWithoutProperties(source, excluded) {
+    if (source == null) return {};
+    var target = _objectWithoutPropertiesLoose(source, excluded);
+    var key, i;
+    if (Object.getOwnPropertySymbols) {
+      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+      for (i = 0; i < sourceSymbolKeys.length; i++) {
+        key = sourceSymbolKeys[i];
+        if (excluded.indexOf(key) >= 0) continue;
+        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  var FEDRAMP_MODERATE = 'fedramp-moderate';
+
+  /**
+   * Caution: Consider Alternatives Use of this function is not recommended as a long term solution, as it creates an assumption
+   * there are no other isolated environments than just FedRAMP Moderate. You are encouraged to consider alternate solutions,
+   * such as Statsig or environment configuration, that don’t require creating a hard dependency between your code features
+   * and the FedRAMP environment.
+   * See [go-is-fedramp](https://go.atlassian.com/is-fedramp)
+   */
+  function isFedRamp() {
+    var _global$location;
+    var global = globalThis;
+    // MICROS_PERIMETER is already used by few products, so we need to keep it for backward compatibility
+    var env = global.MICROS_PERIMETER || global.UNSAFE_ATL_CONTEXT_BOUNDARY;
+    if (env) {
+      return env === FEDRAMP_MODERATE;
+    }
+    var matches = (_global$location = global.location) === null || _global$location === void 0 || (_global$location = _global$location.hostname) === null || _global$location === void 0 ? void 0 : _global$location.match(/atlassian-us-gov-mod\.(com|net)|atlassian-us-gov\.(com|net)|atlassian-fex\.(com|net)|atlassian-stg-fedm\.(com|net)/);
+    return matches ? matches.length > 0 : false;
+  }
+
   var _excluded = ["sdkKey", "updateUserCompletionCallback", "perimeter"];
+  function ownKeys$2(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$2(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$2(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var getOptionsWithDefaults = function getOptionsWithDefaults(options) {
+    return _objectSpread$2({
+      /**
+       * If more federal PerimeterTypes are added in the future, this should be updated so
+       * that isFedRamp() === true always returns the strictest perimeter.
+       */
+      perimeter: isFedRamp() ? PerimeterType.FEDRAMP_MODERATE : PerimeterType.COMMERCIAL
+    }, options);
+  };
+  var shallowEquals = function shallowEquals(objectA, objectB) {
+    if (!objectA && !objectB) {
+      return true;
+    }
+    if (!objectA || !objectB) {
+      return false;
+    }
+    var aEntries = Object.entries(objectA);
+    var bEntries = Object.entries(objectB);
+    if (aEntries.length !== bEntries.length) {
+      return false;
+    }
+    var ascendingKeyOrder = function ascendingKeyOrder(_ref, _ref2) {
+      var _ref3 = _slicedToArray(_ref, 1),
+        key1 = _ref3[0];
+      var _ref4 = _slicedToArray(_ref2, 1),
+        key2 = _ref4[0];
+      return key1.localeCompare(key2);
+    };
+    aEntries.sort(ascendingKeyOrder);
+    bEntries.sort(ascendingKeyOrder);
+    for (var i = 0; i < aEntries.length; i++) {
+      var _aEntries$i = _slicedToArray(aEntries[i], 2),
+        aValue = _aEntries$i[1];
+      var _bEntries$i = _slicedToArray(bEntries[i], 2),
+        bValue = _bEntries$i[1];
+      if (aValue !== bValue) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  /**
+   * This method creates an instance of StatsigUser from the given set of identifiers and
+   * attributes.
+   */
+  var toStatsigUser = function toStatsigUser(identifiers, customAttributes) {
+    var user = {
+      customIDs: identifiers,
+      custom: customAttributes
+    };
+    if (identifiers.atlassianAccountId) {
+      user.userID = identifiers.atlassianAccountId;
+    }
+    return user;
+  };
+
+  /**
+   * This method transforms the options given by the user into the format accepted by the Statsig
+   * client.
+   */
+  var toStatsigOptions = function toStatsigOptions(options, initializeValues) {
+    options.sdkKey;
+      options.updateUserCompletionCallback;
+      options.perimeter;
+      var restClientOptions = _objectWithoutProperties(options, _excluded);
+    return _objectSpread$2(_objectSpread$2({}, restClientOptions), {}, {
+      initializeValues: initializeValues,
+      environment: {
+        tier: options.environment
+      },
+      disableCurrentPageLogging: true
+    }, options.updateUserCompletionCallback && {
+      updateUserCompletionCallback: toStatsigUpdateUserCompletionCallback(options.updateUserCompletionCallback)
+    });
+  };
+  /**
+   * This method transforms an UpdateUserCompletionCallback in our own format into the format
+   * accepted by the Statsig client.
+   */
+  var toStatsigUpdateUserCompletionCallback = function toStatsigUpdateUserCompletionCallback(callback) {
+    /**
+     * The duration passed to the callback indicates how long the update took, but it is deceptive
+     * since it only times the Statsig code and doesn't account for all of the extra custom work we
+     * do to obtain the bootstrap values. As a result, we just suppress this parameter in our own
+     * callback rather than trying to keep it accurate.
+     */
+    return function (_duration, success, message) {
+      callback(success, message);
+    };
+  };
+
   function ownKeys$1(e, r) {
     var t = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
@@ -7407,20 +8365,28 @@
     return e;
   }
   var DEFAULT_CLIENT_KEY = 'client-default-key';
-  // the default event logging api is the Atlassian proxy rather than Statsig's domain, to avoid ad blockers
+  // default event logging api is Atlassian proxy rather than Statsig's domain, to avoid ad blockers
   var DEFAULT_EVENT_LOGGING_API = 'https://xp.atlassian.com/v1/';
-
-  /**
-   * Access the FeatureGates object via the default export.
-   * ```ts
-   * import FeatureGates from '@atlaskit/feature-gate-js-client';
-   * ```
-   */
-  var FeatureGates = /*#__PURE__*/function () {
-    function FeatureGates() {
-      _classCallCheck(this, FeatureGates);
+  var Client = /*#__PURE__*/function () {
+    function Client() {
+      _classCallCheck(this, Client);
+      _defineProperty(this, "initPromise", null);
+      /** True if an initialize method was called and completed successfully. */
+      _defineProperty(this, "initCompleted", false);
+      /**
+       * True if an initialize method was called and completed, meaning the client is now usable.
+       * However if there was an error during initialization it may have initialized with default
+       * values. Use {@link initCompleted} to check for this.
+       */
+      _defineProperty(this, "initWithDefaults", false);
+      _defineProperty(this, "hasCheckGateErrorOccurred", false);
+      _defineProperty(this, "hasGetExperimentErrorOccurred", false);
+      _defineProperty(this, "hasGetExperimentValueErrorOccurred", false);
+      _defineProperty(this, "hasGetLayerErrorOccurred", false);
+      _defineProperty(this, "hasGetLayerValueErrorOccurred", false);
+      _defineProperty(this, "subscriptions", new Subscriptions());
     }
-    _createClass(FeatureGates, null, [{
+    return _createClass(Client, [{
       key: "initialize",
       value:
       /**
@@ -7441,49 +8407,130 @@
        */
       function () {
         var _initialize = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
-          var startTime;
+          var _this = this;
+          var clientOptionsWithDefaults, startTime;
           return regenerator.wrap(function _callee$(_context) {
             while (1) switch (_context.prev = _context.next) {
               case 0:
-                if (!FeatureGates.initPromise) {
-                  _context.next = 3;
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context.next = 4;
                   break;
                 }
-                if (!FeatureGates.shallowEquals(clientOptions, FeatureGates.initOptions)) {
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
                   // eslint-disable-next-line no-console
                   console.warn('Feature Gates client already initialized with different options. New options were not applied.');
                 }
-                return _context.abrupt("return", FeatureGates.initPromise);
-              case 3:
+                return _context.abrupt("return", this.initPromise);
+              case 4:
                 startTime = performance.now();
-                FeatureGates.initOptions = clientOptions;
-                FeatureGates.initPromise = FeatureGates.init(clientOptions, identifiers, customAttributes).then(function () {
-                  FeatureGates.initCompleted = true;
+                this.initOptions = clientOptionsWithDefaults;
+                this.initPromise = this.init(clientOptionsWithDefaults, identifiers, customAttributes).then(function () {
+                  _this.initCompleted = true;
+                  _this.initWithDefaults = true;
                 }).finally(function () {
                   var endTime = performance.now();
                   var totalTime = endTime - startTime;
-                  FeatureGates.fireClientEvent(startTime, totalTime, 'initialize', FeatureGates.initCompleted, clientOptions.apiKey);
+                  _this.fireClientEvent(startTime, totalTime, 'initialize', _this.initCompleted, clientOptionsWithDefaults.apiKey);
                 });
-                return _context.abrupt("return", FeatureGates.initPromise);
-              case 7:
+                return _context.abrupt("return", this.initPromise);
+              case 8:
               case "end":
                 return _context.stop();
             }
-          }, _callee);
+          }, _callee, this);
         }));
         function initialize(_x, _x2, _x3) {
           return _initialize.apply(this, arguments);
         }
         return initialize;
       }()
+      /**
+       * @description
+       * This method initializes the client using the provider given to call to fetch the bootstrap values.
+       * If the client is initialized with an `analyticsWebClient`, it will send an operational event
+       * to GASv3 with the following attributes:
+       * - targetApp: the target app of the client
+       * - clientVersion: the version of the client
+       * - success: whether the initialization was successful
+       * - startTime: the time when the initialization started
+       * - totalTime: the total time it took to initialize the client
+       * - apiKey: the api key used to initialize the client
+       * @param clientOptions {ClientOptions}
+       * @param provider {Provider}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @returns {Promise<void>}
+       */
+    }, {
+      key: "initializeWithProvider",
+      value: function () {
+        var _initializeWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, provider, identifiers, customAttributes) {
+          var _this2 = this;
+          var clientOptionsWithDefaults, startTime;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context2.next = 4;
+                  break;
+                }
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context2.abrupt("return", this.initPromise);
+              case 4:
+                startTime = performance.now();
+                this.initOptions = clientOptionsWithDefaults;
+                this.provider = provider;
+                this.provider.setClientVersion(CLIENT_VERSION);
+                if (this.provider.setApplyUpdateCallback) {
+                  this.provider.setApplyUpdateCallback(this.applyUpdateCallback);
+                }
+                this.initPromise = this.initWithProvider(clientOptionsWithDefaults, provider, identifiers, customAttributes).then(function () {
+                  _this2.initCompleted = true;
+                  _this2.initWithDefaults = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  _this2.fireClientEvent(startTime, totalTime, 'initializeWithProvider', _this2.initCompleted, provider.getApiKey ? provider.getApiKey() : undefined);
+                });
+                return _context2.abrupt("return", this.initPromise);
+              case 11:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, this);
+        }));
+        function initializeWithProvider(_x4, _x5, _x6, _x7) {
+          return _initializeWithProvider.apply(this, arguments);
+        }
+        return initializeWithProvider;
+      }()
+    }, {
+      key: "applyUpdateCallback",
+      value: function applyUpdateCallback(experimentsResult) {
+        try {
+          if (this.initCompleted || this.initWithDefaults) {
+            Statsig.setInitializeValues(experimentsResult.experimentValues);
+            this.subscriptions.anyUpdated();
+          }
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.warn('Error when attempting to apply update', error);
+        }
+      }
     }, {
       key: "fireClientEvent",
       value: function fireClientEvent(startTime, totalTime, action, success) {
-        var _FeatureGates$initOpt;
+        var _analyticsWebClient,
+          _this3 = this;
         var apiKey = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : undefined;
-        (_FeatureGates$initOpt = FeatureGates.initOptions.analyticsWebClient) === null || _FeatureGates$initOpt === void 0 || _FeatureGates$initOpt.then(function (analyticsWebClient) {
+        (_analyticsWebClient = this.initOptions.analyticsWebClient) === null || _analyticsWebClient === void 0 || _analyticsWebClient.then(function (analyticsWebClient) {
           var attributes = _objectSpread$1({
-            targetApp: FeatureGates.initOptions.targetApp,
+            targetApp: _this3.initOptions.targetApp,
             clientVersion: CLIENT_VERSION,
             success: success,
             startTime: startTime,
@@ -7499,7 +8546,7 @@
             source: '@atlaskit/feature-gate-js-client'
           });
         }).catch(function (err) {
-          if (FeatureGates.initOptions.environment !== FeatureGateEnvironment.Production) {
+          if (_this3.initOptions.environment !== FeatureGateEnvironment.Production) {
             // eslint-disable-next-line no-console
             console.error('Analytics web client promise did not resolve', err);
           }
@@ -7508,41 +8555,45 @@
     }, {
       key: "initializeFromValues",
       value: function () {
-        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, identifiers, customAttributes) {
+        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(clientOptions, identifiers, customAttributes) {
+          var _this4 = this;
           var initializeValues,
+            clientOptionsWithDefaults,
             startTime,
-            _args2 = arguments;
-          return regenerator.wrap(function _callee2$(_context2) {
-            while (1) switch (_context2.prev = _context2.next) {
+            _args3 = arguments;
+          return regenerator.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
               case 0:
-                initializeValues = _args2.length > 3 && _args2[3] !== undefined ? _args2[3] : {};
-                if (!FeatureGates.initPromise) {
-                  _context2.next = 4;
+                initializeValues = _args3.length > 3 && _args3[3] !== undefined ? _args3[3] : {};
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context3.next = 5;
                   break;
                 }
-                if (!FeatureGates.shallowEquals(clientOptions, FeatureGates.initOptions)) {
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
                   // eslint-disable-next-line no-console
                   console.warn('Feature Gates client already initialized with different options. New options were not applied.');
                 }
-                return _context2.abrupt("return", FeatureGates.initPromise);
-              case 4:
+                return _context3.abrupt("return", this.initPromise);
+              case 5:
                 startTime = performance.now();
-                FeatureGates.initOptions = clientOptions;
-                FeatureGates.initPromise = FeatureGates.initFromValues(clientOptions, identifiers, customAttributes, initializeValues).then(function () {
-                  FeatureGates.initCompleted = true;
+                this.initOptions = clientOptionsWithDefaults;
+                this.initPromise = this.initFromValues(clientOptionsWithDefaults, identifiers, customAttributes, initializeValues).then(function () {
+                  _this4.initCompleted = true;
+                  _this4.initWithDefaults = true;
                 }).finally(function () {
                   var endTime = performance.now();
                   var totalTime = endTime - startTime;
-                  FeatureGates.fireClientEvent(startTime, totalTime, 'initializeFromValues', FeatureGates.initCompleted);
+                  _this4.fireClientEvent(startTime, totalTime, 'initializeFromValues', _this4.initCompleted);
                 });
-                return _context2.abrupt("return", FeatureGates.initPromise);
-              case 8:
+                return _context3.abrupt("return", this.initPromise);
+              case 9:
               case "end":
-                return _context2.stop();
+                return _context3.stop();
             }
-          }, _callee2);
+          }, _callee3, this);
         }));
-        function initializeFromValues(_x4, _x5, _x6) {
+        function initializeFromValues(_x8, _x9, _x10) {
           return _initializeFromValues.apply(this, arguments);
         }
         return initializeFromValues;
@@ -7556,13 +8607,14 @@
     }, {
       key: "updateUser",
       value: function () {
-        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(fetchOptions, identifiers, customAttributes) {
-          var initializeValuesProducer;
-          return regenerator.wrap(function _callee3$(_context3) {
-            while (1) switch (_context3.prev = _context3.next) {
+        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(fetchOptions, identifiers, customAttributes) {
+          var fetchOptionsWithDefaults, initializeValuesProducer;
+          return regenerator.wrap(function _callee4$(_context4) {
+            while (1) switch (_context4.prev = _context4.next) {
               case 0:
+                fetchOptionsWithDefaults = getOptionsWithDefaults(fetchOptions);
                 initializeValuesProducer = function initializeValuesProducer() {
-                  return Fetcher.fetchExperimentValues(fetchOptions, identifiers, customAttributes).then(function (_ref) {
+                  return Fetcher.fetchExperimentValues(fetchOptionsWithDefaults, identifiers, customAttributes).then(function (_ref) {
                     var experimentValues = _ref.experimentValues,
                       customAttributes = _ref.customAttributes;
                     return {
@@ -7571,21 +8623,60 @@
                     };
                   });
                 };
-                _context3.next = 3;
-                return FeatureGates.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
-              case 3:
+                _context4.next = 4;
+                return this.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+              case 4:
               case "end":
-                return _context3.stop();
+                return _context4.stop();
             }
-          }, _callee3);
+          }, _callee4, this);
         }));
-        function updateUser(_x7, _x8, _x9) {
+        function updateUser(_x11, _x12, _x13) {
           return _updateUser.apply(this, arguments);
         }
         return updateUser;
       }()
       /**
-       * This method updates the user given a new set of bootstrap values obtained from one of the server-side SDKs.
+       * This method updates the user using the provider given on initialisation to get the new set of
+       * values.
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       */
+    }, {
+      key: "updateUserWithProvider",
+      value: function () {
+        var _updateUserWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(identifiers, customAttributes) {
+          var _this5 = this;
+          return regenerator.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                if (this.provider) {
+                  _context5.next = 2;
+                  break;
+                }
+                throw new Error('Cannot update user using provider as the client was not initialised with a provider');
+              case 2:
+                _context5.next = 4;
+                return this.provider.setProfile(this.initOptions, identifiers, customAttributes);
+              case 4:
+                _context5.next = 6;
+                return this.updateUserUsingInitializeValuesProducer(function () {
+                  return _this5.provider.getExperimentValues();
+                }, identifiers, customAttributes);
+              case 6:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, this);
+        }));
+        function updateUserWithProvider(_x14, _x15) {
+          return _updateUserWithProvider.apply(this, arguments);
+        }
+        return updateUserWithProvider;
+      }()
+      /**
+       * This method updates the user given a new set of bootstrap values obtained from one of the
+       * server-side SDKs.
        *
        * @param identifiers {Identifiers}
        * @param customAttributes {CustomAttributes}
@@ -7594,29 +8685,29 @@
     }, {
       key: "updateUserWithValues",
       value: function () {
-        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(identifiers, customAttributes) {
+        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(identifiers, customAttributes) {
           var initializeValues,
             initializeValuesProducer,
-            _args4 = arguments;
-          return regenerator.wrap(function _callee4$(_context4) {
-            while (1) switch (_context4.prev = _context4.next) {
+            _args6 = arguments;
+          return regenerator.wrap(function _callee6$(_context6) {
+            while (1) switch (_context6.prev = _context6.next) {
               case 0:
-                initializeValues = _args4.length > 2 && _args4[2] !== undefined ? _args4[2] : {};
+                initializeValues = _args6.length > 2 && _args6[2] !== undefined ? _args6[2] : {};
                 initializeValuesProducer = function initializeValuesProducer() {
                   return Promise.resolve({
                     experimentValues: initializeValues,
                     customAttributesFromFetch: customAttributes
                   });
                 };
-                _context4.next = 4;
-                return FeatureGates.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+                _context6.next = 4;
+                return this.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
               case 4:
               case "end":
-                return _context4.stop();
+                return _context6.stop();
             }
-          }, _callee4);
+          }, _callee6, this);
         }));
-        function updateUserWithValues(_x10, _x11) {
+        function updateUserWithValues(_x16, _x17) {
           return _updateUserWithValues.apply(this, arguments);
         }
         return updateUserWithValues;
@@ -7624,12 +8715,12 @@
     }, {
       key: "initializeCalled",
       value: function initializeCalled() {
-        return FeatureGates.initPromise != null;
+        return this.initPromise != null;
       }
     }, {
       key: "initializeCompleted",
       value: function initializeCompleted() {
-        return FeatureGates.initCompleted;
+        return this.initCompleted;
       }
 
       /**
@@ -7638,7 +8729,7 @@
        * @param {Object} options
        * @param {boolean} options.fireGateExposure
        *        Whether or not to fire the exposure event for the gate. Defaults to true.
-       *        To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogGateExposure}
+       *        To log an exposure event manually at a later time, use {@link Client.manuallyLogGateExposure}
        *        (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
        */
     }, {
@@ -7652,22 +8743,50 @@
           return evalMethod(gateName);
         } catch (error) {
           // Log the first occurrence of the error
-          if (!FeatureGates.hasCheckGateErrorOccurred) {
+          if (!this.hasCheckGateErrorOccurred) {
             // eslint-disable-next-line no-console
             console.warn({
               msg: 'An error has occurred checking the feature gate. Only the first occurrence of this error is logged.',
               gateName: gateName,
               error: error
             });
-            FeatureGates.hasCheckGateErrorOccurred = true;
+            this.hasCheckGateErrorOccurred = true;
           }
           return false;
+        }
+      }
+    }, {
+      key: "isGateExist",
+      value: function isGateExist(gateName) {
+        try {
+          // @ts-expect-error TS2341: Property _getClientX is private and only accessible within class Statsi
+          var gate = Statsig._getClientX()._getGateFromStore(gateName);
+          return gate.evaluationDetails.reason !== dist.EvaluationReason.Unrecognized;
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error("Error occurred when trying to check FeatureGate: ".concat(error));
+          // in case of error report true to avoid false positives.
+          return true;
+        }
+      }
+    }, {
+      key: "isExperimentExist",
+      value: function isExperimentExist(experimentName) {
+        try {
+          var config = Statsig.getExperimentWithExposureLoggingDisabled(experimentName);
+          return config._evaluationDetails.reason !== dist.EvaluationReason.Unrecognized;
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error("Error occurred when trying to check Experiment: ".concat(error));
+          // in case of error report true to avoid false positives.
+          return true;
         }
       }
 
       /**
        * Manually log a gate exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
-       * This is useful if you have evaluated a gate earlier via {@link FeatureGates.checkGate} where <code>options.fireGateExposure</code> is false.
+       * This is useful if you have evaluated a gate earlier via {@link Client.checkGate} where
+       * <code>options.fireGateExposure</code> is false.
        * @param gateName
        */
     }, {
@@ -7681,11 +8800,13 @@
        *
        * @param {string} experimentName - The name of the experiment
        * @param {Object} options
-       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event for the experiment. Defaults to true. To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event
+       * for the experiment. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
        * @returns The config for an experiment
        * @example
        * ```ts
-       * const experimentConfig = FeatureGates.getExperiment('example-experiment-name');
+       * const experimentConfig = client.getExperiment('example-experiment-name');
        * const backgroundColor: string = experimentConfig.get('backgroundColor', 'yellow');
        * ```
        */
@@ -7700,14 +8821,14 @@
           return evalMethod(experimentName);
         } catch (error) {
           // Log the first occurrence of the error
-          if (!FeatureGates.hasGetExperimentErrorOccurred) {
+          if (!this.hasGetExperimentErrorOccurred) {
             // eslint-disable-next-line no-console
             console.warn({
               msg: 'An error has occurred getting the experiment. Only the first occurrence of this error is logged.',
               experimentName: experimentName,
               error: error
             });
-            FeatureGates.hasGetExperimentErrorOccurred = true;
+            this.hasGetExperimentErrorOccurred = true;
           }
 
           // Return a default value
@@ -7719,43 +8840,51 @@
       }
 
       /**
-       * Returns the value of a given parameter in an experiment config.
-       *
-       * @template T
-       * @param {string} experimentName - The name of the experiment
-       * @param {string} parameterName - The name of the parameter to fetch from the experiment config
-       * @param {T} defaultValue - The value to serve if the experiment or parameter do not exist, or if the returned value does not match the expected type.
-       * @param {Object} options
-       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event for the experiment. Defaults to true. To log an exposure event manually at a later time, use {@link FeatureGates.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
-       * @param {function} options.typeGuard - A function that asserts that the return value has the expected type. If this function returns false, then the default value will be returned instead. This can be set to protect your code from unexpected values being set remotely. By default, this will be done by asserting that the default value and value are the same primitive type.
-       * @returns The value of the parameter if the experiment and parameter both exist, otherwise the default value.
-       * @example
-       ``` ts
-       type ValidColor = 'blue' | 'red' | 'yellow';
-       type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
-        const isValidColor: ValidColorTypeCheck =
-          (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
-        const buttonColor: ValidColor = FeatureGates.getExperimentValue(
-          'example-experiment-name',
-          'backgroundColor',
-          'yellow',
-          {
-              typeGuard: isValidColor
-          }
-       );
-       ```
-      */
+        * Returns the value of a given parameter in an experiment config.
+        *
+        * @template T
+        * @param {string} experimentName - The name of the experiment
+        * @param {string} parameterName - The name of the parameter to fetch from the experiment config
+        * @param {T} defaultValue - The value to serve if the experiment or parameter do not exist, or
+       * if the returned value does not match the expected type.
+        * @param {Object} options
+        * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event
+       * for the experiment. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
+        * @param {function} options.typeGuard - A function that asserts that the return value has the
+       * expected type. If this function returns false, then the default value will be returned
+       * instead. This can be set to protect your code from unexpected values being set remotely. By
+       * default, this will be done by asserting that the default value and value are the same primitive
+       * type.
+        * @returns The value of the parameter if the experiment and parameter both exist, otherwise the
+       * default value.
+        * @example
+        ``` ts
+        type ValidColor = 'blue' | 'red' | 'yellow';
+        type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
+         const isValidColor: ValidColorTypeCheck =
+           (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
+         const buttonColor: ValidColor = client.getExperimentValue(
+           'example-experiment-name',
+           'backgroundColor',
+           'yellow',
+           {
+               typeGuard: isValidColor
+           }
+        );
+        ```
+       */
     }, {
       key: "getExperimentValue",
       value: function getExperimentValue(experimentName, parameterName, defaultValue) {
         var options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
-        var experiment = FeatureGates.getExperiment(experimentName, options);
+        var experiment = this.getExperiment(experimentName, options);
         try {
           var typeGuard = options.typeGuard;
           return experiment.get(parameterName, defaultValue, typeGuard);
         } catch (error) {
           // Log the first occurrence of the error
-          if (!FeatureGates.hasGetExperimentValueErrorOccurred) {
+          if (!this.hasGetExperimentValueErrorOccurred) {
             // eslint-disable-next-line no-console
             console.warn({
               msg: 'An error has occurred getting the experiment value. Only the first occurrence of this error is logged.',
@@ -7764,7 +8893,7 @@
               options: options,
               error: error
             });
-            FeatureGates.hasGetExperimentValueErrorOccurred = true;
+            this.hasGetExperimentValueErrorOccurred = true;
           }
           return defaultValue;
         }
@@ -7772,14 +8901,26 @@
 
       /**
        * Manually log an experiment exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
-       * This is useful if you have evaluated an experiment earlier via {@link FeatureGates.getExperimentValue} or
-       * {@link FeatureGates.getExperiment} where <code>options.fireExperimentExposure</code> is false.
+       * This is useful if you have evaluated an experiment earlier via {@link Client.getExperimentValue} or
+       * {@link Client.getExperiment} where <code>options.fireExperimentExposure</code> is false.
        * @param experimentName
        */
     }, {
       key: "manuallyLogExperimentExposure",
       value: function manuallyLogExperimentExposure(experimentName) {
         Statsig.manuallyLogExperimentExposure(experimentName);
+      }
+
+      /**
+       * Manually log a layer exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated a layer earlier via {@link Client.getLayerValue} where <code>options.fireExperimentExposure</code> is false.
+       * @param layerName
+       * @param parameterName
+       */
+    }, {
+      key: "manuallyLogLayerExposure",
+      value: function manuallyLogLayerExposure(layerName, parameterName) {
+        Statsig.manuallyLogLayerParameterExposure(layerName, parameterName);
       }
     }, {
       key: "shutdownStatsig",
@@ -7790,13 +8931,14 @@
       /**
        * Adds a new override for the given gate.
        *
-       * This method is additive, meaning you can call it multiple times with different gate names to build
-       * your full set of overrides.
+       * This method is additive, meaning you can call it multiple times with different gate names to
+       * build your full set of overrides.
        *
-       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
-       * continue to affect every client that is initialized on the same domain after this method is called.
-       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearGateOverride} after
-       * your tests are completed to remove this localStorage entry.
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearGateOverride} after your tests are completed to remove this
+       * localStorage entry.
        *
        * @param {string} gateName
        * @param {boolean} value
@@ -7805,28 +8947,30 @@
       key: "overrideGate",
       value: function overrideGate(gateName, value) {
         Statsig.overrideGate(gateName, value);
+        this.subscriptions.anyUpdated();
       }
 
       /**
        * Removes any overrides that have been set for the given gate.
-       * @param {string} gateName
        */
     }, {
       key: "clearGateOverride",
       value: function clearGateOverride(gateName) {
         Statsig.overrideGate(gateName, null);
+        this.subscriptions.anyUpdated();
       }
 
       /**
        * Adds a new override for the given config (or experiment).
        *
-       * This method is additive, meaning you can call it multiple times with different experiment names to build
-       * your full set of overrides.
+       * This method is additive, meaning you can call it multiple times with different experiment
+       * names to build your full set of overrides.
        *
-       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
-       * continue to affect every client that is initialized on the same domain after this method is called.
-       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearConfigOverride} after
-       * your tests are completed to remove this localStorage entry.
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearConfigOverride} after your tests are completed to remove this
+       * localStorage entry.
        *
        * @param {string} experimentName
        * @param {object} values
@@ -7835,6 +8979,7 @@
       key: "overrideConfig",
       value: function overrideConfig(experimentName, values) {
         Statsig.overrideConfig(experimentName, values);
+        this.subscriptions.anyUpdated();
       }
 
       /**
@@ -7845,20 +8990,21 @@
       key: "clearConfigOverride",
       value: function clearConfigOverride(experimentName) {
         Statsig.overrideConfig(experimentName, null);
+        this.subscriptions.anyUpdated();
       }
 
       /**
        * Set overrides for gates, experiments and layers in batch.
        *
-       * Note that these overrides are **not** additive and will completely replace any that have been added
-       * via prior calls to {@link FeatureGates.overrideConfig} or {@link FeatureGates.overrideGate}.
+       * Note that these overrides are **not** additive and will completely replace any that have been
+       * added via prior calls to {@link Client.overrideConfig} or
+       * {@link Client.overrideGate}.
        *
-       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they will
-       * continue to affect every client that is initialized on the same domain after this method is called.
-       * If you are using this API for testing purposes, you should call ${@link FeatureGates.clearAllOverrides} after
-       * your tests are completed to remove this localStorage entry.
-       *
-       * @param {object} overrides
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearAllOverrides} after your tests are completed to remove this
+       * localStorage entry.
        */
     }, {
       key: "setOverrides",
@@ -7868,6 +9014,7 @@
           configs: {},
           layers: {}
         }, overrides));
+        this.subscriptions.anyUpdated();
       }
 
       /**
@@ -7886,13 +9033,15 @@
       key: "clearAllOverrides",
       value: function clearAllOverrides() {
         Statsig.setOverrides(null);
+        this.subscriptions.anyUpdated();
       }
 
       /**
        * Returns whether the given identifiers and customAttributes align with the current
        * set that is being used by the client.
        *
-       * If this method returns false, then the {@link FeatureGates.updateUser} or {@link FeatureGates.updateUserWithValues}
+       * If this method returns false, then the {@link Client.updateUser},
+       * {@link Client.updateUserWithValues} or {@link Client.updateUserWithProvider}
        * methods can be used to re-align these values.
        *
        * @param identifiers
@@ -7902,11 +9051,83 @@
     }, {
       key: "isCurrentUser",
       value: function isCurrentUser(identifiers, customAttributes) {
-        return FeatureGates.shallowEquals(FeatureGates.currentIdentifiers, identifiers) && FeatureGates.shallowEquals(FeatureGates.currentAttributes, customAttributes);
+        return shallowEquals(this.currentIdentifiers, identifiers) && shallowEquals(this.currentAttributes, customAttributes);
       }
 
       /**
-       * This method initializes the client using a network call to fetch the bootstrap values for the given user.
+       * Subscribe to updates where the given callback will be called with the current checkGate value
+       * @param gateName
+       * @param callback
+       * @param options
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onGateUpdated",
+      value: function onGateUpdated(gateName, callback) {
+        var _this6 = this;
+        var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        var wrapCallback = function wrapCallback(value) {
+          var _options$fireGateExpo2 = options.fireGateExposure,
+            fireGateExposure = _options$fireGateExpo2 === void 0 ? true : _options$fireGateExpo2;
+          if (fireGateExposure) {
+            _this6.manuallyLogGateExposure(gateName);
+          }
+          try {
+            callback(value);
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.warn("Error calling callback for gate ".concat(gateName, " with value ").concat(value), error);
+          }
+        };
+        return this.subscriptions.onGateUpdated(gateName, wrapCallback, this.checkGate.bind(this), options);
+      }
+
+      /**
+       * Subscribe to updates where the given callback will be called with the current experiment value
+       * @param experimentName
+       * @param parameterName
+       * @param defaultValue
+       * @param callback
+       * @param options
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onExperimentValueUpdated",
+      value: function onExperimentValueUpdated(experimentName, parameterName, defaultValue, callback) {
+        var _this7 = this;
+        var options = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
+        var wrapCallback = function wrapCallback(value) {
+          var _options$fireExperime2 = options.fireExperimentExposure,
+            fireExperimentExposure = _options$fireExperime2 === void 0 ? true : _options$fireExperime2;
+          if (fireExperimentExposure) {
+            _this7.manuallyLogExperimentExposure(experimentName);
+          }
+          try {
+            callback(value);
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.warn("Error calling callback for experiment ".concat(experimentName, " with value ").concat(value), error);
+          }
+        };
+        return this.subscriptions.onExperimentValueUpdated(experimentName, parameterName, defaultValue, wrapCallback, this.getExperimentValue, options);
+      }
+
+      /**
+       * Subscribe so on any update the callback will be called.
+       * NOTE: The callback will be called whenever the values are updated even if the values have not
+       * changed.
+       * @param callback
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onAnyUpdated",
+      value: function onAnyUpdated(callback) {
+        return this.subscriptions.onAnyUpdated(callback);
+      }
+
+      /**
+       * This method initializes the client using a network call to fetch the bootstrap values for the
+       * given user.
        *
        * @param clientOptions
        * @param identifiers
@@ -7916,61 +9137,119 @@
     }, {
       key: "init",
       value: function () {
-        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(clientOptions, identifiers, customAttributes) {
+        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(clientOptions, identifiers, customAttributes) {
           var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all, _yield$Promise$all2, experimentValuesResult;
-          return regenerator.wrap(function _callee5$(_context5) {
-            while (1) switch (_context5.prev = _context5.next) {
+          return regenerator.wrap(function _callee7$(_context7) {
+            while (1) switch (_context7.prev = _context7.next) {
               case 0:
-                fromValuesClientOptions = _objectSpread$1(_objectSpread$1({}, clientOptions), {}, {
-                  disableCurrentPageLogging: true
-                });
-                _context5.prev = 1;
-                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for the experiment
-                // values request to be settled, and it will fall back to use default values.
+                fromValuesClientOptions = _objectSpread$1({}, clientOptions);
+                _context7.prev = 1;
+                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for
+                // the experiment values request to be settled, and it will fall back to use default values.
                 clientSdkKeyPromise = Fetcher.fetchClientSdk(clientOptions).then(function (value) {
                   return fromValuesClientOptions.sdkKey = value.clientSdkKey;
                 });
-                experimentValuesPromise = Fetcher.fetchExperimentValues(clientOptions, identifiers, customAttributes); // Only wait for the experiment values request to finish and try to initialise the client with experiment
-                // values if both requests are successful. Else an error would be thrown and handled by the catch
-                _context5.next = 6;
+                experimentValuesPromise = Fetcher.fetchExperimentValues(clientOptions, identifiers, customAttributes); // Only wait for the experiment values request to finish and try to initialise the client
+                // with experiment values if both requests are successful. Else an error would be thrown and
+                // handled by the catch
+                _context7.next = 6;
                 return Promise.all([clientSdkKeyPromise, experimentValuesPromise]);
               case 6:
-                _yield$Promise$all = _context5.sent;
+                _yield$Promise$all = _context7.sent;
                 _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2);
                 experimentValuesResult = _yield$Promise$all2[1];
                 experimentValues = experimentValuesResult.experimentValues;
                 customAttributesFromResult = experimentValuesResult.customAttributes;
-                _context5.next = 20;
+                _context7.next = 20;
                 break;
               case 13:
-                _context5.prev = 13;
-                _context5.t0 = _context5["catch"](1);
-                if (_context5.t0 instanceof Error) {
+                _context7.prev = 13;
+                _context7.t0 = _context7["catch"](1);
+                if (_context7.t0 instanceof Error) {
                   // eslint-disable-next-line no-console
-                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context5.t0 === null || _context5.t0 === void 0 ? void 0 : _context5.t0.message));
+                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context7.t0 === null || _context7.t0 === void 0 ? void 0 : _context7.t0.message));
                 }
                 // eslint-disable-next-line no-console
                 console.warn("Initialising Statsig client without values");
-                _context5.next = 19;
-                return FeatureGates.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
+                _context7.next = 19;
+                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
               case 19:
-                throw _context5.t0;
+                throw _context7.t0;
               case 20:
-                _context5.next = 22;
-                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues);
-              case 22:
+                return _context7.abrupt("return", this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues));
+              case 21:
               case "end":
-                return _context5.stop();
+                return _context7.stop();
             }
-          }, _callee5, this, [[1, 13]]);
+          }, _callee7, this, [[1, 13]]);
         }));
-        function init(_x12, _x13, _x14) {
+        function init(_x18, _x19, _x20) {
           return _init.apply(this, arguments);
         }
         return init;
       }()
+    }, {
+      key: "initWithProvider",
+      value: function () {
+        var _initWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(baseClientOptions, provider, identifiers, customAttributes) {
+          var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all3, _yield$Promise$all4, experimentValuesResult;
+          return regenerator.wrap(function _callee8$(_context8) {
+            while (1) switch (_context8.prev = _context8.next) {
+              case 0:
+                fromValuesClientOptions = _objectSpread$1(_objectSpread$1({}, baseClientOptions), {}, {
+                  disableCurrentPageLogging: true
+                });
+                _context8.prev = 1;
+                _context8.next = 4;
+                return provider.setProfile(baseClientOptions, identifiers, customAttributes);
+              case 4:
+                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for
+                // the experiment values request to be settled, and it will fall back to use default values.
+                clientSdkKeyPromise = provider.getClientSdkKey().then(function (value) {
+                  return fromValuesClientOptions.sdkKey = value;
+                });
+                experimentValuesPromise = provider.getExperimentValues(); // Only wait for the experiment values request to finish and try to initialise the client
+                // with experiment values if both requests are successful. Else an error would be thrown and
+                // handled by the catch
+                _context8.next = 8;
+                return Promise.all([clientSdkKeyPromise, experimentValuesPromise]);
+              case 8:
+                _yield$Promise$all3 = _context8.sent;
+                _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 2);
+                experimentValuesResult = _yield$Promise$all4[1];
+                experimentValues = experimentValuesResult.experimentValues;
+                customAttributesFromResult = experimentValuesResult.customAttributesFromFetch;
+                _context8.next = 22;
+                break;
+              case 15:
+                _context8.prev = 15;
+                _context8.t0 = _context8["catch"](1);
+                if (_context8.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context8.t0 === null || _context8.t0 === void 0 ? void 0 : _context8.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client without values");
+                _context8.next = 21;
+                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
+              case 21:
+                throw _context8.t0;
+              case 22:
+                return _context8.abrupt("return", this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues));
+              case 23:
+              case "end":
+                return _context8.stop();
+            }
+          }, _callee8, this, [[1, 15]]);
+        }));
+        function initWithProvider(_x21, _x22, _x23, _x24) {
+          return _initWithProvider.apply(this, arguments);
+        }
+        return initWithProvider;
+      }()
       /**
-       * This method initializes the client using a set of boostrap values obtained from one of the server-side SDKs.
+       * This method initializes the client using a set of boostrap values obtained from one of the
+       * server-side SDKs.
        *
        * @param clientOptions
        * @param identifiers
@@ -7981,19 +9260,19 @@
     }, {
       key: "initFromValues",
       value: function () {
-        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(clientOptions, identifiers, customAttributes) {
+        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee9(clientOptions, identifiers, customAttributes) {
           var initializeValues,
             user,
             sdkKey,
             statsigOptions,
-            _args6 = arguments;
-          return regenerator.wrap(function _callee6$(_context6) {
-            while (1) switch (_context6.prev = _context6.next) {
+            _args9 = arguments;
+          return regenerator.wrap(function _callee9$(_context9) {
+            while (1) switch (_context9.prev = _context9.next) {
               case 0:
-                initializeValues = _args6.length > 3 && _args6[3] !== undefined ? _args6[3] : {};
-                user = this.toStatsigUser(identifiers, customAttributes);
-                FeatureGates.currentIdentifiers = identifiers;
-                FeatureGates.currentAttributes = customAttributes;
+                initializeValues = _args9.length > 3 && _args9[3] !== undefined ? _args9[3] : {};
+                user = toStatsigUser(identifiers, customAttributes);
+                this.currentIdentifiers = identifiers;
+                this.currentAttributes = customAttributes;
                 if (!clientOptions.sdkKey) {
                   clientOptions.sdkKey = DEFAULT_CLIENT_KEY;
                 }
@@ -8005,61 +9284,43 @@
                   clientOptions.disableAllLogging = true;
                 }
                 sdkKey = clientOptions.sdkKey;
-                statsigOptions = this.toStatsigOptions(clientOptions, initializeValues);
-                _context6.prev = 9;
-                _context6.next = 12;
+                statsigOptions = toStatsigOptions(clientOptions, initializeValues);
+                _context9.prev = 9;
+                _context9.next = 12;
                 return Statsig.initialize(sdkKey, user, statsigOptions);
               case 12:
-                _context6.next = 21;
+                _context9.next = 22;
                 break;
               case 14:
-                _context6.prev = 14;
-                _context6.t0 = _context6["catch"](9);
-                if (_context6.t0 instanceof Error) {
+                _context9.prev = 14;
+                _context9.t0 = _context9["catch"](9);
+                if (_context9.t0 instanceof Error) {
                   // eslint-disable-next-line no-console
-                  console.error("Error occurred when trying to initialise the Statsig client, error: ".concat(_context6.t0 === null || _context6.t0 === void 0 ? void 0 : _context6.t0.message));
+                  console.error("Error occurred when trying to initialise the Statsig client, error: ".concat(_context9.t0 === null || _context9.t0 === void 0 ? void 0 : _context9.t0.message));
                 }
                 // eslint-disable-next-line no-console
                 console.warn("Initialising Statsig client with default sdk key and without values");
-                _context6.next = 20;
+                _context9.next = 20;
                 return Statsig.initialize(DEFAULT_CLIENT_KEY, user, _objectSpread$1(_objectSpread$1({}, statsigOptions), {}, {
                   initializeValues: {}
                 }));
               case 20:
-                throw _context6.t0;
-              case 21:
+                this.initWithDefaults = true;
+                throw _context9.t0;
+              case 22:
               case "end":
-                return _context6.stop();
+                return _context9.stop();
             }
-          }, _callee6, this, [[9, 14]]);
+          }, _callee9, this, [[9, 14]]);
         }));
-        function initFromValues(_x15, _x16, _x17) {
+        function initFromValues(_x25, _x26, _x27) {
           return _initFromValues.apply(this, arguments);
         }
         return initFromValues;
       }()
       /**
-       * This method creates an instance of StatsigUser from the given set of identifiers and attributes.
-       *
-       * @param identifiers
-       * @param customAttributes
-       * @private
-       */
-    }, {
-      key: "toStatsigUser",
-      value: function toStatsigUser(identifiers, customAttributes) {
-        var user = {
-          customIDs: identifiers,
-          custom: customAttributes
-        };
-        if (identifiers.atlassianAccountId) {
-          user.userID = identifiers.atlassianAccountId;
-        }
-        return user;
-      }
-
-      /**
-       * This method updates the user for this client with the bootstrap values returned from a given Promise.
+       * This method updates the user for this client with the bootstrap values returned from a given
+       * Promise.
        * It uses the customAttributes from fetching experiment values to update the Statsig user but
        * uses the customAttributes from given input to check if the user has changed.
        *
@@ -8071,50 +9332,68 @@
     }, {
       key: "updateUserUsingInitializeValuesProducer",
       value: function () {
-        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(getInitializeValues, identifiers, customAttributes) {
+        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee11(getInitializeValues, identifiers, customAttributes) {
+          var _this8 = this;
           var originalInitPromise, initializeValuesPromise, updateUserPromise;
-          return regenerator.wrap(function _callee7$(_context7) {
-            while (1) switch (_context7.prev = _context7.next) {
+          return regenerator.wrap(function _callee11$(_context11) {
+            while (1) switch (_context11.prev = _context11.next) {
               case 0:
-                if (FeatureGates.initPromise) {
-                  _context7.next = 2;
+                if (this.initPromise) {
+                  _context11.next = 2;
                   break;
                 }
-                throw new Error('The FeatureGates client must be initialized before you can update the user.');
+                throw new Error('The client must be initialized before you can update the user.');
               case 2:
-                if (!FeatureGates.isCurrentUser(identifiers, customAttributes)) {
-                  _context7.next = 4;
+                if (!this.isCurrentUser(identifiers, customAttributes)) {
+                  _context11.next = 4;
                   break;
                 }
-                return _context7.abrupt("return", FeatureGates.initPromise);
+                return _context11.abrupt("return", this.initPromise);
               case 4:
                 // Wait for the current initialize/update to finish
-                originalInitPromise = FeatureGates.initPromise;
-                _context7.prev = 5;
-                _context7.next = 8;
-                return FeatureGates.initPromise;
+                originalInitPromise = this.initPromise;
+                _context11.prev = 5;
+                _context11.next = 8;
+                return this.initPromise;
               case 8:
-                _context7.next = 12;
+                _context11.next = 12;
                 break;
               case 10:
-                _context7.prev = 10;
-                _context7.t0 = _context7["catch"](5);
+                _context11.prev = 10;
+                _context11.t0 = _context11["catch"](5);
               case 12:
                 initializeValuesPromise = getInitializeValues();
-                updateUserPromise = FeatureGates.updateStatsigClientUser(initializeValuesPromise, identifiers, customAttributes); // We replace the init promise here since we are essentially re-initializing the client at this point.
-                // Any subsequent calls to await FeatureGates.initialize() or FeatureGates.updateUser() will now also await this user update.
-                FeatureGates.initPromise = updateUserPromise.catch(function () {
-                  // If the update failed then it changed nothing, so revert back to the original promise.
-                  FeatureGates.initPromise = originalInitPromise;
-                });
-                return _context7.abrupt("return", updateUserPromise);
+                updateUserPromise = this.updateStatsigClientUser(initializeValuesPromise, identifiers, customAttributes); // We replace the init promise here since we are essentially re-initializing the client at this
+                // point. Any subsequent calls to await client.initialize() or client.updateUser()
+                // will now also await this user update.
+                this.initPromise = updateUserPromise.catch( /*#__PURE__*/_asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee10() {
+                  return regenerator.wrap(function _callee10$(_context10) {
+                    while (1) switch (_context10.prev = _context10.next) {
+                      case 0:
+                        // If the update failed then it changed nothing, so revert back to the original promise.
+                        _this8.initPromise = originalInitPromise;
+
+                        // Set the user profile again to revert back to the current user
+                        if (!_this8.provider) {
+                          _context10.next = 4;
+                          break;
+                        }
+                        _context10.next = 4;
+                        return _this8.provider.setProfile(_this8.initOptions, _this8.currentIdentifiers, _this8.currentAttributes);
+                      case 4:
+                      case "end":
+                        return _context10.stop();
+                    }
+                  }, _callee10);
+                })));
+                return _context11.abrupt("return", updateUserPromise);
               case 16:
               case "end":
-                return _context7.stop();
+                return _context11.stop();
             }
-          }, _callee7, null, [[5, 10]]);
+          }, _callee11, this, [[5, 10]]);
         }));
-        function updateUserUsingInitializeValuesProducer(_x18, _x19, _x20) {
+        function updateUserUsingInitializeValuesProducer(_x28, _x29, _x30) {
           return _updateUserUsingInitializeValuesProducer.apply(this, arguments);
         }
         return updateUserUsingInitializeValuesProducer;
@@ -8130,128 +9409,52 @@
     }, {
       key: "updateStatsigClientUser",
       value: function () {
-        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(initializeValuesPromise, identifiers, customAttributes) {
-          var initializeValues, user, _FeatureGates$initOpt2, _FeatureGates$initOpt3, errMsg, success;
-          return regenerator.wrap(function _callee8$(_context8) {
-            while (1) switch (_context8.prev = _context8.next) {
+        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee12(initializeValuesPromise, identifiers, customAttributes) {
+          var initializeValues, user, _updateUserCompletion, _ref3, errMsg, success;
+          return regenerator.wrap(function _callee12$(_context12) {
+            while (1) switch (_context12.prev = _context12.next) {
               case 0:
-                _context8.prev = 0;
-                _context8.next = 3;
+                _context12.prev = 0;
+                _context12.next = 3;
                 return initializeValuesPromise;
               case 3:
-                initializeValues = _context8.sent;
-                user = FeatureGates.toStatsigUser(identifiers, initializeValues.customAttributesFromFetch);
-                _context8.next = 12;
+                initializeValues = _context12.sent;
+                user = toStatsigUser(identifiers, initializeValues.customAttributesFromFetch);
+                _context12.next = 12;
                 break;
               case 7:
-                _context8.prev = 7;
-                _context8.t0 = _context8["catch"](0);
+                _context12.prev = 7;
+                _context12.t0 = _context12["catch"](0);
                 // Make sure the updateUserCompletionCallback is called for any errors in our custom code.
-                // This is not necessary for the updateUserWithValues call, because the Statsig client will already invoke the callback itself.
-                errMsg = _context8.t0 instanceof Error ? _context8.t0.message : JSON.stringify(_context8.t0);
-                (_FeatureGates$initOpt2 = (_FeatureGates$initOpt3 = FeatureGates.initOptions).updateUserCompletionCallback) === null || _FeatureGates$initOpt2 === void 0 || _FeatureGates$initOpt2.call(_FeatureGates$initOpt3, false, errMsg);
-                throw _context8.t0;
+                // This is not necessary for the updateUserWithValues call, because the Statsig client will
+                // already invoke the callback itself.
+                errMsg = _context12.t0 instanceof Error ? _context12.t0.message : JSON.stringify(_context12.t0);
+                (_updateUserCompletion = (_ref3 = this.initOptions).updateUserCompletionCallback) === null || _updateUserCompletion === void 0 || _updateUserCompletion.call(_ref3, false, errMsg);
+                throw _context12.t0;
               case 12:
                 success = Statsig.updateUserWithValues(user, initializeValues.experimentValues);
                 if (!success) {
-                  _context8.next = 18;
+                  _context12.next = 19;
                   break;
                 }
-                FeatureGates.currentIdentifiers = identifiers;
-                FeatureGates.currentAttributes = customAttributes;
-                _context8.next = 19;
+                this.currentIdentifiers = identifiers;
+                this.currentAttributes = customAttributes;
+                this.subscriptions.anyUpdated();
+                _context12.next = 20;
                 break;
-              case 18:
-                throw new Error('Failed to update user. An unexpected error occured.');
               case 19:
+                throw new Error('Failed to update user. An unexpected error occured.');
+              case 20:
               case "end":
-                return _context8.stop();
+                return _context12.stop();
             }
-          }, _callee8, null, [[0, 7]]);
+          }, _callee12, this, [[0, 7]]);
         }));
-        function updateStatsigClientUser(_x21, _x22, _x23) {
+        function updateStatsigClientUser(_x31, _x32, _x33) {
           return _updateStatsigClientUser.apply(this, arguments);
         }
         return updateStatsigClientUser;
       }()
-      /**
-       * This method transforms the options given by the user into the format accepted by the Statsig client.
-       *
-       * @param options
-       * @param {Record<string, unknown>} initializeValues
-       * @private
-       */
-    }, {
-      key: "toStatsigOptions",
-      value: function toStatsigOptions(options, initializeValues) {
-        options.sdkKey;
-          options.updateUserCompletionCallback;
-          options.perimeter;
-          var restClientOptions = _objectWithoutProperties(options, _excluded);
-        return _objectSpread$1(_objectSpread$1({}, restClientOptions), {}, {
-          initializeValues: initializeValues,
-          environment: {
-            tier: options.environment
-          },
-          disableCurrentPageLogging: true
-        }, options.updateUserCompletionCallback && {
-          updateUserCompletionCallback: FeatureGates.toStatsigUpdateUserCompletionCallback(options.updateUserCompletionCallback)
-        });
-      }
-
-      /**
-       * This method transforms an UpdateUserCompletionCallback in our own format into the format accepted by the Statsig client.
-       *
-       * @param callback
-       * @private
-       */
-    }, {
-      key: "toStatsigUpdateUserCompletionCallback",
-      value: function toStatsigUpdateUserCompletionCallback(callback) {
-        /**
-         * The duration passed to the callback indicates how long the update took, but it is deceptive since it only times the
-         * Statsig code and doesn't account for all of the extra custom work we do to obtain the bootstrap values.
-         * As a result, we just suppress this parameter in our own callback rather than trying to keep it accurate.
-         */
-        return function (_duration, success, message) {
-          callback(success, message);
-        };
-      }
-    }, {
-      key: "shallowEquals",
-      value: function shallowEquals(objectA, objectB) {
-        if (!objectA && !objectB) {
-          return true;
-        }
-        if (!objectA || !objectB) {
-          return false;
-        }
-        var aEntries = Object.entries(objectA);
-        var bEntries = Object.entries(objectB);
-        if (aEntries.length !== bEntries.length) {
-          return false;
-        }
-        var ascendingKeyOrder = function ascendingKeyOrder(_ref2, _ref3) {
-          var _ref4 = _slicedToArray(_ref2, 1),
-            key1 = _ref4[0];
-          var _ref5 = _slicedToArray(_ref3, 1),
-            key2 = _ref5[0];
-          return key1.localeCompare(key2);
-        };
-        aEntries.sort(ascendingKeyOrder);
-        bEntries.sort(ascendingKeyOrder);
-        for (var i = 0; i < aEntries.length; i++) {
-          var _aEntries$i = _slicedToArray(aEntries[i], 2),
-            aValue = _aEntries$i[1];
-          var _bEntries$i = _slicedToArray(bEntries[i], 2),
-            bValue = _bEntries$i[1];
-          if (aValue !== bValue) {
-            return false;
-          }
-        }
-        return true;
-      }
-
       /**
        * @returns string version of the current package in semver style.
        */
@@ -8260,18 +9463,227 @@
       value: function getPackageVersion() {
         return CLIENT_VERSION;
       }
+
+      /**
+       * Returns a specified layer otherwise returns an empty layer as a default value if the layer doesn't exist.
+       *
+       * @param {string} layerName - The name of the layer
+       * @param {Object} options
+       * @param {boolean} options.fireLayerExposure - Whether or not to fire the exposure event for the
+       * layer. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogLayerExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * @returns A layer
+       * @example
+       * ```ts
+       * const layer = client.getLayer('example-layer-name');
+       * const exampletitle: string = layer.get("title", "Welcome to Statsig!");
+       * ```
+       */
+    }, {
+      key: "getLayer",
+      value: function getLayer( /** The name of the layer */
+      layerName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireLayerExp = options.fireLayerExposure,
+            fireLayerExposure = _options$fireLayerExp === void 0 ? true : _options$fireLayerExp;
+          var evalMethod = fireLayerExposure ? Statsig.getLayer.bind(Statsig) : Statsig.getLayerWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(layerName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetLayerErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the layer. Only the first occurrence of this error is logged.',
+              layerName: layerName,
+              error: error
+            });
+            this.hasGetLayerErrorOccurred = true;
+          }
+
+          // Return a default value
+          return dist.Layer._create(layerName, {}, '', {
+            time: Date.now(),
+            reason: dist.EvaluationReason.Error
+          });
+        }
+      }
+
+      /**
+       * Returns the value of a given parameter in a layer config.
+       *
+       * @template T
+       * @param {string} layerName - The name of the layer
+       * @param {string} parameterName - The name of the parameter to fetch from the layer config
+       * @param {T} defaultValue - The value to serve if the layer or parameter do not exist, or if the
+       * returned value does not match the expected type.
+       * @param {Object} options
+       * @param {boolean} options.fireLayerExposure - Whether or not to fire the exposure event for the
+       * layer. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogLayerExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
+       * @param {function} options.typeGuard - A function that asserts that the return value has the expected type. If this function returns false, then the default value will be returned instead. This can be set to protect your code from unexpected values being set remotely. By default, this will be done by asserting that the default value and value are the same primitive type.
+       * @returns The value of the parameter if the layer and parameter both exist, otherwise the default value.
+       * @example
+       * ``` ts
+       * type ValidColor = 'blue' | 'red' | 'yellow';
+       * type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
+       *
+       * const isValidColor: ValidColorTypeCheck =
+       *    (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
+       *
+       * const buttonColor: ValidColor = client.getLayerValue(
+       *    'example-layer-name',
+       *    'backgroundColor',
+       *    'yellow',
+       *    {
+       *        typeGuard: isValidColor
+       *    }
+       * );
+       * ```
+       */
+    }, {
+      key: "getLayerValue",
+      value: function getLayerValue(layerName, parameterName, defaultValue) {
+        var options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var layer = this.getLayer(layerName, options);
+        try {
+          var typeGuard = options.typeGuard;
+          return layer.get(parameterName, defaultValue, typeGuard);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetLayerValueErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the layer value. Only the first occurrence of this error is logged.',
+              layerName: layerName,
+              defaultValue: defaultValue,
+              options: options,
+              error: error
+            });
+            this.hasGetLayerValueErrorOccurred = true;
+          }
+          return defaultValue;
+        }
+      }
     }]);
-    return FeatureGates;
   }();
-  _defineProperty(FeatureGates, "initPromise", null);
-  _defineProperty(FeatureGates, "initCompleted", false);
-  _defineProperty(FeatureGates, "hasGetExperimentErrorOccurred", false);
-  _defineProperty(FeatureGates, "hasGetExperimentValueErrorOccurred", false);
+
+  var _FeatureGates;
+  /**
+   * Access the FeatureGates object via the default export.
+   * ```ts
+   * import FeatureGates from '@atlaskit/feature-gate-js-client';
+   * ```
+   */
+  var FeatureGates = /*#__PURE__*/function () {
+    function FeatureGates() {
+      _classCallCheck(this, FeatureGates);
+    }
+    return _createClass(FeatureGates, null, [{
+      key: "isGateExists",
+      value: function isGateExists(gateName) {
+        return this.client.isGateExist(gateName);
+      }
+    }, {
+      key: "isExperimentExists",
+      value: function isExperimentExists(experimentName) {
+        return this.client.isExperimentExist(experimentName);
+      }
+    }]);
+  }();
+  _FeatureGates = FeatureGates;
+  _defineProperty(FeatureGates, "client", new Client());
   _defineProperty(FeatureGates, "hasCheckGateErrorOccurred", false);
+  _defineProperty(FeatureGates, "hasGetExperimentValueErrorOccurred", false);
+  _defineProperty(FeatureGates, "checkGate", function (gateName, options) {
+    try {
+      // Check if the CRITERION override mechanism is available
+      if (window && window.__CRITERION__ && typeof window.__CRITERION__.getFeatureFlagOverride === 'function') {
+        // Attempt to retrieve an override value for the feature gate
+        var overrideValue = window.__CRITERION__.getFeatureFlagOverride(gateName);
+        // If an override value is found, return it immediately
+        if (overrideValue !== undefined) {
+          return overrideValue;
+        }
+      }
+    } catch (error) {
+      // Log the first occurrence of the error
+      if (!_FeatureGates.hasCheckGateErrorOccurred) {
+        // eslint-disable-next-line no-console
+        console.warn({
+          msg: 'An error has occurred checking the feature gate from criterion override. Only the first occurrence of this error is logged.',
+          gateName: gateName,
+          error: error
+        });
+        _FeatureGates.hasCheckGateErrorOccurred = true;
+      }
+    }
+
+    // Proceed with the main logic if no override is found
+    return _FeatureGates.client.checkGate(gateName, options);
+  });
+  _defineProperty(FeatureGates, "getExperimentValue", function (experimentName, parameterName, defaultValue, options) {
+    try {
+      // Check if the CRITERION override mechanism is available
+      if (typeof window !== 'undefined' && window.__CRITERION__ && typeof window.__CRITERION__.getExperimentValueOverride === 'function') {
+        var overrideValue = window.__CRITERION__.getExperimentValueOverride(experimentName, parameterName);
+        if (overrideValue !== undefined && overrideValue !== null) {
+          return overrideValue;
+        }
+      }
+    } catch (error) {
+      // Log the first occurrence of the error
+      if (!_FeatureGates.hasCheckGateErrorOccurred) {
+        // Log the first occurrence of the error
+        if (!_FeatureGates.hasGetExperimentValueErrorOccurred) {
+          // eslint-disable-next-line no-console
+          console.warn({
+            msg: 'An error has occurred getting the experiment value from criterion override. Only the first occurrence of this error is logged.',
+            experimentName: experimentName,
+            defaultValue: defaultValue,
+            options: options,
+            error: error
+          });
+          _FeatureGates.hasGetExperimentValueErrorOccurred = true;
+        }
+        return defaultValue;
+      }
+    }
+
+    // Proceed with the main logic if no override is found
+    return _FeatureGates.client.getExperimentValue(experimentName, parameterName, defaultValue, options);
+  });
+  _defineProperty(FeatureGates, "initializeCalled", _FeatureGates.client.initializeCalled.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeCompleted", _FeatureGates.client.initializeCompleted.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initialize", _FeatureGates.client.initialize.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeWithProvider", _FeatureGates.client.initializeWithProvider.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeFromValues", _FeatureGates.client.initializeFromValues.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogGateExposure", _FeatureGates.client.manuallyLogGateExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getExperiment", _FeatureGates.client.getExperiment.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogExperimentExposure", _FeatureGates.client.manuallyLogExperimentExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogLayerExposure", _FeatureGates.client.manuallyLogLayerExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "shutdownStatsig", _FeatureGates.client.shutdownStatsig.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "overrideGate", _FeatureGates.client.overrideGate.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearGateOverride", _FeatureGates.client.clearGateOverride.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "overrideConfig", _FeatureGates.client.overrideConfig.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearConfigOverride", _FeatureGates.client.clearConfigOverride.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "setOverrides", _FeatureGates.client.setOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getOverrides", _FeatureGates.client.getOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearAllOverrides", _FeatureGates.client.clearAllOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "isCurrentUser", _FeatureGates.client.isCurrentUser.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onGateUpdated", _FeatureGates.client.onGateUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onExperimentValueUpdated", _FeatureGates.client.onExperimentValueUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onAnyUpdated", _FeatureGates.client.onAnyUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUser", _FeatureGates.client.updateUser.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUserWithProvider", _FeatureGates.client.updateUserWithProvider.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUserWithValues", _FeatureGates.client.updateUserWithValues.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getPackageVersion", _FeatureGates.client.getPackageVersion.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getLayer", _FeatureGates.client.getLayer.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getLayerValue", _FeatureGates.client.getLayerValue.bind(_FeatureGates.client));
   var boundFGJS = FeatureGates;
 
   // This makes it possible to get a reference to the FeatureGates client at runtime.
-  // This is important for overriding values in Cyprus tests, as there needs to be a
+  // This is important for overriding values in Cypress tests, as there needs to be a
   // way to get the exact instance for a window in order to mock some of its methods.
   if (typeof window !== 'undefined') {
     if (window.__FEATUREGATES_JS__ === undefined) {
@@ -8363,10 +9775,10 @@
     host$1.defineModule('_performance', performanceModule);
   }
 
-  var _ref, _process, _process2;
+  var _process, _process2;
   // We can't rely on NODE_ENV === 'test' if its value is already configured by the consumer to some other value, so better to use JEST_WORKER_ID
   // https://jestjs.io/docs/environment-variables#jest_worker_id
-  var TESTS_MODE = (_ref = (globalThis === null || globalThis === void 0 || (_process = globalThis.process) === null || _process === void 0 || (_process = _process.env) === null || _process === void 0 ? void 0 : _process.JEST_WORKER_ID) !== undefined) !== null && _ref !== void 0 ? _ref : false;
+  var TESTS_MODE = (globalThis === null || globalThis === void 0 || (_process = globalThis.process) === null || _process === void 0 || (_process = _process.env) === null || _process === void 0 ? void 0 : _process.JEST_WORKER_ID) !== undefined;
   var DEBUG_MODE = !TESTS_MODE && (globalThis === null || globalThis === void 0 || (_process2 = globalThis.process) === null || _process2 === void 0 || (_process2 = _process2.env) === null || _process2 === void 0 ? void 0 : _process2.NODE_ENV) !== 'production';
   var debug = function debug() {
     var _console;
@@ -8410,8 +9822,14 @@
       return true;
     }
     try {
-      var _globalVar$PFF_GLOBAL2;
-      var result = (_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver(flagKey);
+      var _globalVar$PFF_GLOBAL2, _globalVar$PFF_GLOBAL3, _globalVar$PFF_GLOBAL4;
+      // booleanResolver will be empty for products like Trello, Elevate, Recruit etc.
+      // Currently only Confluence, Jira and Bitbucket has set it.
+      if (((_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL3 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver) === null) {
+        // eslint-disable-next-line @atlaskit/platform/use-recommended-utils
+        return FeatureGates$1.checkGate(flagKey);
+      }
+      var result = (_globalVar$PFF_GLOBAL4 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL4 === void 0 ? void 0 : _globalVar$PFF_GLOBAL4.booleanResolver(flagKey);
       if (typeof result !== 'boolean') {
         // eslint-disable-next-line no-console
         console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
