@@ -79,6 +79,16 @@ simpleXDM.registerRequestNotifier(function (data) {
   }
 });
 
+function onDocumentReady() {
+  observeIframeRemoval();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', onDocumentReady)
+} else {
+  onDocumentReady();
+}
+
 if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
   DomEventActions.registerClickHandler(function (iframe, data) {
     var iframeInfo = JSON.parse(iframe.name || '{}')
@@ -93,7 +103,5 @@ if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
 }
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
-
-observeIframeRemoval();
 
 export default HostApi;

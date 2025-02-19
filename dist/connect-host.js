@@ -13812,6 +13812,14 @@
       dispatchEvent();
     }
   });
+  function onDocumentReady() {
+    observeIframeRemoval();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onDocumentReady);
+  } else {
+    onDocumentReady();
+  }
   if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
     DomEventActions.registerClickHandler(function (iframe, data) {
       var iframeInfo = JSON.parse(iframe.name || '{}');
@@ -13825,7 +13833,6 @@
     });
   }
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
-  observeIframeRemoval();
 
   return HostApi$1;
 
