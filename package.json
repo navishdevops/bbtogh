@@ -92,6 +92,7 @@
   },
   "overrides": {
     "@atlaskit/feature-gate-js-client": "4.23.4",
+    "@atlaskit/platform-feature-flags": "1.0.0",
     "saucelabs": "8.0.0",
     "webdriverio": "8.12.1",
     "@babel/core": {
