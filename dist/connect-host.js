@@ -13170,7 +13170,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
@@ -13206,7 +13206,7 @@
    */
   var themeStringToObject = function themeStringToObject(themeState) {
     return themeState.split(' ').map(function (theme) {
-      return theme.split(/:([\s\S]*)/);
+      return theme.split(/:([^]*)/);
     }).reduce(function (themeObject, _ref) {
       var _ref2 = _slicedToArray(_ref, 2),
         kind = _ref2[0],
@@ -13287,7 +13287,7 @@
       this.callback = callback;
       ThemeMutationObserver.callbacks.add(callback);
     }
-    _createClass(ThemeMutationObserver, [{
+    return _createClass(ThemeMutationObserver, [{
       key: "observe",
       value: function observe() {
         if (!ThemeMutationObserver.observer) {
@@ -13315,7 +13315,6 @@
         }
       }
     }]);
-    return ThemeMutationObserver;
   }();
   _defineProperty(ThemeMutationObserver, "observer", null);
   _defineProperty(ThemeMutationObserver, "callbacks", new Set());

@@ -22,7 +22,7 @@ var AP = (function () {
     _setPrototypeOf(subClass, superClass);
   }
 
-  function _isNativeReflectConstruct() {
+  function _isNativeReflectConstruct$1() {
     if (typeof Reflect === "undefined" || !Reflect.construct) return false;
     if (Reflect.construct.sham) return false;
     if (typeof Proxy === "function") return true;
@@ -35,7 +35,7 @@ var AP = (function () {
   }
 
   function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct()) {
+    if (_isNativeReflectConstruct$1()) {
       _construct = Reflect.construct.bind();
     } else {
       _construct = function _construct(Parent, args, Class) {
@@ -2685,6 +2685,10 @@ var AP = (function () {
 
   var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 
+  function getDefaultExportFromCjs (x) {
+  	return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
+  }
+
   var regeneratorRuntime$1 = {exports: {}};
 
   var _typeof$1 = {exports: {}};
@@ -3026,16 +3030,6126 @@ var AP = (function () {
     }
   }
 
-  /**
-   * This file contains the source of truth for themes and all associated meta data.
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+
+  function _typeof(o) {
+    "@babel/helpers - typeof";
+
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+      return typeof o;
+    } : function (o) {
+      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+    }, _typeof(o);
+  }
+
+  function _toPrimitive(input, hint) {
+    if (_typeof(input) !== "object" || input === null) return input;
+    var prim = input[Symbol.toPrimitive];
+    if (prim !== undefined) {
+      var res = prim.call(input, hint || "default");
+      if (_typeof(res) !== "object") return res;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return (hint === "string" ? String : Number)(input);
+  }
+
+  function _toPropertyKey(arg) {
+    var key = _toPrimitive(arg, "string");
+    return _typeof(key) === "symbol" ? key : String(key);
+  }
+
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
+  }
+
+  function _arrayWithHoles(arr) {
+    if (Array.isArray(arr)) return arr;
+  }
+
+  function _iterableToArrayLimit(r, l) {
+    var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+    if (null != t) {
+      var e,
+        n,
+        i,
+        u,
+        a = [],
+        f = !0,
+        o = !1;
+      try {
+        if (i = (t = t.call(r)).next, 0 === l) {
+          if (Object(t) !== t) return;
+          f = !1;
+        } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      } catch (r) {
+        o = !0, n = r;
+      } finally {
+        try {
+          if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
+        } finally {
+          if (o) throw n;
+        }
+      }
+      return a;
+    }
+  }
+
+  function _arrayLikeToArray$1(arr, len) {
+    if (len == null || len > arr.length) len = arr.length;
+    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+    return arr2;
+  }
+
+  function _unsupportedIterableToArray$1(o, minLen) {
+    if (!o) return;
+    if (typeof o === "string") return _arrayLikeToArray$1(o, minLen);
+    var n = Object.prototype.toString.call(o).slice(8, -1);
+    if (n === "Object" && o.constructor) n = o.constructor.name;
+    if (n === "Map" || n === "Set") return Array.from(o);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen);
+  }
+
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+
+  function _slicedToArray(arr, i) {
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$1(arr, i) || _nonIterableRest();
+  }
+
+  var dist$1 = {};
+
+  var Errors = {};
+
+  (function (exports) {
+
+  var __extends = commonjsGlobal && commonjsGlobal.__extends || function () {
+    var _extendStatics = function extendStatics(d, b) {
+      _extendStatics = Object.setPrototypeOf || {
+        __proto__: []
+      } instanceof Array && function (d, b) {
+        d.__proto__ = b;
+      } || function (d, b) {
+        for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p];
+      };
+      return _extendStatics(d, b);
+    };
+    return function (d, b) {
+      if (typeof b !== "function" && b !== null) throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+      _extendStatics(d, b);
+      function __() {
+        this.constructor = d;
+      }
+      d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+  }();
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.StatsigSDKKeyMismatchError = exports.StatsigInvalidArgumentError = exports.StatsigUninitializedError = exports.StatsigErrorMessage = void 0;
+  var StatsigErrorMessage;
+  (function (StatsigErrorMessage) {
+    StatsigErrorMessage["REQUIRE_ASYNC_INITIALIZE"] = "Call initialize() first.";
+    StatsigErrorMessage["REQUIRE_SYNC_INITIALIZE"] = "Call and wait for initialize() to finish first.";
+    StatsigErrorMessage["REQUIRE_INITIALIZE_FOR_LOG_EVENT"] = "Must initialize() before logging events.";
+  })(StatsigErrorMessage = exports.StatsigErrorMessage || (exports.StatsigErrorMessage = {}));
+  var StatsigUninitializedError = /** @class */function (_super) {
+    __extends(StatsigUninitializedError, _super);
+    function StatsigUninitializedError(message) {
+      var _this = _super.call(this, message !== null && message !== void 0 ? message : StatsigErrorMessage.REQUIRE_SYNC_INITIALIZE) || this;
+      Object.setPrototypeOf(_this, StatsigUninitializedError.prototype);
+      return _this;
+    }
+    return StatsigUninitializedError;
+  }(Error);
+  exports.StatsigUninitializedError = StatsigUninitializedError;
+  var StatsigInvalidArgumentError = /** @class */function (_super) {
+    __extends(StatsigInvalidArgumentError, _super);
+    function StatsigInvalidArgumentError(message) {
+      var _this = _super.call(this, message) || this;
+      Object.setPrototypeOf(_this, StatsigInvalidArgumentError.prototype);
+      return _this;
+    }
+    return StatsigInvalidArgumentError;
+  }(Error);
+  exports.StatsigInvalidArgumentError = StatsigInvalidArgumentError;
+  var StatsigSDKKeyMismatchError = /** @class */function (_super) {
+    __extends(StatsigSDKKeyMismatchError, _super);
+    function StatsigSDKKeyMismatchError(message) {
+      var _this = _super.call(this, message) || this;
+      Object.setPrototypeOf(_this, StatsigSDKKeyMismatchError.prototype);
+      return _this;
+    }
+    return StatsigSDKKeyMismatchError;
+  }(Error);
+  exports.StatsigSDKKeyMismatchError = StatsigSDKKeyMismatchError;
+  }(Errors));
+
+  var StatsigClient$1 = {};
+
+  var DynamicConfig$1 = {};
+
+  Object.defineProperty(DynamicConfig$1, "__esModule", {
+    value: true
+  });
+  var DynamicConfig = /** @class */function () {
+    function DynamicConfig(configName, configValue, ruleID, evaluationDetails, secondaryExposures, allocatedExperimentName, onDefaultValueFallback) {
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (onDefaultValueFallback === void 0) {
+        onDefaultValueFallback = null;
+      }
+      this._onDefaultValueFallback = null;
+      this.value = JSON.parse(JSON.stringify(configValue !== null && configValue !== void 0 ? configValue : {}));
+      this._name = configName;
+      this._ruleID = ruleID !== null && ruleID !== void 0 ? ruleID : '';
+      this._secondaryExposures = secondaryExposures;
+      this._allocatedExperimentName = allocatedExperimentName;
+      this._evaluationDetails = evaluationDetails;
+      this._onDefaultValueFallback = onDefaultValueFallback;
+    }
+    DynamicConfig.prototype.get = function (key, defaultValue, typeGuard) {
+      var _a, _b;
+      var val = this.getValue(key, defaultValue);
+      if (val == null) {
+        return defaultValue;
+      }
+      var expectedType = Array.isArray(defaultValue) ? 'array' : typeof defaultValue;
+      var actualType = Array.isArray(val) ? 'array' : typeof val;
+      if (typeGuard) {
+        if (typeGuard(val)) {
+          return val;
+        }
+        (_a = this._onDefaultValueFallback) === null || _a === void 0 ? void 0 : _a.call(this, this, key, expectedType, actualType);
+        return defaultValue;
+      }
+      if (defaultValue == null || expectedType === actualType) {
+        return val;
+      }
+      (_b = this._onDefaultValueFallback) === null || _b === void 0 ? void 0 : _b.call(this, this, key, expectedType, actualType);
+      return defaultValue;
+    };
+    DynamicConfig.prototype.getValue = function (key, defaultValue) {
+      if (key == null) {
+        return this.value;
+      }
+      if (defaultValue == null) {
+        defaultValue = null;
+      }
+      if (this.value[key] == null) {
+        return defaultValue;
+      }
+      return this.value[key];
+    };
+    return DynamicConfig;
+  }();
+  DynamicConfig$1.default = DynamicConfig;
+
+  var ErrorBoundary = {};
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.ExceptionEndpoint = void 0;
+  var Errors_1 = Errors;
+  exports.ExceptionEndpoint = 'https://statsigapi.net/v1/sdk_exception';
+  var ErrorBoundary = /** @class */function () {
+    function ErrorBoundary(sdkKey, options) {
+      this._seen = new Set();
+      this._sdkKey = sdkKey;
+      this._options = options;
+    }
+    ErrorBoundary.prototype._setStatsigMetadata = function (statsigMetadata) {
+      this._statsigMetadata = statsigMetadata;
+    };
+    ErrorBoundary.prototype._swallow = function (tag, task) {
+      this._capture(tag, task, function () {
+        return undefined;
+      });
+    };
+    ErrorBoundary.prototype._capture = function (tag, task, recover, getExtraData) {
+      var _this = this;
+      try {
+        var result = task();
+        if (result instanceof Promise) {
+          return result.catch(function (e) {
+            return _this._onCaught(tag, e, recover, getExtraData);
+          });
+        }
+        return result;
+      } catch (error) {
+        return this._onCaught(tag, error, recover, getExtraData);
+      }
+    };
+    ErrorBoundary.prototype._logError = function (tag, error, getExtraData) {
+      var _this = this;
+      if (this._options.disableAllLogging) return;
+      try {
+        var impl = function impl() {
+          return __awaiter(_this, void 0, void 0, function () {
+            var extra, _a, unwrapped, isError, name, info, metadata, body;
+            var _b;
+            return __generator(this, function (_c) {
+              switch (_c.label) {
+                case 0:
+                  if (!(typeof getExtraData === 'function')) return [3 /*break*/, 2];
+                  return [4 /*yield*/, getExtraData()];
+                case 1:
+                  _a = _c.sent();
+                  return [3 /*break*/, 3];
+                case 2:
+                  _a = null;
+                  _c.label = 3;
+                case 3:
+                  extra = _a;
+                  unwrapped = error !== null && error !== void 0 ? error : Error('[Statsig] Error was empty');
+                  isError = unwrapped instanceof Error;
+                  name = isError ? unwrapped.name : 'No Name';
+                  if (this._seen.has(name)) return [2 /*return*/];
+                  this._seen.add(name);
+                  info = isError ? unwrapped.stack : this._getDescription(unwrapped);
+                  metadata = (_b = this._statsigMetadata) !== null && _b !== void 0 ? _b : {};
+                  body = JSON.stringify({
+                    tag: tag,
+                    exception: name,
+                    info: info,
+                    statsigMetadata: metadata,
+                    extra: extra !== null && extra !== void 0 ? extra : {}
+                  });
+                  return [2 /*return*/, fetch(exports.ExceptionEndpoint, {
+                    method: 'POST',
+                    headers: {
+                      'STATSIG-API-KEY': this._sdkKey,
+                      'STATSIG-SDK-TYPE': String(metadata['sdkType']),
+                      'STATSIG-SDK-VERSION': String(metadata['sdkVersion']),
+                      'Content-Type': 'application/json',
+                      'Content-Length': "".concat(body.length)
+                    },
+                    body: body
+                  })];
+              }
+            });
+          });
+        };
+        impl().then(function () {
+          /* noop */
+        }).catch(function () {
+          /* noop */
+        });
+      } catch (_error) {
+        /* noop */
+      }
+    };
+    ErrorBoundary.prototype._onCaught = function (tag, error, recover, getExtraData) {
+      if (error instanceof Errors_1.StatsigUninitializedError || error instanceof Errors_1.StatsigInvalidArgumentError) {
+        throw error; // Don't catch these
+      }
+
+      console.error('[Statsig] An unexpected exception occurred.', error);
+      this._logError(tag, error, getExtraData);
+      return recover();
+    };
+    ErrorBoundary.prototype._getDescription = function (obj) {
+      try {
+        return JSON.stringify(obj);
+      } catch (_a) {
+        return '[Statsig] Failed to get string for error.';
+      }
+    };
+    return ErrorBoundary;
+  }();
+  exports.default = ErrorBoundary;
+  }(ErrorBoundary));
+
+  var Layer$1 = {};
+
+  Object.defineProperty(Layer$1, "__esModule", {
+    value: true
+  });
+  var Layer = /** @class */function () {
+    function Layer(name, layerValue, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters) {
+      if (logParameterFunction === void 0) {
+        logParameterFunction = null;
+      }
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (undelegatedSecondaryExposures === void 0) {
+        undelegatedSecondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (explicitParameters === void 0) {
+        explicitParameters = [];
+      }
+      this._logParameterFunction = logParameterFunction;
+      this._name = name;
+      this._value = JSON.parse(JSON.stringify(layerValue !== null && layerValue !== void 0 ? layerValue : {}));
+      this._ruleID = ruleID !== null && ruleID !== void 0 ? ruleID : '';
+      this._evaluationDetails = evaluationDetails;
+      this._secondaryExposures = secondaryExposures;
+      this._undelegatedSecondaryExposures = undelegatedSecondaryExposures;
+      this._allocatedExperimentName = allocatedExperimentName;
+      this._explicitParameters = explicitParameters;
+    }
+    Layer._create = function (name, value, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters) {
+      if (logParameterFunction === void 0) {
+        logParameterFunction = null;
+      }
+      if (secondaryExposures === void 0) {
+        secondaryExposures = [];
+      }
+      if (undelegatedSecondaryExposures === void 0) {
+        undelegatedSecondaryExposures = [];
+      }
+      if (allocatedExperimentName === void 0) {
+        allocatedExperimentName = '';
+      }
+      if (explicitParameters === void 0) {
+        explicitParameters = [];
+      }
+      return new Layer(name, value, ruleID, evaluationDetails, logParameterFunction, secondaryExposures, undelegatedSecondaryExposures, allocatedExperimentName, explicitParameters);
+    };
+    Layer.prototype.get = function (key, defaultValue, typeGuard) {
+      var _this = this;
+      var val = this._value[key];
+      if (val == null) {
+        return defaultValue;
+      }
+      var logAndReturn = function logAndReturn() {
+        _this._logLayerParameterExposure(key);
+        return val;
+      };
+      if (typeGuard) {
+        return typeGuard(val) ? logAndReturn() : defaultValue;
+      }
+      if (defaultValue == null) {
+        return logAndReturn();
+      }
+      if (typeof val === typeof defaultValue && Array.isArray(defaultValue) === Array.isArray(val)) {
+        return logAndReturn();
+      }
+      return defaultValue;
+    };
+    Layer.prototype.getValue = function (key, defaultValue) {
+      if (defaultValue == undefined) {
+        defaultValue = null;
+      }
+      var val = this._value[key];
+      if (val != null) {
+        this._logLayerParameterExposure(key);
+      }
+      return val !== null && val !== void 0 ? val : defaultValue;
+    };
+    Layer.prototype._logLayerParameterExposure = function (parameterName) {
+      var _a;
+      (_a = this._logParameterFunction) === null || _a === void 0 ? void 0 : _a.call(this, this, parameterName);
+    };
+    return Layer;
+  }();
+  Layer$1.default = Layer;
+
+  var StatsigIdentity = {};
+
+  var Constants = {};
+
+  Object.defineProperty(Constants, "__esModule", {
+    value: true
+  });
+  Constants.LOCAL_STORAGE_KEYS = Constants.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY = Constants.STATSIG_STABLE_ID_KEY = Constants.INTERNAL_STORE_KEY = void 0;
+  Constants.INTERNAL_STORE_KEY = 'STATSIG_STORE';
+  Constants.STATSIG_STABLE_ID_KEY = 'STATSIG_STABLE_ID';
+  Constants.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY = 'STATSIG_LOGS';
+  Constants.LOCAL_STORAGE_KEYS = {
+    INTERNAL_STORE_KEY: true,
+    STATSIG_STABLE_ID_KEY: true,
+    STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY: true
+  };
+
+  var Hashing = {};
+
+  Object.defineProperty(Hashing, "__esModule", {
+    value: true
+  });
+  Hashing.getUserCacheKey = Hashing.getSortedObject = Hashing.djb2HashForObject = Hashing.getHashValue = Hashing.SimpleHash = void 0;
+  function SimpleHash(value) {
+    var hash = 0;
+    for (var i = 0; i < value.length; i++) {
+      var character = value.charCodeAt(i);
+      hash = (hash << 5) - hash + character;
+      hash = hash & hash; // Convert to 32bit integer
+    }
+
+    return String(hash >>> 0);
+  }
+  Hashing.SimpleHash = SimpleHash;
+  function getHashValue(value, hash_used) {
+    if (hash_used === 'none') {
+      return value;
+    }
+    return SimpleHash(value);
+  }
+  Hashing.getHashValue = getHashValue;
+  function djb2HashForObject(object) {
+    return SimpleHash(JSON.stringify(getSortedObject(object)));
+  }
+  Hashing.djb2HashForObject = djb2HashForObject;
+  function getSortedObject(object) {
+    if (object == null) {
+      return null;
+    }
+    var keys = Object.keys(object).sort();
+    var sortedObject = {};
+    keys.forEach(function (key) {
+      var value = object[key];
+      if (value instanceof Object) {
+        value = getSortedObject(value);
+      }
+      sortedObject[key] = value;
+    });
+    return sortedObject;
+  }
+  Hashing.getSortedObject = getSortedObject;
+  function getUserCacheKey(user) {
+    var _a;
+    var key = "userID:".concat(String((_a = user === null || user === void 0 ? void 0 : user.userID) !== null && _a !== void 0 ? _a : ''));
+    var customIDs = user === null || user === void 0 ? void 0 : user.customIDs;
+    if (customIDs != null) {
+      for (var _i = 0, _b = Object.entries(customIDs); _i < _b.length; _i++) {
+        var _c = _b[_i],
+          type = _c[0],
+          value = _c[1];
+        key += ";".concat(type, ":").concat(value);
+      }
+    }
+    return SimpleHash(key);
+  }
+  Hashing.getUserCacheKey = getUserCacheKey;
+
+  var StatsigLocalStorage$1 = {};
+
+  Object.defineProperty(StatsigLocalStorage$1, "__esModule", {
+    value: true
+  });
+  var StatsigLocalStorage = /** @class */function () {
+    function StatsigLocalStorage() {}
+    StatsigLocalStorage.getItem = function (key) {
+      var _a;
+      try {
+        if (this.isStorageAccessible()) {
+          return window.localStorage.getItem(key);
+        }
+      } catch (e) {}
+      return (_a = this.fallbackSessionCache[key]) !== null && _a !== void 0 ? _a : null;
+    };
+    StatsigLocalStorage.setItem = function (key, value) {
+      try {
+        if (this.isStorageAccessible()) {
+          window.localStorage.setItem(key, value);
+          return;
+        }
+      } catch (e) {}
+      this.fallbackSessionCache[key] = value;
+    };
+    StatsigLocalStorage.removeItem = function (key) {
+      try {
+        if (this.isStorageAccessible()) {
+          window.localStorage.removeItem(key);
+          return;
+        }
+      } catch (e) {}
+      delete this.fallbackSessionCache[key];
+    };
+    StatsigLocalStorage.isStorageAccessible = function (ignoreDisabledOption) {
+      if (ignoreDisabledOption === void 0) {
+        ignoreDisabledOption = false;
+      }
+      if (this.canAccessStorageAccessible == null) {
+        this.canAccessStorageAccessible = typeof Storage !== 'undefined' && typeof window !== 'undefined' && window != null && window.localStorage != null;
+      }
+      var canAccess = this.canAccessStorageAccessible;
+      if (ignoreDisabledOption) {
+        return canAccess;
+      }
+      return !this.disabled && canAccess;
+    };
+    StatsigLocalStorage.disabled = false;
+    StatsigLocalStorage.fallbackSessionCache = {};
+    StatsigLocalStorage.canAccessStorageAccessible = null;
+    return StatsigLocalStorage;
+  }();
+  StatsigLocalStorage$1.default = StatsigLocalStorage;
+
+  var SDKVersion = {};
+
+  Object.defineProperty(SDKVersion, "__esModule", {
+    value: true
+  });
+  SDKVersion.version = void 0;
+  // Generated by genversion.
+  SDKVersion.version = '1.6.0';
+
+  var __importDefault$2 = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigIdentity, "__esModule", {
+    value: true
+  });
+  var Constants_1$1 = Constants;
+  var Hashing_1$1 = Hashing;
+  var StatsigLocalStorage_1$2 = __importDefault$2(StatsigLocalStorage$1);
+  var SDKVersion_1 = SDKVersion;
+  var Identity = /** @class */function () {
+    function Identity(sdkKey, user, overrideStableID) {
+      var _a;
+      this._sdkType = 'js-lite';
+      this._sdkKey = sdkKey;
+      this._user = user;
+      this._sdkVersion = SDKVersion_1.version;
+      var stableID = overrideStableID;
+      stableID = (_a = stableID !== null && stableID !== void 0 ? stableID : StatsigLocalStorage_1$2.default.getItem(Constants_1$1.STATSIG_STABLE_ID_KEY)) !== null && _a !== void 0 ? _a : this._getUUID();
+      this._statsigMetadata = {
+        stableID: stableID,
+        sdkType: this._sdkType,
+        sdkVersion: this._sdkVersion
+      };
+    }
+    Identity.prototype.saveStableID = function () {
+      if (this._statsigMetadata.stableID != null) {
+        StatsigLocalStorage_1$2.default.setItem(Constants_1$1.STATSIG_STABLE_ID_KEY, this._statsigMetadata.stableID);
+      }
+    };
+    Identity.prototype.getUserCacheKey = function () {
+      return (0, Hashing_1$1.getUserCacheKey)(this._user);
+    };
+    Identity.prototype._getUUID = function () {
+      var uuid = '';
+      for (var i = 0; i < 32; i++) {
+        if (i === 8 || i === 12 || i === 16 || i === 20) {
+          uuid += '-';
+        }
+        var randomDigit = Math.random() * 16 | 0;
+        if (i === 12) {
+          uuid += '4';
+        } else if (i === 16) {
+          uuid += (randomDigit & 3 | 8).toString(16);
+        } else {
+          uuid += randomDigit.toString(16);
+        }
+      }
+      return uuid;
+    };
+    return Identity;
+  }();
+  StatsigIdentity.default = Identity;
+
+  var StatsigLogger$1 = {};
+
+  var LogEvent = {};
+
+  var __assign$3 = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign$3 = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign$3.apply(this, arguments);
+  };
+  Object.defineProperty(LogEvent, "__esModule", {
+    value: true
+  });
+  function makeLogEvent(eventName, user, statsigMetadata, value, metadata, secondaryExposures) {
+    if (value === void 0) {
+      value = null;
+    }
+    if (metadata === void 0) {
+      metadata = null;
+    }
+    var logUser = user;
+    if (logUser === null || logUser === void 0 ? void 0 : logUser.privateAttributes) {
+      logUser = __assign$3({}, user);
+      delete logUser.privateAttributes;
+    }
+    return {
+      time: Date.now(),
+      eventName: eventName,
+      statsigMetadata: statsigMetadata,
+      user: logUser,
+      value: value,
+      metadata: metadata,
+      secondaryExposures: secondaryExposures
+    };
+  }
+  LogEvent.default = makeLogEvent;
+
+  var StatsigNetwork = {};
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.StatsigEndpoint = void 0;
+  var StatsigEndpoint;
+  (function (StatsigEndpoint) {
+    StatsigEndpoint["Initialize"] = "initialize";
+    StatsigEndpoint["Rgstr"] = "rgstr";
+    StatsigEndpoint["LogEventBeacon"] = "log_event_beacon";
+  })(StatsigEndpoint = exports.StatsigEndpoint || (exports.StatsigEndpoint = {}));
+  var NO_CONTENT = 204;
+  var StatsigNetwork = /** @class */function () {
+    function StatsigNetwork(options, identity, errorBoundary) {
+      this.retryCodes = {
+        408: true,
+        500: true,
+        502: true,
+        503: true,
+        504: true,
+        522: true,
+        524: true,
+        599: true
+      };
+      this.canUseKeepalive = false;
+      this._options = options;
+      this._identity = identity;
+      this._errorBoundary = errorBoundary;
+      this.leakyBucket = {};
+      this._init();
+    }
+    StatsigNetwork.prototype.fetchValues = function (user, sinceTime, timeout, previousDerivedFields) {
+      var input = {
+        user: user,
+        statsigMetadata: this._identity._statsigMetadata,
+        sinceTime: sinceTime !== null && sinceTime !== void 0 ? sinceTime : undefined,
+        hash: 'djb2',
+        previousDerivedFields: previousDerivedFields
+      };
+      return this._postWithTimeout(StatsigEndpoint.Initialize, input, timeout,
+      // timeout for early returns
+      3);
+    };
+    StatsigNetwork.prototype.sendLogBeacon = function (payload) {
+      if (this._options.localMode) {
+        return true;
+      }
+      var url = new URL(this._options.eventLoggingApi + StatsigEndpoint.LogEventBeacon);
+      url.searchParams.append('k', this._identity._sdkKey);
+      payload.clientTime = Date.now() + '';
+      var stringPayload = null;
+      try {
+        stringPayload = JSON.stringify(payload);
+      } catch (_e) {
+        return false;
+      }
+      return navigator.sendBeacon(url.toString(), stringPayload);
+    };
+    StatsigNetwork.prototype.postToEndpoint = function (endpointName, body, retries, backoff, retryAttempt, useKeepalive) {
+      if (retries === void 0) {
+        retries = 0;
+      }
+      if (backoff === void 0) {
+        backoff = 1000;
+      }
+      if (retryAttempt === void 0) {
+        retryAttempt = 0;
+      }
+      if (useKeepalive === void 0) {
+        useKeepalive = false;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var api, url, counter, postBody, statsigMetadata, params;
+        var _this = this;
+        return __generator(this, function (_a) {
+          if (this._options.localMode) {
+            return [2 /*return*/, Promise.reject('no network requests in localMode')];
+          }
+          if (typeof fetch !== 'function') {
+            // fetch is not defined in this environment, short circuit
+            return [2 /*return*/, Promise.reject('fetch is not defined')];
+          }
+          if (typeof window === 'undefined' && !this._options.ignoreWindowUndefined) {
+            // by default, dont issue requests from the server
+            return [2 /*return*/, Promise.reject('window is not defined')];
+          }
+          api = [StatsigEndpoint.Initialize].includes(endpointName) ? this._options.api : retryAttempt > 0 ? this._options.eventLoggingApiForRetries : this._options.eventLoggingApi;
+          url = api + endpointName;
+          counter = this.leakyBucket[url];
+          if (counter != null && counter >= 30) {
+            return [2 /*return*/, Promise.reject(new Error('Request failed because you are making the same request too frequently.'))];
+          }
+          if (counter == null) {
+            this.leakyBucket[url] = 1;
+          } else {
+            this.leakyBucket[url] = counter + 1;
+          }
+          postBody = JSON.stringify(body);
+          statsigMetadata = this._identity._statsigMetadata;
+          params = {
+            method: 'POST',
+            body: postBody,
+            headers: {
+              'Content-type': 'application/json; charset=UTF-8',
+              'STATSIG-API-KEY': this._identity._sdkKey,
+              'STATSIG-CLIENT-TIME': Date.now() + '',
+              'STATSIG-SDK-TYPE': statsigMetadata.sdkType,
+              'STATSIG-SDK-VERSION': statsigMetadata.sdkVersion
+            }
+          };
+          if (this.canUseKeepalive && useKeepalive) {
+            params.keepalive = true;
+          }
+          return [2 /*return*/, fetch(url, params).then(function (res) {
+            return __awaiter(_this, void 0, void 0, function () {
+              var networkResponse, text, errorText;
+              return __generator(this, function (_a) {
+                switch (_a.label) {
+                  case 0:
+                    if (!res.ok) return [3 /*break*/, 4];
+                    networkResponse = res;
+                    if (!(res.status === NO_CONTENT)) return [3 /*break*/, 1];
+                    networkResponse.data = {
+                      has_updates: false,
+                      is_no_content: true
+                    };
+                    return [3 /*break*/, 3];
+                  case 1:
+                    return [4 /*yield*/, res.text()];
+                  case 2:
+                    text = _a.sent();
+                    networkResponse.data = JSON.parse(text);
+                    _a.label = 3;
+                  case 3:
+                    return [2 /*return*/, Promise.resolve(networkResponse)];
+                  case 4:
+                    if (!this.retryCodes[res.status]) {
+                      retries = 0;
+                    }
+                    return [4 /*yield*/, res.text()];
+                  case 5:
+                    errorText = _a.sent();
+                    return [2 /*return*/, Promise.reject(new Error("".concat(res.status, ": ").concat(errorText)))];
+                }
+              });
+            });
+          }).catch(function (e) {
+            if (retries > 0) {
+              return new Promise(function (resolve, reject) {
+                setTimeout(function () {
+                  _this.leakyBucket[url] = Math.max(_this.leakyBucket[url] - 1, 0);
+                  _this.postToEndpoint(endpointName, body, retries - 1, backoff * 2, retryAttempt + 1, useKeepalive).then(resolve).catch(reject);
+                }, backoff);
+              });
+            }
+            return Promise.reject(e);
+          }).finally(function () {
+            _this.leakyBucket[url] = Math.max(_this.leakyBucket[url] - 1, 0);
+          })];
+        });
+      });
+    };
+    StatsigNetwork.prototype.supportsKeepalive = function () {
+      return this.canUseKeepalive;
+    };
+    StatsigNetwork.prototype._init = function () {
+      if (!this._options.disableNetworkKeepalive) {
+        try {
+          this.canUseKeepalive = 'keepalive' in new Request('');
+        } catch (_e) {}
+      }
+    };
+    StatsigNetwork.prototype._postWithTimeout = function (endpointName, body, timeout, retries, backoff) {
+      var _this = this;
+      if (timeout === void 0) {
+        timeout = 0;
+      }
+      if (retries === void 0) {
+        retries = 0;
+      }
+      if (backoff === void 0) {
+        backoff = 1000;
+      }
+      var hasTimedOut = false;
+      var timer = null;
+      var cachedReturnValue = null;
+      var eventuals = [];
+      var eventually = function eventually(boundScope) {
+        return function (fn) {
+          if (hasTimedOut && cachedReturnValue) {
+            fn(cachedReturnValue);
+          } else {
+            eventuals.push(fn);
+          }
+          return boundScope;
+        };
+      };
+      if (timeout != 0) {
+        timer = new Promise(function (resolve, reject) {
+          setTimeout(function () {
+            hasTimedOut = true;
+            reject(new Error("The initialization timeout of ".concat(timeout, "ms has been hit before the network request has completed.")));
+          }, timeout);
+        });
+      }
+      var fetchPromise = this.postToEndpoint(endpointName, body, retries, backoff).then(function (res) {
+        if (!res.ok) {
+          return Promise.reject(new Error("Request to ".concat(endpointName, " failed with status ").concat(res.status)));
+        }
+        if (typeof res.data !== 'object') {
+          var error = new Error("Request to ".concat(endpointName, " received invalid response type. Expected 'object' but got '").concat(typeof res.data, "'"));
+          _this._errorBoundary._logError('postWithTimeoutInvalidRes', error, function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              return __generator(this, function (_a) {
+                return [2 /*return*/, this._getErrorData(endpointName, body, retries, backoff, res)];
+              });
+            });
+          });
+          return Promise.reject(error);
+        }
+        var json = res.data;
+        return _this._errorBoundary._capture('postWithTimeout', function () {
+          return __awaiter(_this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+              cachedReturnValue = json;
+              if (hasTimedOut) {
+                eventuals.forEach(function (fn) {
+                  return fn(json);
+                });
+                eventuals = [];
+              }
+              return [2 /*return*/, Promise.resolve(json)];
+            });
+          });
+        }, function () {
+          return Promise.resolve({});
+        }, function () {
+          return __awaiter(_this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+              return [2 /*return*/, this._getErrorData(endpointName, body, retries, backoff, res)];
+            });
+          });
+        });
+      }).catch(function (e) {
+        return Promise.reject(e);
+      });
+      var racingPromise = timer ? Promise.race([fetchPromise, timer]) : fetchPromise;
+      racingPromise.eventually = eventually(racingPromise);
+      return racingPromise;
+    };
+    StatsigNetwork.prototype._getErrorData = function (endpointName, body, retries, backoff, res) {
+      var _a;
+      return __awaiter(this, void 0, void 0, function () {
+        var headers_1;
+        return __generator(this, function (_b) {
+          try {
+            headers_1 = {};
+            ((_a = res.headers) !== null && _a !== void 0 ? _a : []).forEach(function (value, key) {
+              headers_1[key] = value;
+            });
+            return [2 /*return*/, {
+              responseInfo: {
+                headers: headers_1,
+                status: res.status,
+                statusText: res.statusText,
+                type: res.type,
+                url: res.url,
+                redirected: res.redirected,
+                bodySnippet: res.data ? JSON.stringify(res.data).slice(0, 500) : null
+              },
+              requestInfo: {
+                endpointName: endpointName,
+                bodySnippet: JSON.stringify(body).slice(0, 500),
+                retries: retries,
+                backoff: backoff
+              }
+            }];
+          } catch (_e) {
+            return [2 /*return*/, {
+              statusText: 'statsig::failed to extract extra data'
+            }];
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    return StatsigNetwork;
+  }();
+  exports.default = StatsigNetwork;
+  }(StatsigNetwork));
+
+  var __awaiter$1 = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator$1 = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault$1 = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigLogger$1, "__esModule", {
+    value: true
+  });
+  var LogEvent_1$1 = __importDefault$1(LogEvent);
+  var StatsigNetwork_1$1 = StatsigNetwork;
+  var Constants_1 = Constants;
+  var StatsigLocalStorage_1$1 = __importDefault$1(StatsigLocalStorage$1);
+  var INTERNAL_EVENT_PREFIX = 'statsig::';
+  var CONFIG_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'config_exposure';
+  var LAYER_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'layer_exposure';
+  var GATE_EXPOSURE_EVENT = INTERNAL_EVENT_PREFIX + 'gate_exposure';
+  var LOG_FAILURE_EVENT = INTERNAL_EVENT_PREFIX + 'log_event_failed';
+  var DEFAULT_VALUE_WARNING = INTERNAL_EVENT_PREFIX + 'default_value_type_mismatch';
+  var MS_RETRY_LOGS_CUTOFF = 5 * 24 * 60 * 60 * 1000;
+  var MAX_BATCHES_TO_RETRY = 100;
+  var MAX_FAILED_EVENTS = 1000;
+  var MAX_LOCAL_STORAGE_SIZE = 1024 * MAX_FAILED_EVENTS;
+  var StatsigLogger = /** @class */function () {
+    function StatsigLogger(options, identity, network, errorBoundary) {
+      var _this = this;
+      this._failedLogEventCount = 0;
+      this.logConfigDefaultValueFallback = function (user, message, metadata) {
+        var defaultValueEvent = (0, LogEvent_1$1.default)(DEFAULT_VALUE_WARNING, user, _this._identity._statsigMetadata, message, metadata);
+        _this.log(defaultValueEvent);
+        _this._loggedErrors.add(message);
+      };
+      this._options = options;
+      this._identity = identity;
+      this._network = network;
+      this._errorBoundary = errorBoundary;
+      this._queue = [];
+      this._flushInterval = null;
+      this._loggedErrors = new Set();
+      this._failedLogEvents = [];
+      this._exposureDedupeKeys = {};
+      this._failedLogEventCount = 0;
+      this._init();
+    }
+    StatsigLogger.prototype.log = function (event) {
+      if (this._options.disableAllLogging) {
+        return;
+      }
+      try {
+        if (!this._options.disableCurrentPageLogging && typeof window !== 'undefined' && window != null && typeof window.location === 'object' && typeof window.location.href === 'string') {
+          // https://stackoverflow.com/questions/6257463/how-to-get-the-url-without-any-parameters-in-javascript
+          var parts = window.location.href.split(/[?#]/);
+          if ((parts === null || parts === void 0 ? void 0 : parts.length) > 0) {
+            event.statsigMetadata.currentPage = parts[0];
+          }
+        }
+      } catch (_e) {}
+      this._queue.push(event);
+      if (this._queue.length >= this._options.loggingBufferMaxSize) {
+        this.flush();
+      }
+    };
+    StatsigLogger.prototype.resetDedupeKeys = function () {
+      this._exposureDedupeKeys = {};
+    };
+    StatsigLogger.prototype.logGateExposure = function (user, gateName, gateValue, ruleID, secondaryExposures, details, isManualExposure, bootstrapMetadata) {
+      var dedupeKey = gateName + String(gateValue) + ruleID + details.reason;
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        gate: gateName,
+        gateValue: String(gateValue),
+        ruleID: ruleID,
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
+      }
+      var gateExposure = (0, LogEvent_1$1.default)(GATE_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(gateExposure);
+    };
+    StatsigLogger.prototype.logConfigExposure = function (user, configName, ruleID, secondaryExposures, details, isManualExposure, bootstrapMetadata) {
+      var dedupeKey = configName + ruleID + details.reason;
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        config: configName,
+        ruleID: ruleID,
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
+      }
+      var configExposure = (0, LogEvent_1$1.default)(CONFIG_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(configExposure);
+    };
+    StatsigLogger.prototype.logLayerExposure = function (user, configName, ruleID, secondaryExposures, allocatedExperiment, parameterName, isExplicitParameter, details, isManualExposure, bootstrapMetadata) {
+      var dedupeKey = [configName, ruleID, allocatedExperiment, parameterName, String(isExplicitParameter), details.reason].join('|');
+      if (!this._shouldLogExposure(dedupeKey)) {
+        return;
+      }
+      var metadata = {
+        config: configName,
+        ruleID: ruleID,
+        allocatedExperiment: allocatedExperiment,
+        parameterName: parameterName,
+        isExplicitParameter: String(isExplicitParameter),
+        reason: details.reason,
+        time: details.time
+      };
+      if (isManualExposure) {
+        metadata['isManualExposure'] = 'true';
+      }
+      if (bootstrapMetadata != null) {
+        metadata['bootstrapMetadata'] = bootstrapMetadata;
+      }
+      var configExposure = (0, LogEvent_1$1.default)(LAYER_EXPOSURE_EVENT, user, this._identity._statsigMetadata, null, metadata, secondaryExposures);
+      this.log(configExposure);
+    };
+    StatsigLogger.prototype.shutdown = function () {
+      if (this._flushInterval) {
+        clearInterval(this._flushInterval);
+        this._flushInterval = null;
+      }
+      this.flush(true);
+    };
+    StatsigLogger.prototype.flush = function (isClosing) {
+      var _this = this;
+      if (isClosing === void 0) {
+        isClosing = false;
+      }
+      if (this._queue.length === 0) {
+        return;
+      }
+      var statsigMetadata = this._identity._statsigMetadata;
+      var oldQueue = this._queue;
+      this._queue = [];
+      if (isClosing && !this._network.supportsKeepalive() && typeof navigator !== 'undefined' && navigator != null &&
+      // @ts-ignore
+      navigator.sendBeacon) {
+        var beacon = this._network.sendLogBeacon({
+          events: oldQueue,
+          statsigMetadata: statsigMetadata
+        });
+        if (!beacon) {
+          this._queue = oldQueue.concat(this._queue);
+          if (this._queue.length > 0) {
+            this._addFailedRequest({
+              events: this._queue,
+              statsigMetadata: statsigMetadata,
+              time: Date.now()
+            });
+            this._queue = [];
+          }
+          this._saveFailedRequests();
+        }
+        return;
+      }
+      var processor = this;
+      this._network.postToEndpoint(StatsigNetwork_1$1.StatsigEndpoint.Rgstr, {
+        events: oldQueue,
+        statsigMetadata: statsigMetadata
+      }, 3 /* retries */, 1000 /* backoff */, 0 /* retry attempt */, isClosing /* useKeepalive */).then(function (response) {
+        if (!response.ok) {
+          throw response;
+        }
+      }).catch(function (error) {
+        if (typeof error.text === 'function') {
+          error.text().then(function (errorText) {
+            _this._errorBoundary._logError(LOG_FAILURE_EVENT, error, function () {
+              return __awaiter$1(_this, void 0, void 0, function () {
+                return __generator$1(this, function (_a) {
+                  return [2 /*return*/, {
+                    eventCount: oldQueue.length,
+                    error: errorText
+                  }];
+                });
+              });
+            });
+          });
+        } else {
+          _this._errorBoundary._logError(LOG_FAILURE_EVENT, error, function () {
+            return __awaiter$1(_this, void 0, void 0, function () {
+              return __generator$1(this, function (_a) {
+                return [2 /*return*/, {
+                  eventCount: oldQueue.length,
+                  error: error.message
+                }];
+              });
+            });
+          });
+        }
+        processor._newFailedRequest(LOG_FAILURE_EVENT, oldQueue);
+      }).finally(function () {
+        return __awaiter$1(_this, void 0, void 0, function () {
+          return __generator$1(this, function (_a) {
+            switch (_a.label) {
+              case 0:
+                if (!isClosing) return [3 /*break*/, 2];
+                if (this._queue.length > 0) {
+                  this._addFailedRequest({
+                    events: this._queue,
+                    statsigMetadata: statsigMetadata,
+                    time: Date.now()
+                  });
+                  // on app background/window blur, save unsent events as a request and clean up the queue (in case app foregrounds)
+                  this._queue = [];
+                }
+                return [4 /*yield*/, processor._saveFailedRequests()];
+              case 1:
+                _a.sent();
+                _a.label = 2;
+              case 2:
+                return [2 /*return*/];
+            }
+          });
+        });
+      });
+    };
+
+    StatsigLogger.prototype.sendSavedRequests = function () {
+      return __awaiter$1(this, void 0, void 0, function () {
+        var failedRequests, fireAndForget, requestBodies, _loop_1, this_1, _i, requestBodies_1, requestBody;
+        var _this = this;
+        return __generator$1(this, function (_a) {
+          fireAndForget = false;
+          failedRequests = StatsigLocalStorage_1$1.default.getItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY);
+          if (failedRequests == null) {
+            this._clearLocalStorageRequests();
+            return [2 /*return*/];
+          }
+
+          if (failedRequests.length > MAX_LOCAL_STORAGE_SIZE) {
+            fireAndForget = true;
+          }
+          requestBodies = [];
+          try {
+            requestBodies = JSON.parse(failedRequests);
+            _loop_1 = function _loop_1(requestBody) {
+              if (requestBody != null && requestBody.events && Array.isArray(requestBody.events)) {
+                this_1._network.postToEndpoint(StatsigNetwork_1$1.StatsigEndpoint.Rgstr, requestBody).then(function (response) {
+                  if (!response.ok) {
+                    throw Error(response.status + '');
+                  }
+                }).catch(function (_e) {
+                  if (fireAndForget) {
+                    return;
+                  }
+                  _this._addFailedRequest(requestBody);
+                });
+              }
+            };
+            this_1 = this;
+            for (_i = 0, requestBodies_1 = requestBodies; _i < requestBodies_1.length; _i++) {
+              requestBody = requestBodies_1[_i];
+              _loop_1(requestBody);
+            }
+          } catch (_e) {} finally {
+            this._clearLocalStorageRequests();
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    StatsigLogger.prototype._init = function () {
+      var _this = this;
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('blur', function () {
+          return _this.flush(true);
+        });
+        window.addEventListener('beforeunload', function () {
+          return _this.flush(true);
+        });
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            return _this.flush();
+          }, 100);
+          setTimeout(function () {
+            return _this.flush();
+          }, 1000);
+        });
+      }
+      if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+        document.addEventListener('visibilitychange', function () {
+          _this.flush(document.visibilityState !== 'visible');
+        });
+      }
+      if (!this._options.ignoreWindowUndefined && (typeof window === 'undefined' || window == null)) {
+        // dont set the flush interval outside of client browser environments
+        return;
+      }
+      if (this._options.localMode) {
+        // unnecessary interval in local mode since logs dont flush anyway
+        return;
+      }
+      var me = this;
+      this._flushInterval = setInterval(function () {
+        me.flush();
+      }, this._options.loggingIntervalMillis);
+      // Quick flush
+      setTimeout(function () {
+        return _this.flush();
+      }, 100);
+      setTimeout(function () {
+        return _this.flush();
+      }, 1000);
+    };
+    StatsigLogger.prototype._shouldLogExposure = function (key) {
+      var lastTime = this._exposureDedupeKeys[key];
+      var now = Date.now();
+      if (lastTime == null) {
+        this._exposureDedupeKeys[key] = now;
+        return true;
+      }
+      if (lastTime >= now - 600 * 1000) {
+        return false;
+      }
+      this._exposureDedupeKeys[key] = now;
+      return true;
+    };
+    StatsigLogger.prototype._saveFailedRequests = function () {
+      return __awaiter$1(this, void 0, void 0, function () {
+        var requestsCopy;
+        return __generator$1(this, function (_a) {
+          if (this._failedLogEvents.length > 0) {
+            requestsCopy = JSON.stringify(this._failedLogEvents);
+            if (requestsCopy.length > MAX_LOCAL_STORAGE_SIZE) {
+              this._clearLocalStorageRequests();
+              return [2 /*return*/];
+            }
+
+            StatsigLocalStorage_1$1.default.setItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY, requestsCopy);
+          }
+          return [2 /*return*/];
+        });
+      });
+    };
+
+    StatsigLogger.prototype._addFailedRequest = function (requestBody) {
+      if (requestBody.time < Date.now() - MS_RETRY_LOGS_CUTOFF) {
+        return;
+      }
+      if (this._failedLogEvents.length > MAX_BATCHES_TO_RETRY) {
+        return;
+      }
+      var additionalEvents = requestBody.events.length;
+      if (this._failedLogEventCount + additionalEvents > MAX_FAILED_EVENTS) {
+        return;
+      }
+      this._failedLogEvents.push(requestBody);
+      this._failedLogEventCount += additionalEvents;
+    };
+    StatsigLogger.prototype._clearLocalStorageRequests = function () {
+      StatsigLocalStorage_1$1.default.removeItem(Constants_1.STATSIG_LOCAL_STORAGE_LOGGING_REQUEST_KEY);
+    };
+    StatsigLogger.prototype._newFailedRequest = function (name, queue) {
+      if (this._loggedErrors.has(name)) {
+        return;
+      }
+      this._loggedErrors.add(name);
+      this._failedLogEvents.push({
+        events: queue,
+        statsigMetadata: this._identity._statsigMetadata,
+        time: Date.now()
+      });
+      this._saveFailedRequests().then(function () {});
+    };
+    return StatsigLogger;
+  }();
+  StatsigLogger$1.default = StatsigLogger;
+
+  var StatsigSDKOptions = {};
+
+  (function (exports) {
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.INIT_TIMEOUT_DEFAULT_MS = void 0;
+  var DEFAULT_FEATURE_GATE_API = 'https://featuregates.org/v1/';
+  var DEFAULT_EVENT_LOGGING_API = 'https://events.statsigapi.net/v1/';
+  exports.INIT_TIMEOUT_DEFAULT_MS = 3000;
+  var StatsigSDKOptions = /** @class */function () {
+    function StatsigSDKOptions(options) {
+      var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
+      if (options == null) {
+        options = {};
+      }
+      var api = (_a = options.api) !== null && _a !== void 0 ? _a : DEFAULT_FEATURE_GATE_API;
+      this.api = api.endsWith('/') ? api : api + '/';
+      this.disableCurrentPageLogging = (_b = options.disableCurrentPageLogging) !== null && _b !== void 0 ? _b : false;
+      this.environment = (_c = options.environment) !== null && _c !== void 0 ? _c : null;
+      this.loggingIntervalMillis = this.normalizeNumberInput(options.loggingIntervalMillis, {
+        default: 10000,
+        min: 1000,
+        max: 60000
+      });
+      this.loggingBufferMaxSize = this.normalizeNumberInput(options.loggingBufferMaxSize, {
+        default: 100,
+        min: 2,
+        max: 500
+      });
+      this.disableNetworkKeepalive = (_d = options.disableNetworkKeepalive) !== null && _d !== void 0 ? _d : false;
+      this.overrideStableID = (_e = options.overrideStableID) !== null && _e !== void 0 ? _e : null;
+      this.localMode = (_f = options.localMode) !== null && _f !== void 0 ? _f : false;
+      this.initTimeoutMs = options.initTimeoutMs && options.initTimeoutMs >= 0 ? options.initTimeoutMs : exports.INIT_TIMEOUT_DEFAULT_MS;
+      this.disableErrorLogging = (_g = options.disableErrorLogging) !== null && _g !== void 0 ? _g : false;
+      this.disableAutoMetricsLogging = (_h = options.disableAutoMetricsLogging) !== null && _h !== void 0 ? _h : false;
+      this.initializeValues = (_j = options.initializeValues) !== null && _j !== void 0 ? _j : null;
+      var eventLoggingApi = (_l = (_k = options.eventLoggingApi) !== null && _k !== void 0 ? _k : options.api) !== null && _l !== void 0 ? _l : DEFAULT_EVENT_LOGGING_API;
+      this.eventLoggingApi = eventLoggingApi.endsWith('/') ? eventLoggingApi : eventLoggingApi + '/';
+      var eventLoggingApiForRetries = (_m = options.eventLoggingApiForRetries) !== null && _m !== void 0 ? _m : eventLoggingApi;
+      this.eventLoggingApiForRetries = eventLoggingApiForRetries.endsWith('/') ? eventLoggingApiForRetries : eventLoggingApiForRetries + '/';
+      this.disableLocalStorage = (_o = options.disableLocalStorage) !== null && _o !== void 0 ? _o : false;
+      this.ignoreWindowUndefined = (_p = options === null || options === void 0 ? void 0 : options.ignoreWindowUndefined) !== null && _p !== void 0 ? _p : false;
+      this.updateUserCompletionCallback = (_q = options === null || options === void 0 ? void 0 : options.updateUserCompletionCallback) !== null && _q !== void 0 ? _q : null;
+      this.disableAllLogging = (_r = options === null || options === void 0 ? void 0 : options.disableAllLogging) !== null && _r !== void 0 ? _r : false;
+    }
+    StatsigSDKOptions.prototype.normalizeNumberInput = function (input, bounds) {
+      if (input == null) {
+        return bounds.default;
+      }
+      return Math.max(Math.min(input, bounds.max), bounds.min);
+    };
+    return StatsigSDKOptions;
+  }();
+  exports.default = StatsigSDKOptions;
+  }(StatsigSDKOptions));
+
+  var StatsigStore = {};
+
+  var BootstrapValidator$1 = {};
+
+  var __assign$2 = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign$2 = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign$2.apply(this, arguments);
+  };
+  Object.defineProperty(BootstrapValidator$1, "__esModule", {
+    value: true
+  });
+  var BootstrapValidator = /** @class */function () {
+    function BootstrapValidator() {}
+    BootstrapValidator.isValid = function (user, values) {
+      try {
+        var evaluatedKeys = values['evaluated_keys'];
+        if (!evaluatedKeys) {
+          var user_1 = values['user'];
+          if (user_1) {
+            evaluatedKeys = {};
+            evaluatedKeys['userID'] = user_1['userID'];
+            if (user_1['customIDs']) {
+              evaluatedKeys['customIDs'] = user_1['customIDs'];
+            }
+          }
+        }
+        if (!evaluatedKeys || typeof evaluatedKeys !== 'object') {
+          return true;
+        }
+        var evaluatedKeysRecord = this.copyObject(evaluatedKeys);
+        var userToCompare = user == null ? null : this.copyObject(user);
+        return BootstrapValidator.validate(evaluatedKeysRecord, userToCompare) && BootstrapValidator.validate(userToCompare, evaluatedKeysRecord);
+      } catch (error) {
+        // This is best-effort. If we fail, return true.
+      }
+      return true;
+    };
+    BootstrapValidator.validate = function (one, two) {
+      if (one == null) {
+        return two == null;
+      } else if (two == null) {
+        return false;
+      }
+      for (var _i = 0, _a = Object.entries(one); _i < _a.length; _i++) {
+        var _b = _a[_i],
+          key = _b[0],
+          value = _b[1];
+        if (key === 'stableID') {
+          continue;
+        }
+        if (typeof value !== typeof two[key]) {
+          return false;
+        }
+        if (typeof value === 'string') {
+          if (value !== two[key]) {
+            return false;
+          }
+        } else if (typeof value === 'object') {
+          return this.validate(value, two[key]);
+        } else {
+          // unexpected
+          return false;
+        }
+      }
+      return true;
+    };
+    BootstrapValidator.copyObject = function (obj) {
+      if (obj == null) {
+        return null;
+      }
+      var copy = {};
+      if (obj === null || obj === void 0 ? void 0 : obj.userID) {
+        copy['userID'] = obj === null || obj === void 0 ? void 0 : obj.userID;
+      }
+      if (obj === null || obj === void 0 ? void 0 : obj.customIDs) {
+        var customIDs = __assign$2({}, obj.customIDs);
+        delete customIDs['stableID'];
+        if (Object.keys(customIDs).length !== 0) {
+          copy['customIDs'] = customIDs;
+        }
+      }
+      return copy;
+    };
+    return BootstrapValidator;
+  }();
+  BootstrapValidator$1.default = BootstrapValidator;
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.EvaluationReason = void 0;
+  var DynamicConfig_1 = __importDefault(DynamicConfig$1);
+  var Layer_1 = __importDefault(Layer$1);
+  var BootstrapValidator_1 = __importDefault(BootstrapValidator$1);
+  var Constants_1 = Constants;
+  var Hashing_1 = Hashing;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  var EvaluationReason;
+  (function (EvaluationReason) {
+    EvaluationReason["Network"] = "Network";
+    EvaluationReason["Bootstrap"] = "Bootstrap";
+    EvaluationReason["InvalidBootstrap"] = "InvalidBootstrap";
+    EvaluationReason["Cache"] = "Cache";
+    EvaluationReason["Unrecognized"] = "Unrecognized";
+    EvaluationReason["Uninitialized"] = "Uninitialized";
+    EvaluationReason["Error"] = "Error";
+    EvaluationReason["NetworkNotModified"] = "NetworkNotModified";
+    EvaluationReason["LocalOverride"] = "LocalOverride";
+  })(EvaluationReason = exports.EvaluationReason || (exports.EvaluationReason = {}));
+  var MAX_USER_VALUE_CACHED = 10;
+  var StatsigStore = /** @class */function () {
+    function StatsigStore(identity, onDefaultValueFallback, initializeValues) {
+      this._identity = identity;
+      this._onDefaultValueFallback = onDefaultValueFallback;
+      this._userCacheKey = this._identity.getUserCacheKey();
+      this._values = {};
+      this._userValues = this._getDefaultUserCacheValues();
+      this._loaded = false;
+      this._reason = EvaluationReason.Uninitialized;
+      if (initializeValues) {
+        this.bootstrap(initializeValues);
+      } else {
+        this._loadFromLocalStorage();
+      }
+    }
+    StatsigStore.prototype.updateUser = function () {
+      this._userCacheKey = this._identity.getUserCacheKey();
+      return this._setUserValueFromCache();
+    };
+    StatsigStore.prototype.bootstrap = function (initializeValues) {
+      var _a, _b, _c, _d, _f, _g, _h;
+      var key = this._identity.getUserCacheKey();
+      var user = this._identity._user;
+      var reason = BootstrapValidator_1.default.isValid(user, initializeValues) ? EvaluationReason.Bootstrap : EvaluationReason.InvalidBootstrap;
+      // clients are going to assume that the SDK is bootstrapped after this method runs
+      // if we fail to parse, we will fall back to defaults, but we dont want to throw
+      // when clients try to check gates/configs/etc after this point
+      this._loaded = true;
+      try {
+        this._userValues.feature_gates = (_a = initializeValues.feature_gates) !== null && _a !== void 0 ? _a : {};
+        this._userValues.dynamic_configs = (_b = initializeValues.dynamic_configs) !== null && _b !== void 0 ? _b : {};
+        this._userValues.layer_configs = (_c = initializeValues.layer_configs) !== null && _c !== void 0 ? _c : {};
+        this._userValues.evaluation_time = Date.now();
+        this._userValues.time = (_d = initializeValues.time) !== null && _d !== void 0 ? _d : Date.now();
+        this._userValues.exposures = (_f = initializeValues.exposures) !== null && _f !== void 0 ? _f : [];
+        this._userValues.hash_used = (_g = initializeValues.hash_used) !== null && _g !== void 0 ? _g : 'djb2';
+        this._values[key] = this._userValues;
+        this._reason = reason;
+        var generatorSDKInfo = (_h = initializeValues.sdkInfo) !== null && _h !== void 0 ? _h : initializeValues.sdk_info;
+        this._userValues.bootstrapMetadata = {};
+        if (generatorSDKInfo != null) {
+          this._userValues.bootstrapMetadata.generatorSDKInfo = generatorSDKInfo;
+        }
+        if (initializeValues.user != null) {
+          this._userValues.bootstrapMetadata.user = initializeValues.user;
+        }
+        if (initializeValues.time != null) {
+          this._userValues.bootstrapMetadata.lcut = initializeValues.time;
+        }
+      } catch (_e) {
+        return;
+      }
+    };
+    StatsigStore.prototype.getBootstrapMetadata = function () {
+      var _a;
+      return (_a = this._userValues.bootstrapMetadata) !== null && _a !== void 0 ? _a : null;
+    };
+    StatsigStore.prototype.isLoaded = function () {
+      return this._loaded;
+    };
+    StatsigStore.prototype.getLastUpdateTime = function (user) {
+      var userHash = (0, Hashing_1.djb2HashForObject)(user);
+      if (this._userValues.user_hash == userHash) {
+        return this._userValues.time;
+      }
+      return null;
+    };
+    StatsigStore.prototype.getPreviousDerivedFields = function (user) {
+      var userHash = (0, Hashing_1.djb2HashForObject)(user);
+      if (this._userValues.user_hash == userHash) {
+        return this._userValues.derived_fields;
+      }
+      return undefined;
+    };
+    StatsigStore.prototype.setEvaluationReason = function (evalReason) {
+      this._reason = evalReason;
+    };
+    StatsigStore.prototype.save = function (user, jsonConfigs, updateState) {
+      if (updateState === void 0) {
+        updateState = true;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var requestedUserCacheKey, initResponse, userValues, _a;
+        return __generator(this, function (_b) {
+          switch (_b.label) {
+            case 0:
+              requestedUserCacheKey = (0, Hashing_1.getUserCacheKey)(user);
+              initResponse = jsonConfigs;
+              this._mergeInitializeResponseIntoUserMap(initResponse, this._values, requestedUserCacheKey, user, function (userValues) {
+                return userValues;
+              });
+              if (updateState) {
+                userValues = this._values[requestedUserCacheKey];
+                if (userValues && requestedUserCacheKey && requestedUserCacheKey == this._userCacheKey) {
+                  this._userValues = userValues;
+                  this._reason = EvaluationReason.Network;
+                }
+              }
+              _a = this;
+              return [4 /*yield*/, this._writeValuesToStorage(this._values)];
+            case 1:
+              _a._values = _b.sent();
+              return [2 /*return*/];
+          }
+        });
+      });
+    };
+
+    StatsigStore.prototype.checkGate = function (gateName) {
+      var _a, _b;
+      var gateNameHash = (0, Hashing_1.getHashValue)(gateName, this._userValues.hash_used);
+      var gateValue = {
+        name: gateName,
+        value: false,
+        rule_id: '',
+        secondary_exposures: []
+      };
+      var details;
+      var value = (_a = this._userValues) === null || _a === void 0 ? void 0 : _a.feature_gates[gateNameHash];
+      if (value) {
+        gateValue = value;
+      }
+      gateValue.secondary_exposures = this.mapExposures((_b = gateValue.secondary_exposures) !== null && _b !== void 0 ? _b : []);
+      details = this._getEvaluationDetails(value != null);
+      return {
+        evaluationDetails: details,
+        gate: gateValue
+      };
+    };
+    StatsigStore.prototype.mapExposures = function (exposures) {
+      var _this = this;
+      return exposures.map(function (exposure) {
+        var _a;
+        if (typeof exposure === 'string') {
+          return ((_a = _this._userValues.exposures) !== null && _a !== void 0 ? _a : {})[exposure];
+        }
+        return exposure;
+      });
+    };
+    StatsigStore.prototype.getConfig = function (configName) {
+      var _a, _b;
+      var configNameHash = (0, Hashing_1.getHashValue)(configName, this._userValues.hash_used);
+      var configValue;
+      var details;
+      if (((_a = this._userValues) === null || _a === void 0 ? void 0 : _a.dynamic_configs[configNameHash]) != null) {
+        var rawConfigValue = (_b = this._userValues) === null || _b === void 0 ? void 0 : _b.dynamic_configs[configNameHash];
+        details = this._getEvaluationDetails(true);
+        configValue = this._createDynamicConfig(configName, rawConfigValue, details);
+      } else {
+        details = this._getEvaluationDetails(false);
+        configValue = new DynamicConfig_1.default(configName, {}, '', details);
+      }
+      return configValue;
+    };
+    StatsigStore.prototype.getLayer = function (logParameterFunction, layerName) {
+      var _a, _b, _c, _d, _f;
+      var latestValue = this._getLatestValue(layerName, 'layer_configs');
+      var details = this._getEvaluationDetails(latestValue != null);
+      return Layer_1.default._create(layerName, (_a = latestValue === null || latestValue === void 0 ? void 0 : latestValue.value) !== null && _a !== void 0 ? _a : {}, (_b = latestValue === null || latestValue === void 0 ? void 0 : latestValue.rule_id) !== null && _b !== void 0 ? _b : '', details, logParameterFunction, this.mapExposures((_c = latestValue === null || latestValue === void 0 ? void 0 : latestValue.secondary_exposures) !== null && _c !== void 0 ? _c : []), this.mapExposures((_d = latestValue === null || latestValue === void 0 ? void 0 : latestValue.undelegated_secondary_exposures) !== null && _d !== void 0 ? _d : []), (_f = latestValue === null || latestValue === void 0 ? void 0 : latestValue.allocated_experiment_name) !== null && _f !== void 0 ? _f : '', latestValue === null || latestValue === void 0 ? void 0 : latestValue.explicit_parameters);
+    };
+    StatsigStore.prototype.getGlobalEvaluationDetails = function () {
+      var _a, _b;
+      return {
+        reason: (_a = this._reason) !== null && _a !== void 0 ? _a : EvaluationReason.Uninitialized,
+        time: (_b = this._userValues.evaluation_time) !== null && _b !== void 0 ? _b : 0
+      };
+    };
+    StatsigStore.prototype._loadFromLocalStorage = function () {
+      this._parseCachedValues(StatsigLocalStorage_1.default.getItem(Constants_1.INTERNAL_STORE_KEY));
+      this._loaded = true;
+    };
+    StatsigStore.prototype._parseCachedValues = function (allValues) {
+      try {
+        this._values = allValues ? JSON.parse(allValues) : this._values;
+        this._setUserValueFromCache();
+      } catch (e) {
+        // Cached value corrupted, remove cache
+        this._removeFromStorage(Constants_1.INTERNAL_STORE_KEY);
+      }
+    };
+    StatsigStore.prototype._setUserValueFromCache = function () {
+      var _a;
+      var cachedValues = this._values[this._userCacheKey];
+      if (cachedValues == null) {
+        this._resetUserValues();
+        this._reason = EvaluationReason.Uninitialized;
+        return null;
+      }
+      this._userValues = cachedValues;
+      this._reason = EvaluationReason.Cache;
+      return (_a = cachedValues.evaluation_time) !== null && _a !== void 0 ? _a : 0;
+    };
+    StatsigStore.prototype._removeFromStorage = function (key) {
+      StatsigLocalStorage_1.default.removeItem(key);
+    };
+    /**
+     * Merges the provided init configs into the provided config map, according to the provided merge function
+     */
+    StatsigStore.prototype._mergeInitializeResponseIntoUserMap = function (data, configMap, requestedUserCacheKey, user, mergeFn) {
+      if (requestedUserCacheKey) {
+        var requestedUserValues = this._convertAPIDataToCacheValues(data, requestedUserCacheKey);
+        if (data.has_updates && data.time) {
+          var userHash = (0, Hashing_1.djb2HashForObject)(user);
+          requestedUserValues.user_hash = userHash;
+        }
+        configMap[requestedUserCacheKey] = mergeFn(requestedUserValues, requestedUserCacheKey);
+      }
+    };
+    StatsigStore.prototype._getDefaultUserCacheValues = function () {
+      return {
+        feature_gates: {},
+        layer_configs: {},
+        dynamic_configs: {},
+        time: 0,
+        evaluation_time: 0,
+        has_updates: false
+      };
+    };
+    /**
+     * Writes the provided values to storage, truncating down to
+     * MAX_USER_VALUE_CACHED number entries.
+     * @returns The truncated entry list
+     */
+    StatsigStore.prototype._writeValuesToStorage = function (valuesToWrite) {
+      return __awaiter(this, void 0, void 0, function () {
+        var filteredValues;
+        return __generator(this, function (_a) {
+          filteredValues = Object.entries(valuesToWrite).sort(function (_a, _b) {
+            var _c, _d;
+            var a = _a[1];
+            var b = _b[1];
+            if (a == null) {
+              return 1;
+            }
+            if (b == null) {
+              return -1;
+            }
+            return ((_c = b === null || b === void 0 ? void 0 : b.evaluation_time) !== null && _c !== void 0 ? _c : b === null || b === void 0 ? void 0 : b.time) - ((_d = a === null || a === void 0 ? void 0 : a.evaluation_time) !== null && _d !== void 0 ? _d : a === null || a === void 0 ? void 0 : a.time);
+          }).slice(0, MAX_USER_VALUE_CACHED);
+          valuesToWrite = Object.fromEntries(filteredValues);
+          StatsigLocalStorage_1.default.setItem(Constants_1.INTERNAL_STORE_KEY, JSON.stringify(valuesToWrite));
+          return [2 /*return*/, valuesToWrite];
+        });
+      });
+    };
+    StatsigStore.prototype._getLatestValue = function (name, topLevelKey) {
+      var _a, _b, _c, _d, _f;
+      var hash = (0, Hashing_1.getHashValue)(name, this._userValues.hash_used);
+      return (_c = (_b = (_a = this._userValues) === null || _a === void 0 ? void 0 : _a[topLevelKey]) === null || _b === void 0 ? void 0 : _b[hash]) !== null && _c !== void 0 ? _c : (_f = (_d = this._userValues) === null || _d === void 0 ? void 0 : _d[topLevelKey]) === null || _f === void 0 ? void 0 : _f[name];
+    };
+    StatsigStore.prototype._createDynamicConfig = function (name, apiConfig, details) {
+      var _a, _b, _c, _d;
+      return new DynamicConfig_1.default(name, (_a = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.value) !== null && _a !== void 0 ? _a : {}, (_b = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.rule_id) !== null && _b !== void 0 ? _b : '', details, this.mapExposures((_c = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.secondary_exposures) !== null && _c !== void 0 ? _c : []), (_d = apiConfig === null || apiConfig === void 0 ? void 0 : apiConfig.allocated_experiment_name) !== null && _d !== void 0 ? _d : '', this._makeOnConfigDefaultValueFallback(this._identity._user));
+    };
+    StatsigStore.prototype._getEvaluationDetails = function (valueExists, reasonOverride) {
+      var _a;
+      if (valueExists) {
+        return {
+          reason: this._reason,
+          time: (_a = this._userValues.evaluation_time) !== null && _a !== void 0 ? _a : Date.now()
+        };
+      } else {
+        return {
+          reason: reasonOverride !== null && reasonOverride !== void 0 ? reasonOverride : this._reason == EvaluationReason.Uninitialized ? EvaluationReason.Uninitialized : EvaluationReason.Unrecognized,
+          time: Date.now()
+        };
+      }
+    };
+    StatsigStore.prototype._resetUserValues = function () {
+      this._userValues = this._getDefaultUserCacheValues();
+    };
+    StatsigStore.prototype._convertAPIDataToCacheValues = function (data, cacheKey) {
+      // Specifically pulling keys from data here to avoid pulling in unwanted keys
+      return {
+        feature_gates: data.feature_gates,
+        layer_configs: data.layer_configs,
+        dynamic_configs: data.dynamic_configs,
+        time: data.time == null || isNaN(data.time) ? 0 : data.time,
+        evaluation_time: Date.now(),
+        derived_fields: data.derived_fields,
+        hash_used: data.hash_used
+      };
+    };
+    StatsigStore.prototype._makeOnConfigDefaultValueFallback = function (user) {
+      var _this = this;
+      return function (config, parameter, defaultValueType, valueType) {
+        if (!_this.isLoaded()) {
+          return;
+        }
+        _this._onDefaultValueFallback(user, "Parameter ".concat(parameter, " is a value of type ").concat(valueType, ".\n          Returning requested defaultValue type ").concat(defaultValueType), {
+          name: config._name,
+          ruleID: config._ruleID,
+          parameter: parameter,
+          defaultValueType: defaultValueType,
+          valueType: valueType
+        });
+      };
+    };
+    return StatsigStore;
+  }();
+  exports.default = StatsigStore;
+  }(StatsigStore));
+
+  var ResponseVerification = {};
+
+  Object.defineProperty(ResponseVerification, "__esModule", {
+    value: true
+  });
+  ResponseVerification.verifySDKKeyUsed = void 0;
+  var Errors_1$1 = Errors;
+  var Hashing_1 = Hashing;
+  function verifySDKKeyUsed(json, sdkKey, errorBoundary) {
+    var hashedSDKKeyUsed = json === null || json === void 0 ? void 0 : json.hashed_sdk_key_used;
+    if (hashedSDKKeyUsed != null && hashedSDKKeyUsed !== (0, Hashing_1.SimpleHash)(sdkKey !== null && sdkKey !== void 0 ? sdkKey : '')) {
+      errorBoundary._logError('fetchAndSaveValues', new Errors_1$1.StatsigSDKKeyMismatchError('The SDK key provided does not match the one used to generate values.'));
+      return false;
+    }
+    return true;
+  }
+  ResponseVerification.verifySDKKeyUsed = verifySDKKeyUsed;
+
+  var Timing = {};
+
+  Object.defineProperty(Timing, "__esModule", {
+    value: true
+  });
+  Timing.difference = Timing.now = void 0;
+  function now() {
+    if (typeof performance === 'undefined' || !performance) {
+      return Date.now();
+    }
+    return performance.now() | 0;
+  }
+  Timing.now = now;
+  function difference(time) {
+    return now() - time;
+  }
+  Timing.difference = difference;
+
+  var LocalOverrides = {};
+
+  (function (exports) {
+
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.saveOverridesToLocalStorage = exports.loadOverridesFromLocalStorage = exports.makeEmptyOverrides = exports.STORAGE_KEY = void 0;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  exports.STORAGE_KEY = 'STATSIG_JS_LITE_LOCAL_OVERRIDES';
+  function makeEmptyOverrides() {
+    return {
+      gates: {},
+      configs: {},
+      layers: {}
+    };
+  }
+  exports.makeEmptyOverrides = makeEmptyOverrides;
+  function loadOverridesFromLocalStorage() {
+    var raw = StatsigLocalStorage_1.default.getItem(exports.STORAGE_KEY);
+    if (raw) {
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        // noop
+      }
+    }
+    return makeEmptyOverrides();
+  }
+  exports.loadOverridesFromLocalStorage = loadOverridesFromLocalStorage;
+  function saveOverridesToLocalStorage(overrides) {
+    StatsigLocalStorage_1.default.setItem(exports.STORAGE_KEY, JSON.stringify(overrides));
+  }
+  exports.saveOverridesToLocalStorage = saveOverridesToLocalStorage;
+  }(LocalOverrides));
+
+  var __assign$1 = commonjsGlobal && commonjsGlobal.__assign || function () {
+    __assign$1 = Object.assign || function (t) {
+      for (var s, i = 1, n = arguments.length; i < n; i++) {
+        s = arguments[i];
+        for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p)) t[p] = s[p];
+      }
+      return t;
+    };
+    return __assign$1.apply(this, arguments);
+  };
+  var __createBinding = commonjsGlobal && commonjsGlobal.__createBinding || (Object.create ? function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = {
+        enumerable: true,
+        get: function get() {
+          return m[k];
+        }
+      };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = commonjsGlobal && commonjsGlobal.__setModuleDefault || (Object.create ? function (o, v) {
+    Object.defineProperty(o, "default", {
+      enumerable: true,
+      value: v
+    });
+  } : function (o, v) {
+    o["default"] = v;
+  });
+  var __importStar = commonjsGlobal && commonjsGlobal.__importStar || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(StatsigClient$1, "__esModule", {
+    value: true
+  });
+  var DynamicConfig_1 = __importDefault(DynamicConfig$1);
+  var ErrorBoundary_1 = __importDefault(ErrorBoundary);
+  var Errors_1 = Errors;
+  var Layer_1 = __importDefault(Layer$1);
+  var StatsigIdentity_1 = __importDefault(StatsigIdentity);
+  var StatsigLogger_1 = __importDefault(StatsigLogger$1);
+  var StatsigNetwork_1 = __importDefault(StatsigNetwork);
+  var StatsigSDKOptions_1 = __importDefault(StatsigSDKOptions);
+  var StatsigStore_1 = __importStar(StatsigStore);
+  var ResponseVerification_1 = ResponseVerification;
+  var StatsigLocalStorage_1 = __importDefault(StatsigLocalStorage$1);
+  var Timing_1 = Timing;
+  var LogEvent_1 = __importDefault(LogEvent);
+  var LocalOverrides_1 = LocalOverrides;
+  var StatsigClient = /** @class */function () {
+    function StatsigClient(sdkKey, user, options) {
+      var _this = this;
+      this._initCalled = false;
+      this._pendingInitPromise = null;
+      this._sdkKey = null;
+      this._logLayerParameterExposureForLayer = function (layer, parameterName, isManualExposure) {
+        if (isManualExposure === void 0) {
+          isManualExposure = false;
+        }
+        var allocatedExperiment = '';
+        var exposures = layer._undelegatedSecondaryExposures;
+        var isExplicit = layer._explicitParameters.includes(parameterName);
+        if (isExplicit) {
+          allocatedExperiment = layer._allocatedExperimentName;
+          exposures = layer._secondaryExposures;
+        }
+        _this._logger.logLayerExposure(_this._identity._user, layer._name, layer._ruleID, exposures, allocatedExperiment, parameterName, isExplicit, layer._evaluationDetails, isManualExposure, _this._store.getBootstrapMetadata());
+      };
+      if ((options === null || options === void 0 ? void 0 : options.localMode) !== true && (typeof sdkKey !== 'string' || !sdkKey.startsWith('client-'))) {
+        throw new Errors_1.StatsigInvalidArgumentError('Invalid key provided.  You must use a Client SDK Key from the Statsig console to initialize the sdk');
+      }
+      this._sdkKey = sdkKey;
+      this._startTime = (0, Timing_1.now)();
+      this._options = new StatsigSDKOptions_1.default(options);
+      this._errorBoundary = new ErrorBoundary_1.default(sdkKey, this._options);
+      this._ready = false;
+      StatsigLocalStorage_1.default.disabled = this._options.disableLocalStorage;
+      this._overrides = (0, LocalOverrides_1.loadOverridesFromLocalStorage)();
+      this._identity = new StatsigIdentity_1.default(sdkKey, this._normalizeUser(user !== null && user !== void 0 ? user : null), this._options.overrideStableID);
+      this._network = new StatsigNetwork_1.default(this._options, this._identity, this._errorBoundary);
+      this._logger = new StatsigLogger_1.default(this._options, this._identity, this._network, this._errorBoundary);
+      this._store = new StatsigStore_1.default(this._identity, this._logger.logConfigDefaultValueFallback, this._options.initializeValues);
+      this._errorBoundary._setStatsigMetadata(this._identity._statsigMetadata);
+      if (this._options.initializeValues != null) {
+        this._ready = true;
+        this._initCalled = true;
+        setTimeout(function () {
+          return _this._delayedSetup();
+        }, 20);
+      }
+    }
+    StatsigClient.prototype.setInitializeValues = function (initializeValues) {
+      var _this = this;
+      this._errorBoundary._capture('setInitializeValues', function () {
+        _this._store.bootstrap(initializeValues);
+        if (!_this._ready) {
+          // the sdk is usable and considered initialized when configured
+          // with initializeValues
+          _this._ready = true;
+          _this._initCalled = true;
+        }
+        // we wont have access to window/document/localStorage if these run on the server
+        // so try to run whenever this is called
+        _this._logger.sendSavedRequests();
+      }, function () {
+        _this._ready = true;
+        _this._initCalled = true;
+      });
+    };
+    StatsigClient.prototype.initializeAsync = function () {
+      return __awaiter(this, void 0, void 0, function () {
+        var _this = this;
+        return __generator(this, function (_a) {
+          return [2 /*return*/, this._errorBoundary._capture('initializeAsync', function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              var user;
+              var _this = this;
+              return __generator(this, function (_a) {
+                if (this._pendingInitPromise != null) {
+                  return [2 /*return*/, this._pendingInitPromise];
+                }
+                if (this._ready) {
+                  return [2 /*return*/, Promise.resolve()];
+                }
+                this._initCalled = true;
+                if (this._options.localMode) {
+                  return [2 /*return*/, Promise.resolve()];
+                }
+                user = this._identity._user;
+                this._pendingInitPromise = this._fetchAndSaveValues(user, this._options.initTimeoutMs).then(function () {
+                  return;
+                }).catch(function (e) {
+                  _this._errorBoundary._logError('initializeAsync:fetchAndSaveValues', e);
+                  return {
+                    success: false,
+                    message: e.message
+                  };
+                }).then(function () {
+                  return;
+                }).finally(function () {
+                  return __awaiter(_this, void 0, void 0, function () {
+                    return __generator(this, function (_a) {
+                      this._pendingInitPromise = null;
+                      this._ready = true;
+                      this._delayedSetup();
+                      return [2 /*return*/];
+                    });
+                  });
+                });
+
+                return [2 /*return*/, this._pendingInitPromise];
+              });
+            });
+          }, function () {
+            _this._ready = true;
+            _this._initCalled = true;
+            return Promise.resolve();
+          })];
+        });
+      });
+    };
+    StatsigClient.prototype.getEvaluationDetails = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getEvaluationDetails', function () {
+        return _this._store.getGlobalEvaluationDetails();
+      }, function () {
+        return {
+          time: Date.now(),
+          reason: StatsigStore_1.EvaluationReason.Error
+        };
+      });
+    };
+    /**
+     * Checks the value of a gate for the current user
+     * @param {string} gateName - the name of the gate to check
+     * @returns {boolean} - value of a gate for the user. Gates are "off" (return false) by default
+     * @throws Error if initialize() is not called first, or gateName is not a string
+     */
+    StatsigClient.prototype.checkGate = function (gateName) {
+      return this._checkGateImpl(gateName, 'checkGate');
+    };
+    StatsigClient.prototype.checkGateWithExposureLoggingDisabled = function (gateName) {
+      return this._checkGateImpl(gateName, 'checkGateWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logGateExposure = function (gateName) {
+      var _this = this;
+      this._errorBoundary._swallow('logGateExposure', function () {
+        _this._logGateExposureImpl(gateName);
+      });
+    };
+    /**
+     * Checks the value of a config for the current user
+     * @param {string} configName - the name of the config to get
+     * @returns {DynamicConfig} - value of a config for the user
+     * @throws Error if initialize() is not called first, or configName is not a string
+     */
+    StatsigClient.prototype.getConfig = function (configName) {
+      return this._getConfigImpl(configName, 'getConfig');
+    };
+    StatsigClient.prototype.getConfigWithExposureLoggingDisabled = function (configName) {
+      return this._getConfigImpl(configName, 'getConfigWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logConfigExposure = function (configName) {
+      var _this = this;
+      this._errorBoundary._swallow('logConfigExposure', function () {
+        _this._logConfigExposureImpl(configName);
+      });
+    };
+    StatsigClient.prototype.getExperiment = function (experimentName) {
+      return this.getConfig(experimentName);
+    };
+    StatsigClient.prototype.getExperimentWithExposureLoggingDisabled = function (experimentName) {
+      return this.getConfigWithExposureLoggingDisabled(experimentName);
+    };
+    StatsigClient.prototype.logExperimentExposure = function (experimentName) {
+      this.logConfigExposure(experimentName);
+    };
+    StatsigClient.prototype.getLayer = function (layerName) {
+      return this._getLayerImpl(layerName, 'getLayer');
+    };
+    StatsigClient.prototype.getLayerWithExposureLoggingDisabled = function (layerName) {
+      return this._getLayerImpl(layerName, 'getLayerWithExposureLoggingDisabled');
+    };
+    StatsigClient.prototype.logLayerParameterExposure = function (layerName, parameterName) {
+      var _this = this;
+      this._errorBoundary._swallow('logLayerParameterExposure', function () {
+        var layer = _this._getLayerFromStore(null, layerName);
+        _this._logLayerParameterExposureForLayer(layer, parameterName, true);
+      });
+    };
+    StatsigClient.prototype.logEvent = function (eventName, value, metadata) {
+      var _this = this;
+      if (value === void 0) {
+        value = null;
+      }
+      if (metadata === void 0) {
+        metadata = null;
+      }
+      this._errorBoundary._swallow('logEvent', function () {
+        if (!_this._logger || !_this._identity._sdkKey) {
+          throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_INITIALIZE_FOR_LOG_EVENT);
+        }
+        if (typeof eventName !== 'string' || eventName.length === 0) {
+          return;
+        }
+        var event = (0, LogEvent_1.default)(eventName, _this._identity._user, _this._identity._statsigMetadata, value, metadata);
+        _this._logger.log(event);
+      });
+    };
+    StatsigClient.prototype.updateUserWithValues = function (user, values) {
+      var _this = this;
+      var updateStartTime = Date.now();
+      var fireCompletionCallback;
+      return this._errorBoundary._capture('updateUserWithValues', function () {
+        if (!_this.initializeCalled()) {
+          throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_ASYNC_INITIALIZE);
+        }
+        fireCompletionCallback = function fireCompletionCallback(success, error) {
+          var cb = _this._options.updateUserCompletionCallback;
+          cb === null || cb === void 0 ? void 0 : cb(Date.now() - updateStartTime, success, error);
+        };
+        _this._identity._user = _this._normalizeUser(user);
+        _this._store.bootstrap(values);
+        _this._logger.resetDedupeKeys();
+        fireCompletionCallback(true, null);
+        return true;
+      }, function () {
+        fireCompletionCallback === null || fireCompletionCallback === void 0 ? void 0 : fireCompletionCallback(false, 'Failed to update user. An unexpected error occured.');
+        return false;
+      });
+    };
+    StatsigClient.prototype.updateUser = function (user) {
+      return __awaiter(this, void 0, void 0, function () {
+        var updateStartTime, fireCompletionCallback;
+        var _this = this;
+        return __generator(this, function (_a) {
+          updateStartTime = Date.now();
+          return [2 /*return*/, this._errorBoundary._capture('updateUser', function () {
+            return __awaiter(_this, void 0, void 0, function () {
+              var currentUser;
+              var _this = this;
+              return __generator(this, function (_a) {
+                switch (_a.label) {
+                  case 0:
+                    if (!this.initializeCalled()) {
+                      throw new Errors_1.StatsigUninitializedError(Errors_1.StatsigErrorMessage.REQUIRE_ASYNC_INITIALIZE);
+                    }
+                    fireCompletionCallback = function fireCompletionCallback(success, error) {
+                      var cb = _this._options.updateUserCompletionCallback;
+                      cb === null || cb === void 0 ? void 0 : cb(Date.now() - updateStartTime, success, error);
+                    };
+                    this._identity._user = this._normalizeUser(user);
+                    this._store.updateUser();
+                    this._logger.resetDedupeKeys();
+                    if (!(this._pendingInitPromise != null)) return [3 /*break*/, 2];
+                    return [4 /*yield*/, this._pendingInitPromise];
+                  case 1:
+                    _a.sent();
+                    _a.label = 2;
+                  case 2:
+                    if (this._options.localMode) {
+                      fireCompletionCallback(true, null);
+                      return [2 /*return*/, Promise.resolve(true)];
+                    }
+                    currentUser = this._identity._user;
+                    this._pendingInitPromise = this._fetchAndSaveValues(currentUser).finally(function () {
+                      _this._pendingInitPromise = null;
+                    });
+                    return [2 /*return*/, this._pendingInitPromise.then(function () {
+                      fireCompletionCallback(true, null);
+                      return Promise.resolve(true);
+                    }).catch(function (error) {
+                      fireCompletionCallback(false, "Failed to update user: ".concat(error));
+                      return Promise.resolve(false);
+                    })];
+                }
+              });
+            });
+          }, function () {
+            fireCompletionCallback(false, 'Failed to update user. An unexpected error occured.');
+            return Promise.resolve(false);
+          })];
+        });
+      });
+    };
+    /**
+     * Informs the statsig SDK that the client is closing or shutting down
+     * so the SDK can clean up internal state
+     */
+    StatsigClient.prototype.shutdown = function () {
+      var _this = this;
+      this._errorBoundary._swallow('shutdown', function () {
+        _this._logger.shutdown();
+      });
+    };
+    /**
+     * @returns The Statsig stable ID used for device level experiments
+     */
+    StatsigClient.prototype.getStableID = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getStableID', function () {
+        return _this._identity._statsigMetadata.stableID;
+      }, function () {
+        return '';
+      });
+    };
+    StatsigClient.prototype.initializeCalled = function () {
+      return this._initCalled;
+    };
+    StatsigClient.prototype.overrideGate = function (gate, result) {
+      this._setOverride('gates', gate, result);
+    };
+    StatsigClient.prototype.overrideConfig = function (config, result) {
+      this._setOverride('configs', config, result);
+    };
+    StatsigClient.prototype.overrideLayer = function (layer, result) {
+      this._setOverride('layers', layer, result);
+    };
+    StatsigClient.prototype.setOverrides = function (overrides) {
+      var _this = this;
+      this._errorBoundary._swallow('setOverrides', function () {
+        _this._overrides = overrides !== null && overrides !== void 0 ? overrides : (0, LocalOverrides_1.makeEmptyOverrides)();
+        (0, LocalOverrides_1.saveOverridesToLocalStorage)(_this._overrides);
+      });
+    };
+    StatsigClient.prototype.getOverrides = function () {
+      var _this = this;
+      return this._errorBoundary._capture('getOverrides', function () {
+        return _this._overrides;
+      }, function () {
+        return (0, LocalOverrides_1.makeEmptyOverrides)();
+      });
+    };
+    // Private
+    StatsigClient.prototype._delayedSetup = function () {
+      var _this = this;
+      this._errorBoundary._swallow('delayedSetup', function () {
+        _this._identity.saveStableID();
+        _this._logger.sendSavedRequests().then(function () {
+          /* noop */
+        });
+      });
+    };
+    StatsigClient.prototype._normalizeUser = function (user) {
+      var userCopy = {};
+      try {
+        userCopy = JSON.parse(JSON.stringify(user));
+      } catch (error) {
+        throw new Errors_1.StatsigInvalidArgumentError('User object must be convertable to JSON string.');
+      }
+      if (this._options.environment != null) {
+        userCopy = __assign$1(__assign$1({}, userCopy), {
+          statsigEnvironment: this._options.environment
+        });
+      }
+      return userCopy;
+    };
+    StatsigClient.prototype._ensureStoreLoaded = function () {
+      if (!this._store.isLoaded()) {
+        throw new Errors_1.StatsigUninitializedError();
+      }
+    };
+    StatsigClient.prototype._getEvaluationDetailsForError = function () {
+      return {
+        time: Date.now(),
+        reason: StatsigStore_1.EvaluationReason.Error
+      };
+    };
+    StatsigClient.prototype._fetchAndSaveValues = function (user, timeout) {
+      if (timeout === void 0) {
+        timeout = this._options.initTimeoutMs;
+      }
+      return __awaiter(this, void 0, void 0, function () {
+        var sinceTime, previousDerivedFields;
+        var _this = this;
+        return __generator(this, function (_a) {
+          sinceTime = null;
+          sinceTime = this._store.getLastUpdateTime(user);
+          previousDerivedFields = this._store.getPreviousDerivedFields(user);
+          return [2 /*return*/, this._network.fetchValues(user, sinceTime, timeout, previousDerivedFields).eventually(function (json) {
+            var _a;
+            if (!(0, ResponseVerification_1.verifySDKKeyUsed)(json, (_a = _this._sdkKey) !== null && _a !== void 0 ? _a : '', _this._errorBoundary)) {
+              return;
+            }
+            if (json === null || json === void 0 ? void 0 : json.has_updates) {
+              _this._store.save(user, json, false);
+            }
+          }).then(function (json) {
+            return __awaiter(_this, void 0, void 0, function () {
+              var _this = this;
+              return __generator(this, function (_a) {
+                return [2 /*return*/, this._errorBoundary._swallow('fetchAndSaveValues', function () {
+                  return __awaiter(_this, void 0, void 0, function () {
+                    var _a;
+                    return __generator(this, function (_b) {
+                      switch (_b.label) {
+                        case 0:
+                          if (!(0, ResponseVerification_1.verifySDKKeyUsed)(json, (_a = this._sdkKey) !== null && _a !== void 0 ? _a : '', this._errorBoundary)) {
+                            return [2 /*return*/];
+                          }
+
+                          if (!(json === null || json === void 0 ? void 0 : json.has_updates)) return [3 /*break*/, 2];
+                          return [4 /*yield*/, this._store.save(user, json)];
+                        case 1:
+                          _b.sent();
+                          return [3 /*break*/, 3];
+                        case 2:
+                          if (json === null || json === void 0 ? void 0 : json.is_no_content) {
+                            this._store.setEvaluationReason(StatsigStore_1.EvaluationReason.NetworkNotModified);
+                          }
+                          _b.label = 3;
+                        case 3:
+                          return [2 /*return*/];
+                      }
+                    });
+                  });
+                })];
+              });
+            });
+          })];
+        });
+      });
+    };
+
+    StatsigClient.prototype._checkGateImpl = function (gateName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (typeof _this._overrides.gates[gateName] === 'boolean') {
+          return _this._overrides.gates[gateName];
+        }
+        var result = _this._getGateFromStore(gateName);
+        if (callsite === 'checkGate') {
+          _this._logGateExposureImpl(gateName, result);
+        }
+        return result.gate.value === true;
+      }, function () {
+        return false;
+      });
+    };
+    StatsigClient.prototype._getGateFromStore = function (gateName) {
+      this._ensureStoreLoaded();
+      if (typeof gateName !== 'string' || gateName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the gateName.');
+      }
+      return this._store.checkGate(gateName);
+    };
+    StatsigClient.prototype._logGateExposureImpl = function (gateName, fetchResult) {
+      var _a;
+      var isManualExposure = !fetchResult;
+      var result = fetchResult !== null && fetchResult !== void 0 ? fetchResult : this._getGateFromStore(gateName);
+      var gate = result.gate;
+      this._logger.logGateExposure(this._identity._user, gateName, gate.value, gate.rule_id, this._store.mapExposures((_a = gate.secondary_exposures) !== null && _a !== void 0 ? _a : []), result.evaluationDetails, isManualExposure, this._store.getBootstrapMetadata());
+    };
+    StatsigClient.prototype._getConfigImpl = function (configName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (_this._overrides.configs[configName]) {
+          return new DynamicConfig_1.default(configName, _this._overrides.configs[configName], 'local_override', {
+            reason: StatsigStore_1.EvaluationReason.LocalOverride,
+            time: Date.now()
+          });
+        }
+        var result = _this._getConfigFromStore(configName);
+        if (callsite === 'getConfig') {
+          _this._logConfigExposureImpl(configName, result);
+        }
+        return result;
+      }, function () {
+        return _this._getEmptyConfig(configName);
+      });
+    };
+    StatsigClient.prototype._getConfigFromStore = function (configName) {
+      this._ensureStoreLoaded();
+      if (typeof configName !== 'string' || configName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the configName.');
+      }
+      return this._store.getConfig(configName);
+    };
+    StatsigClient.prototype._logConfigExposureImpl = function (configName, config) {
+      var isManualExposure = !config;
+      var localConfig = config !== null && config !== void 0 ? config : this._getConfigFromStore(configName);
+      this._logger.logConfigExposure(this._identity._user, configName, localConfig._ruleID, localConfig._secondaryExposures, localConfig._evaluationDetails, isManualExposure, this._store.getBootstrapMetadata());
+    };
+    StatsigClient.prototype._getLayerImpl = function (layerName, callsite) {
+      var _this = this;
+      return this._errorBoundary._capture(callsite, function () {
+        if (_this._overrides.layers[layerName]) {
+          return Layer_1.default._create(layerName, _this._overrides.layers[layerName], 'local_override', {
+            reason: StatsigStore_1.EvaluationReason.LocalOverride,
+            time: Date.now()
+          });
+        }
+        var logFunc = callsite === 'getLayer' ? _this._logLayerParameterExposureForLayer : null;
+        return _this._getLayerFromStore(logFunc, layerName);
+      }, function () {
+        return Layer_1.default._create(layerName, {}, '', _this._getEvaluationDetailsForError());
+      });
+    };
+    StatsigClient.prototype._getLayerFromStore = function (logParameterFunction, layerName) {
+      this._ensureStoreLoaded();
+      if (typeof layerName !== 'string' || layerName.length === 0) {
+        throw new Errors_1.StatsigInvalidArgumentError('Must pass a valid string as the layerName.');
+      }
+      return this._store.getLayer(logParameterFunction, layerName);
+    };
+    StatsigClient.prototype._getEmptyConfig = function (configName) {
+      return new DynamicConfig_1.default(configName, {}, '', this._getEvaluationDetailsForError());
+    };
+    StatsigClient.prototype._setOverride = function (type, key, result) {
+      if (result == null) {
+        delete this._overrides[type][key];
+      } else {
+        this._overrides[type][key] = result;
+      }
+      this.setOverrides(this._overrides);
+    };
+    return StatsigClient;
+  }();
+  StatsigClient$1.default = StatsigClient;
+
+  (function (exports) {
+
+  var __awaiter = commonjsGlobal && commonjsGlobal.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __generator = commonjsGlobal && commonjsGlobal.__generator || function (thisArg, body) {
+    var _ = {
+        label: 0,
+        sent: function sent() {
+          if (t[0] & 1) throw t[1];
+          return t[1];
+        },
+        trys: [],
+        ops: []
+      },
+      f,
+      y,
+      t,
+      g;
+    return g = {
+      next: verb(0),
+      "throw": verb(1),
+      "return": verb(2)
+    }, typeof Symbol === "function" && (g[Symbol.iterator] = function () {
+      return this;
+    }), g;
+    function verb(n) {
+      return function (v) {
+        return step([n, v]);
+      };
+    }
+    function step(op) {
+      if (f) throw new TypeError("Generator is already executing.");
+      while (g && (g = 0, op[0] && (_ = 0)), _) try {
+        if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+        if (y = 0, t) op = [op[0] & 2, t.value];
+        switch (op[0]) {
+          case 0:
+          case 1:
+            t = op;
+            break;
+          case 4:
+            _.label++;
+            return {
+              value: op[1],
+              done: false
+            };
+          case 5:
+            _.label++;
+            y = op[1];
+            op = [0];
+            continue;
+          case 7:
+            op = _.ops.pop();
+            _.trys.pop();
+            continue;
+          default:
+            if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
+              _ = 0;
+              continue;
+            }
+            if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
+              _.label = op[1];
+              break;
+            }
+            if (op[0] === 6 && _.label < t[1]) {
+              _.label = t[1];
+              t = op;
+              break;
+            }
+            if (t && _.label < t[2]) {
+              _.label = t[2];
+              _.ops.push(op);
+              break;
+            }
+            if (t[2]) _.ops.pop();
+            _.trys.pop();
+            continue;
+        }
+        op = body.call(thisArg, _);
+      } catch (e) {
+        op = [6, e];
+        y = 0;
+      } finally {
+        f = t = 0;
+      }
+      if (op[0] & 5) throw op[1];
+      return {
+        value: op[0] ? op[1] : void 0,
+        done: true
+      };
+    }
+  };
+  var __importDefault = commonjsGlobal && commonjsGlobal.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.EvaluationReason = exports.Layer = exports.DynamicConfig = void 0;
+  var Errors_1 = Errors;
+  var StatsigClient_1 = __importDefault(StatsigClient$1);
+  var StatsigStore_1 = StatsigStore;
+  var DynamicConfig_1 = DynamicConfig$1;
+  Object.defineProperty(exports, "DynamicConfig", {
+    enumerable: true,
+    get: function get() {
+      return __importDefault(DynamicConfig_1).default;
+    }
+  });
+  var Layer_1 = Layer$1;
+  Object.defineProperty(exports, "Layer", {
+    enumerable: true,
+    get: function get() {
+      return __importDefault(Layer_1).default;
+    }
+  });
+  var StatsigStore_2 = StatsigStore;
+  Object.defineProperty(exports, "EvaluationReason", {
+    enumerable: true,
+    get: function get() {
+      return StatsigStore_2.EvaluationReason;
+    }
+  });
+  var Statsig = /** @class */function () {
+    function Statsig() {}
+    Statsig.initialize = function (sdkKey, user, options) {
+      var _a;
+      return __awaiter(this, void 0, void 0, function () {
+        var inst;
+        return __generator(this, function (_b) {
+          inst = (_a = Statsig.instance) !== null && _a !== void 0 ? _a : new StatsigClient_1.default(sdkKey, user, options);
+          if (!Statsig.instance) {
+            Statsig.instance = inst;
+          }
+          return [2 /*return*/, inst.initializeAsync()];
+        });
+      });
+    };
+    Statsig.setInitializeValues = function (initializeValues) {
+      Statsig._getClientX().setInitializeValues(initializeValues);
+    };
+    // Gate
+    Statsig.checkGate = function (gateName) {
+      return Statsig._getClientX().checkGate(gateName);
+    };
+    Statsig.checkGateWithExposureLoggingDisabled = function (gateName) {
+      return Statsig._getClientX().checkGateWithExposureLoggingDisabled(gateName);
+    };
+    Statsig.manuallyLogGateExposure = function (gateName) {
+      Statsig._getClientX().logGateExposure(gateName);
+    };
+    // Config
+    Statsig.getConfig = function (configName) {
+      return Statsig._getClientX().getConfig(configName);
+    };
+    Statsig.getConfigWithExposureLoggingDisabled = function (configName) {
+      return Statsig._getClientX().getConfigWithExposureLoggingDisabled(configName);
+    };
+    Statsig.manuallyLogConfigExposure = function (configName) {
+      Statsig._getClientX().logConfigExposure(configName);
+    };
+    // Experiment
+    Statsig.getExperiment = function (experimentName) {
+      return Statsig._getClientX().getExperiment(experimentName);
+    };
+    Statsig.getExperimentWithExposureLoggingDisabled = function (experimentName) {
+      return Statsig._getClientX().getExperimentWithExposureLoggingDisabled(experimentName);
+    };
+    Statsig.manuallyLogExperimentExposure = function (configName) {
+      Statsig._getClientX().logExperimentExposure(configName);
+    };
+    // Layer
+    Statsig.getLayer = function (layerName) {
+      return Statsig._getClientX().getLayer(layerName);
+    };
+    Statsig.getLayerWithExposureLoggingDisabled = function (layerName) {
+      return Statsig._getClientX().getLayerWithExposureLoggingDisabled(layerName);
+    };
+    Statsig.manuallyLogLayerParameterExposure = function (layerName, parameterName) {
+      Statsig._getClientX().logLayerParameterExposure(layerName, parameterName);
+    };
+    Statsig.logEvent = function (eventName, value, metadata) {
+      if (value === void 0) {
+        value = null;
+      }
+      if (metadata === void 0) {
+        metadata = null;
+      }
+      return Statsig._getClientX().logEvent(eventName, value, metadata);
+    };
+    Statsig.updateUser = function (user) {
+      return Statsig._getClientX().updateUser(user);
+    };
+    Statsig.updateUserWithValues = function (user, values) {
+      return Statsig._getClientX().updateUserWithValues(user, values);
+    };
+    Statsig.shutdown = function () {
+      Statsig._getClientX().shutdown();
+      Statsig.instance = null;
+    };
+    Statsig.overrideGate = function (gate, result) {
+      Statsig._getClientX().overrideGate(gate, result);
+    };
+    Statsig.overrideConfig = function (config, result) {
+      Statsig._getClientX().overrideConfig(config, result);
+    };
+    Statsig.overrideLayer = function (layer, result) {
+      Statsig._getClientX().overrideLayer(layer, result);
+    };
+    Statsig.setOverrides = function (overrides) {
+      Statsig._getClientX().setOverrides(overrides);
+    };
+    Statsig.getOverrides = function () {
+      return Statsig._getClientX().getOverrides();
+    };
+    /**
+     * @returns The Statsig stable ID used for device level experiments
+     */
+    Statsig.getStableID = function () {
+      return Statsig._getClientX().getStableID();
+    };
+    /**
+     *
+     * @returns The reason and time associated with the evaluation for the current set
+     * of gates and configs
+     */
+    Statsig.getEvaluationDetails = function () {
+      var _a, _b;
+      return (_b = (_a = Statsig.instance) === null || _a === void 0 ? void 0 : _a.getEvaluationDetails()) !== null && _b !== void 0 ? _b : {
+        reason: StatsigStore_1.EvaluationReason.Uninitialized,
+        time: 0
+      };
+    };
+    /**
+     *
+     * @returns true if initialize has already been called, false otherwise
+     */
+    Statsig.initializeCalled = function () {
+      return Statsig.instance != null && Statsig.instance.initializeCalled();
+    };
+    Statsig._getClientX = function () {
+      if (!Statsig.instance) {
+        throw new Errors_1.StatsigUninitializedError();
+      }
+      return Statsig.instance;
+    };
+    Statsig.instance = null;
+    return Statsig;
+  }();
+  exports.default = Statsig;
+  }(dist$1));
+
+  var Statsig = /*@__PURE__*/getDefaultExportFromCjs(dist$1);
+
+  var eventemitter2 = {exports: {}};
+
+  /*!
+   * EventEmitter2
+   * https://github.com/hij1nx/EventEmitter2
+   *
+   * Copyright (c) 2013 hij1nx
+   * Licensed under the MIT license.
    */
+
+  (function (module, exports) {
+  !function (undefined$1) {
+    var isArray = Array.isArray ? Array.isArray : function _isArray(obj) {
+      return Object.prototype.toString.call(obj) === "[object Array]";
+    };
+    var defaultMaxListeners = 10;
+    function init() {
+      this._events = {};
+      if (this._conf) {
+        configure.call(this, this._conf);
+      }
+    }
+    function configure(conf) {
+      if (conf) {
+        this._conf = conf;
+        conf.delimiter && (this.delimiter = conf.delimiter);
+        this._maxListeners = conf.maxListeners !== undefined$1 ? conf.maxListeners : defaultMaxListeners;
+        conf.wildcard && (this.wildcard = conf.wildcard);
+        conf.newListener && (this.newListener = conf.newListener);
+        conf.verboseMemoryLeak && (this.verboseMemoryLeak = conf.verboseMemoryLeak);
+        if (this.wildcard) {
+          this.listenerTree = {};
+        }
+      } else {
+        this._maxListeners = defaultMaxListeners;
+      }
+    }
+    function logPossibleMemoryLeak(count, eventName) {
+      var errorMsg = '(node) warning: possible EventEmitter memory ' + 'leak detected. ' + count + ' listeners added. ' + 'Use emitter.setMaxListeners() to increase limit.';
+      if (this.verboseMemoryLeak) {
+        errorMsg += ' Event name: ' + eventName + '.';
+      }
+      if (typeof process !== 'undefined' && process.emitWarning) {
+        var e = new Error(errorMsg);
+        e.name = 'MaxListenersExceededWarning';
+        e.emitter = this;
+        e.count = count;
+        process.emitWarning(e);
+      } else {
+        console.error(errorMsg);
+        if (console.trace) {
+          console.trace();
+        }
+      }
+    }
+    function EventEmitter(conf) {
+      this._events = {};
+      this.newListener = false;
+      this.verboseMemoryLeak = false;
+      configure.call(this, conf);
+    }
+    EventEmitter.EventEmitter2 = EventEmitter; // backwards compatibility for exporting EventEmitter property
+
+    //
+    // Attention, function return type now is array, always !
+    // It has zero elements if no any matches found and one or more
+    // elements (leafs) if there are matches
+    //
+    function searchListenerTree(handlers, type, tree, i) {
+      if (!tree) {
+        return [];
+      }
+      var listeners = [],
+        leaf,
+        len,
+        branch,
+        xTree,
+        xxTree,
+        isolatedBranch,
+        endReached,
+        typeLength = type.length,
+        currentType = type[i],
+        nextType = type[i + 1];
+      if (i === typeLength && tree._listeners) {
+        //
+        // If at the end of the event(s) list and the tree has listeners
+        // invoke those listeners.
+        //
+        if (typeof tree._listeners === 'function') {
+          handlers && handlers.push(tree._listeners);
+          return [tree];
+        } else {
+          for (leaf = 0, len = tree._listeners.length; leaf < len; leaf++) {
+            handlers && handlers.push(tree._listeners[leaf]);
+          }
+          return [tree];
+        }
+      }
+      if (currentType === '*' || currentType === '**' || tree[currentType]) {
+        //
+        // If the event emitted is '*' at this part
+        // or there is a concrete match at this patch
+        //
+        if (currentType === '*') {
+          for (branch in tree) {
+            if (branch !== '_listeners' && tree.hasOwnProperty(branch)) {
+              listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i + 1));
+            }
+          }
+          return listeners;
+        } else if (currentType === '**') {
+          endReached = i + 1 === typeLength || i + 2 === typeLength && nextType === '*';
+          if (endReached && tree._listeners) {
+            // The next element has a _listeners, add it to the handlers.
+            listeners = listeners.concat(searchListenerTree(handlers, type, tree, typeLength));
+          }
+          for (branch in tree) {
+            if (branch !== '_listeners' && tree.hasOwnProperty(branch)) {
+              if (branch === '*' || branch === '**') {
+                if (tree[branch]._listeners && !endReached) {
+                  listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], typeLength));
+                }
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i));
+              } else if (branch === nextType) {
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i + 2));
+              } else {
+                // No match on this one, shift into the tree but not in the type array.
+                listeners = listeners.concat(searchListenerTree(handlers, type, tree[branch], i));
+              }
+            }
+          }
+          return listeners;
+        }
+        listeners = listeners.concat(searchListenerTree(handlers, type, tree[currentType], i + 1));
+      }
+      xTree = tree['*'];
+      if (xTree) {
+        //
+        // If the listener tree will allow any match for this part,
+        // then recursively explore all branches of the tree
+        //
+        searchListenerTree(handlers, type, xTree, i + 1);
+      }
+      xxTree = tree['**'];
+      if (xxTree) {
+        if (i < typeLength) {
+          if (xxTree._listeners) {
+            // If we have a listener on a '**', it will catch all, so add its handler.
+            searchListenerTree(handlers, type, xxTree, typeLength);
+          }
+
+          // Build arrays of matching next branches and others.
+          for (branch in xxTree) {
+            if (branch !== '_listeners' && xxTree.hasOwnProperty(branch)) {
+              if (branch === nextType) {
+                // We know the next element will match, so jump twice.
+                searchListenerTree(handlers, type, xxTree[branch], i + 2);
+              } else if (branch === currentType) {
+                // Current node matches, move into the tree.
+                searchListenerTree(handlers, type, xxTree[branch], i + 1);
+              } else {
+                isolatedBranch = {};
+                isolatedBranch[branch] = xxTree[branch];
+                searchListenerTree(handlers, type, {
+                  '**': isolatedBranch
+                }, i + 1);
+              }
+            }
+          }
+        } else if (xxTree._listeners) {
+          // We have reached the end and still on a '**'
+          searchListenerTree(handlers, type, xxTree, typeLength);
+        } else if (xxTree['*'] && xxTree['*']._listeners) {
+          searchListenerTree(handlers, type, xxTree['*'], typeLength);
+        }
+      }
+      return listeners;
+    }
+    function growListenerTree(type, listener) {
+      type = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+
+      //
+      // Looks for two consecutive '**', if so, don't add the event at all.
+      //
+      for (var i = 0, len = type.length; i + 1 < len; i++) {
+        if (type[i] === '**' && type[i + 1] === '**') {
+          return;
+        }
+      }
+      var tree = this.listenerTree;
+      var name = type.shift();
+      while (name !== undefined$1) {
+        if (!tree[name]) {
+          tree[name] = {};
+        }
+        tree = tree[name];
+        if (type.length === 0) {
+          if (!tree._listeners) {
+            tree._listeners = listener;
+          } else {
+            if (typeof tree._listeners === 'function') {
+              tree._listeners = [tree._listeners];
+            }
+            tree._listeners.push(listener);
+            if (!tree._listeners.warned && this._maxListeners > 0 && tree._listeners.length > this._maxListeners) {
+              tree._listeners.warned = true;
+              logPossibleMemoryLeak.call(this, tree._listeners.length, name);
+            }
+          }
+          return true;
+        }
+        name = type.shift();
+      }
+      return true;
+    }
+
+    // By default EventEmitters will print a warning if more than
+    // 10 listeners are added to it. This is a useful default which
+    // helps finding memory leaks.
+    //
+    // Obviously not all Emitters should be limited to 10. This function allows
+    // that to be increased. Set to zero for unlimited.
+
+    EventEmitter.prototype.delimiter = '.';
+    EventEmitter.prototype.setMaxListeners = function (n) {
+      if (n !== undefined$1) {
+        this._maxListeners = n;
+        if (!this._conf) this._conf = {};
+        this._conf.maxListeners = n;
+      }
+    };
+    EventEmitter.prototype.event = '';
+    EventEmitter.prototype.once = function (event, fn) {
+      return this._once(event, fn, false);
+    };
+    EventEmitter.prototype.prependOnceListener = function (event, fn) {
+      return this._once(event, fn, true);
+    };
+    EventEmitter.prototype._once = function (event, fn, prepend) {
+      this._many(event, 1, fn, prepend);
+      return this;
+    };
+    EventEmitter.prototype.many = function (event, ttl, fn) {
+      return this._many(event, ttl, fn, false);
+    };
+    EventEmitter.prototype.prependMany = function (event, ttl, fn) {
+      return this._many(event, ttl, fn, true);
+    };
+    EventEmitter.prototype._many = function (event, ttl, fn, prepend) {
+      var self = this;
+      if (typeof fn !== 'function') {
+        throw new Error('many only accepts instances of Function');
+      }
+      function listener() {
+        if (--ttl === 0) {
+          self.off(event, listener);
+        }
+        return fn.apply(this, arguments);
+      }
+      listener._origin = fn;
+      this._on(event, listener, prepend);
+      return self;
+    };
+    EventEmitter.prototype.emit = function () {
+      this._events || init.call(this);
+      var type = arguments[0];
+      if (type === 'newListener' && !this.newListener) {
+        if (!this._events.newListener) {
+          return false;
+        }
+      }
+      var al = arguments.length;
+      var args, l, i, j;
+      var handler;
+      if (this._all && this._all.length) {
+        handler = this._all.slice();
+        if (al > 3) {
+          args = new Array(al);
+          for (j = 0; j < al; j++) args[j] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler[i].call(this, type);
+              break;
+            case 2:
+              handler[i].call(this, type, arguments[1]);
+              break;
+            case 3:
+              handler[i].call(this, type, arguments[1], arguments[2]);
+              break;
+            default:
+              handler[i].apply(this, args);
+          }
+        }
+      }
+      if (this.wildcard) {
+        handler = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handler, ns, this.listenerTree, 0);
+      } else {
+        handler = this._events[type];
+        if (typeof handler === 'function') {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler.call(this);
+              break;
+            case 2:
+              handler.call(this, arguments[1]);
+              break;
+            case 3:
+              handler.call(this, arguments[1], arguments[2]);
+              break;
+            default:
+              args = new Array(al - 1);
+              for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+              handler.apply(this, args);
+          }
+          return true;
+        } else if (handler) {
+          // need to make copy of handlers because list can change in the middle
+          // of emit call
+          handler = handler.slice();
+        }
+      }
+      if (handler && handler.length) {
+        if (al > 3) {
+          args = new Array(al - 1);
+          for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              handler[i].call(this);
+              break;
+            case 2:
+              handler[i].call(this, arguments[1]);
+              break;
+            case 3:
+              handler[i].call(this, arguments[1], arguments[2]);
+              break;
+            default:
+              handler[i].apply(this, args);
+          }
+        }
+        return true;
+      } else if (!this._all && type === 'error') {
+        if (arguments[1] instanceof Error) {
+          throw arguments[1]; // Unhandled 'error' event
+        } else {
+          throw new Error("Uncaught, unspecified 'error' event.");
+        }
+      }
+      return !!this._all;
+    };
+    EventEmitter.prototype.emitAsync = function () {
+      this._events || init.call(this);
+      var type = arguments[0];
+      if (type === 'newListener' && !this.newListener) {
+        if (!this._events.newListener) {
+          return Promise.resolve([false]);
+        }
+      }
+      var promises = [];
+      var al = arguments.length;
+      var args, l, i, j;
+      var handler;
+      if (this._all) {
+        if (al > 3) {
+          args = new Array(al);
+          for (j = 1; j < al; j++) args[j] = arguments[j];
+        }
+        for (i = 0, l = this._all.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              promises.push(this._all[i].call(this, type));
+              break;
+            case 2:
+              promises.push(this._all[i].call(this, type, arguments[1]));
+              break;
+            case 3:
+              promises.push(this._all[i].call(this, type, arguments[1], arguments[2]));
+              break;
+            default:
+              promises.push(this._all[i].apply(this, args));
+          }
+        }
+      }
+      if (this.wildcard) {
+        handler = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handler, ns, this.listenerTree, 0);
+      } else {
+        handler = this._events[type];
+      }
+      if (typeof handler === 'function') {
+        this.event = type;
+        switch (al) {
+          case 1:
+            promises.push(handler.call(this));
+            break;
+          case 2:
+            promises.push(handler.call(this, arguments[1]));
+            break;
+          case 3:
+            promises.push(handler.call(this, arguments[1], arguments[2]));
+            break;
+          default:
+            args = new Array(al - 1);
+            for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+            promises.push(handler.apply(this, args));
+        }
+      } else if (handler && handler.length) {
+        handler = handler.slice();
+        if (al > 3) {
+          args = new Array(al - 1);
+          for (j = 1; j < al; j++) args[j - 1] = arguments[j];
+        }
+        for (i = 0, l = handler.length; i < l; i++) {
+          this.event = type;
+          switch (al) {
+            case 1:
+              promises.push(handler[i].call(this));
+              break;
+            case 2:
+              promises.push(handler[i].call(this, arguments[1]));
+              break;
+            case 3:
+              promises.push(handler[i].call(this, arguments[1], arguments[2]));
+              break;
+            default:
+              promises.push(handler[i].apply(this, args));
+          }
+        }
+      } else if (!this._all && type === 'error') {
+        if (arguments[1] instanceof Error) {
+          return Promise.reject(arguments[1]); // Unhandled 'error' event
+        } else {
+          return Promise.reject("Uncaught, unspecified 'error' event.");
+        }
+      }
+      return Promise.all(promises);
+    };
+    EventEmitter.prototype.on = function (type, listener) {
+      return this._on(type, listener, false);
+    };
+    EventEmitter.prototype.prependListener = function (type, listener) {
+      return this._on(type, listener, true);
+    };
+    EventEmitter.prototype.onAny = function (fn) {
+      return this._onAny(fn, false);
+    };
+    EventEmitter.prototype.prependAny = function (fn) {
+      return this._onAny(fn, true);
+    };
+    EventEmitter.prototype.addListener = EventEmitter.prototype.on;
+    EventEmitter.prototype._onAny = function (fn, prepend) {
+      if (typeof fn !== 'function') {
+        throw new Error('onAny only accepts instances of Function');
+      }
+      if (!this._all) {
+        this._all = [];
+      }
+
+      // Add the function to the event listener collection.
+      if (prepend) {
+        this._all.unshift(fn);
+      } else {
+        this._all.push(fn);
+      }
+      return this;
+    };
+    EventEmitter.prototype._on = function (type, listener, prepend) {
+      if (typeof type === 'function') {
+        this._onAny(type, listener);
+        return this;
+      }
+      if (typeof listener !== 'function') {
+        throw new Error('on only accepts instances of Function');
+      }
+      this._events || init.call(this);
+
+      // To avoid recursion in the case that type == "newListeners"! Before
+      // adding it to the listeners, first emit "newListeners".
+      this.emit('newListener', type, listener);
+      if (this.wildcard) {
+        growListenerTree.call(this, type, listener);
+        return this;
+      }
+      if (!this._events[type]) {
+        // Optimize the case of one listener. Don't need the extra array object.
+        this._events[type] = listener;
+      } else {
+        if (typeof this._events[type] === 'function') {
+          // Change to array.
+          this._events[type] = [this._events[type]];
+        }
+
+        // If we've already got an array, just add
+        if (prepend) {
+          this._events[type].unshift(listener);
+        } else {
+          this._events[type].push(listener);
+        }
+
+        // Check for listener leak
+        if (!this._events[type].warned && this._maxListeners > 0 && this._events[type].length > this._maxListeners) {
+          this._events[type].warned = true;
+          logPossibleMemoryLeak.call(this, this._events[type].length, type);
+        }
+      }
+      return this;
+    };
+    EventEmitter.prototype.off = function (type, listener) {
+      if (typeof listener !== 'function') {
+        throw new Error('removeListener only takes instances of Function');
+      }
+      var handlers,
+        leafs = [];
+      if (this.wildcard) {
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        leafs = searchListenerTree.call(this, null, ns, this.listenerTree, 0);
+      } else {
+        // does not use listeners(), so no side effect of creating _events[type]
+        if (!this._events[type]) return this;
+        handlers = this._events[type];
+        leafs.push({
+          _listeners: handlers
+        });
+      }
+      for (var iLeaf = 0; iLeaf < leafs.length; iLeaf++) {
+        var leaf = leafs[iLeaf];
+        handlers = leaf._listeners;
+        if (isArray(handlers)) {
+          var position = -1;
+          for (var i = 0, length = handlers.length; i < length; i++) {
+            if (handlers[i] === listener || handlers[i].listener && handlers[i].listener === listener || handlers[i]._origin && handlers[i]._origin === listener) {
+              position = i;
+              break;
+            }
+          }
+          if (position < 0) {
+            continue;
+          }
+          if (this.wildcard) {
+            leaf._listeners.splice(position, 1);
+          } else {
+            this._events[type].splice(position, 1);
+          }
+          if (handlers.length === 0) {
+            if (this.wildcard) {
+              delete leaf._listeners;
+            } else {
+              delete this._events[type];
+            }
+          }
+          this.emit("removeListener", type, listener);
+          return this;
+        } else if (handlers === listener || handlers.listener && handlers.listener === listener || handlers._origin && handlers._origin === listener) {
+          if (this.wildcard) {
+            delete leaf._listeners;
+          } else {
+            delete this._events[type];
+          }
+          this.emit("removeListener", type, listener);
+        }
+      }
+      function recursivelyGarbageCollect(root) {
+        if (root === undefined$1) {
+          return;
+        }
+        var keys = Object.keys(root);
+        for (var i in keys) {
+          var key = keys[i];
+          var obj = root[key];
+          if (obj instanceof Function || typeof obj !== "object" || obj === null) continue;
+          if (Object.keys(obj).length > 0) {
+            recursivelyGarbageCollect(root[key]);
+          }
+          if (Object.keys(obj).length === 0) {
+            delete root[key];
+          }
+        }
+      }
+      recursivelyGarbageCollect(this.listenerTree);
+      return this;
+    };
+    EventEmitter.prototype.offAny = function (fn) {
+      var i = 0,
+        l = 0,
+        fns;
+      if (fn && this._all && this._all.length > 0) {
+        fns = this._all;
+        for (i = 0, l = fns.length; i < l; i++) {
+          if (fn === fns[i]) {
+            fns.splice(i, 1);
+            this.emit("removeListenerAny", fn);
+            return this;
+          }
+        }
+      } else {
+        fns = this._all;
+        for (i = 0, l = fns.length; i < l; i++) this.emit("removeListenerAny", fns[i]);
+        this._all = [];
+      }
+      return this;
+    };
+    EventEmitter.prototype.removeListener = EventEmitter.prototype.off;
+    EventEmitter.prototype.removeAllListeners = function (type) {
+      if (arguments.length === 0) {
+        !this._events || init.call(this);
+        return this;
+      }
+      if (this.wildcard) {
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        var leafs = searchListenerTree.call(this, null, ns, this.listenerTree, 0);
+        for (var iLeaf = 0; iLeaf < leafs.length; iLeaf++) {
+          var leaf = leafs[iLeaf];
+          leaf._listeners = null;
+        }
+      } else if (this._events) {
+        this._events[type] = null;
+      }
+      return this;
+    };
+    EventEmitter.prototype.listeners = function (type) {
+      if (this.wildcard) {
+        var handlers = [];
+        var ns = typeof type === 'string' ? type.split(this.delimiter) : type.slice();
+        searchListenerTree.call(this, handlers, ns, this.listenerTree, 0);
+        return handlers;
+      }
+      this._events || init.call(this);
+      if (!this._events[type]) this._events[type] = [];
+      if (!isArray(this._events[type])) {
+        this._events[type] = [this._events[type]];
+      }
+      return this._events[type];
+    };
+    EventEmitter.prototype.eventNames = function () {
+      return Object.keys(this._events);
+    };
+    EventEmitter.prototype.listenerCount = function (type) {
+      return this.listeners(type).length;
+    };
+    EventEmitter.prototype.listenersAny = function () {
+      if (this._all) {
+        return this._all;
+      } else {
+        return [];
+      }
+    };
+    if (typeof undefined$1 === 'function' && undefined$1.amd) {
+      // AMD. Register as an anonymous module.
+      undefined$1(function () {
+        return EventEmitter;
+      });
+    } else {
+      // CommonJS
+      module.exports = EventEmitter;
+    }
+  }();
+  }(eventemitter2));
+
+  function ownKeys$5(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$5(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$5(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var ALL_FEATURE_VALUES = '@all-features';
+  var Subscriptions = /*#__PURE__*/function () {
+    function Subscriptions() {
+      _classCallCheck(this, Subscriptions);
+      _defineProperty(this, "eventToValue", new Map());
+      this.emitter = new eventemitter2.exports.EventEmitter2();
+    }
+    return _createClass(Subscriptions, [{
+      key: "onGateUpdated",
+      value: function onGateUpdated(gateName, callback, checkGate, options) {
+        var _this = this;
+        var value = checkGate(gateName, _objectSpread$5(_objectSpread$5({}, options), {}, {
+          fireGateExposure: false
+        }));
+        if (this.eventToValue.get(callback) === undefined) {
+          this.eventToValue.set(callback, value);
+        }
+        var wrapCallback = function wrapCallback() {
+          var value = checkGate(gateName, _objectSpread$5(_objectSpread$5({}, options), {}, {
+            fireGateExposure: false
+          }));
+          var existingValue = _this.eventToValue.get(callback);
+          if (existingValue !== value) {
+            _this.eventToValue.set(callback, value);
+            callback(value);
+          }
+        };
+        this.emitter.on(gateName, wrapCallback);
+        return function () {
+          _this.emitter.off(gateName, wrapCallback);
+        };
+      }
+    }, {
+      key: "onExperimentValueUpdated",
+      value: function onExperimentValueUpdated(experimentName, parameterName, defaultValue, callback, getExperimentValue, options) {
+        var _this2 = this;
+        var experimentEventName = "".concat(experimentName, ".").concat(parameterName);
+        var value = getExperimentValue(experimentName, parameterName, defaultValue, _objectSpread$5(_objectSpread$5({}, options), {}, {
+          fireExperimentExposure: false
+        }));
+        if (this.eventToValue.get(callback) === undefined) {
+          this.eventToValue.set(callback, value);
+        }
+        var wrapCallback = function wrapCallback() {
+          var value = getExperimentValue(experimentName, parameterName, defaultValue, _objectSpread$5(_objectSpread$5({}, options), {}, {
+            fireExperimentExposure: false
+          }));
+          var existingValue = _this2.eventToValue.get(callback);
+          if (existingValue !== value) {
+            _this2.eventToValue.set(callback, value);
+            callback(value);
+          }
+        };
+        this.emitter.on(experimentEventName, wrapCallback);
+        return function () {
+          _this2.emitter.off(experimentEventName, wrapCallback);
+        };
+      }
+    }, {
+      key: "onAnyUpdated",
+      value: function onAnyUpdated(callback) {
+        var _this3 = this;
+        this.emitter.on(ALL_FEATURE_VALUES, callback);
+        return function () {
+          _this3.emitter.off(ALL_FEATURE_VALUES, callback);
+        };
+      }
+    }, {
+      key: "anyUpdated",
+      value: function anyUpdated() {
+        var _this4 = this;
+        this.emitter.emit(ALL_FEATURE_VALUES);
+        this.emitter.eventNames().filter(function (name) {
+          return name !== ALL_FEATURE_VALUES;
+        }).forEach(function (event) {
+          _this4.emitter.emit(event);
+        });
+      }
+    }]);
+  }();
+
+  /**
+   * The identifiers for the user. Options are restricted to the set that is currently supported.
+   */
+
+  /**
+   * Base client options. Does not include any options specific to providers
+   * @interface BaseClientOptions
+   * @property {FeatureGateEnvironment} environment - The environment for the client.
+   * @property {string} targetApp - The target app for the client.
+   * @property {AnalyticsWebClient} analyticsWebClient - The analytics web client.
+   * @property {PerimeterType} perimeter - The perimeter for the client.
+   */
+
+  /**
+   * The options for the client.
+   * @interface ClientOptions
+   * @extends {BaseClientOptions}
+   * @property {string} apiKey - The API key for the client.
+   * @property {fetchTimeoutMs} fetchTimeoutMs - The timeout for the fetch request in milliseconds. Defaults to 5000.
+   * @property {boolean} useGatewayURL - Whether to use the gateway URL. Defaults to false.
+   */
+
+  /**
+   * The custom attributes for the user.
+   */
+
+  var FeatureGateEnvironment = /*#__PURE__*/function (FeatureGateEnvironment) {
+    FeatureGateEnvironment["Development"] = "development";
+    FeatureGateEnvironment["Staging"] = "staging";
+    FeatureGateEnvironment["Production"] = "production";
+    return FeatureGateEnvironment;
+  }({});
+
+  // If adding new values here, please check FeatureGates.getDefaultPerimeter to make sure it still returns something sensible.
+  var PerimeterType = /*#__PURE__*/function (PerimeterType) {
+    PerimeterType["COMMERCIAL"] = "commercial";
+    PerimeterType["FEDRAMP_MODERATE"] = "fedramp-moderate";
+    return PerimeterType;
+  }({});
+
+  // Type magic to get the JSDoc comments from the Client class methods to appear on the static
+  // methods in FeatureGates where the property name and function type are identical
+
+  /// <reference types="node" />
+  var CLIENT_VERSION = "4.23.4";
+
+  function _possibleConstructorReturn(self, call) {
+    if (call && (_typeof(call) === "object" || typeof call === "function")) {
+      return call;
+    } else if (call !== void 0) {
+      throw new TypeError("Derived constructors may only return object or undefined");
+    }
+    return _assertThisInitialized(self);
+  }
+
+  function _getPrototypeOf(o) {
+    _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
+      return o.__proto__ || Object.getPrototypeOf(o);
+    };
+    return _getPrototypeOf(o);
+  }
+
+  function _inherits(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function");
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        writable: true,
+        configurable: true
+      }
+    });
+    Object.defineProperty(subClass, "prototype", {
+      writable: false
+    });
+    if (superClass) _setPrototypeOf(subClass, superClass);
+  }
+
+  function _isNativeFunction(fn) {
+    try {
+      return Function.toString.call(fn).indexOf("[native code]") !== -1;
+    } catch (e) {
+      return typeof fn === "function";
+    }
+  }
+
+  function _wrapNativeSuper(Class) {
+    var _cache = typeof Map === "function" ? new Map() : undefined;
+    _wrapNativeSuper = function _wrapNativeSuper(Class) {
+      if (Class === null || !_isNativeFunction(Class)) return Class;
+      if (typeof Class !== "function") {
+        throw new TypeError("Super expression must either be null or a function");
+      }
+      if (typeof _cache !== "undefined") {
+        if (_cache.has(Class)) return _cache.get(Class);
+        _cache.set(Class, Wrapper);
+      }
+      function Wrapper() {
+        return _construct(Class, arguments, _getPrototypeOf(this).constructor);
+      }
+      Wrapper.prototype = Object.create(Class.prototype, {
+        constructor: {
+          value: Wrapper,
+          enumerable: false,
+          writable: true,
+          configurable: true
+        }
+      });
+      return _setPrototypeOf(Wrapper, Class);
+    };
+    return _wrapNativeSuper(Class);
+  }
+
+  function _callSuper(t, o, e) {
+    return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
+  }
+  function _isNativeReflectConstruct() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+  var ResponseError = /*#__PURE__*/function (_Error) {
+    function ResponseError(message) {
+      _classCallCheck(this, ResponseError);
+      return _callSuper(this, ResponseError, [message]);
+    }
+    _inherits(ResponseError, _Error);
+    return _createClass(ResponseError);
+  }( /*#__PURE__*/_wrapNativeSuper(Error));
+
+  function ownKeys$4(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$4(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$4(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var DEFAULT_REQUEST_TIMEOUT_MS = 5000;
+  var PROD_BASE_URL = 'https://api.atlassian.com/flags';
+  var STAGING_BASE_URL = 'https://api.stg.atlassian.com/flags';
+  var DEV_BASE_URL = 'https://api.dev.atlassian.com/flags';
+  var FEDM_STAGING_BASE_URL = 'https://api.stg.atlassian-us-gov-mod.com/flags';
+  var FEDM_PROD_BASE_URL = 'https://api.atlassian-us-gov-mod.com/flags';
+  var GATEWAY_BASE_URL = '/gateway/api/flags';
+  var Fetcher = /*#__PURE__*/function () {
+    function Fetcher() {
+      _classCallCheck(this, Fetcher);
+    }
+    return _createClass(Fetcher, null, [{
+      key: "fetchClientSdk",
+      value: function () {
+        var _fetchClientSdk = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
+          var targetApp, url;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                targetApp = fetcherOptions.targetApp;
+                url = "/api/v2/frontend/clientSdkKey/".concat(targetApp);
+                _context.prev = 2;
+                _context.next = 5;
+                return this.fetchRequest(url, 'GET', fetcherOptions);
+              case 5:
+                return _context.abrupt("return", _context.sent);
+              case 8:
+                _context.prev = 8;
+                _context.t0 = _context["catch"](2);
+                if (!(_context.t0 instanceof Error)) {
+                  _context.next = 12;
+                  break;
+                }
+                throw _context.t0;
+              case 12:
+                throw Error('Failed to retrieve client sdk key');
+              case 13:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, this, [[2, 8]]);
+        }));
+        function fetchClientSdk(_x) {
+          return _fetchClientSdk.apply(this, arguments);
+        }
+        return fetchClientSdk;
+      }()
+    }, {
+      key: "fetchExperimentValues",
+      value: function () {
+        var _fetchExperimentValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
+          var requestBody;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                requestBody = {
+                  identifiers: identifiers,
+                  customAttributes: customAttributes,
+                  targetApp: fetcherOptions.targetApp
+                };
+                _context2.prev = 1;
+                _context2.next = 4;
+                return this.fetchRequest('/api/v2/frontend/experimentValues', 'POST', fetcherOptions, requestBody);
+              case 4:
+                return _context2.abrupt("return", _context2.sent);
+              case 7:
+                _context2.prev = 7;
+                _context2.t0 = _context2["catch"](1);
+                if (!(_context2.t0 instanceof Error)) {
+                  _context2.next = 11;
+                  break;
+                }
+                throw _context2.t0;
+              case 11:
+                throw Error('Failed to retrieve experiment values');
+              case 12:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, this, [[1, 7]]);
+        }));
+        function fetchExperimentValues(_x2, _x3, _x4) {
+          return _fetchExperimentValues.apply(this, arguments);
+        }
+        return fetchExperimentValues;
+      }()
+    }, {
+      key: "handleResponseError",
+      value: function () {
+        var _handleResponseError = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(response) {
+          var body;
+          return regenerator.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
+              case 0:
+                if (response.ok) {
+                  _context3.next = 5;
+                  break;
+                }
+                _context3.next = 3;
+                return response.text();
+              case 3:
+                body = _context3.sent;
+                throw new ResponseError("Non 2xx response status received, status: ".concat(response.status, ", body: ").concat(JSON.stringify(body)));
+              case 5:
+                if (!(response.status === 204)) {
+                  _context3.next = 7;
+                  break;
+                }
+                throw new ResponseError('Unexpected 204 response');
+              case 7:
+              case "end":
+                return _context3.stop();
+            }
+          }, _callee3);
+        }));
+        function handleResponseError(_x5) {
+          return _handleResponseError.apply(this, arguments);
+        }
+        return handleResponseError;
+      }()
+    }, {
+      key: "extractResponseBody",
+      value: function () {
+        var _extractResponseBody = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(response) {
+          var value;
+          return regenerator.wrap(function _callee4$(_context4) {
+            while (1) switch (_context4.prev = _context4.next) {
+              case 0:
+                _context4.next = 2;
+                return response.text();
+              case 2:
+                value = _context4.sent;
+                return _context4.abrupt("return", JSON.parse(value));
+              case 4:
+              case "end":
+                return _context4.stop();
+            }
+          }, _callee4);
+        }));
+        function extractResponseBody(_x6) {
+          return _extractResponseBody.apply(this, arguments);
+        }
+        return extractResponseBody;
+      }()
+    }, {
+      key: "getBaseUrl",
+      value: function getBaseUrl(serviceEnv) {
+        var useGatewayUrl = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+        var perimeter = arguments.length > 2 ? arguments[2] : undefined;
+        if (useGatewayUrl) {
+          return GATEWAY_BASE_URL;
+        }
+        if (perimeter === PerimeterType.FEDRAMP_MODERATE) {
+          switch (serviceEnv) {
+            case FeatureGateEnvironment.Production:
+              return FEDM_PROD_BASE_URL;
+            case FeatureGateEnvironment.Staging:
+              return FEDM_STAGING_BASE_URL;
+            default:
+              throw new Error("Invalid environment \"".concat(serviceEnv, "\" for \"").concat(perimeter, "\" perimeter"));
+          }
+        } else if (perimeter === PerimeterType.COMMERCIAL) {
+          switch (serviceEnv) {
+            case FeatureGateEnvironment.Development:
+              return DEV_BASE_URL;
+            case FeatureGateEnvironment.Staging:
+              return STAGING_BASE_URL;
+            default:
+              return PROD_BASE_URL;
+          }
+        } else {
+          throw new Error("Invalid perimeter \"".concat(perimeter, "\""));
+        }
+      }
+    }, {
+      key: "fetchRequest",
+      value: function () {
+        var _fetchRequest = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
+          var baseUrl, fetchTimeout, abortSignal, abortController, response;
+          return regenerator.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                baseUrl = Fetcher.getBaseUrl(fetcherOptions.environment, fetcherOptions.useGatewayURL, fetcherOptions.perimeter);
+                fetchTimeout = fetcherOptions.fetchTimeoutMs || DEFAULT_REQUEST_TIMEOUT_MS;
+                if (AbortSignal.timeout) {
+                  abortSignal = AbortSignal.timeout(fetchTimeout);
+                } else if (AbortController) {
+                  abortController = new AbortController();
+                  abortSignal = abortController.signal;
+                  setTimeout(function () {
+                    return abortController.abort();
+                  }, fetchTimeout);
+                }
+                _context5.next = 5;
+                return fetch("".concat(baseUrl).concat(path), _objectSpread$4({
+                  method: method,
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'X-Client-Name': 'feature-gate-js-client',
+                    'X-Client-Version': CLIENT_VERSION,
+                    'X-API-KEY': fetcherOptions.apiKey
+                  },
+                  signal: abortSignal
+                }, body && {
+                  body: JSON.stringify(body)
+                }));
+              case 5:
+                response = _context5.sent;
+                _context5.next = 8;
+                return this.handleResponseError(response);
+              case 8:
+                _context5.next = 10;
+                return this.extractResponseBody(response);
+              case 10:
+                return _context5.abrupt("return", _context5.sent);
+              case 11:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, this);
+        }));
+        function fetchRequest(_x7, _x8, _x9, _x10) {
+          return _fetchRequest.apply(this, arguments);
+        }
+        return fetchRequest;
+      }()
+    }]);
+  }();
+
+  function _objectWithoutPropertiesLoose(source, excluded) {
+    if (source == null) return {};
+    var target = {};
+    var sourceKeys = Object.keys(source);
+    var key, i;
+    for (i = 0; i < sourceKeys.length; i++) {
+      key = sourceKeys[i];
+      if (excluded.indexOf(key) >= 0) continue;
+      target[key] = source[key];
+    }
+    return target;
+  }
+
+  function _objectWithoutProperties(source, excluded) {
+    if (source == null) return {};
+    var target = _objectWithoutPropertiesLoose(source, excluded);
+    var key, i;
+    if (Object.getOwnPropertySymbols) {
+      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+      for (i = 0; i < sourceSymbolKeys.length; i++) {
+        key = sourceSymbolKeys[i];
+        if (excluded.indexOf(key) >= 0) continue;
+        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  var FEDRAMP_MODERATE = 'fedramp-moderate';
+
+  /**
+   * Caution: Consider Alternatives Use of this function is not recommended as a long term solution, as it creates an assumption
+   * there are no other isolated environments than just FedRAMP Moderate. You are encouraged to consider alternate solutions,
+   * such as Statsig or environment configuration, that don’t require creating a hard dependency between your code features
+   * and the FedRAMP environment.
+   * See [go-is-fedramp](https://go.atlassian.com/is-fedramp)
+   */
+  function isFedRamp() {
+    var _global$location;
+    var global = globalThis;
+    // MICROS_PERIMETER is already used by few products, so we need to keep it for backward compatibility
+    var env = global.MICROS_PERIMETER || global.UNSAFE_ATL_CONTEXT_BOUNDARY;
+    if (env) {
+      return env === FEDRAMP_MODERATE;
+    }
+    var matches = (_global$location = global.location) === null || _global$location === void 0 || (_global$location = _global$location.hostname) === null || _global$location === void 0 ? void 0 : _global$location.match(/atlassian-us-gov-mod\.(com|net)|atlassian-us-gov\.(com|net)|atlassian-fex\.(com|net)|atlassian-stg-fedm\.(com|net)/);
+    return matches ? matches.length > 0 : false;
+  }
+
+  var _excluded = ["sdkKey", "updateUserCompletionCallback", "perimeter"];
+  function ownKeys$3(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$3(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$3(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var getOptionsWithDefaults = function getOptionsWithDefaults(options) {
+    return _objectSpread$3({
+      /**
+       * If more federal PerimeterTypes are added in the future, this should be updated so
+       * that isFedRamp() === true always returns the strictest perimeter.
+       */
+      perimeter: isFedRamp() ? PerimeterType.FEDRAMP_MODERATE : PerimeterType.COMMERCIAL
+    }, options);
+  };
+  var shallowEquals = function shallowEquals(objectA, objectB) {
+    if (!objectA && !objectB) {
+      return true;
+    }
+    if (!objectA || !objectB) {
+      return false;
+    }
+    var aEntries = Object.entries(objectA);
+    var bEntries = Object.entries(objectB);
+    if (aEntries.length !== bEntries.length) {
+      return false;
+    }
+    var ascendingKeyOrder = function ascendingKeyOrder(_ref, _ref2) {
+      var _ref3 = _slicedToArray(_ref, 1),
+        key1 = _ref3[0];
+      var _ref4 = _slicedToArray(_ref2, 1),
+        key2 = _ref4[0];
+      return key1.localeCompare(key2);
+    };
+    aEntries.sort(ascendingKeyOrder);
+    bEntries.sort(ascendingKeyOrder);
+    for (var i = 0; i < aEntries.length; i++) {
+      var _aEntries$i = _slicedToArray(aEntries[i], 2),
+        aValue = _aEntries$i[1];
+      var _bEntries$i = _slicedToArray(bEntries[i], 2),
+        bValue = _bEntries$i[1];
+      if (aValue !== bValue) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  /**
+   * This method creates an instance of StatsigUser from the given set of identifiers and
+   * attributes.
+   */
+  var toStatsigUser = function toStatsigUser(identifiers, customAttributes) {
+    var user = {
+      customIDs: identifiers,
+      custom: customAttributes
+    };
+    if (identifiers.atlassianAccountId) {
+      user.userID = identifiers.atlassianAccountId;
+    }
+    return user;
+  };
+
+  /**
+   * This method transforms the options given by the user into the format accepted by the Statsig
+   * client.
+   */
+  var toStatsigOptions = function toStatsigOptions(options, initializeValues) {
+    options.sdkKey;
+      options.updateUserCompletionCallback;
+      options.perimeter;
+      var restClientOptions = _objectWithoutProperties(options, _excluded);
+    return _objectSpread$3(_objectSpread$3({}, restClientOptions), {}, {
+      initializeValues: initializeValues,
+      environment: {
+        tier: options.environment
+      },
+      disableCurrentPageLogging: true
+    }, options.updateUserCompletionCallback && {
+      updateUserCompletionCallback: toStatsigUpdateUserCompletionCallback(options.updateUserCompletionCallback)
+    });
+  };
+  /**
+   * This method transforms an UpdateUserCompletionCallback in our own format into the format
+   * accepted by the Statsig client.
+   */
+  var toStatsigUpdateUserCompletionCallback = function toStatsigUpdateUserCompletionCallback(callback) {
+    /**
+     * The duration passed to the callback indicates how long the update took, but it is deceptive
+     * since it only times the Statsig code and doesn't account for all of the extra custom work we
+     * do to obtain the bootstrap values. As a result, we just suppress this parameter in our own
+     * callback rather than trying to keep it accurate.
+     */
+    return function (_duration, success, message) {
+      callback(success, message);
+    };
+  };
+
+  function ownKeys$2(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread$2(e) {
+    for (var r = 1; r < arguments.length; r++) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys$2(Object(t), !0).forEach(function (r) {
+        _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
+      });
+    }
+    return e;
+  }
+  var DEFAULT_CLIENT_KEY = 'client-default-key';
+  // default event logging api is Atlassian proxy rather than Statsig's domain, to avoid ad blockers
+  var DEFAULT_EVENT_LOGGING_API = 'https://xp.atlassian.com/v1/';
+  var Client = /*#__PURE__*/function () {
+    function Client() {
+      _classCallCheck(this, Client);
+      _defineProperty(this, "initPromise", null);
+      /** True if an initialize method was called and completed successfully. */
+      _defineProperty(this, "initCompleted", false);
+      /**
+       * True if an initialize method was called and completed, meaning the client is now usable.
+       * However if there was an error during initialization it may have initialized with default
+       * values. Use {@link initCompleted} to check for this.
+       */
+      _defineProperty(this, "initWithDefaults", false);
+      _defineProperty(this, "hasCheckGateErrorOccurred", false);
+      _defineProperty(this, "hasGetExperimentErrorOccurred", false);
+      _defineProperty(this, "hasGetExperimentValueErrorOccurred", false);
+      _defineProperty(this, "hasGetLayerErrorOccurred", false);
+      _defineProperty(this, "hasGetLayerValueErrorOccurred", false);
+      _defineProperty(this, "subscriptions", new Subscriptions());
+    }
+    return _createClass(Client, [{
+      key: "initialize",
+      value:
+      /**
+       * @description
+       * This method initializes the client using a network call to fetch the bootstrap values.
+       * If the client is inialized with an `analyticsWebClient`, it will send an operational event
+       * to GASv3 with the following attributes:
+       * - targetApp: the target app of the client
+       * - clientVersion: the version of the client
+       * - success: whether the initialization was successful
+       * - startTime: the time when the initialization started
+       * - totalTime: the total time it took to initialize the client
+       * - apiKey: the api key used to initialize the client
+       * @param clientOptions {ClientOptions}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @returns {Promise<void>}
+       */
+      function () {
+        var _initialize = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
+          var _this = this;
+          var clientOptionsWithDefaults, startTime;
+          return regenerator.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context.next = 4;
+                  break;
+                }
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context.abrupt("return", this.initPromise);
+              case 4:
+                startTime = performance.now();
+                this.initOptions = clientOptionsWithDefaults;
+                this.initPromise = this.init(clientOptionsWithDefaults, identifiers, customAttributes).then(function () {
+                  _this.initCompleted = true;
+                  _this.initWithDefaults = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  _this.fireClientEvent(startTime, totalTime, 'initialize', _this.initCompleted, clientOptionsWithDefaults.apiKey);
+                });
+                return _context.abrupt("return", this.initPromise);
+              case 8:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, this);
+        }));
+        function initialize(_x, _x2, _x3) {
+          return _initialize.apply(this, arguments);
+        }
+        return initialize;
+      }()
+      /**
+       * @description
+       * This method initializes the client using the provider given to call to fetch the bootstrap values.
+       * If the client is initialized with an `analyticsWebClient`, it will send an operational event
+       * to GASv3 with the following attributes:
+       * - targetApp: the target app of the client
+       * - clientVersion: the version of the client
+       * - success: whether the initialization was successful
+       * - startTime: the time when the initialization started
+       * - totalTime: the total time it took to initialize the client
+       * - apiKey: the api key used to initialize the client
+       * @param clientOptions {ClientOptions}
+       * @param provider {Provider}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @returns {Promise<void>}
+       */
+    }, {
+      key: "initializeWithProvider",
+      value: function () {
+        var _initializeWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, provider, identifiers, customAttributes) {
+          var _this2 = this;
+          var clientOptionsWithDefaults, startTime;
+          return regenerator.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context2.next = 4;
+                  break;
+                }
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context2.abrupt("return", this.initPromise);
+              case 4:
+                startTime = performance.now();
+                this.initOptions = clientOptionsWithDefaults;
+                this.provider = provider;
+                this.provider.setClientVersion(CLIENT_VERSION);
+                if (this.provider.setApplyUpdateCallback) {
+                  this.provider.setApplyUpdateCallback(this.applyUpdateCallback);
+                }
+                this.initPromise = this.initWithProvider(clientOptionsWithDefaults, provider, identifiers, customAttributes).then(function () {
+                  _this2.initCompleted = true;
+                  _this2.initWithDefaults = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  _this2.fireClientEvent(startTime, totalTime, 'initializeWithProvider', _this2.initCompleted, provider.getApiKey ? provider.getApiKey() : undefined);
+                });
+                return _context2.abrupt("return", this.initPromise);
+              case 11:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, this);
+        }));
+        function initializeWithProvider(_x4, _x5, _x6, _x7) {
+          return _initializeWithProvider.apply(this, arguments);
+        }
+        return initializeWithProvider;
+      }()
+    }, {
+      key: "applyUpdateCallback",
+      value: function applyUpdateCallback(experimentsResult) {
+        try {
+          if (this.initCompleted || this.initWithDefaults) {
+            Statsig.setInitializeValues(experimentsResult.experimentValues);
+            this.subscriptions.anyUpdated();
+          }
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.warn('Error when attempting to apply update', error);
+        }
+      }
+    }, {
+      key: "fireClientEvent",
+      value: function fireClientEvent(startTime, totalTime, action, success) {
+        var _analyticsWebClient,
+          _this3 = this;
+        var apiKey = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : undefined;
+        (_analyticsWebClient = this.initOptions.analyticsWebClient) === null || _analyticsWebClient === void 0 || _analyticsWebClient.then(function (analyticsWebClient) {
+          var attributes = _objectSpread$2({
+            targetApp: _this3.initOptions.targetApp,
+            clientVersion: CLIENT_VERSION,
+            success: success,
+            startTime: startTime,
+            totalTime: totalTime
+          }, apiKey && {
+            apiKey: apiKey
+          });
+          analyticsWebClient.sendOperationalEvent({
+            action: action,
+            actionSubject: 'featureGatesClient',
+            attributes: attributes,
+            tags: ['measurement'],
+            source: '@atlaskit/feature-gate-js-client'
+          });
+        }).catch(function (err) {
+          if (_this3.initOptions.environment !== FeatureGateEnvironment.Production) {
+            // eslint-disable-next-line no-console
+            console.error('Analytics web client promise did not resolve', err);
+          }
+        });
+      }
+    }, {
+      key: "initializeFromValues",
+      value: function () {
+        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(clientOptions, identifiers, customAttributes) {
+          var _this4 = this;
+          var initializeValues,
+            clientOptionsWithDefaults,
+            startTime,
+            _args3 = arguments;
+          return regenerator.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
+              case 0:
+                initializeValues = _args3.length > 3 && _args3[3] !== undefined ? _args3[3] : {};
+                clientOptionsWithDefaults = getOptionsWithDefaults(clientOptions);
+                if (!this.initPromise) {
+                  _context3.next = 5;
+                  break;
+                }
+                if (!shallowEquals(clientOptionsWithDefaults, this.initOptions)) {
+                  // eslint-disable-next-line no-console
+                  console.warn('Feature Gates client already initialized with different options. New options were not applied.');
+                }
+                return _context3.abrupt("return", this.initPromise);
+              case 5:
+                startTime = performance.now();
+                this.initOptions = clientOptionsWithDefaults;
+                this.initPromise = this.initFromValues(clientOptionsWithDefaults, identifiers, customAttributes, initializeValues).then(function () {
+                  _this4.initCompleted = true;
+                  _this4.initWithDefaults = true;
+                }).finally(function () {
+                  var endTime = performance.now();
+                  var totalTime = endTime - startTime;
+                  _this4.fireClientEvent(startTime, totalTime, 'initializeFromValues', _this4.initCompleted);
+                });
+                return _context3.abrupt("return", this.initPromise);
+              case 9:
+              case "end":
+                return _context3.stop();
+            }
+          }, _callee3, this);
+        }));
+        function initializeFromValues(_x8, _x9, _x10) {
+          return _initializeFromValues.apply(this, arguments);
+        }
+        return initializeFromValues;
+      }()
+      /**
+       * This method updates the user using a network call to fetch the new set of values.
+       * @param fetchOptions {FetcherOptions}
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       */
+    }, {
+      key: "updateUser",
+      value: function () {
+        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(fetchOptions, identifiers, customAttributes) {
+          var fetchOptionsWithDefaults, initializeValuesProducer;
+          return regenerator.wrap(function _callee4$(_context4) {
+            while (1) switch (_context4.prev = _context4.next) {
+              case 0:
+                fetchOptionsWithDefaults = getOptionsWithDefaults(fetchOptions);
+                initializeValuesProducer = function initializeValuesProducer() {
+                  return Fetcher.fetchExperimentValues(fetchOptionsWithDefaults, identifiers, customAttributes).then(function (_ref) {
+                    var experimentValues = _ref.experimentValues,
+                      customAttributes = _ref.customAttributes;
+                    return {
+                      experimentValues: experimentValues,
+                      customAttributesFromFetch: customAttributes
+                    };
+                  });
+                };
+                _context4.next = 4;
+                return this.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+              case 4:
+              case "end":
+                return _context4.stop();
+            }
+          }, _callee4, this);
+        }));
+        function updateUser(_x11, _x12, _x13) {
+          return _updateUser.apply(this, arguments);
+        }
+        return updateUser;
+      }()
+      /**
+       * This method updates the user using the provider given on initialisation to get the new set of
+       * values.
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       */
+    }, {
+      key: "updateUserWithProvider",
+      value: function () {
+        var _updateUserWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(identifiers, customAttributes) {
+          var _this5 = this;
+          return regenerator.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                if (this.provider) {
+                  _context5.next = 2;
+                  break;
+                }
+                throw new Error('Cannot update user using provider as the client was not initialised with a provider');
+              case 2:
+                _context5.next = 4;
+                return this.provider.setProfile(this.initOptions, identifiers, customAttributes);
+              case 4:
+                _context5.next = 6;
+                return this.updateUserUsingInitializeValuesProducer(function () {
+                  return _this5.provider.getExperimentValues();
+                }, identifiers, customAttributes);
+              case 6:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, this);
+        }));
+        function updateUserWithProvider(_x14, _x15) {
+          return _updateUserWithProvider.apply(this, arguments);
+        }
+        return updateUserWithProvider;
+      }()
+      /**
+       * This method updates the user given a new set of bootstrap values obtained from one of the
+       * server-side SDKs.
+       *
+       * @param identifiers {Identifiers}
+       * @param customAttributes {CustomAttributes}
+       * @param initializeValues {Record<string,unknown>}
+       */
+    }, {
+      key: "updateUserWithValues",
+      value: function () {
+        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(identifiers, customAttributes) {
+          var initializeValues,
+            initializeValuesProducer,
+            _args6 = arguments;
+          return regenerator.wrap(function _callee6$(_context6) {
+            while (1) switch (_context6.prev = _context6.next) {
+              case 0:
+                initializeValues = _args6.length > 2 && _args6[2] !== undefined ? _args6[2] : {};
+                initializeValuesProducer = function initializeValuesProducer() {
+                  return Promise.resolve({
+                    experimentValues: initializeValues,
+                    customAttributesFromFetch: customAttributes
+                  });
+                };
+                _context6.next = 4;
+                return this.updateUserUsingInitializeValuesProducer(initializeValuesProducer, identifiers, customAttributes);
+              case 4:
+              case "end":
+                return _context6.stop();
+            }
+          }, _callee6, this);
+        }));
+        function updateUserWithValues(_x16, _x17) {
+          return _updateUserWithValues.apply(this, arguments);
+        }
+        return updateUserWithValues;
+      }()
+    }, {
+      key: "initializeCalled",
+      value: function initializeCalled() {
+        return this.initPromise != null;
+      }
+    }, {
+      key: "initializeCompleted",
+      value: function initializeCompleted() {
+        return this.initCompleted;
+      }
+
+      /**
+       * Returns the value for a feature gate. Returns false if there are errors.
+       * @param {string} gateName - The name of the feature gate.
+       * @param {Object} options
+       * @param {boolean} options.fireGateExposure
+       *        Whether or not to fire the exposure event for the gate. Defaults to true.
+       *        To log an exposure event manually at a later time, use {@link Client.manuallyLogGateExposure}
+       *        (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       */
+    }, {
+      key: "checkGate",
+      value: function checkGate(gateName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireGateExpo = options.fireGateExposure,
+            fireGateExposure = _options$fireGateExpo === void 0 ? true : _options$fireGateExpo;
+          var evalMethod = fireGateExposure ? Statsig.checkGate.bind(Statsig) : Statsig.checkGateWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(gateName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasCheckGateErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred checking the feature gate. Only the first occurrence of this error is logged.',
+              gateName: gateName,
+              error: error
+            });
+            this.hasCheckGateErrorOccurred = true;
+          }
+          return false;
+        }
+      }
+    }, {
+      key: "isGateExist",
+      value: function isGateExist(gateName) {
+        try {
+          // @ts-expect-error TS2341: Property _getClientX is private and only accessible within class Statsi
+          var gate = Statsig._getClientX()._getGateFromStore(gateName);
+          return gate.evaluationDetails.reason !== dist$1.EvaluationReason.Unrecognized;
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error("Error occurred when trying to check FeatureGate: ".concat(error));
+          // in case of error report true to avoid false positives.
+          return true;
+        }
+      }
+    }, {
+      key: "isExperimentExist",
+      value: function isExperimentExist(experimentName) {
+        try {
+          var config = Statsig.getExperimentWithExposureLoggingDisabled(experimentName);
+          return config._evaluationDetails.reason !== dist$1.EvaluationReason.Unrecognized;
+        } catch (error) {
+          // eslint-disable-next-line no-console
+          console.error("Error occurred when trying to check Experiment: ".concat(error));
+          // in case of error report true to avoid false positives.
+          return true;
+        }
+      }
+
+      /**
+       * Manually log a gate exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated a gate earlier via {@link Client.checkGate} where
+       * <code>options.fireGateExposure</code> is false.
+       * @param gateName
+       */
+    }, {
+      key: "manuallyLogGateExposure",
+      value: function manuallyLogGateExposure(gateName) {
+        Statsig.manuallyLogGateExposure(gateName);
+      }
+
+      /**
+       * Returns the entire config for a given experiment.
+       *
+       * @param {string} experimentName - The name of the experiment
+       * @param {Object} options
+       * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event
+       * for the experiment. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * @returns The config for an experiment
+       * @example
+       * ```ts
+       * const experimentConfig = client.getExperiment('example-experiment-name');
+       * const backgroundColor: string = experimentConfig.get('backgroundColor', 'yellow');
+       * ```
+       */
+    }, {
+      key: "getExperiment",
+      value: function getExperiment(experimentName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireExperime = options.fireExperimentExposure,
+            fireExperimentExposure = _options$fireExperime === void 0 ? true : _options$fireExperime;
+          var evalMethod = fireExperimentExposure ? Statsig.getExperiment.bind(Statsig) : Statsig.getExperimentWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(experimentName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetExperimentErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the experiment. Only the first occurrence of this error is logged.',
+              experimentName: experimentName,
+              error: error
+            });
+            this.hasGetExperimentErrorOccurred = true;
+          }
+
+          // Return a default value
+          return new dist$1.DynamicConfig(experimentName, {}, '', {
+            time: Date.now(),
+            reason: dist$1.EvaluationReason.Error
+          });
+        }
+      }
+
+      /**
+        * Returns the value of a given parameter in an experiment config.
+        *
+        * @template T
+        * @param {string} experimentName - The name of the experiment
+        * @param {string} parameterName - The name of the parameter to fetch from the experiment config
+        * @param {T} defaultValue - The value to serve if the experiment or parameter do not exist, or
+       * if the returned value does not match the expected type.
+        * @param {Object} options
+        * @param {boolean} options.fireExperimentExposure - Whether or not to fire the exposure event
+       * for the experiment. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogExperimentExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
+        * @param {function} options.typeGuard - A function that asserts that the return value has the
+       * expected type. If this function returns false, then the default value will be returned
+       * instead. This can be set to protect your code from unexpected values being set remotely. By
+       * default, this will be done by asserting that the default value and value are the same primitive
+       * type.
+        * @returns The value of the parameter if the experiment and parameter both exist, otherwise the
+       * default value.
+        * @example
+        ``` ts
+        type ValidColor = 'blue' | 'red' | 'yellow';
+        type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
+         const isValidColor: ValidColorTypeCheck =
+           (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
+         const buttonColor: ValidColor = client.getExperimentValue(
+           'example-experiment-name',
+           'backgroundColor',
+           'yellow',
+           {
+               typeGuard: isValidColor
+           }
+        );
+        ```
+       */
+    }, {
+      key: "getExperimentValue",
+      value: function getExperimentValue(experimentName, parameterName, defaultValue) {
+        var options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var experiment = this.getExperiment(experimentName, options);
+        try {
+          var typeGuard = options.typeGuard;
+          return experiment.get(parameterName, defaultValue, typeGuard);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetExperimentValueErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the experiment value. Only the first occurrence of this error is logged.',
+              experimentName: experimentName,
+              defaultValue: defaultValue,
+              options: options,
+              error: error
+            });
+            this.hasGetExperimentValueErrorOccurred = true;
+          }
+          return defaultValue;
+        }
+      }
+
+      /**
+       * Manually log an experiment exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated an experiment earlier via {@link Client.getExperimentValue} or
+       * {@link Client.getExperiment} where <code>options.fireExperimentExposure</code> is false.
+       * @param experimentName
+       */
+    }, {
+      key: "manuallyLogExperimentExposure",
+      value: function manuallyLogExperimentExposure(experimentName) {
+        Statsig.manuallyLogExperimentExposure(experimentName);
+      }
+
+      /**
+       * Manually log a layer exposure (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * This is useful if you have evaluated a layer earlier via {@link Client.getLayerValue} where <code>options.fireExperimentExposure</code> is false.
+       * @param layerName
+       * @param parameterName
+       */
+    }, {
+      key: "manuallyLogLayerExposure",
+      value: function manuallyLogLayerExposure(layerName, parameterName) {
+        Statsig.manuallyLogLayerParameterExposure(layerName, parameterName);
+      }
+    }, {
+      key: "shutdownStatsig",
+      value: function shutdownStatsig() {
+        Statsig.shutdown();
+      }
+
+      /**
+       * Adds a new override for the given gate.
+       *
+       * This method is additive, meaning you can call it multiple times with different gate names to
+       * build your full set of overrides.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearGateOverride} after your tests are completed to remove this
+       * localStorage entry.
+       *
+       * @param {string} gateName
+       * @param {boolean} value
+       */
+    }, {
+      key: "overrideGate",
+      value: function overrideGate(gateName, value) {
+        Statsig.overrideGate(gateName, value);
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * Removes any overrides that have been set for the given gate.
+       */
+    }, {
+      key: "clearGateOverride",
+      value: function clearGateOverride(gateName) {
+        Statsig.overrideGate(gateName, null);
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * Adds a new override for the given config (or experiment).
+       *
+       * This method is additive, meaning you can call it multiple times with different experiment
+       * names to build your full set of overrides.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearConfigOverride} after your tests are completed to remove this
+       * localStorage entry.
+       *
+       * @param {string} experimentName
+       * @param {object} values
+       */
+    }, {
+      key: "overrideConfig",
+      value: function overrideConfig(experimentName, values) {
+        Statsig.overrideConfig(experimentName, values);
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * Removes any overrides that have been set for the given experiment.
+       * @param {string} experimentName
+       */
+    }, {
+      key: "clearConfigOverride",
+      value: function clearConfigOverride(experimentName) {
+        Statsig.overrideConfig(experimentName, null);
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * Set overrides for gates, experiments and layers in batch.
+       *
+       * Note that these overrides are **not** additive and will completely replace any that have been
+       * added via prior calls to {@link Client.overrideConfig} or
+       * {@link Client.overrideGate}.
+       *
+       * Overrides are persisted to the `STATSIG_JS_LITE_LOCAL_OVERRIDES` key in localStorage, so they
+       * will continue to affect every client that is initialized on the same domain after this method
+       * is called. If you are using this API for testing purposes, you should call
+       * {@link Client.clearAllOverrides} after your tests are completed to remove this
+       * localStorage entry.
+       */
+    }, {
+      key: "setOverrides",
+      value: function setOverrides(overrides) {
+        Statsig.setOverrides(_objectSpread$2({
+          gates: {},
+          configs: {},
+          layers: {}
+        }, overrides));
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * @returns The current overrides for gates, configs (including experiments) and layers.
+       */
+    }, {
+      key: "getOverrides",
+      value: function getOverrides() {
+        return Statsig.getOverrides();
+      }
+
+      /**
+       * Clears overrides for all gates, configs (including experiments) and layers.
+       */
+    }, {
+      key: "clearAllOverrides",
+      value: function clearAllOverrides() {
+        Statsig.setOverrides(null);
+        this.subscriptions.anyUpdated();
+      }
+
+      /**
+       * Returns whether the given identifiers and customAttributes align with the current
+       * set that is being used by the client.
+       *
+       * If this method returns false, then the {@link Client.updateUser},
+       * {@link Client.updateUserWithValues} or {@link Client.updateUserWithProvider}
+       * methods can be used to re-align these values.
+       *
+       * @param identifiers
+       * @param customAttributes
+       * @returns a flag indicating whether the clients current configuration aligns with the given values
+       */
+    }, {
+      key: "isCurrentUser",
+      value: function isCurrentUser(identifiers, customAttributes) {
+        return shallowEquals(this.currentIdentifiers, identifiers) && shallowEquals(this.currentAttributes, customAttributes);
+      }
+
+      /**
+       * Subscribe to updates where the given callback will be called with the current checkGate value
+       * @param gateName
+       * @param callback
+       * @param options
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onGateUpdated",
+      value: function onGateUpdated(gateName, callback) {
+        var _this6 = this;
+        var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        var wrapCallback = function wrapCallback(value) {
+          var _options$fireGateExpo2 = options.fireGateExposure,
+            fireGateExposure = _options$fireGateExpo2 === void 0 ? true : _options$fireGateExpo2;
+          if (fireGateExposure) {
+            _this6.manuallyLogGateExposure(gateName);
+          }
+          try {
+            callback(value);
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.warn("Error calling callback for gate ".concat(gateName, " with value ").concat(value), error);
+          }
+        };
+        return this.subscriptions.onGateUpdated(gateName, wrapCallback, this.checkGate.bind(this), options);
+      }
+
+      /**
+       * Subscribe to updates where the given callback will be called with the current experiment value
+       * @param experimentName
+       * @param parameterName
+       * @param defaultValue
+       * @param callback
+       * @param options
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onExperimentValueUpdated",
+      value: function onExperimentValueUpdated(experimentName, parameterName, defaultValue, callback) {
+        var _this7 = this;
+        var options = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
+        var wrapCallback = function wrapCallback(value) {
+          var _options$fireExperime2 = options.fireExperimentExposure,
+            fireExperimentExposure = _options$fireExperime2 === void 0 ? true : _options$fireExperime2;
+          if (fireExperimentExposure) {
+            _this7.manuallyLogExperimentExposure(experimentName);
+          }
+          try {
+            callback(value);
+          } catch (error) {
+            // eslint-disable-next-line no-console
+            console.warn("Error calling callback for experiment ".concat(experimentName, " with value ").concat(value), error);
+          }
+        };
+        return this.subscriptions.onExperimentValueUpdated(experimentName, parameterName, defaultValue, wrapCallback, this.getExperimentValue, options);
+      }
+
+      /**
+       * Subscribe so on any update the callback will be called.
+       * NOTE: The callback will be called whenever the values are updated even if the values have not
+       * changed.
+       * @param callback
+       * @returns off function to unsubscribe from updates
+       */
+    }, {
+      key: "onAnyUpdated",
+      value: function onAnyUpdated(callback) {
+        return this.subscriptions.onAnyUpdated(callback);
+      }
+
+      /**
+       * This method initializes the client using a network call to fetch the bootstrap values for the
+       * given user.
+       *
+       * @param clientOptions
+       * @param identifiers
+       * @param customAttributes
+       * @private
+       */
+    }, {
+      key: "init",
+      value: function () {
+        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(clientOptions, identifiers, customAttributes) {
+          var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all, _yield$Promise$all2, experimentValuesResult;
+          return regenerator.wrap(function _callee7$(_context7) {
+            while (1) switch (_context7.prev = _context7.next) {
+              case 0:
+                fromValuesClientOptions = _objectSpread$2({}, clientOptions);
+                _context7.prev = 1;
+                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for
+                // the experiment values request to be settled, and it will fall back to use default values.
+                clientSdkKeyPromise = Fetcher.fetchClientSdk(clientOptions).then(function (value) {
+                  return fromValuesClientOptions.sdkKey = value.clientSdkKey;
+                });
+                experimentValuesPromise = Fetcher.fetchExperimentValues(clientOptions, identifiers, customAttributes); // Only wait for the experiment values request to finish and try to initialise the client
+                // with experiment values if both requests are successful. Else an error would be thrown and
+                // handled by the catch
+                _context7.next = 6;
+                return Promise.all([clientSdkKeyPromise, experimentValuesPromise]);
+              case 6:
+                _yield$Promise$all = _context7.sent;
+                _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2);
+                experimentValuesResult = _yield$Promise$all2[1];
+                experimentValues = experimentValuesResult.experimentValues;
+                customAttributesFromResult = experimentValuesResult.customAttributes;
+                _context7.next = 20;
+                break;
+              case 13:
+                _context7.prev = 13;
+                _context7.t0 = _context7["catch"](1);
+                if (_context7.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context7.t0 === null || _context7.t0 === void 0 ? void 0 : _context7.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client without values");
+                _context7.next = 19;
+                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
+              case 19:
+                throw _context7.t0;
+              case 20:
+                return _context7.abrupt("return", this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues));
+              case 21:
+              case "end":
+                return _context7.stop();
+            }
+          }, _callee7, this, [[1, 13]]);
+        }));
+        function init(_x18, _x19, _x20) {
+          return _init.apply(this, arguments);
+        }
+        return init;
+      }()
+    }, {
+      key: "initWithProvider",
+      value: function () {
+        var _initWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(baseClientOptions, provider, identifiers, customAttributes) {
+          var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all3, _yield$Promise$all4, experimentValuesResult;
+          return regenerator.wrap(function _callee8$(_context8) {
+            while (1) switch (_context8.prev = _context8.next) {
+              case 0:
+                fromValuesClientOptions = _objectSpread$2(_objectSpread$2({}, baseClientOptions), {}, {
+                  disableCurrentPageLogging: true
+                });
+                _context8.prev = 1;
+                _context8.next = 4;
+                return provider.setProfile(baseClientOptions, identifiers, customAttributes);
+              case 4:
+                // If client sdk key fetch fails, an error would be thrown and handled instead of waiting for
+                // the experiment values request to be settled, and it will fall back to use default values.
+                clientSdkKeyPromise = provider.getClientSdkKey().then(function (value) {
+                  return fromValuesClientOptions.sdkKey = value;
+                });
+                experimentValuesPromise = provider.getExperimentValues(); // Only wait for the experiment values request to finish and try to initialise the client
+                // with experiment values if both requests are successful. Else an error would be thrown and
+                // handled by the catch
+                _context8.next = 8;
+                return Promise.all([clientSdkKeyPromise, experimentValuesPromise]);
+              case 8:
+                _yield$Promise$all3 = _context8.sent;
+                _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 2);
+                experimentValuesResult = _yield$Promise$all4[1];
+                experimentValues = experimentValuesResult.experimentValues;
+                customAttributesFromResult = experimentValuesResult.customAttributesFromFetch;
+                _context8.next = 22;
+                break;
+              case 15:
+                _context8.prev = 15;
+                _context8.t0 = _context8["catch"](1);
+                if (_context8.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to fetch the Feature Gates client values, error: ".concat(_context8.t0 === null || _context8.t0 === void 0 ? void 0 : _context8.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client without values");
+                _context8.next = 21;
+                return this.initFromValues(fromValuesClientOptions, identifiers, customAttributes);
+              case 21:
+                throw _context8.t0;
+              case 22:
+                return _context8.abrupt("return", this.initFromValues(fromValuesClientOptions, identifiers, customAttributesFromResult, experimentValues));
+              case 23:
+              case "end":
+                return _context8.stop();
+            }
+          }, _callee8, this, [[1, 15]]);
+        }));
+        function initWithProvider(_x21, _x22, _x23, _x24) {
+          return _initWithProvider.apply(this, arguments);
+        }
+        return initWithProvider;
+      }()
+      /**
+       * This method initializes the client using a set of boostrap values obtained from one of the
+       * server-side SDKs.
+       *
+       * @param clientOptions
+       * @param identifiers
+       * @param customAttributes
+       * @param initializeValues
+       * @private
+       */
+    }, {
+      key: "initFromValues",
+      value: function () {
+        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee9(clientOptions, identifiers, customAttributes) {
+          var initializeValues,
+            user,
+            sdkKey,
+            statsigOptions,
+            _args9 = arguments;
+          return regenerator.wrap(function _callee9$(_context9) {
+            while (1) switch (_context9.prev = _context9.next) {
+              case 0:
+                initializeValues = _args9.length > 3 && _args9[3] !== undefined ? _args9[3] : {};
+                user = toStatsigUser(identifiers, customAttributes);
+                this.currentIdentifiers = identifiers;
+                this.currentAttributes = customAttributes;
+                if (!clientOptions.sdkKey) {
+                  clientOptions.sdkKey = DEFAULT_CLIENT_KEY;
+                }
+                if (!clientOptions.eventLoggingApi) {
+                  clientOptions.eventLoggingApi = DEFAULT_EVENT_LOGGING_API;
+                }
+                if (clientOptions.perimeter === PerimeterType.FEDRAMP_MODERATE) {
+                  // disable all logging in FedRAMP to prevent egress of sensitive data
+                  clientOptions.disableAllLogging = true;
+                }
+                sdkKey = clientOptions.sdkKey;
+                statsigOptions = toStatsigOptions(clientOptions, initializeValues);
+                _context9.prev = 9;
+                _context9.next = 12;
+                return Statsig.initialize(sdkKey, user, statsigOptions);
+              case 12:
+                _context9.next = 22;
+                break;
+              case 14:
+                _context9.prev = 14;
+                _context9.t0 = _context9["catch"](9);
+                if (_context9.t0 instanceof Error) {
+                  // eslint-disable-next-line no-console
+                  console.error("Error occurred when trying to initialise the Statsig client, error: ".concat(_context9.t0 === null || _context9.t0 === void 0 ? void 0 : _context9.t0.message));
+                }
+                // eslint-disable-next-line no-console
+                console.warn("Initialising Statsig client with default sdk key and without values");
+                _context9.next = 20;
+                return Statsig.initialize(DEFAULT_CLIENT_KEY, user, _objectSpread$2(_objectSpread$2({}, statsigOptions), {}, {
+                  initializeValues: {}
+                }));
+              case 20:
+                this.initWithDefaults = true;
+                throw _context9.t0;
+              case 22:
+              case "end":
+                return _context9.stop();
+            }
+          }, _callee9, this, [[9, 14]]);
+        }));
+        function initFromValues(_x25, _x26, _x27) {
+          return _initFromValues.apply(this, arguments);
+        }
+        return initFromValues;
+      }()
+      /**
+       * This method updates the user for this client with the bootstrap values returned from a given
+       * Promise.
+       * It uses the customAttributes from fetching experiment values to update the Statsig user but
+       * uses the customAttributes from given input to check if the user has changed.
+       *
+       * @param {Identifiers} identifiers
+       * @param {CustomAttributes} customAttributes
+       * @param {Promise<InitializeValues>} getInitializeValues
+       * @private
+       */
+    }, {
+      key: "updateUserUsingInitializeValuesProducer",
+      value: function () {
+        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee11(getInitializeValues, identifiers, customAttributes) {
+          var _this8 = this;
+          var originalInitPromise, initializeValuesPromise, updateUserPromise;
+          return regenerator.wrap(function _callee11$(_context11) {
+            while (1) switch (_context11.prev = _context11.next) {
+              case 0:
+                if (this.initPromise) {
+                  _context11.next = 2;
+                  break;
+                }
+                throw new Error('The client must be initialized before you can update the user.');
+              case 2:
+                if (!this.isCurrentUser(identifiers, customAttributes)) {
+                  _context11.next = 4;
+                  break;
+                }
+                return _context11.abrupt("return", this.initPromise);
+              case 4:
+                // Wait for the current initialize/update to finish
+                originalInitPromise = this.initPromise;
+                _context11.prev = 5;
+                _context11.next = 8;
+                return this.initPromise;
+              case 8:
+                _context11.next = 12;
+                break;
+              case 10:
+                _context11.prev = 10;
+                _context11.t0 = _context11["catch"](5);
+              case 12:
+                initializeValuesPromise = getInitializeValues();
+                updateUserPromise = this.updateStatsigClientUser(initializeValuesPromise, identifiers, customAttributes); // We replace the init promise here since we are essentially re-initializing the client at this
+                // point. Any subsequent calls to await client.initialize() or client.updateUser()
+                // will now also await this user update.
+                this.initPromise = updateUserPromise.catch( /*#__PURE__*/_asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee10() {
+                  return regenerator.wrap(function _callee10$(_context10) {
+                    while (1) switch (_context10.prev = _context10.next) {
+                      case 0:
+                        // If the update failed then it changed nothing, so revert back to the original promise.
+                        _this8.initPromise = originalInitPromise;
+
+                        // Set the user profile again to revert back to the current user
+                        if (!_this8.provider) {
+                          _context10.next = 4;
+                          break;
+                        }
+                        _context10.next = 4;
+                        return _this8.provider.setProfile(_this8.initOptions, _this8.currentIdentifiers, _this8.currentAttributes);
+                      case 4:
+                      case "end":
+                        return _context10.stop();
+                    }
+                  }, _callee10);
+                })));
+                return _context11.abrupt("return", updateUserPromise);
+              case 16:
+              case "end":
+                return _context11.stop();
+            }
+          }, _callee11, this, [[5, 10]]);
+        }));
+        function updateUserUsingInitializeValuesProducer(_x28, _x29, _x30) {
+          return _updateUserUsingInitializeValuesProducer.apply(this, arguments);
+        }
+        return updateUserUsingInitializeValuesProducer;
+      }()
+      /**
+       * This method updates the user on the nested Statsig client
+       *
+       * @param identifiers
+       * @param customAttributes
+       * @param initializeValuesPromise
+       * @private
+       */
+    }, {
+      key: "updateStatsigClientUser",
+      value: function () {
+        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee12(initializeValuesPromise, identifiers, customAttributes) {
+          var initializeValues, user, _updateUserCompletion, _ref3, errMsg, success;
+          return regenerator.wrap(function _callee12$(_context12) {
+            while (1) switch (_context12.prev = _context12.next) {
+              case 0:
+                _context12.prev = 0;
+                _context12.next = 3;
+                return initializeValuesPromise;
+              case 3:
+                initializeValues = _context12.sent;
+                user = toStatsigUser(identifiers, initializeValues.customAttributesFromFetch);
+                _context12.next = 12;
+                break;
+              case 7:
+                _context12.prev = 7;
+                _context12.t0 = _context12["catch"](0);
+                // Make sure the updateUserCompletionCallback is called for any errors in our custom code.
+                // This is not necessary for the updateUserWithValues call, because the Statsig client will
+                // already invoke the callback itself.
+                errMsg = _context12.t0 instanceof Error ? _context12.t0.message : JSON.stringify(_context12.t0);
+                (_updateUserCompletion = (_ref3 = this.initOptions).updateUserCompletionCallback) === null || _updateUserCompletion === void 0 || _updateUserCompletion.call(_ref3, false, errMsg);
+                throw _context12.t0;
+              case 12:
+                success = Statsig.updateUserWithValues(user, initializeValues.experimentValues);
+                if (!success) {
+                  _context12.next = 19;
+                  break;
+                }
+                this.currentIdentifiers = identifiers;
+                this.currentAttributes = customAttributes;
+                this.subscriptions.anyUpdated();
+                _context12.next = 20;
+                break;
+              case 19:
+                throw new Error('Failed to update user. An unexpected error occured.');
+              case 20:
+              case "end":
+                return _context12.stop();
+            }
+          }, _callee12, this, [[0, 7]]);
+        }));
+        function updateStatsigClientUser(_x31, _x32, _x33) {
+          return _updateStatsigClientUser.apply(this, arguments);
+        }
+        return updateStatsigClientUser;
+      }()
+      /**
+       * @returns string version of the current package in semver style.
+       */
+    }, {
+      key: "getPackageVersion",
+      value: function getPackageVersion() {
+        return CLIENT_VERSION;
+      }
+
+      /**
+       * Returns a specified layer otherwise returns an empty layer as a default value if the layer doesn't exist.
+       *
+       * @param {string} layerName - The name of the layer
+       * @param {Object} options
+       * @param {boolean} options.fireLayerExposure - Whether or not to fire the exposure event for the
+       * layer. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogLayerExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-)).
+       * @returns A layer
+       * @example
+       * ```ts
+       * const layer = client.getLayer('example-layer-name');
+       * const exampletitle: string = layer.get("title", "Welcome to Statsig!");
+       * ```
+       */
+    }, {
+      key: "getLayer",
+      value: function getLayer( /** The name of the layer */
+      layerName) {
+        var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        try {
+          var _options$fireLayerExp = options.fireLayerExposure,
+            fireLayerExposure = _options$fireLayerExp === void 0 ? true : _options$fireLayerExp;
+          var evalMethod = fireLayerExposure ? Statsig.getLayer.bind(Statsig) : Statsig.getLayerWithExposureLoggingDisabled.bind(Statsig);
+          return evalMethod(layerName);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetLayerErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the layer. Only the first occurrence of this error is logged.',
+              layerName: layerName,
+              error: error
+            });
+            this.hasGetLayerErrorOccurred = true;
+          }
+
+          // Return a default value
+          return dist$1.Layer._create(layerName, {}, '', {
+            time: Date.now(),
+            reason: dist$1.EvaluationReason.Error
+          });
+        }
+      }
+
+      /**
+       * Returns the value of a given parameter in a layer config.
+       *
+       * @template T
+       * @param {string} layerName - The name of the layer
+       * @param {string} parameterName - The name of the parameter to fetch from the layer config
+       * @param {T} defaultValue - The value to serve if the layer or parameter do not exist, or if the
+       * returned value does not match the expected type.
+       * @param {Object} options
+       * @param {boolean} options.fireLayerExposure - Whether or not to fire the exposure event for the
+       * layer. Defaults to true. To log an exposure event manually at a later time, use
+       * {@link Client.manuallyLogLayerExposure} (see [Statsig docs about manually logging exposures](https://docs.statsig.com/client/jsClientSDK#manual-exposures-))
+       * @param {function} options.typeGuard - A function that asserts that the return value has the expected type. If this function returns false, then the default value will be returned instead. This can be set to protect your code from unexpected values being set remotely. By default, this will be done by asserting that the default value and value are the same primitive type.
+       * @returns The value of the parameter if the layer and parameter both exist, otherwise the default value.
+       * @example
+       * ``` ts
+       * type ValidColor = 'blue' | 'red' | 'yellow';
+       * type ValidColorTypeCheck = (value: unknown) => value is ValidColor;
+       *
+       * const isValidColor: ValidColorTypeCheck =
+       *    (value: unknown) => typeof value === 'string' && ['blue', 'red', 'yellow'].includes(value);
+       *
+       * const buttonColor: ValidColor = client.getLayerValue(
+       *    'example-layer-name',
+       *    'backgroundColor',
+       *    'yellow',
+       *    {
+       *        typeGuard: isValidColor
+       *    }
+       * );
+       * ```
+       */
+    }, {
+      key: "getLayerValue",
+      value: function getLayerValue(layerName, parameterName, defaultValue) {
+        var options = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+        var layer = this.getLayer(layerName, options);
+        try {
+          var typeGuard = options.typeGuard;
+          return layer.get(parameterName, defaultValue, typeGuard);
+        } catch (error) {
+          // Log the first occurrence of the error
+          if (!this.hasGetLayerValueErrorOccurred) {
+            // eslint-disable-next-line no-console
+            console.warn({
+              msg: 'An error has occurred getting the layer value. Only the first occurrence of this error is logged.',
+              layerName: layerName,
+              defaultValue: defaultValue,
+              options: options,
+              error: error
+            });
+            this.hasGetLayerValueErrorOccurred = true;
+          }
+          return defaultValue;
+        }
+      }
+    }]);
+  }();
+
+  var _FeatureGates;
+  /**
+   * Access the FeatureGates object via the default export.
+   * ```ts
+   * import FeatureGates from '@atlaskit/feature-gate-js-client';
+   * ```
+   */
+  var FeatureGates = /*#__PURE__*/function () {
+    function FeatureGates() {
+      _classCallCheck(this, FeatureGates);
+    }
+    return _createClass(FeatureGates, null, [{
+      key: "isGateExists",
+      value: function isGateExists(gateName) {
+        return this.client.isGateExist(gateName);
+      }
+    }, {
+      key: "isExperimentExists",
+      value: function isExperimentExists(experimentName) {
+        return this.client.isExperimentExist(experimentName);
+      }
+    }]);
+  }();
+  _FeatureGates = FeatureGates;
+  _defineProperty(FeatureGates, "client", new Client());
+  _defineProperty(FeatureGates, "hasCheckGateErrorOccurred", false);
+  _defineProperty(FeatureGates, "hasGetExperimentValueErrorOccurred", false);
+  _defineProperty(FeatureGates, "checkGate", function (gateName, options) {
+    try {
+      // Check if the CRITERION override mechanism is available
+      if (window && window.__CRITERION__ && typeof window.__CRITERION__.getFeatureFlagOverride === 'function') {
+        // Attempt to retrieve an override value for the feature gate
+        var overrideValue = window.__CRITERION__.getFeatureFlagOverride(gateName);
+        // If an override value is found, return it immediately
+        if (overrideValue !== undefined) {
+          return overrideValue;
+        }
+      }
+    } catch (error) {
+      // Log the first occurrence of the error
+      if (!_FeatureGates.hasCheckGateErrorOccurred) {
+        // eslint-disable-next-line no-console
+        console.warn({
+          msg: 'An error has occurred checking the feature gate from criterion override. Only the first occurrence of this error is logged.',
+          gateName: gateName,
+          error: error
+        });
+        _FeatureGates.hasCheckGateErrorOccurred = true;
+      }
+    }
+
+    // Proceed with the main logic if no override is found
+    return _FeatureGates.client.checkGate(gateName, options);
+  });
+  _defineProperty(FeatureGates, "getExperimentValue", function (experimentName, parameterName, defaultValue, options) {
+    try {
+      // Check if the CRITERION override mechanism is available
+      if (typeof window !== 'undefined' && window.__CRITERION__ && typeof window.__CRITERION__.getExperimentValueOverride === 'function') {
+        var overrideValue = window.__CRITERION__.getExperimentValueOverride(experimentName, parameterName);
+        if (overrideValue !== undefined && overrideValue !== null) {
+          return overrideValue;
+        }
+      }
+    } catch (error) {
+      // Log the first occurrence of the error
+      if (!_FeatureGates.hasCheckGateErrorOccurred) {
+        // Log the first occurrence of the error
+        if (!_FeatureGates.hasGetExperimentValueErrorOccurred) {
+          // eslint-disable-next-line no-console
+          console.warn({
+            msg: 'An error has occurred getting the experiment value from criterion override. Only the first occurrence of this error is logged.',
+            experimentName: experimentName,
+            defaultValue: defaultValue,
+            options: options,
+            error: error
+          });
+          _FeatureGates.hasGetExperimentValueErrorOccurred = true;
+        }
+        return defaultValue;
+      }
+    }
+
+    // Proceed with the main logic if no override is found
+    return _FeatureGates.client.getExperimentValue(experimentName, parameterName, defaultValue, options);
+  });
+  _defineProperty(FeatureGates, "initializeCalled", _FeatureGates.client.initializeCalled.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeCompleted", _FeatureGates.client.initializeCompleted.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initialize", _FeatureGates.client.initialize.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeWithProvider", _FeatureGates.client.initializeWithProvider.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "initializeFromValues", _FeatureGates.client.initializeFromValues.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogGateExposure", _FeatureGates.client.manuallyLogGateExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getExperiment", _FeatureGates.client.getExperiment.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogExperimentExposure", _FeatureGates.client.manuallyLogExperimentExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "manuallyLogLayerExposure", _FeatureGates.client.manuallyLogLayerExposure.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "shutdownStatsig", _FeatureGates.client.shutdownStatsig.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "overrideGate", _FeatureGates.client.overrideGate.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearGateOverride", _FeatureGates.client.clearGateOverride.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "overrideConfig", _FeatureGates.client.overrideConfig.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearConfigOverride", _FeatureGates.client.clearConfigOverride.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "setOverrides", _FeatureGates.client.setOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getOverrides", _FeatureGates.client.getOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "clearAllOverrides", _FeatureGates.client.clearAllOverrides.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "isCurrentUser", _FeatureGates.client.isCurrentUser.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onGateUpdated", _FeatureGates.client.onGateUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onExperimentValueUpdated", _FeatureGates.client.onExperimentValueUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "onAnyUpdated", _FeatureGates.client.onAnyUpdated.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUser", _FeatureGates.client.updateUser.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUserWithProvider", _FeatureGates.client.updateUserWithProvider.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "updateUserWithValues", _FeatureGates.client.updateUserWithValues.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getPackageVersion", _FeatureGates.client.getPackageVersion.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getLayer", _FeatureGates.client.getLayer.bind(_FeatureGates.client));
+  _defineProperty(FeatureGates, "getLayerValue", _FeatureGates.client.getLayerValue.bind(_FeatureGates.client));
+  var boundFGJS = FeatureGates;
+
+  // This makes it possible to get a reference to the FeatureGates client at runtime.
+  // This is important for overriding values in Cypress tests, as there needs to be a
+  // way to get the exact instance for a window in order to mock some of its methods.
+  if (typeof window !== 'undefined') {
+    if (window.__FEATUREGATES_JS__ === undefined) {
+      window.__FEATUREGATES_JS__ = FeatureGates;
+    } else {
+      var _boundFGJS, _boundFGJS$getPackage;
+      boundFGJS = window.__FEATUREGATES_JS__;
+      var boundVersion = ((_boundFGJS = boundFGJS) === null || _boundFGJS === void 0 || (_boundFGJS$getPackage = _boundFGJS.getPackageVersion) === null || _boundFGJS$getPackage === void 0 ? void 0 : _boundFGJS$getPackage.call(_boundFGJS)) || '4.10.0 or earlier';
+      if (boundVersion !== CLIENT_VERSION) {
+        var message = "Multiple versions of FeatureGateClients found on the current page.\n      The currently bound version is ".concat(boundVersion, " when module version ").concat(CLIENT_VERSION, " was loading.");
+        // eslint-disable-next-line no-console
+        console.warn(message);
+      }
+    }
+  }
+
+  /**
+   * @property {FeatureGates} FeatureGate default export
+   */
+  var FeatureGates$1 = boundFGJS;
+
+  var _process, _process2;
+  // We can't rely on NODE_ENV === 'test' if its value is already configured by the consumer to some other value, so better to use JEST_WORKER_ID
+  // https://jestjs.io/docs/environment-variables#jest_worker_id
+  var TESTS_MODE = (globalThis === null || globalThis === void 0 || (_process = globalThis.process) === null || _process === void 0 || (_process = _process.env) === null || _process === void 0 ? void 0 : _process.JEST_WORKER_ID) !== undefined;
+  var DEBUG_MODE = !TESTS_MODE && (globalThis === null || globalThis === void 0 || (_process2 = globalThis.process) === null || _process2 === void 0 || (_process2 = _process2.env) === null || _process2 === void 0 ? void 0 : _process2.NODE_ENV) !== 'production';
+  var debug = function debug() {
+    var _console;
+    if (!DEBUG_MODE) {
+      return;
+    }
+
+    // eslint-disable-next-line no-console
+    (_console = console).debug.apply(_console, arguments);
+  };
+
+  var pkgName = '@atlaskit/platform-feature-flags';
+  var PFF_GLOBAL_KEY = '__PLATFORM_FEATURE_FLAGS__';
+  var hasProcessEnv = typeof process !== 'undefined' && typeof process.env !== 'undefined';
+
+  // FF global overrides can be configured by test runners or Storybook
+  var ENV_ENABLE_PLATFORM_FF = hasProcessEnv ?
+  // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
+  undefined === 'true' : false;
+
+  // STORYBOOK_ENABLE_PLATFORM_FF is included as storybook only allows env vars prefixed with STORYBOOK
+  // https://github.com/storybookjs/storybook/issues/12270
+
+  var ENV_STORYBOOK_ENABLE_PLATFORM_FF = hasProcessEnv ?
+  // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
+  undefined === 'true' : false;
+  var ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE = ENV_ENABLE_PLATFORM_FF || ENV_STORYBOOK_ENABLE_PLATFORM_FF;
+  var DEFAULT_PFF_GLOBAL = {
+    booleanResolver: undefined
+  };
+  var globalVar = typeof window !== 'undefined' ? window : globalThis;
+  globalVar[PFF_GLOBAL_KEY] = globalVar[PFF_GLOBAL_KEY] || DEFAULT_PFF_GLOBAL;
+  function resolveBooleanFlag(flagKey) {
+    if (ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE) {
+      debug('[%s]: The feature flags were enabled while running tests. The flag "%s" will be always enabled.', pkgName, flagKey);
+      return true;
+    }
+    try {
+      var _globalVar$PFF_GLOBAL, _globalVar$PFF_GLOBAL2, _globalVar$PFF_GLOBAL3;
+      // booleanResolver will be empty for products like Trello, Elevate, Recruit etc.
+      // Currently only Confluence, Jira and Bitbucket has set it.
+      if (((_globalVar$PFF_GLOBAL = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL === void 0 ? void 0 : _globalVar$PFF_GLOBAL.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === null) {
+        // eslint-disable-next-line @atlaskit/platform/use-recommended-utils
+        return FeatureGates$1.checkGate(flagKey);
+      }
+      var result = (_globalVar$PFF_GLOBAL3 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver(flagKey);
+      if (typeof result !== 'boolean') {
+        // eslint-disable-next-line no-console
+        console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
+        return false;
+      }
+      return result;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * Returns the value of a feature flag. If the flag does not resolve, it returns the "false" as a default value.
+   *
+   * @param name
+   */
+  function fg(name) {
+    return resolveBooleanFlag(name);
+  }
+
   /**
    * Theme ids: The value that will be mounted to the DOM as a data attr
    * For example: `data-theme="light:light dark:dark spacing:spacing"
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   /**
    * Theme to use a base. This will create the theme as
@@ -3165,6 +9279,14 @@ var AP = (function () {
         type: 'typography'
       }
     },
+    'atlassian-typography-refreshed': {
+      id: 'typography-refreshed',
+      displayName: 'Atlassian Typography (Refreshed)',
+      palette: 'typographyPalette',
+      attributes: {
+        type: 'typography'
+      }
+    },
     'atlassian-light-brand-refresh': {
       id: 'light-brand-refresh',
       displayName: 'Light theme (Brand refresh)',
@@ -3194,6 +9316,11 @@ var AP = (function () {
    */
 
   /**
+   * Can't evaluate typography feature flags at the module level,
+   * it will always resolve to false when server side rendered or when flags are loaded async.
+   */
+
+  /**
    * themeStateDefaults: the default values for ThemeState used by theming utilities
    */
   var themeStateDefaults = {
@@ -3203,92 +9330,18 @@ var AP = (function () {
     light: 'light',
     shape: undefined,
     spacing: 'spacing',
-    typography: undefined,
+    typography: function typography() {
+      if (fg('platform-default-typography-modernized')) {
+        return 'typography-modernized';
+      }
+      return undefined;
+    },
     UNSAFE_themeOptions: undefined
   };
 
-  var _ref, _process, _process2;
-  // We can't rely on NODE_ENV === 'test' if its value is already configured by the consumer to some other value, so better to use JEST_WORKER_ID
-  // https://jestjs.io/docs/environment-variables#jest_worker_id
-  var TESTS_MODE = (_ref = (globalThis === null || globalThis === void 0 || (_process = globalThis.process) === null || _process === void 0 || (_process = _process.env) === null || _process === void 0 ? void 0 : _process.JEST_WORKER_ID) !== undefined) !== null && _ref !== void 0 ? _ref : false;
-  var DEBUG_MODE = !TESTS_MODE && (globalThis === null || globalThis === void 0 || (_process2 = globalThis.process) === null || _process2 === void 0 || (_process2 = _process2.env) === null || _process2 === void 0 ? void 0 : _process2.NODE_ENV) !== 'production';
-  var debug = function debug() {
-    var _console;
-    if (!DEBUG_MODE) {
-      return;
-    }
-
-    // eslint-disable-next-line no-console
-    (_console = console).debug.apply(_console, arguments);
-  };
-
-  var pkgName = '@atlaskit/platform-feature-flags';
-  var PFF_GLOBAL_KEY = '__PLATFORM_FEATURE_FLAGS__';
-  var hasProcessEnv = typeof process !== 'undefined' && typeof process.env !== 'undefined';
-
-  // FF global overrides can be configured by test runners or Storybook
-  var ENV_ENABLE_PLATFORM_FF = hasProcessEnv ?
-  // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
-  undefined === 'true' : false;
-
-  // STORYBOOK_ENABLE_PLATFORM_FF is included as storybook only allows env vars prefixed with STORYBOOK
-  // https://github.com/storybookjs/storybook/issues/12270
-
-  var ENV_STORYBOOK_ENABLE_PLATFORM_FF = hasProcessEnv ?
-  // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
-  undefined === 'true' : false;
-  var ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE = ENV_ENABLE_PLATFORM_FF || ENV_STORYBOOK_ENABLE_PLATFORM_FF;
-  var DEFAULT_PFF_GLOBAL = {
-    // In development mode we want to capture any feature flag checks that happen using the default resolver and log this result when the resolver is replaced.
-    // This is because evaluating feature flags when the resolver/FF client is loaded asynchronously could cause unexpected issues.
-    earlyResolvedFlags: new Map(),
-    booleanResolver: function booleanResolver(flagKey) {
-      return false;
-    }
-  };
-  var globalVar = typeof window !== 'undefined' ? window : globalThis;
-  globalVar[PFF_GLOBAL_KEY] = globalVar[PFF_GLOBAL_KEY] || DEFAULT_PFF_GLOBAL;
-  function resolveBooleanFlag(flagKey) {
-    if (ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE) {
-      debug('[%s]: The feature flags were enabled while running tests. The flag "%s" will be always enabled.', pkgName, flagKey);
-      return true;
-    }
-    try {
-      var _globalVar$PFF_GLOBAL2;
-      var result = (_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver(flagKey);
-      if (typeof result !== 'boolean') {
-        // eslint-disable-next-line no-console
-        console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
-        return false;
-      }
-      return result;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  /**
-   * Returns the value of a feature flag. If the flag does not resolve, it returns the "false" as a default value.
-   *
-   * @deprecated Use {@link fg} function instead.
-   * @param name
-   */
-  function getBooleanFF(name) {
-    return resolveBooleanFlag(name);
-  }
-
-  /**
-   * Returns the value of a feature flag. If the flag does not resolve, it returns the "false" as a default value.
-   *
-   * @param name
-   */
-  function fg(name) {
-    return resolveBooleanFlag(name);
-  }
-
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::db26fca19e3969bcba2e77bc6fe6eb89>>
+   * @codegen <<SignedSource::02412877f3dbfda4dbaee7a917f24b6c>>
    * @codegenCommand yarn build tokens
    */
   var tokens = {
@@ -3717,11 +9770,6 @@ var AP = (function () {
     'space.negative.250': '--ds-space-negative-250',
     'space.negative.300': '--ds-space-negative-300',
     'space.negative.400': '--ds-space-negative-400',
-    'font.letterSpacing.0': '--ds-font-letterSpacing-0',
-    'font.letterSpacing.100': '--ds-font-letterSpacing-100',
-    'font.letterSpacing.200': '--ds-font-letterSpacing-200',
-    'font.letterSpacing.300': '--ds-font-letterSpacing-300',
-    'font.letterSpacing.400': '--ds-font-letterSpacing-400',
     'font.heading.xxlarge': '--ds-font-heading-xxlarge',
     'font.heading.xlarge': '--ds-font-heading-xlarge',
     'font.heading.large': '--ds-font-heading-large',
@@ -3741,25 +9789,8 @@ var AP = (function () {
     'font.family.heading': '--ds-font-family-heading',
     'font.family.body': '--ds-font-family-body',
     'font.family.code': '--ds-font-family-code',
-    'font.family.monospace': '--ds-font-family-monospace',
-    'font.family.sans': '--ds-font-family-sans',
     'font.family.brand.heading': '--ds-font-family-brand-heading',
-    'font.family.brand.body': '--ds-font-family-brand-body',
-    'font.size.050': '--ds-font-size-050',
-    'font.size.075': '--ds-font-size-075',
-    'font.size.100': '--ds-font-size-100',
-    'font.size.200': '--ds-font-size-200',
-    'font.size.300': '--ds-font-size-300',
-    'font.size.400': '--ds-font-size-400',
-    'font.size.500': '--ds-font-size-500',
-    'font.size.600': '--ds-font-size-600',
-    'font.lineHeight.1': '--ds-font-lineHeight-1',
-    'font.lineHeight.100': '--ds-font-lineHeight-100',
-    'font.lineHeight.200': '--ds-font-lineHeight-200',
-    'font.lineHeight.300': '--ds-font-lineHeight-300',
-    'font.lineHeight.400': '--ds-font-lineHeight-400',
-    'font.lineHeight.500': '--ds-font-lineHeight-500',
-    'font.lineHeight.600': '--ds-font-lineHeight-600'
+    'font.family.brand.body': '--ds-font-family-brand-body'
   };
   var tokens$1 = tokens;
 
@@ -3931,102 +9962,6 @@ var AP = (function () {
     return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
   }
 
-  function _arrayWithHoles(arr) {
-    if (Array.isArray(arr)) return arr;
-  }
-
-  function _iterableToArrayLimit(r, l) {
-    var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (null != t) {
-      var e,
-        n,
-        i,
-        u,
-        a = [],
-        f = !0,
-        o = !1;
-      try {
-        if (i = (t = t.call(r)).next, 0 === l) {
-          if (Object(t) !== t) return;
-          f = !1;
-        } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
-      } catch (r) {
-        o = !0, n = r;
-      } finally {
-        try {
-          if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return;
-        } finally {
-          if (o) throw n;
-        }
-      }
-      return a;
-    }
-  }
-
-  function _arrayLikeToArray$1(arr, len) {
-    if (len == null || len > arr.length) len = arr.length;
-    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
-    return arr2;
-  }
-
-  function _unsupportedIterableToArray$1(o, minLen) {
-    if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray$1(o, minLen);
-    var n = Object.prototype.toString.call(o).slice(8, -1);
-    if (n === "Object" && o.constructor) n = o.constructor.name;
-    if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$1(o, minLen);
-  }
-
-  function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-
-  function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$1(arr, i) || _nonIterableRest();
-  }
-
-  function _typeof(o) {
-    "@babel/helpers - typeof";
-
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
-      return typeof o;
-    } : function (o) {
-      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, _typeof(o);
-  }
-
-  function _toPrimitive(input, hint) {
-    if (_typeof(input) !== "object" || input === null) return input;
-    var prim = input[Symbol.toPrimitive];
-    if (prim !== undefined) {
-      var res = prim.call(input, hint || "default");
-      if (_typeof(res) !== "object") return res;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return (hint === "string" ? String : Number)(input);
-  }
-
-  function _toPropertyKey(arg) {
-    var key = _toPrimitive(arg, "string");
-    return _typeof(key) === "symbol" ? key : String(key);
-  }
-
-  function _defineProperty(obj, key, value) {
-    key = _toPropertyKey(key);
-    if (key in obj) {
-      Object.defineProperty(obj, key, {
-        value: value,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-    return obj;
-  }
-
   var themeKinds = ['light', 'dark', 'spacing', 'typography', 'shape'];
   var customThemeOptions = 'UNSAFE_themeOptions';
   var isThemeKind = function isThemeKind(themeKind) {
@@ -4122,7 +10057,6 @@ var AP = (function () {
    * @returns {Object} Object of HTML attributes to be applied to the document root
    */
   var getThemeHtmlAttrs = function getThemeHtmlAttrs() {
-    var _result;
     var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
       _ref$colorMode = _ref.colorMode,
       colorMode = _ref$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref$colorMode,
@@ -4137,7 +10071,7 @@ var AP = (function () {
       _ref$spacing = _ref.spacing,
       spacing = _ref$spacing === void 0 ? themeStateDefaults['spacing'] : _ref$spacing,
       _ref$typography = _ref.typography,
-      typography = _ref$typography === void 0 ? themeStateDefaults['typography'] : _ref$typography,
+      typography = _ref$typography === void 0 ? themeStateDefaults['typography']() : _ref$typography,
       _ref$UNSAFE_themeOpti = _ref.UNSAFE_themeOptions,
       UNSAFE_themeOptions = _ref$UNSAFE_themeOpti === void 0 ? themeStateDefaults['UNSAFE_themeOptions'] : _ref$UNSAFE_themeOpti;
     var themeAttribute = themeObjectToString({
@@ -4147,8 +10081,8 @@ var AP = (function () {
       spacing: spacing,
       typography: typography
     });
-    var result = (_result = {}, _defineProperty(_result, THEME_DATA_ATTRIBUTE, themeAttribute), _defineProperty(_result, COLOR_MODE_ATTRIBUTE, colorMode === 'auto' ? defaultColorMode : colorMode), _result);
-    if (getBooleanFF('platform.design-system-team.increased-contrast-themes')) {
+    var result = _defineProperty(_defineProperty({}, THEME_DATA_ATTRIBUTE, themeAttribute), COLOR_MODE_ATTRIBUTE, colorMode === 'auto' ? defaultColorMode : colorMode);
+    if (fg('platform_increased-contrast-themes')) {
       result = _objectSpread$1(_objectSpread$1({}, result), {}, _defineProperty({}, CONTRAST_MODE_ATTRIBUTE, contrastMode === 'auto' ? defaultContrastMode : contrastMode));
     }
     if (UNSAFE_themeOptions && isValidBrandHex(UNSAFE_themeOptions.brandColor)) {
@@ -4159,30 +10093,6 @@ var AP = (function () {
     return result;
   };
   var getThemeHtmlAttrs$1 = getThemeHtmlAttrs;
-
-  function _classCallCheck(instance, Constructor) {
-    if (!(instance instanceof Constructor)) {
-      throw new TypeError("Cannot call a class as a function");
-    }
-  }
-
-  function _defineProperties(target, props) {
-    for (var i = 0; i < props.length; i++) {
-      var descriptor = props[i];
-      descriptor.enumerable = descriptor.enumerable || false;
-      descriptor.configurable = true;
-      if ("value" in descriptor) descriptor.writable = true;
-      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
-    }
-  }
-  function _createClass(Constructor, protoProps, staticProps) {
-    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
-    if (staticProps) _defineProperties(Constructor, staticProps);
-    Object.defineProperty(Constructor, "prototype", {
-      writable: false
-    });
-    return Constructor;
-  }
 
   var dist = {};
 
@@ -4283,7 +10193,7 @@ var AP = (function () {
    * This allows users to compose their themes and only use the tokens that are requested.
    * When a new theme is created, the import should automatically be added to the map
    *
-   * @codegen <<SignedSource::1178d8004df8fd52edec31241e55e33a>>
+   * @codegen <<SignedSource::8352f41e09dfe9d45ead708661744456>>
    * @codegenCommand yarn build tokens
    */
 
@@ -4323,6 +10233,9 @@ var AP = (function () {
     },
     'typography-modernized': function typographyModernized() {
       return Promise.resolve().then(function () { return atlassianTypographyModernized$1; });
+    },
+    'typography-refreshed': function typographyRefreshed() {
+      return Promise.resolve().then(function () { return atlassianTypographyRefreshed$1; });
     },
     'light-brand-refresh': function lightBrandRefresh() {
       return Promise.resolve().then(function () { return atlassianLightBrandRefresh$1; });
@@ -4414,7 +10327,7 @@ var AP = (function () {
       _classCallCheck(this, ColorModeObserver);
       _defineProperty(this, "unbindThemeChangeListener", null);
     }
-    _createClass(ColorModeObserver, [{
+    return _createClass(ColorModeObserver, [{
       key: "getColorMode",
       value: function getColorMode() {
         if (!darkModeMql) {
@@ -4441,7 +10354,6 @@ var AP = (function () {
         }
       }
     }]);
-    return ColorModeObserver;
   }();
   /**
    * A singleton color mode observer - binds "auto" switching logic to a single `mediaQueryList` listener
@@ -4467,7 +10379,7 @@ var AP = (function () {
       _classCallCheck(this, ContrastModeObserver);
       _defineProperty(this, "unbindContrastChangeListener", null);
     }
-    _createClass(ContrastModeObserver, [{
+    return _createClass(ContrastModeObserver, [{
       key: "getContrastMode",
       value: function getContrastMode() {
         if (!contrastModeMql) {
@@ -4494,7 +10406,6 @@ var AP = (function () {
         }
       }
     }]);
-    return ContrastModeObserver;
   }();
   /**
    * A singleton contrast mode observer - binds "auto" switching logic to a single `mediaQueryList` listener
@@ -4516,7 +10427,7 @@ var AP = (function () {
     } else {
       ColorModeObserver$1.unbind();
     }
-    if (getBooleanFF('platform.design-system-team.increased-contrast-themes')) {
+    if (fg('platform_increased-contrast-themes')) {
       if (themeState.contrastMode === 'auto') {
         // Set contrastMode based on the user preference
         themeState.contrastMode = ContrastModeObserver$1.getContrastMode();
@@ -4535,7 +10446,7 @@ var AP = (function () {
     });
     return function () {
       ColorModeObserver$1.unbind();
-      if (getBooleanFF('platform.design-system-team.increased-contrast-themes')) {
+      if (fg('platform_increased-contrast-themes')) {
         ContrastModeObserver$1.unbind();
       }
     };
@@ -4614,7 +10525,7 @@ var AP = (function () {
     var autoColorModeThemes = [light, dark];
     var themePreferences = [];
     if (colorMode === 'auto') {
-      if (contrastMode !== 'no-preference' && fg('platform.design-system-team.increased-contrast-themes')) {
+      if (contrastMode !== 'no-preference' && fg('platform_increased-contrast-themes')) {
         autoColorModeThemes.forEach(function (normalTheme) {
           var increasedContrastTheme = getIncreasedContrastTheme(normalTheme);
           if (increasedContrastTheme) {
@@ -4625,7 +10536,7 @@ var AP = (function () {
       themePreferences.push.apply(themePreferences, autoColorModeThemes);
     } else {
       themePreferences.push(themeState[colorMode]);
-      if (contrastMode !== 'no-preference' && fg('platform.design-system-team.increased-contrast-themes')) {
+      if (contrastMode !== 'no-preference' && fg('platform_increased-contrast-themes')) {
         var increasedContrastTheme = getIncreasedContrastTheme(themeState[colorMode]);
         if (increasedContrastTheme) {
           themePreferences.push(increasedContrastTheme);
@@ -4644,69 +10555,65 @@ var AP = (function () {
     return _toConsumableArray(new Set(themeOverridePreferences));
   };
 
-  function _createForOfIteratorHelper(o, allowArrayLike) {
-    var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
-    if (!it) {
-      if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
-        if (it) o = it;
-        var i = 0;
-        var F = function F() {};
+  function _createForOfIteratorHelper(r, e) {
+    var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+    if (!t) {
+      if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
+        t && (r = t);
+        var _n = 0,
+          F = function F() {};
         return {
           s: F,
           n: function n() {
-            if (i >= o.length) return {
-              done: true
-            };
-            return {
-              done: false,
-              value: o[i++]
+            return _n >= r.length ? {
+              done: !0
+            } : {
+              done: !1,
+              value: r[_n++]
             };
           },
-          e: function e(_e) {
-            throw _e;
+          e: function e(r) {
+            throw r;
           },
           f: F
         };
       }
       throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
     }
-    var normalCompletion = true,
-      didErr = false,
-      err;
+    var o,
+      a = !0,
+      u = !1;
     return {
       s: function s() {
-        it = it.call(o);
+        t = t.call(r);
       },
       n: function n() {
-        var step = it.next();
-        normalCompletion = step.done;
-        return step;
+        var r = t.next();
+        return a = r.done, r;
       },
-      e: function e(_e2) {
-        didErr = true;
-        err = _e2;
+      e: function e(r) {
+        u = !0, o = r;
       },
       f: function f() {
         try {
-          if (!normalCompletion && it.return != null) it.return();
+          a || null == t.return || t.return();
         } finally {
-          if (didErr) throw err;
+          if (u) throw o;
         }
       }
     };
   }
-  function _unsupportedIterableToArray(o, minLen) {
-    if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-    var n = Object.prototype.toString.call(o).slice(8, -1);
-    if (n === "Object" && o.constructor) n = o.constructor.name;
-    if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+  function _unsupportedIterableToArray(r, a) {
+    if (r) {
+      if ("string" == typeof r) return _arrayLikeToArray(r, a);
+      var t = {}.toString.call(r).slice(8, -1);
+      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+    }
   }
-  function _arrayLikeToArray(arr, len) {
-    if (len == null || len > arr.length) len = arr.length;
-    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
-    return arr2;
+  function _arrayLikeToArray(r, a) {
+    (null == a || a > r.length) && (a = r.length);
+    for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+    return n;
   }
 
   /**
@@ -4765,11 +10672,11 @@ var AP = (function () {
       return regenerator.wrap(function _callee3$(_context3) {
         while (1) switch (_context3.prev = _context3.next) {
           case 0:
-            _ref2 = _args3.length > 0 && _args3[0] !== undefined ? _args3[0] : {}, _ref2$colorMode = _ref2.colorMode, colorMode = _ref2$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref2$colorMode, _ref2$contrastMode = _ref2.contrastMode, contrastMode = _ref2$contrastMode === void 0 ? themeStateDefaults['contrastMode'] : _ref2$contrastMode, _ref2$dark = _ref2.dark, dark = _ref2$dark === void 0 ? themeStateDefaults['dark'] : _ref2$dark, _ref2$light = _ref2.light, light = _ref2$light === void 0 ? themeStateDefaults['light'] : _ref2$light, _ref2$shape = _ref2.shape, shape = _ref2$shape === void 0 ? themeStateDefaults['shape'] : _ref2$shape, _ref2$spacing = _ref2.spacing, spacing = _ref2$spacing === void 0 ? themeStateDefaults['spacing'] : _ref2$spacing, _ref2$typography = _ref2.typography, typography = _ref2$typography === void 0 ? themeStateDefaults['typography'] : _ref2$typography, _ref2$UNSAFE_themeOpt = _ref2.UNSAFE_themeOptions, UNSAFE_themeOptions = _ref2$UNSAFE_themeOpt === void 0 ? themeStateDefaults['UNSAFE_themeOptions'] : _ref2$UNSAFE_themeOpt;
+            _ref2 = _args3.length > 0 && _args3[0] !== undefined ? _args3[0] : {}, _ref2$colorMode = _ref2.colorMode, colorMode = _ref2$colorMode === void 0 ? themeStateDefaults['colorMode'] : _ref2$colorMode, _ref2$contrastMode = _ref2.contrastMode, contrastMode = _ref2$contrastMode === void 0 ? themeStateDefaults['contrastMode'] : _ref2$contrastMode, _ref2$dark = _ref2.dark, dark = _ref2$dark === void 0 ? themeStateDefaults['dark'] : _ref2$dark, _ref2$light = _ref2.light, light = _ref2$light === void 0 ? themeStateDefaults['light'] : _ref2$light, _ref2$shape = _ref2.shape, shape = _ref2$shape === void 0 ? themeStateDefaults['shape'] : _ref2$shape, _ref2$spacing = _ref2.spacing, spacing = _ref2$spacing === void 0 ? themeStateDefaults['spacing'] : _ref2$spacing, _ref2$typography = _ref2.typography, typography = _ref2$typography === void 0 ? themeStateDefaults['typography']() : _ref2$typography, _ref2$UNSAFE_themeOpt = _ref2.UNSAFE_themeOptions, UNSAFE_themeOptions = _ref2$UNSAFE_themeOpt === void 0 ? themeStateDefaults['UNSAFE_themeOptions'] : _ref2$UNSAFE_themeOpt;
             themeLoader = _args3.length > 1 ? _args3[1] : undefined;
             // CLEANUP: Remove. This blocks application of increased contrast themes
             // without the feature flag enabled.
-            if (!fg('platform.design-system-team.increased-contrast-themes')) {
+            if (!fg('platform_increased-contrast-themes')) {
               if (light === 'light-increased-contrast') {
                 light = 'light';
               }
@@ -5592,10 +11499,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::348e7051bde334fd7443da09d1f58011>>
+   * @codegen <<SignedSource::0eab025fe6a1c066de1ae91979f5a92d>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianTypographyAdg3 = "\nhtml[data-theme~=\"typography:typography-adg3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: -0.003em;\n  --ds-font-letterSpacing-200: -0.006em;\n  --ds-font-letterSpacing-300: -0.008em;\n  --ds-font-letterSpacing-400: -0.01em;\n  --ds-font-heading-xxlarge: normal 500 2.1875rem/2.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 600 1.8125rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 500 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 500 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 600 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 600 0.875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 600 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.6875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-UNSAFE_small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-semibold: 600;\n  --ds-font-weight-bold: 700;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Roboto\", \"Oxygen\", \"Ubuntu\", \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-size-050: 0.6875rem;\n  --ds-font-size-075: 0.75rem;\n  --ds-font-size-100: 0.875rem;\n  --ds-font-size-200: 1rem;\n  --ds-font-size-300: 1.25rem;\n  --ds-font-size-400: 1.5rem;\n  --ds-font-size-500: 1.8125rem;\n  --ds-font-size-600: 2.1875rem;\n  --ds-font-lineHeight-1: 1;\n  --ds-font-lineHeight-100: 1rem;\n  --ds-font-lineHeight-200: 1.25rem;\n  --ds-font-lineHeight-300: 1.5rem;\n  --ds-font-lineHeight-400: 1.75rem;\n  --ds-font-lineHeight-500: 2rem;\n  --ds-font-lineHeight-600: 2.5rem;\n}\n";
+  var atlassianTypographyAdg3 = "\nhtml[data-theme~=\"typography:typography-adg3\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-heading-xxlarge: normal 500 2.1875rem/2.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 600 1.8125rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 500 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 500 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 600 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 600 0.875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 600 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.6875rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-UNSAFE_small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-semibold: 600;\n  --ds-font-weight-bold: 700;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n}\n";
 
   var atlassianTypographyAdg3$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -5616,10 +11523,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::af605e1d1296e40e5834bb2707cb59ee>>
+   * @codegen <<SignedSource::04ce6f89b744c2a0ec7cf592807e1ba2>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianTypographyModernized = "\nhtml[data-theme~=\"typography:typography-modernized\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-letterSpacing-0: 0;\n  --ds-font-letterSpacing-100: 0;\n  --ds-font-letterSpacing-200: 0;\n  --ds-font-letterSpacing-300: 0;\n  --ds-font-letterSpacing-400: 0;\n  --ds-font-heading-xxlarge: normal 700 2rem/2.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 700 1.75rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 700 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 700 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 700 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 700 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 700 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-UNSAFE_small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-semibold: 600;\n  --ds-font-weight-bold: 700;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-monospace: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n}\n";
+  var atlassianTypographyModernized = "\nhtml[data-theme~=\"typography:typography-modernized\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-heading-xxlarge: normal 653 2rem/2.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 653 1.75rem/2rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 653 1.5rem/1.75rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 653 1.25rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 653 1rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 653 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 653 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-UNSAFE_small: normal 400 0.75rem/1rem ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-semibold: 600;\n  --ds-font-weight-bold: 653;\n  --ds-font-family-heading: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-body: ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n}\n";
 
   var atlassianTypographyModernized$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -5628,10 +11535,22 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::0b925a67d0ae748979d521dfc3ce5662>>
+   * @codegen <<SignedSource::bf2bf094d07b0dde7b12bdde7afc0493>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianLightBrandRefresh = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: light;\n  --ds-text: #292A2E;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #AE2E24;\n  --ds-text-accent-red-bolder: #5D1F1A;\n  --ds-text-accent-orange: #9E4C00;\n  --ds-text-accent-orange-bolder: #693200;\n  --ds-text-accent-yellow: #7F5F01;\n  --ds-text-accent-yellow-bolder: #533F04;\n  --ds-text-accent-green: #216E4E;\n  --ds-text-accent-green-bolder: #164B35;\n  --ds-text-accent-teal: #206A83;\n  --ds-text-accent-teal-bolder: #164555;\n  --ds-text-accent-blue: #1558BC;\n  --ds-text-accent-blue-bolder: #123263;\n  --ds-text-accent-purple: #803FA5;\n  --ds-text-accent-purple-bolder: #48245D;\n  --ds-text-accent-magenta: #943D73;\n  --ds-text-accent-magenta-bolder: #50253F;\n  --ds-text-accent-gray: #505258;\n  --ds-text-accent-gray-bolder: #1E1F21;\n  --ds-text-disabled: #080F214A;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #1868DB;\n  --ds-text-brand: #1868DB;\n  --ds-text-danger: #AE2E24;\n  --ds-text-warning: #9E4C00;\n  --ds-text-warning-inverse: #292A2E;\n  --ds-text-success: #4C6B1F;\n  --ds-text-discovery: #803FA5;\n  --ds-text-information: #1558BC;\n  --ds-text-subtlest: #6B6E76;\n  --ds-text-subtle: #505258;\n  --ds-link: #1868DB;\n  --ds-link-pressed: #1558BC;\n  --ds-link-visited: #803FA5;\n  --ds-link-visited-pressed: #48245D;\n  --ds-icon: #292A2E;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #C9372C;\n  --ds-icon-accent-orange: #E06C00;\n  --ds-icon-accent-yellow: #B38600;\n  --ds-icon-accent-green: #22A06B;\n  --ds-icon-accent-teal: #2898BD;\n  --ds-icon-accent-blue: #357DE8;\n  --ds-icon-accent-purple: #AF59E1;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #7D818A;\n  --ds-icon-disabled: #080F214A;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #1868DB;\n  --ds-icon-brand: #1868DB;\n  --ds-icon-danger: #C9372C;\n  --ds-icon-warning: #E06C00;\n  --ds-icon-warning-inverse: #292A2E;\n  --ds-icon-success: #6A9A23;\n  --ds-icon-discovery: #AF59E1;\n  --ds-icon-information: #357DE8;\n  --ds-icon-subtlest: #6B6E76;\n  --ds-icon-subtle: #505258;\n  --ds-border: #0B120E24;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #E2483D;\n  --ds-border-accent-orange: #E06C00;\n  --ds-border-accent-yellow: #B38600;\n  --ds-border-accent-green: #22A06B;\n  --ds-border-accent-teal: #2898BD;\n  --ds-border-accent-blue: #357DE8;\n  --ds-border-accent-purple: #AF59E1;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #7D818A;\n  --ds-border-disabled: #0515240F;\n  --ds-border-focused: #4688EC;\n  --ds-border-input: #8C8F97;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #1868DB;\n  --ds-border-brand: #1868DB;\n  --ds-border-danger: #E2483D;\n  --ds-border-warning: #E06C00;\n  --ds-border-success: #6A9A23;\n  --ds-border-discovery: #AF59E1;\n  --ds-border-information: #357DE8;\n  --ds-border-bold: #7D818A;\n  --ds-background-accent-lime-subtlest: #EFFFD6;\n  --ds-background-accent-lime-subtlest-hovered: #D3F1A7;\n  --ds-background-accent-lime-subtlest-pressed: #B3DF72;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtler-hovered: #B3DF72;\n  --ds-background-accent-lime-subtler-pressed: #94C748;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-subtle-hovered: #B3DF72;\n  --ds-background-accent-lime-subtle-pressed: #D3F1A7;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-lime-bolder-hovered: #4C6B1F;\n  --ds-background-accent-lime-bolder-pressed: #37471F;\n  --ds-background-accent-red-subtlest: #FFECEB;\n  --ds-background-accent-red-subtlest-hovered: #FFD5D2;\n  --ds-background-accent-red-subtlest-pressed: #FD9891;\n  --ds-background-accent-red-subtler: #FFD5D2;\n  --ds-background-accent-red-subtler-hovered: #FD9891;\n  --ds-background-accent-red-subtler-pressed: #F87168;\n  --ds-background-accent-red-subtle: #F87168;\n  --ds-background-accent-red-subtle-hovered: #FD9891;\n  --ds-background-accent-red-subtle-pressed: #FFD5D2;\n  --ds-background-accent-red-bolder: #C9372C;\n  --ds-background-accent-red-bolder-hovered: #AE2E24;\n  --ds-background-accent-red-bolder-pressed: #5D1F1A;\n  --ds-background-accent-orange-subtlest: #FFF5DB;\n  --ds-background-accent-orange-subtlest-hovered: #FCE4A6;\n  --ds-background-accent-orange-subtlest-pressed: #FBC828;\n  --ds-background-accent-orange-subtler: #FCE4A6;\n  --ds-background-accent-orange-subtler-hovered: #FBC828;\n  --ds-background-accent-orange-subtler-pressed: #FCA700;\n  --ds-background-accent-orange-subtle: #FCA700;\n  --ds-background-accent-orange-subtle-hovered: #FBC828;\n  --ds-background-accent-orange-subtle-pressed: #FCE4A6;\n  --ds-background-accent-orange-bolder: #BD5B00;\n  --ds-background-accent-orange-bolder-hovered: #9E4C00;\n  --ds-background-accent-orange-bolder-pressed: #693200;\n  --ds-background-accent-yellow-subtlest: #FEF7C8;\n  --ds-background-accent-yellow-subtlest-hovered: #F5E989;\n  --ds-background-accent-yellow-subtlest-pressed: #EED12B;\n  --ds-background-accent-yellow-subtler: #F5E989;\n  --ds-background-accent-yellow-subtler-hovered: #EED12B;\n  --ds-background-accent-yellow-subtler-pressed: #DDB30E;\n  --ds-background-accent-yellow-subtle: #EED12B;\n  --ds-background-accent-yellow-subtle-hovered: #DDB30E;\n  --ds-background-accent-yellow-subtle-pressed: #CF9F02;\n  --ds-background-accent-yellow-bolder: #946F00;\n  --ds-background-accent-yellow-bolder-hovered: #7F5F01;\n  --ds-background-accent-yellow-bolder-pressed: #533F04;\n  --ds-background-accent-green-subtlest: #DCFFF1;\n  --ds-background-accent-green-subtlest-hovered: #BAF3DB;\n  --ds-background-accent-green-subtlest-pressed: #7EE2B8;\n  --ds-background-accent-green-subtler: #BAF3DB;\n  --ds-background-accent-green-subtler-hovered: #7EE2B8;\n  --ds-background-accent-green-subtler-pressed: #4BCE97;\n  --ds-background-accent-green-subtle: #4BCE97;\n  --ds-background-accent-green-subtle-hovered: #7EE2B8;\n  --ds-background-accent-green-subtle-pressed: #BAF3DB;\n  --ds-background-accent-green-bolder: #1F845A;\n  --ds-background-accent-green-bolder-hovered: #216E4E;\n  --ds-background-accent-green-bolder-pressed: #164B35;\n  --ds-background-accent-teal-subtlest: #E7F9FF;\n  --ds-background-accent-teal-subtlest-hovered: #C6EDFB;\n  --ds-background-accent-teal-subtlest-pressed: #9DD9EE;\n  --ds-background-accent-teal-subtler: #C6EDFB;\n  --ds-background-accent-teal-subtler-hovered: #9DD9EE;\n  --ds-background-accent-teal-subtler-pressed: #6CC3E0;\n  --ds-background-accent-teal-subtle: #6CC3E0;\n  --ds-background-accent-teal-subtle-hovered: #9DD9EE;\n  --ds-background-accent-teal-subtle-pressed: #C6EDFB;\n  --ds-background-accent-teal-bolder: #227D9B;\n  --ds-background-accent-teal-bolder-hovered: #206A83;\n  --ds-background-accent-teal-bolder-pressed: #164555;\n  --ds-background-accent-blue-subtlest: #E9F2FE;\n  --ds-background-accent-blue-subtlest-hovered: #CFE1FD;\n  --ds-background-accent-blue-subtlest-pressed: #8FB8F6;\n  --ds-background-accent-blue-subtler: #CFE1FD;\n  --ds-background-accent-blue-subtler-hovered: #8FB8F6;\n  --ds-background-accent-blue-subtler-pressed: #669DF1;\n  --ds-background-accent-blue-subtle: #669DF1;\n  --ds-background-accent-blue-subtle-hovered: #8FB8F6;\n  --ds-background-accent-blue-subtle-pressed: #CFE1FD;\n  --ds-background-accent-blue-bolder: #1868DB;\n  --ds-background-accent-blue-bolder-hovered: #1558BC;\n  --ds-background-accent-blue-bolder-pressed: #123263;\n  --ds-background-accent-purple-subtlest: #F8EEFE;\n  --ds-background-accent-purple-subtlest-hovered: #EED7FC;\n  --ds-background-accent-purple-subtlest-pressed: #D8A0F7;\n  --ds-background-accent-purple-subtler: #EED7FC;\n  --ds-background-accent-purple-subtler-hovered: #D8A0F7;\n  --ds-background-accent-purple-subtler-pressed: #C97CF4;\n  --ds-background-accent-purple-subtle: #C97CF4;\n  --ds-background-accent-purple-subtle-hovered: #D8A0F7;\n  --ds-background-accent-purple-subtle-pressed: #EED7FC;\n  --ds-background-accent-purple-bolder: #964AC0;\n  --ds-background-accent-purple-bolder-hovered: #803FA5;\n  --ds-background-accent-purple-bolder-pressed: #48245D;\n  --ds-background-accent-magenta-subtlest: #FFECF8;\n  --ds-background-accent-magenta-subtlest-hovered: #FDD0EC;\n  --ds-background-accent-magenta-subtlest-pressed: #F797D2;\n  --ds-background-accent-magenta-subtler: #FDD0EC;\n  --ds-background-accent-magenta-subtler-hovered: #F797D2;\n  --ds-background-accent-magenta-subtler-pressed: #E774BB;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-subtle-hovered: #F797D2;\n  --ds-background-accent-magenta-subtle-pressed: #FDD0EC;\n  --ds-background-accent-magenta-bolder: #AE4787;\n  --ds-background-accent-magenta-bolder-hovered: #943D73;\n  --ds-background-accent-magenta-bolder-pressed: #50253F;\n  --ds-background-accent-gray-subtlest: #F0F1F2;\n  --ds-background-accent-gray-subtlest-hovered: #DDDEE1;\n  --ds-background-accent-gray-subtlest-pressed: #B7B9BE;\n  --ds-background-accent-gray-subtler: #DDDEE1;\n  --ds-background-accent-gray-subtler-hovered: #B7B9BE;\n  --ds-background-accent-gray-subtler-pressed: #8C8F97;\n  --ds-background-accent-gray-subtle: #8C8F97;\n  --ds-background-accent-gray-subtle-hovered: #B7B9BE;\n  --ds-background-accent-gray-subtle-pressed: #DDDEE1;\n  --ds-background-accent-gray-bolder: #6B6E76;\n  --ds-background-accent-gray-bolder-hovered: #505258;\n  --ds-background-accent-gray-bolder-pressed: #3B3D42;\n  --ds-background-disabled: #17171708;\n  --ds-background-input: #FFFFFF;\n  --ds-background-input-hovered: #F8F8F8;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #0515240F;\n  --ds-background-neutral-hovered: #0B120E24;\n  --ds-background-neutral-pressed: #080F214A;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #0515240F;\n  --ds-background-neutral-subtle-pressed: #0B120E24;\n  --ds-background-neutral-bold: #292A2E;\n  --ds-background-neutral-bold-hovered: #3B3D42;\n  --ds-background-neutral-bold-pressed: #505258;\n  --ds-background-selected: #E9F2FE;\n  --ds-background-selected-hovered: #CFE1FD;\n  --ds-background-selected-pressed: #8FB8F6;\n  --ds-background-selected-bold: #1868DB;\n  --ds-background-selected-bold-hovered: #1558BC;\n  --ds-background-selected-bold-pressed: #123263;\n  --ds-background-brand-subtlest: #E9F2FE;\n  --ds-background-brand-subtlest-hovered: #CFE1FD;\n  --ds-background-brand-subtlest-pressed: #8FB8F6;\n  --ds-background-brand-bold: #1868DB;\n  --ds-background-brand-bold-hovered: #1558BC;\n  --ds-background-brand-bold-pressed: #123263;\n  --ds-background-brand-boldest: #1C2B42;\n  --ds-background-brand-boldest-hovered: #123263;\n  --ds-background-brand-boldest-pressed: #1558BC;\n  --ds-background-danger: #FFECEB;\n  --ds-background-danger-hovered: #FFD5D2;\n  --ds-background-danger-pressed: #FD9891;\n  --ds-background-danger-bold: #C9372C;\n  --ds-background-danger-bold-hovered: #AE2E24;\n  --ds-background-danger-bold-pressed: #5D1F1A;\n  --ds-background-warning: #FFF5DB;\n  --ds-background-warning-hovered: #FCE4A6;\n  --ds-background-warning-pressed: #FBC828;\n  --ds-background-warning-bold: #FBC828;\n  --ds-background-warning-bold-hovered: #FCA700;\n  --ds-background-warning-bold-pressed: #F68909;\n  --ds-background-success: #EFFFD6;\n  --ds-background-success-hovered: #D3F1A7;\n  --ds-background-success-pressed: #B3DF72;\n  --ds-background-success-bold: #5B7F24;\n  --ds-background-success-bold-hovered: #4C6B1F;\n  --ds-background-success-bold-pressed: #37471F;\n  --ds-background-discovery: #F8EEFE;\n  --ds-background-discovery-hovered: #EED7FC;\n  --ds-background-discovery-pressed: #D8A0F7;\n  --ds-background-discovery-bold: #964AC0;\n  --ds-background-discovery-bold-hovered: #803FA5;\n  --ds-background-discovery-bold-pressed: #48245D;\n  --ds-background-information: #E9F2FE;\n  --ds-background-information-hovered: #CFE1FD;\n  --ds-background-information-pressed: #8FB8F6;\n  --ds-background-information-bold: #1868DB;\n  --ds-background-information-bold-hovered: #1558BC;\n  --ds-background-information-bold-pressed: #123263;\n  --ds-blanket: #050C1F75;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #0515240F;\n  --ds-skeleton-subtle: #17171708;\n  --ds-chart-categorical-1: #2898BD;\n  --ds-chart-categorical-1-hovered: #227D9B;\n  --ds-chart-categorical-2: #803FA5;\n  --ds-chart-categorical-2-hovered: #48245D;\n  --ds-chart-categorical-3: #E06C00;\n  --ds-chart-categorical-3-hovered: #BD5B00;\n  --ds-chart-categorical-4: #943D73;\n  --ds-chart-categorical-4-hovered: #50253F;\n  --ds-chart-categorical-5: #123263;\n  --ds-chart-categorical-5-hovered: #1C2B42;\n  --ds-chart-categorical-6: #BF63F3;\n  --ds-chart-categorical-6-hovered: #AF59E1;\n  --ds-chart-categorical-7: #50253F;\n  --ds-chart-categorical-7-hovered: #3D2232;\n  --ds-chart-categorical-8: #9E4C00;\n  --ds-chart-categorical-8-hovered: #693200;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #8C8F97;\n  --ds-chart-neutral-hovered: #7D818A;\n  --ds-chart-red-bold: #F15B50;\n  --ds-chart-red-bold-hovered: #E2483D;\n  --ds-chart-red-bolder: #E2483D;\n  --ds-chart-red-bolder-hovered: #C9372C;\n  --ds-chart-red-boldest: #AE2E24;\n  --ds-chart-red-boldest-hovered: #5D1F1A;\n  --ds-chart-orange-bold: #E06C00;\n  --ds-chart-orange-bold-hovered: #BD5B00;\n  --ds-chart-orange-bolder: #BD5B00;\n  --ds-chart-orange-bolder-hovered: #9E4C00;\n  --ds-chart-orange-boldest: #9E4C00;\n  --ds-chart-orange-boldest-hovered: #693200;\n  --ds-chart-yellow-bold: #B38600;\n  --ds-chart-yellow-bold-hovered: #946F00;\n  --ds-chart-yellow-bolder: #946F00;\n  --ds-chart-yellow-bolder-hovered: #7F5F01;\n  --ds-chart-yellow-boldest: #7F5F01;\n  --ds-chart-yellow-boldest-hovered: #533F04;\n  --ds-chart-green-bold: #22A06B;\n  --ds-chart-green-bold-hovered: #1F845A;\n  --ds-chart-green-bolder: #1F845A;\n  --ds-chart-green-bolder-hovered: #216E4E;\n  --ds-chart-green-boldest: #216E4E;\n  --ds-chart-green-boldest-hovered: #164B35;\n  --ds-chart-teal-bold: #2898BD;\n  --ds-chart-teal-bold-hovered: #227D9B;\n  --ds-chart-teal-bolder: #227D9B;\n  --ds-chart-teal-bolder-hovered: #206A83;\n  --ds-chart-teal-boldest: #206A83;\n  --ds-chart-teal-boldest-hovered: #164555;\n  --ds-chart-blue-bold: #4688EC;\n  --ds-chart-blue-bold-hovered: #357DE8;\n  --ds-chart-blue-bolder: #357DE8;\n  --ds-chart-blue-bolder-hovered: #1868DB;\n  --ds-chart-blue-boldest: #1558BC;\n  --ds-chart-blue-boldest-hovered: #123263;\n  --ds-chart-purple-bold: #BF63F3;\n  --ds-chart-purple-bold-hovered: #AF59E1;\n  --ds-chart-purple-bolder: #AF59E1;\n  --ds-chart-purple-bolder-hovered: #964AC0;\n  --ds-chart-purple-boldest: #803FA5;\n  --ds-chart-purple-boldest-hovered: #48245D;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #8C8F97;\n  --ds-chart-gray-bold-hovered: #7D818A;\n  --ds-chart-gray-bolder: #7D818A;\n  --ds-chart-gray-bolder-hovered: #6B6E76;\n  --ds-chart-gray-boldest: #505258;\n  --ds-chart-gray-boldest-hovered: #3B3D42;\n  --ds-chart-brand: #357DE8;\n  --ds-chart-brand-hovered: #1868DB;\n  --ds-chart-danger: #F15B50;\n  --ds-chart-danger-hovered: #E2483D;\n  --ds-chart-danger-bold: #AE2E24;\n  --ds-chart-danger-bold-hovered: #5D1F1A;\n  --ds-chart-warning: #E06C00;\n  --ds-chart-warning-hovered: #BD5B00;\n  --ds-chart-warning-bold: #9E4C00;\n  --ds-chart-warning-bold-hovered: #693200;\n  --ds-chart-success: #6A9A23;\n  --ds-chart-success-hovered: #5B7F24;\n  --ds-chart-success-bold: #4C6B1F;\n  --ds-chart-success-bold-hovered: #37471F;\n  --ds-chart-discovery: #BF63F3;\n  --ds-chart-discovery-hovered: #AF59E1;\n  --ds-chart-discovery-bold: #803FA5;\n  --ds-chart-discovery-bold-hovered: #48245D;\n  --ds-chart-information: #4688EC;\n  --ds-chart-information-hovered: #357DE8;\n  --ds-chart-information-bold: #1558BC;\n  --ds-chart-information-bold-hovered: #123263;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #F0F1F2;\n  --ds-surface-pressed: #DDDEE1;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #F0F1F2;\n  --ds-surface-overlay-pressed: #DDDEE1;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #F0F1F2;\n  --ds-surface-raised-pressed: #DDDEE1;\n  --ds-surface-sunken: #F8F8F8;\n  --ds-shadow-overflow: 0px 0px 8px #1E1F2129, 0px 0px 1px #1E1F211F;\n  --ds-shadow-overflow-perimeter: #091e421f;\n  --ds-shadow-overflow-spread: #091e4229;\n  --ds-shadow-overlay: 0px 8px 12px #1E1F2126, 0px 0px 1px #1E1F214F;\n  --ds-shadow-raised: 0px 1px 1px #1E1F2140, 0px 0px 1px #1E1F214F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n  --ds-elevation-surface-current: #FFFFFF;\n}\n";
+  var atlassianTypographyRefreshed = "\nhtml[data-theme~=\"typography:typography-refreshed\"] {\n  --ds-UNSAFE-textTransformUppercase: uppercase;\n  --ds-font-heading-xxlarge: normal 653 2rem/2.25rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xlarge: normal 653 1.75rem/2rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-large: normal 653 1.5rem/1.75rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-medium: normal 653 1.25rem/1.5rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-small: normal 653 1rem/1.25rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xsmall: normal 653 0.875rem/1.25rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-heading-xxsmall: normal 653 0.75rem/1rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-large: normal 400 1rem/1.5rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body: normal 400 0.875rem/1.25rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-small: normal 400 0.75rem/1rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-body-UNSAFE_small: normal 400 0.75rem/1rem \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-code: normal 400 0.875em/1 \"Atlassian Mono\", ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-weight-regular: 400;\n  --ds-font-weight-medium: 500;\n  --ds-font-weight-semibold: 600;\n  --ds-font-weight-bold: 653;\n  --ds-font-family-heading: \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-body: \"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-code: \"Atlassian Mono\", ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace;\n  --ds-font-family-brand-heading: \"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n  --ds-font-family-brand-body: \"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, system-ui, \"Helvetica Neue\", sans-serif;\n}\n";
+
+  var atlassianTypographyRefreshed$1 = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    'default': atlassianTypographyRefreshed
+  });
+
+  /**
+   * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
+   * @codegen <<SignedSource::c366b35cbbeedcaf13c5d825a911a14a>>
+   * @codegenCommand yarn build tokens
+   */
+  var atlassianLightBrandRefresh = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:light\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:light\"] {\n  color-scheme: light;\n  --ds-text: #292A2E;\n  --ds-text-accent-lime: #4C6B1F;\n  --ds-text-accent-lime-bolder: #37471F;\n  --ds-text-accent-red: #AE2E24;\n  --ds-text-accent-red-bolder: #5D1F1A;\n  --ds-text-accent-orange: #9E4C00;\n  --ds-text-accent-orange-bolder: #693200;\n  --ds-text-accent-yellow: #7F5F01;\n  --ds-text-accent-yellow-bolder: #533F04;\n  --ds-text-accent-green: #216E4E;\n  --ds-text-accent-green-bolder: #164B35;\n  --ds-text-accent-teal: #206A83;\n  --ds-text-accent-teal-bolder: #164555;\n  --ds-text-accent-blue: #1558BC;\n  --ds-text-accent-blue-bolder: #123263;\n  --ds-text-accent-purple: #803FA5;\n  --ds-text-accent-purple-bolder: #48245D;\n  --ds-text-accent-magenta: #943D73;\n  --ds-text-accent-magenta-bolder: #50253F;\n  --ds-text-accent-gray: #505258;\n  --ds-text-accent-gray-bolder: #1E1F21;\n  --ds-text-disabled: #080F214A;\n  --ds-text-inverse: #FFFFFF;\n  --ds-text-selected: #1868DB;\n  --ds-text-brand: #1868DB;\n  --ds-text-danger: #AE2E24;\n  --ds-text-warning: #9E4C00;\n  --ds-text-warning-inverse: #292A2E;\n  --ds-text-success: #4C6B1F;\n  --ds-text-discovery: #803FA5;\n  --ds-text-information: #1558BC;\n  --ds-text-subtlest: #6B6E76;\n  --ds-text-subtle: #505258;\n  --ds-link: #1868DB;\n  --ds-link-pressed: #1558BC;\n  --ds-link-visited: #803FA5;\n  --ds-link-visited-pressed: #48245D;\n  --ds-icon: #292A2E;\n  --ds-icon-accent-lime: #6A9A23;\n  --ds-icon-accent-red: #C9372C;\n  --ds-icon-accent-orange: #E06C00;\n  --ds-icon-accent-yellow: #B38600;\n  --ds-icon-accent-green: #22A06B;\n  --ds-icon-accent-teal: #2898BD;\n  --ds-icon-accent-blue: #357DE8;\n  --ds-icon-accent-purple: #AF59E1;\n  --ds-icon-accent-magenta: #CD519D;\n  --ds-icon-accent-gray: #7D818A;\n  --ds-icon-disabled: #080F214A;\n  --ds-icon-inverse: #FFFFFF;\n  --ds-icon-selected: #1868DB;\n  --ds-icon-brand: #1868DB;\n  --ds-icon-danger: #C9372C;\n  --ds-icon-warning: #E06C00;\n  --ds-icon-warning-inverse: #292A2E;\n  --ds-icon-success: #6A9A23;\n  --ds-icon-discovery: #AF59E1;\n  --ds-icon-information: #357DE8;\n  --ds-icon-subtlest: #6B6E76;\n  --ds-icon-subtle: #505258;\n  --ds-border: #0B120E24;\n  --ds-border-accent-lime: #6A9A23;\n  --ds-border-accent-red: #E2483D;\n  --ds-border-accent-orange: #E06C00;\n  --ds-border-accent-yellow: #B38600;\n  --ds-border-accent-green: #22A06B;\n  --ds-border-accent-teal: #2898BD;\n  --ds-border-accent-blue: #357DE8;\n  --ds-border-accent-purple: #AF59E1;\n  --ds-border-accent-magenta: #CD519D;\n  --ds-border-accent-gray: #7D818A;\n  --ds-border-disabled: #0515240F;\n  --ds-border-focused: #4688EC;\n  --ds-border-input: #8C8F97;\n  --ds-border-inverse: #FFFFFF;\n  --ds-border-selected: #1868DB;\n  --ds-border-brand: #1868DB;\n  --ds-border-danger: #E2483D;\n  --ds-border-warning: #E06C00;\n  --ds-border-success: #6A9A23;\n  --ds-border-discovery: #AF59E1;\n  --ds-border-information: #357DE8;\n  --ds-border-bold: #7D818A;\n  --ds-background-accent-lime-subtlest: #EFFFD6;\n  --ds-background-accent-lime-subtlest-hovered: #D3F1A7;\n  --ds-background-accent-lime-subtlest-pressed: #B3DF72;\n  --ds-background-accent-lime-subtler: #D3F1A7;\n  --ds-background-accent-lime-subtler-hovered: #B3DF72;\n  --ds-background-accent-lime-subtler-pressed: #94C748;\n  --ds-background-accent-lime-subtle: #94C748;\n  --ds-background-accent-lime-subtle-hovered: #B3DF72;\n  --ds-background-accent-lime-subtle-pressed: #D3F1A7;\n  --ds-background-accent-lime-bolder: #5B7F24;\n  --ds-background-accent-lime-bolder-hovered: #4C6B1F;\n  --ds-background-accent-lime-bolder-pressed: #37471F;\n  --ds-background-accent-red-subtlest: #FFECEB;\n  --ds-background-accent-red-subtlest-hovered: #FFD5D2;\n  --ds-background-accent-red-subtlest-pressed: #FD9891;\n  --ds-background-accent-red-subtler: #FFD5D2;\n  --ds-background-accent-red-subtler-hovered: #FD9891;\n  --ds-background-accent-red-subtler-pressed: #F87168;\n  --ds-background-accent-red-subtle: #F87168;\n  --ds-background-accent-red-subtle-hovered: #FD9891;\n  --ds-background-accent-red-subtle-pressed: #FFD5D2;\n  --ds-background-accent-red-bolder: #C9372C;\n  --ds-background-accent-red-bolder-hovered: #AE2E24;\n  --ds-background-accent-red-bolder-pressed: #5D1F1A;\n  --ds-background-accent-orange-subtlest: #FFF5DB;\n  --ds-background-accent-orange-subtlest-hovered: #FCE4A6;\n  --ds-background-accent-orange-subtlest-pressed: #FBC828;\n  --ds-background-accent-orange-subtler: #FCE4A6;\n  --ds-background-accent-orange-subtler-hovered: #FBC828;\n  --ds-background-accent-orange-subtler-pressed: #FCA700;\n  --ds-background-accent-orange-subtle: #FCA700;\n  --ds-background-accent-orange-subtle-hovered: #FBC828;\n  --ds-background-accent-orange-subtle-pressed: #FCE4A6;\n  --ds-background-accent-orange-bolder: #BD5B00;\n  --ds-background-accent-orange-bolder-hovered: #9E4C00;\n  --ds-background-accent-orange-bolder-pressed: #693200;\n  --ds-background-accent-yellow-subtlest: #FEF7C8;\n  --ds-background-accent-yellow-subtlest-hovered: #F5E989;\n  --ds-background-accent-yellow-subtlest-pressed: #EED12B;\n  --ds-background-accent-yellow-subtler: #F5E989;\n  --ds-background-accent-yellow-subtler-hovered: #EED12B;\n  --ds-background-accent-yellow-subtler-pressed: #DDB30E;\n  --ds-background-accent-yellow-subtle: #EED12B;\n  --ds-background-accent-yellow-subtle-hovered: #DDB30E;\n  --ds-background-accent-yellow-subtle-pressed: #CF9F02;\n  --ds-background-accent-yellow-bolder: #946F00;\n  --ds-background-accent-yellow-bolder-hovered: #7F5F01;\n  --ds-background-accent-yellow-bolder-pressed: #533F04;\n  --ds-background-accent-green-subtlest: #DCFFF1;\n  --ds-background-accent-green-subtlest-hovered: #BAF3DB;\n  --ds-background-accent-green-subtlest-pressed: #7EE2B8;\n  --ds-background-accent-green-subtler: #BAF3DB;\n  --ds-background-accent-green-subtler-hovered: #7EE2B8;\n  --ds-background-accent-green-subtler-pressed: #4BCE97;\n  --ds-background-accent-green-subtle: #4BCE97;\n  --ds-background-accent-green-subtle-hovered: #7EE2B8;\n  --ds-background-accent-green-subtle-pressed: #BAF3DB;\n  --ds-background-accent-green-bolder: #1F845A;\n  --ds-background-accent-green-bolder-hovered: #216E4E;\n  --ds-background-accent-green-bolder-pressed: #164B35;\n  --ds-background-accent-teal-subtlest: #E7F9FF;\n  --ds-background-accent-teal-subtlest-hovered: #C6EDFB;\n  --ds-background-accent-teal-subtlest-pressed: #9DD9EE;\n  --ds-background-accent-teal-subtler: #C6EDFB;\n  --ds-background-accent-teal-subtler-hovered: #9DD9EE;\n  --ds-background-accent-teal-subtler-pressed: #6CC3E0;\n  --ds-background-accent-teal-subtle: #6CC3E0;\n  --ds-background-accent-teal-subtle-hovered: #9DD9EE;\n  --ds-background-accent-teal-subtle-pressed: #C6EDFB;\n  --ds-background-accent-teal-bolder: #227D9B;\n  --ds-background-accent-teal-bolder-hovered: #206A83;\n  --ds-background-accent-teal-bolder-pressed: #164555;\n  --ds-background-accent-blue-subtlest: #E9F2FE;\n  --ds-background-accent-blue-subtlest-hovered: #CFE1FD;\n  --ds-background-accent-blue-subtlest-pressed: #8FB8F6;\n  --ds-background-accent-blue-subtler: #CFE1FD;\n  --ds-background-accent-blue-subtler-hovered: #8FB8F6;\n  --ds-background-accent-blue-subtler-pressed: #669DF1;\n  --ds-background-accent-blue-subtle: #669DF1;\n  --ds-background-accent-blue-subtle-hovered: #8FB8F6;\n  --ds-background-accent-blue-subtle-pressed: #CFE1FD;\n  --ds-background-accent-blue-bolder: #1868DB;\n  --ds-background-accent-blue-bolder-hovered: #1558BC;\n  --ds-background-accent-blue-bolder-pressed: #123263;\n  --ds-background-accent-purple-subtlest: #F8EEFE;\n  --ds-background-accent-purple-subtlest-hovered: #EED7FC;\n  --ds-background-accent-purple-subtlest-pressed: #D8A0F7;\n  --ds-background-accent-purple-subtler: #EED7FC;\n  --ds-background-accent-purple-subtler-hovered: #D8A0F7;\n  --ds-background-accent-purple-subtler-pressed: #C97CF4;\n  --ds-background-accent-purple-subtle: #C97CF4;\n  --ds-background-accent-purple-subtle-hovered: #D8A0F7;\n  --ds-background-accent-purple-subtle-pressed: #EED7FC;\n  --ds-background-accent-purple-bolder: #964AC0;\n  --ds-background-accent-purple-bolder-hovered: #803FA5;\n  --ds-background-accent-purple-bolder-pressed: #48245D;\n  --ds-background-accent-magenta-subtlest: #FFECF8;\n  --ds-background-accent-magenta-subtlest-hovered: #FDD0EC;\n  --ds-background-accent-magenta-subtlest-pressed: #F797D2;\n  --ds-background-accent-magenta-subtler: #FDD0EC;\n  --ds-background-accent-magenta-subtler-hovered: #F797D2;\n  --ds-background-accent-magenta-subtler-pressed: #E774BB;\n  --ds-background-accent-magenta-subtle: #E774BB;\n  --ds-background-accent-magenta-subtle-hovered: #F797D2;\n  --ds-background-accent-magenta-subtle-pressed: #FDD0EC;\n  --ds-background-accent-magenta-bolder: #AE4787;\n  --ds-background-accent-magenta-bolder-hovered: #943D73;\n  --ds-background-accent-magenta-bolder-pressed: #50253F;\n  --ds-background-accent-gray-subtlest: #F0F1F2;\n  --ds-background-accent-gray-subtlest-hovered: #DDDEE1;\n  --ds-background-accent-gray-subtlest-pressed: #B7B9BE;\n  --ds-background-accent-gray-subtler: #DDDEE1;\n  --ds-background-accent-gray-subtler-hovered: #B7B9BE;\n  --ds-background-accent-gray-subtler-pressed: #8C8F97;\n  --ds-background-accent-gray-subtle: #8C8F97;\n  --ds-background-accent-gray-subtle-hovered: #B7B9BE;\n  --ds-background-accent-gray-subtle-pressed: #DDDEE1;\n  --ds-background-accent-gray-bolder: #6B6E76;\n  --ds-background-accent-gray-bolder-hovered: #505258;\n  --ds-background-accent-gray-bolder-pressed: #3B3D42;\n  --ds-background-disabled: #17171708;\n  --ds-background-input: #FFFFFF;\n  --ds-background-input-hovered: #F8F8F8;\n  --ds-background-input-pressed: #FFFFFF;\n  --ds-background-inverse-subtle: #00000029;\n  --ds-background-inverse-subtle-hovered: #0000003D;\n  --ds-background-inverse-subtle-pressed: #00000052;\n  --ds-background-neutral: #0515240F;\n  --ds-background-neutral-hovered: #0B120E24;\n  --ds-background-neutral-pressed: #080F214A;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #0515240F;\n  --ds-background-neutral-subtle-pressed: #0B120E24;\n  --ds-background-neutral-bold: #292A2E;\n  --ds-background-neutral-bold-hovered: #3B3D42;\n  --ds-background-neutral-bold-pressed: #505258;\n  --ds-background-selected: #E9F2FE;\n  --ds-background-selected-hovered: #CFE1FD;\n  --ds-background-selected-pressed: #8FB8F6;\n  --ds-background-selected-bold: #1868DB;\n  --ds-background-selected-bold-hovered: #1558BC;\n  --ds-background-selected-bold-pressed: #123263;\n  --ds-background-brand-subtlest: #E9F2FE;\n  --ds-background-brand-subtlest-hovered: #CFE1FD;\n  --ds-background-brand-subtlest-pressed: #8FB8F6;\n  --ds-background-brand-bold: #1868DB;\n  --ds-background-brand-bold-hovered: #1558BC;\n  --ds-background-brand-bold-pressed: #123263;\n  --ds-background-brand-boldest: #1C2B42;\n  --ds-background-brand-boldest-hovered: #123263;\n  --ds-background-brand-boldest-pressed: #1558BC;\n  --ds-background-danger: #FFECEB;\n  --ds-background-danger-hovered: #FFD5D2;\n  --ds-background-danger-pressed: #FD9891;\n  --ds-background-danger-bold: #C9372C;\n  --ds-background-danger-bold-hovered: #AE2E24;\n  --ds-background-danger-bold-pressed: #5D1F1A;\n  --ds-background-warning: #FFF5DB;\n  --ds-background-warning-hovered: #FCE4A6;\n  --ds-background-warning-pressed: #FBC828;\n  --ds-background-warning-bold: #FBC828;\n  --ds-background-warning-bold-hovered: #FCA700;\n  --ds-background-warning-bold-pressed: #F68909;\n  --ds-background-success: #EFFFD6;\n  --ds-background-success-hovered: #D3F1A7;\n  --ds-background-success-pressed: #B3DF72;\n  --ds-background-success-bold: #5B7F24;\n  --ds-background-success-bold-hovered: #4C6B1F;\n  --ds-background-success-bold-pressed: #37471F;\n  --ds-background-discovery: #F8EEFE;\n  --ds-background-discovery-hovered: #EED7FC;\n  --ds-background-discovery-pressed: #D8A0F7;\n  --ds-background-discovery-bold: #964AC0;\n  --ds-background-discovery-bold-hovered: #803FA5;\n  --ds-background-discovery-bold-pressed: #48245D;\n  --ds-background-information: #E9F2FE;\n  --ds-background-information-hovered: #CFE1FD;\n  --ds-background-information-pressed: #8FB8F6;\n  --ds-background-information-bold: #1868DB;\n  --ds-background-information-bold-hovered: #1558BC;\n  --ds-background-information-bold-pressed: #123263;\n  --ds-blanket: #050C1F75;\n  --ds-blanket-selected: #388BFF14;\n  --ds-blanket-danger: #EF5C4814;\n  --ds-interaction-hovered: #00000029;\n  --ds-interaction-pressed: #00000052;\n  --ds-skeleton: #0515240F;\n  --ds-skeleton-subtle: #17171708;\n  --ds-chart-categorical-1: #357DE8;\n  --ds-chart-categorical-1-hovered: #1868DB;\n  --ds-chart-categorical-2: #82B536;\n  --ds-chart-categorical-2-hovered: #6A9A23;\n  --ds-chart-categorical-3: #BF63F3;\n  --ds-chart-categorical-3-hovered: #AF59E1;\n  --ds-chart-categorical-4: #F68909;\n  --ds-chart-categorical-4-hovered: #E06C00;\n  --ds-chart-categorical-5: #1558BC;\n  --ds-chart-categorical-5-hovered: #123263;\n  --ds-chart-categorical-6: #964AC0;\n  --ds-chart-categorical-6-hovered: #803FA5;\n  --ds-chart-categorical-7: #42B2D7;\n  --ds-chart-categorical-7-hovered: #2898BD;\n  --ds-chart-categorical-8: #BD5B00;\n  --ds-chart-categorical-8-hovered: #9E4C00;\n  --ds-chart-lime-bold: #6A9A23;\n  --ds-chart-lime-bold-hovered: #5B7F24;\n  --ds-chart-lime-bolder: #5B7F24;\n  --ds-chart-lime-bolder-hovered: #4C6B1F;\n  --ds-chart-lime-boldest: #4C6B1F;\n  --ds-chart-lime-boldest-hovered: #37471F;\n  --ds-chart-neutral: #8C8F97;\n  --ds-chart-neutral-hovered: #7D818A;\n  --ds-chart-red-bold: #F15B50;\n  --ds-chart-red-bold-hovered: #E2483D;\n  --ds-chart-red-bolder: #E2483D;\n  --ds-chart-red-bolder-hovered: #C9372C;\n  --ds-chart-red-boldest: #AE2E24;\n  --ds-chart-red-boldest-hovered: #5D1F1A;\n  --ds-chart-orange-bold: #E06C00;\n  --ds-chart-orange-bold-hovered: #BD5B00;\n  --ds-chart-orange-bolder: #BD5B00;\n  --ds-chart-orange-bolder-hovered: #9E4C00;\n  --ds-chart-orange-boldest: #9E4C00;\n  --ds-chart-orange-boldest-hovered: #693200;\n  --ds-chart-yellow-bold: #B38600;\n  --ds-chart-yellow-bold-hovered: #946F00;\n  --ds-chart-yellow-bolder: #946F00;\n  --ds-chart-yellow-bolder-hovered: #7F5F01;\n  --ds-chart-yellow-boldest: #7F5F01;\n  --ds-chart-yellow-boldest-hovered: #533F04;\n  --ds-chart-green-bold: #22A06B;\n  --ds-chart-green-bold-hovered: #1F845A;\n  --ds-chart-green-bolder: #1F845A;\n  --ds-chart-green-bolder-hovered: #216E4E;\n  --ds-chart-green-boldest: #216E4E;\n  --ds-chart-green-boldest-hovered: #164B35;\n  --ds-chart-teal-bold: #2898BD;\n  --ds-chart-teal-bold-hovered: #227D9B;\n  --ds-chart-teal-bolder: #227D9B;\n  --ds-chart-teal-bolder-hovered: #206A83;\n  --ds-chart-teal-boldest: #206A83;\n  --ds-chart-teal-boldest-hovered: #164555;\n  --ds-chart-blue-bold: #4688EC;\n  --ds-chart-blue-bold-hovered: #357DE8;\n  --ds-chart-blue-bolder: #357DE8;\n  --ds-chart-blue-bolder-hovered: #1868DB;\n  --ds-chart-blue-boldest: #1558BC;\n  --ds-chart-blue-boldest-hovered: #123263;\n  --ds-chart-purple-bold: #BF63F3;\n  --ds-chart-purple-bold-hovered: #AF59E1;\n  --ds-chart-purple-bolder: #AF59E1;\n  --ds-chart-purple-bolder-hovered: #964AC0;\n  --ds-chart-purple-boldest: #803FA5;\n  --ds-chart-purple-boldest-hovered: #48245D;\n  --ds-chart-magenta-bold: #DA62AC;\n  --ds-chart-magenta-bold-hovered: #CD519D;\n  --ds-chart-magenta-bolder: #CD519D;\n  --ds-chart-magenta-bolder-hovered: #AE4787;\n  --ds-chart-magenta-boldest: #943D73;\n  --ds-chart-magenta-boldest-hovered: #50253F;\n  --ds-chart-gray-bold: #8C8F97;\n  --ds-chart-gray-bold-hovered: #7D818A;\n  --ds-chart-gray-bolder: #7D818A;\n  --ds-chart-gray-bolder-hovered: #6B6E76;\n  --ds-chart-gray-boldest: #505258;\n  --ds-chart-gray-boldest-hovered: #3B3D42;\n  --ds-chart-brand: #357DE8;\n  --ds-chart-brand-hovered: #1868DB;\n  --ds-chart-danger: #E2483D;\n  --ds-chart-danger-hovered: #C9372C;\n  --ds-chart-danger-bold: #AE2E24;\n  --ds-chart-danger-bold-hovered: #5D1F1A;\n  --ds-chart-warning: #F68909;\n  --ds-chart-warning-hovered: #E06C00;\n  --ds-chart-warning-bold: #BD5B00;\n  --ds-chart-warning-bold-hovered: #9E4C00;\n  --ds-chart-success: #82B536;\n  --ds-chart-success-hovered: #6A9A23;\n  --ds-chart-success-bold: #5B7F24;\n  --ds-chart-success-bold-hovered: #4C6B1F;\n  --ds-chart-discovery: #BF63F3;\n  --ds-chart-discovery-hovered: #AF59E1;\n  --ds-chart-discovery-bold: #803FA5;\n  --ds-chart-discovery-bold-hovered: #48245D;\n  --ds-chart-information: #357DE8;\n  --ds-chart-information-hovered: #1868DB;\n  --ds-chart-information-bold: #1558BC;\n  --ds-chart-information-bold-hovered: #123263;\n  --ds-surface: #FFFFFF;\n  --ds-surface-hovered: #F0F1F2;\n  --ds-surface-pressed: #DDDEE1;\n  --ds-surface-overlay: #FFFFFF;\n  --ds-surface-overlay-hovered: #F0F1F2;\n  --ds-surface-overlay-pressed: #DDDEE1;\n  --ds-surface-raised: #FFFFFF;\n  --ds-surface-raised-hovered: #F0F1F2;\n  --ds-surface-raised-pressed: #DDDEE1;\n  --ds-surface-sunken: #F8F8F8;\n  --ds-shadow-overflow: 0px 0px 8px #1E1F2129, 0px 0px 1px #1E1F211F;\n  --ds-shadow-overflow-perimeter: #1E1F211f;\n  --ds-shadow-overflow-spread: #1E1F2129;\n  --ds-shadow-overlay: 0px 8px 12px #1E1F2126, 0px 0px 1px #1E1F214F;\n  --ds-shadow-raised: 0px 1px 1px #1E1F2140, 0px 0px 1px #1E1F214F;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n  --ds-elevation-surface-current: #FFFFFF;\n}\n";
 
   var atlassianLightBrandRefresh$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -5640,10 +11559,10 @@ var AP = (function () {
 
   /**
    * THIS FILE WAS CREATED VIA CODEGEN DO NOT MODIFY {@see http://go/af-codegen}
-   * @codegen <<SignedSource::0678a328ef2c86a4586191f72626cb51>>
+   * @codegen <<SignedSource::79c6a5e270639e09058c67c298dbdce4>>
    * @codegenCommand yarn build tokens
    */
-  var atlassianDarkBrandRefresh = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-text: #BFC1C4;\n  --ds-text-accent-lime: #B3DF72;\n  --ds-text-accent-lime-bolder: #D3F1A7;\n  --ds-text-accent-red: #FD9891;\n  --ds-text-accent-red-bolder: #FFD5D2;\n  --ds-text-accent-orange: #FBC828;\n  --ds-text-accent-orange-bolder: #FCE4A6;\n  --ds-text-accent-yellow: #EED12B;\n  --ds-text-accent-yellow-bolder: #F5E989;\n  --ds-text-accent-green: #7EE2B8;\n  --ds-text-accent-green-bolder: #BAF3DB;\n  --ds-text-accent-teal: #9DD9EE;\n  --ds-text-accent-teal-bolder: #C6EDFB;\n  --ds-text-accent-blue: #8FB8F6;\n  --ds-text-accent-blue-bolder: #CFE1FD;\n  --ds-text-accent-purple: #D8A0F7;\n  --ds-text-accent-purple-bolder: #EED7FC;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #A9ABAF;\n  --ds-text-accent-gray-bolder: #E2E3E4;\n  --ds-text-disabled: #E5E9F640;\n  --ds-text-inverse: #1F1F21;\n  --ds-text-selected: #669DF1;\n  --ds-text-brand: #669DF1;\n  --ds-text-danger: #FD9891;\n  --ds-text-warning: #FBC828;\n  --ds-text-warning-inverse: #1F1F21;\n  --ds-text-success: #B3DF72;\n  --ds-text-discovery: #D8A0F7;\n  --ds-text-information: #8FB8F6;\n  --ds-text-subtlest: #96999E;\n  --ds-text-subtle: #A9ABAF;\n  --ds-link: #669DF1;\n  --ds-link-pressed: #8FB8F6;\n  --ds-link-visited: #D8A0F7;\n  --ds-link-visited-pressed: #EED7FC;\n  --ds-icon: #CECFD2;\n  --ds-icon-accent-lime: #82B536;\n  --ds-icon-accent-red: #E2483D;\n  --ds-icon-accent-orange: #F68909;\n  --ds-icon-accent-yellow: #EED12B;\n  --ds-icon-accent-green: #2ABB7F;\n  --ds-icon-accent-teal: #42B2D7;\n  --ds-icon-accent-blue: #4688EC;\n  --ds-icon-accent-purple: #BF63F3;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #7E8188;\n  --ds-icon-disabled: #E5E9F640;\n  --ds-icon-inverse: #1F1F21;\n  --ds-icon-selected: #669DF1;\n  --ds-icon-brand: #669DF1;\n  --ds-icon-danger: #F15B50;\n  --ds-icon-warning: #FBC828;\n  --ds-icon-warning-inverse: #1F1F21;\n  --ds-icon-success: #B3DF72;\n  --ds-icon-discovery: #BF63F3;\n  --ds-icon-information: #4688EC;\n  --ds-icon-subtlest: #96999E;\n  --ds-icon-subtle: #A9ABAF;\n  --ds-border: #E3E4F21F;\n  --ds-border-accent-lime: #82B536;\n  --ds-border-accent-red: #F15B50;\n  --ds-border-accent-orange: #F68909;\n  --ds-border-accent-yellow: #CF9F02;\n  --ds-border-accent-green: #2ABB7F;\n  --ds-border-accent-teal: #42B2D7;\n  --ds-border-accent-blue: #4688EC;\n  --ds-border-accent-purple: #BF63F3;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #7E8188;\n  --ds-border-disabled: #CECED912;\n  --ds-border-focused: #8FB8F6;\n  --ds-border-input: #7E8188;\n  --ds-border-inverse: #18191A;\n  --ds-border-selected: #669DF1;\n  --ds-border-brand: #669DF1;\n  --ds-border-danger: #F15B50;\n  --ds-border-warning: #F68909;\n  --ds-border-success: #82B536;\n  --ds-border-discovery: #BF63F3;\n  --ds-border-information: #4688EC;\n  --ds-border-bold: #7E8188;\n  --ds-background-accent-lime-subtlest: #28311B;\n  --ds-background-accent-lime-subtlest-hovered: #37471F;\n  --ds-background-accent-lime-subtlest-pressed: #4C6B1F;\n  --ds-background-accent-lime-subtler: #37471F;\n  --ds-background-accent-lime-subtler-hovered: #4C6B1F;\n  --ds-background-accent-lime-subtler-pressed: #5B7F24;\n  --ds-background-accent-lime-subtle: #4C6B1F;\n  --ds-background-accent-lime-subtle-hovered: #37471F;\n  --ds-background-accent-lime-subtle-pressed: #28311B;\n  --ds-background-accent-lime-bolder: #94C748;\n  --ds-background-accent-lime-bolder-hovered: #B3DF72;\n  --ds-background-accent-lime-bolder-pressed: #D3F1A7;\n  --ds-background-accent-red-subtlest: #42221F;\n  --ds-background-accent-red-subtlest-hovered: #5D1F1A;\n  --ds-background-accent-red-subtlest-pressed: #AE2E24;\n  --ds-background-accent-red-subtler: #5D1F1A;\n  --ds-background-accent-red-subtler-hovered: #AE2E24;\n  --ds-background-accent-red-subtler-pressed: #C9372C;\n  --ds-background-accent-red-subtle: #AE2E24;\n  --ds-background-accent-red-subtle-hovered: #5D1F1A;\n  --ds-background-accent-red-subtle-pressed: #42221F;\n  --ds-background-accent-red-bolder: #F87168;\n  --ds-background-accent-red-bolder-hovered: #FD9891;\n  --ds-background-accent-red-bolder-pressed: #FFD5D2;\n  --ds-background-accent-orange-subtlest: #3A2C1F;\n  --ds-background-accent-orange-subtlest-hovered: #693200;\n  --ds-background-accent-orange-subtlest-pressed: #9E4C00;\n  --ds-background-accent-orange-subtler: #693200;\n  --ds-background-accent-orange-subtler-hovered: #9E4C00;\n  --ds-background-accent-orange-subtler-pressed: #BD5B00;\n  --ds-background-accent-orange-subtle: #9E4C00;\n  --ds-background-accent-orange-subtle-hovered: #693200;\n  --ds-background-accent-orange-subtle-pressed: #3A2C1F;\n  --ds-background-accent-orange-bolder: #FCA700;\n  --ds-background-accent-orange-bolder-hovered: #FBC828;\n  --ds-background-accent-orange-bolder-pressed: #FCE4A6;\n  --ds-background-accent-yellow-subtlest: #332E1B;\n  --ds-background-accent-yellow-subtlest-hovered: #533F04;\n  --ds-background-accent-yellow-subtlest-pressed: #7F5F01;\n  --ds-background-accent-yellow-subtler: #533F04;\n  --ds-background-accent-yellow-subtler-hovered: #7F5F01;\n  --ds-background-accent-yellow-subtler-pressed: #946F00;\n  --ds-background-accent-yellow-subtle: #7F5F01;\n  --ds-background-accent-yellow-subtle-hovered: #533F04;\n  --ds-background-accent-yellow-subtle-pressed: #332E1B;\n  --ds-background-accent-yellow-bolder: #DDB30E;\n  --ds-background-accent-yellow-bolder-hovered: #EED12B;\n  --ds-background-accent-yellow-bolder-pressed: #F5E989;\n  --ds-background-accent-green-subtlest: #1C3329;\n  --ds-background-accent-green-subtlest-hovered: #164B35;\n  --ds-background-accent-green-subtlest-pressed: #216E4E;\n  --ds-background-accent-green-subtler: #164B35;\n  --ds-background-accent-green-subtler-hovered: #216E4E;\n  --ds-background-accent-green-subtler-pressed: #1F845A;\n  --ds-background-accent-green-subtle: #216E4E;\n  --ds-background-accent-green-subtle-hovered: #164B35;\n  --ds-background-accent-green-subtle-pressed: #1C3329;\n  --ds-background-accent-green-bolder: #4BCE97;\n  --ds-background-accent-green-bolder-hovered: #7EE2B8;\n  --ds-background-accent-green-bolder-pressed: #BAF3DB;\n  --ds-background-accent-teal-subtlest: #1E3137;\n  --ds-background-accent-teal-subtlest-hovered: #164555;\n  --ds-background-accent-teal-subtlest-pressed: #206A83;\n  --ds-background-accent-teal-subtler: #164555;\n  --ds-background-accent-teal-subtler-hovered: #206A83;\n  --ds-background-accent-teal-subtler-pressed: #227D9B;\n  --ds-background-accent-teal-subtle: #206A83;\n  --ds-background-accent-teal-subtle-hovered: #164555;\n  --ds-background-accent-teal-subtle-pressed: #1E3137;\n  --ds-background-accent-teal-bolder: #6CC3E0;\n  --ds-background-accent-teal-bolder-hovered: #9DD9EE;\n  --ds-background-accent-teal-bolder-pressed: #C6EDFB;\n  --ds-background-accent-blue-subtlest: #1C2B42;\n  --ds-background-accent-blue-subtlest-hovered: #123263;\n  --ds-background-accent-blue-subtlest-pressed: #1558BC;\n  --ds-background-accent-blue-subtler: #123263;\n  --ds-background-accent-blue-subtler-hovered: #1558BC;\n  --ds-background-accent-blue-subtler-pressed: #1868DB;\n  --ds-background-accent-blue-subtle: #1558BC;\n  --ds-background-accent-blue-subtle-hovered: #123263;\n  --ds-background-accent-blue-subtle-pressed: #1C2B42;\n  --ds-background-accent-blue-bolder: #669DF1;\n  --ds-background-accent-blue-bolder-hovered: #8FB8F6;\n  --ds-background-accent-blue-bolder-pressed: #CFE1FD;\n  --ds-background-accent-purple-subtlest: #35243F;\n  --ds-background-accent-purple-subtlest-hovered: #48245D;\n  --ds-background-accent-purple-subtlest-pressed: #803FA5;\n  --ds-background-accent-purple-subtler: #48245D;\n  --ds-background-accent-purple-subtler-hovered: #803FA5;\n  --ds-background-accent-purple-subtler-pressed: #964AC0;\n  --ds-background-accent-purple-subtle: #803FA5;\n  --ds-background-accent-purple-subtle-hovered: #48245D;\n  --ds-background-accent-purple-subtle-pressed: #35243F;\n  --ds-background-accent-purple-bolder: #C97CF4;\n  --ds-background-accent-purple-bolder-hovered: #D8A0F7;\n  --ds-background-accent-purple-bolder-pressed: #EED7FC;\n  --ds-background-accent-magenta-subtlest: #3D2232;\n  --ds-background-accent-magenta-subtlest-hovered: #50253F;\n  --ds-background-accent-magenta-subtlest-pressed: #943D73;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtler-hovered: #943D73;\n  --ds-background-accent-magenta-subtler-pressed: #AE4787;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-subtle-hovered: #50253F;\n  --ds-background-accent-magenta-subtle-pressed: #3D2232;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-magenta-bolder-hovered: #F797D2;\n  --ds-background-accent-magenta-bolder-pressed: #FDD0EC;\n  --ds-background-accent-gray-subtlest: #303134;\n  --ds-background-accent-gray-subtlest-hovered: #3D3F43;\n  --ds-background-accent-gray-subtlest-pressed: #4B4D51;\n  --ds-background-accent-gray-subtler: #4B4D51;\n  --ds-background-accent-gray-subtler-hovered: #63666B;\n  --ds-background-accent-gray-subtler-pressed: #7E8188;\n  --ds-background-accent-gray-subtle: #63666B;\n  --ds-background-accent-gray-subtle-hovered: #4B4D51;\n  --ds-background-accent-gray-subtle-pressed: #3D3F43;\n  --ds-background-accent-gray-bolder: #96999E;\n  --ds-background-accent-gray-bolder-hovered: #A9ABAF;\n  --ds-background-accent-gray-bolder-pressed: #BFC1C4;\n  --ds-background-disabled: #BDBDBD0A;\n  --ds-background-input: #242528;\n  --ds-background-input-hovered: #2B2C2F;\n  --ds-background-input-pressed: #242528;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #CECED912;\n  --ds-background-neutral-hovered: #E3E4F21F;\n  --ds-background-neutral-pressed: #E5E9F640;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #CECED912;\n  --ds-background-neutral-subtle-pressed: #E3E4F21F;\n  --ds-background-neutral-bold: #CECFD2;\n  --ds-background-neutral-bold-hovered: #BFC1C4;\n  --ds-background-neutral-bold-pressed: #A9ABAF;\n  --ds-background-selected: #1C2B42;\n  --ds-background-selected-hovered: #123263;\n  --ds-background-selected-pressed: #1558BC;\n  --ds-background-selected-bold: #669DF1;\n  --ds-background-selected-bold-hovered: #8FB8F6;\n  --ds-background-selected-bold-pressed: #CFE1FD;\n  --ds-background-brand-subtlest: #1C2B42;\n  --ds-background-brand-subtlest-hovered: #123263;\n  --ds-background-brand-subtlest-pressed: #1558BC;\n  --ds-background-brand-bold: #669DF1;\n  --ds-background-brand-bold-hovered: #8FB8F6;\n  --ds-background-brand-bold-pressed: #CFE1FD;\n  --ds-background-brand-boldest: #E9F2FE;\n  --ds-background-brand-boldest-hovered: #CFE1FD;\n  --ds-background-brand-boldest-pressed: #8FB8F6;\n  --ds-background-danger: #42221F;\n  --ds-background-danger-hovered: #5D1F1A;\n  --ds-background-danger-pressed: #AE2E24;\n  --ds-background-danger-bold: #F87168;\n  --ds-background-danger-bold-hovered: #FD9891;\n  --ds-background-danger-bold-pressed: #FFD5D2;\n  --ds-background-warning: #3A2C1F;\n  --ds-background-warning-hovered: #693200;\n  --ds-background-warning-pressed: #9E4C00;\n  --ds-background-warning-bold: #FBC828;\n  --ds-background-warning-bold-hovered: #FCA700;\n  --ds-background-warning-bold-pressed: #F68909;\n  --ds-background-success: #28311B;\n  --ds-background-success-hovered: #37471F;\n  --ds-background-success-pressed: #4C6B1F;\n  --ds-background-success-bold: #94C748;\n  --ds-background-success-bold-hovered: #B3DF72;\n  --ds-background-success-bold-pressed: #D3F1A7;\n  --ds-background-discovery: #35243F;\n  --ds-background-discovery-hovered: #48245D;\n  --ds-background-discovery-pressed: #803FA5;\n  --ds-background-discovery-bold: #C97CF4;\n  --ds-background-discovery-bold-hovered: #D8A0F7;\n  --ds-background-discovery-bold-pressed: #EED7FC;\n  --ds-background-information: #1C2B42;\n  --ds-background-information-hovered: #123263;\n  --ds-background-information-pressed: #1558BC;\n  --ds-background-information-bold: #669DF1;\n  --ds-background-information-bold-hovered: #8FB8F6;\n  --ds-background-information-bold-pressed: #CFE1FD;\n  --ds-blanket: #10121499;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #CECED912;\n  --ds-skeleton-subtle: #BDBDBD0A;\n  --ds-chart-categorical-1: #2898BD;\n  --ds-chart-categorical-1-hovered: #42B2D7;\n  --ds-chart-categorical-2: #D8A0F7;\n  --ds-chart-categorical-2-hovered: #EED7FC;\n  --ds-chart-categorical-3: #E06C00;\n  --ds-chart-categorical-3-hovered: #F68909;\n  --ds-chart-categorical-4: #F797D2;\n  --ds-chart-categorical-4-hovered: #FDD0EC;\n  --ds-chart-categorical-5: #CFE1FD;\n  --ds-chart-categorical-5-hovered: #E9F2FE;\n  --ds-chart-categorical-6: #AF59E1;\n  --ds-chart-categorical-6-hovered: #BF63F3;\n  --ds-chart-categorical-7: #FDD0EC;\n  --ds-chart-categorical-7-hovered: #FFECF8;\n  --ds-chart-categorical-8: #FBC828;\n  --ds-chart-categorical-8-hovered: #FCE4A6;\n  --ds-chart-lime-bold: #82B536;\n  --ds-chart-lime-bold-hovered: #94C748;\n  --ds-chart-lime-bolder: #94C748;\n  --ds-chart-lime-bolder-hovered: #B3DF72;\n  --ds-chart-lime-boldest: #B3DF72;\n  --ds-chart-lime-boldest-hovered: #D3F1A7;\n  --ds-chart-neutral: #7E8188;\n  --ds-chart-neutral-hovered: #96999E;\n  --ds-chart-red-bold: #E2483D;\n  --ds-chart-red-bold-hovered: #F15B50;\n  --ds-chart-red-bolder: #F15B50;\n  --ds-chart-red-bolder-hovered: #F87168;\n  --ds-chart-red-boldest: #FD9891;\n  --ds-chart-red-boldest-hovered: #FFD5D2;\n  --ds-chart-orange-bold: #F68909;\n  --ds-chart-orange-bold-hovered: #FCA700;\n  --ds-chart-orange-bolder: #FCA700;\n  --ds-chart-orange-bolder-hovered: #FBC828;\n  --ds-chart-orange-boldest: #FBC828;\n  --ds-chart-orange-boldest-hovered: #FCE4A6;\n  --ds-chart-yellow-bold: #CF9F02;\n  --ds-chart-yellow-bold-hovered: #DDB30E;\n  --ds-chart-yellow-bolder: #DDB30E;\n  --ds-chart-yellow-bolder-hovered: #EED12B;\n  --ds-chart-yellow-boldest: #EED12B;\n  --ds-chart-yellow-boldest-hovered: #F5E989;\n  --ds-chart-green-bold: #2ABB7F;\n  --ds-chart-green-bold-hovered: #4BCE97;\n  --ds-chart-green-bolder: #4BCE97;\n  --ds-chart-green-bolder-hovered: #7EE2B8;\n  --ds-chart-green-boldest: #7EE2B8;\n  --ds-chart-green-boldest-hovered: #BAF3DB;\n  --ds-chart-teal-bold: #42B2D7;\n  --ds-chart-teal-bold-hovered: #6CC3E0;\n  --ds-chart-teal-bolder: #6CC3E0;\n  --ds-chart-teal-bolder-hovered: #9DD9EE;\n  --ds-chart-teal-boldest: #9DD9EE;\n  --ds-chart-teal-boldest-hovered: #C6EDFB;\n  --ds-chart-blue-bold: #357DE8;\n  --ds-chart-blue-bold-hovered: #4688EC;\n  --ds-chart-blue-bolder: #4688EC;\n  --ds-chart-blue-bolder-hovered: #669DF1;\n  --ds-chart-blue-boldest: #8FB8F6;\n  --ds-chart-blue-boldest-hovered: #CFE1FD;\n  --ds-chart-purple-bold: #AF59E1;\n  --ds-chart-purple-bold-hovered: #BF63F3;\n  --ds-chart-purple-bolder: #BF63F3;\n  --ds-chart-purple-bolder-hovered: #C97CF4;\n  --ds-chart-purple-boldest: #D8A0F7;\n  --ds-chart-purple-boldest-hovered: #EED7FC;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #7E8188;\n  --ds-chart-gray-bold-hovered: #96999E;\n  --ds-chart-gray-bolder: #96999E;\n  --ds-chart-gray-bolder-hovered: #A9ABAF;\n  --ds-chart-gray-boldest: #A9ABAF;\n  --ds-chart-gray-boldest-hovered: #BFC1C4;\n  --ds-chart-brand: #4688EC;\n  --ds-chart-brand-hovered: #669DF1;\n  --ds-chart-danger: #E2483D;\n  --ds-chart-danger-hovered: #F15B50;\n  --ds-chart-danger-bold: #FD9891;\n  --ds-chart-danger-bold-hovered: #FFD5D2;\n  --ds-chart-warning: #FCA700;\n  --ds-chart-warning-hovered: #FBC828;\n  --ds-chart-warning-bold: #FCE4A6;\n  --ds-chart-warning-bold-hovered: #FFF5DB;\n  --ds-chart-success: #82B536;\n  --ds-chart-success-hovered: #94C748;\n  --ds-chart-success-bold: #B3DF72;\n  --ds-chart-success-bold-hovered: #D3F1A7;\n  --ds-chart-discovery: #AF59E1;\n  --ds-chart-discovery-hovered: #BF63F3;\n  --ds-chart-discovery-bold: #D8A0F7;\n  --ds-chart-discovery-bold-hovered: #EED7FC;\n  --ds-chart-information: #357DE8;\n  --ds-chart-information-hovered: #4688EC;\n  --ds-chart-information-bold: #8FB8F6;\n  --ds-chart-information-bold-hovered: #CFE1FD;\n  --ds-surface: #1F1F21;\n  --ds-surface-hovered: #242528;\n  --ds-surface-pressed: #2B2C2F;\n  --ds-surface-overlay: #2B2C2F;\n  --ds-surface-overlay-hovered: #303134;\n  --ds-surface-overlay-pressed: #3D3F43;\n  --ds-surface-raised: #242528;\n  --ds-surface-raised-hovered: #2B2C2F;\n  --ds-surface-raised-pressed: #303134;\n  --ds-surface-sunken: #18191A;\n  --ds-shadow-overflow: 0px 0px 12px #0304048F, 0px 0px 1px #03040480;\n  --ds-shadow-overflow-perimeter: #03040480;\n  --ds-shadow-overflow-spread: #0304048f;\n  --ds-shadow-overlay: 0px 0px 0px 1px #39424a, 0px 8px 12px #0104045C, 0px 0px 1px 1px #01040480;\n  --ds-shadow-raised: 0px 0px 0px 1px #00000000, 0px 1px 1px #01040480, 0px 0px 1px #01040480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n  --ds-elevation-surface-current: #1F1F21;\n}\n";
+  var atlassianDarkBrandRefresh = "\nhtml[data-color-mode=\"light\"][data-theme~=\"light:dark\"],\nhtml[data-color-mode=\"dark\"][data-theme~=\"dark:dark\"] {\n  color-scheme: dark;\n  --ds-text: #BFC1C4;\n  --ds-text-accent-lime: #B3DF72;\n  --ds-text-accent-lime-bolder: #D3F1A7;\n  --ds-text-accent-red: #FD9891;\n  --ds-text-accent-red-bolder: #FFD5D2;\n  --ds-text-accent-orange: #FBC828;\n  --ds-text-accent-orange-bolder: #FCE4A6;\n  --ds-text-accent-yellow: #EED12B;\n  --ds-text-accent-yellow-bolder: #F5E989;\n  --ds-text-accent-green: #7EE2B8;\n  --ds-text-accent-green-bolder: #BAF3DB;\n  --ds-text-accent-teal: #9DD9EE;\n  --ds-text-accent-teal-bolder: #C6EDFB;\n  --ds-text-accent-blue: #8FB8F6;\n  --ds-text-accent-blue-bolder: #CFE1FD;\n  --ds-text-accent-purple: #D8A0F7;\n  --ds-text-accent-purple-bolder: #EED7FC;\n  --ds-text-accent-magenta: #F797D2;\n  --ds-text-accent-magenta-bolder: #FDD0EC;\n  --ds-text-accent-gray: #A9ABAF;\n  --ds-text-accent-gray-bolder: #E2E3E4;\n  --ds-text-disabled: #E5E9F640;\n  --ds-text-inverse: #1F1F21;\n  --ds-text-selected: #669DF1;\n  --ds-text-brand: #669DF1;\n  --ds-text-danger: #FD9891;\n  --ds-text-warning: #FBC828;\n  --ds-text-warning-inverse: #1F1F21;\n  --ds-text-success: #B3DF72;\n  --ds-text-discovery: #D8A0F7;\n  --ds-text-information: #8FB8F6;\n  --ds-text-subtlest: #96999E;\n  --ds-text-subtle: #A9ABAF;\n  --ds-link: #669DF1;\n  --ds-link-pressed: #8FB8F6;\n  --ds-link-visited: #D8A0F7;\n  --ds-link-visited-pressed: #EED7FC;\n  --ds-icon: #CECFD2;\n  --ds-icon-accent-lime: #82B536;\n  --ds-icon-accent-red: #E2483D;\n  --ds-icon-accent-orange: #F68909;\n  --ds-icon-accent-yellow: #EED12B;\n  --ds-icon-accent-green: #2ABB7F;\n  --ds-icon-accent-teal: #42B2D7;\n  --ds-icon-accent-blue: #4688EC;\n  --ds-icon-accent-purple: #BF63F3;\n  --ds-icon-accent-magenta: #DA62AC;\n  --ds-icon-accent-gray: #7E8188;\n  --ds-icon-disabled: #E5E9F640;\n  --ds-icon-inverse: #1F1F21;\n  --ds-icon-selected: #669DF1;\n  --ds-icon-brand: #669DF1;\n  --ds-icon-danger: #F15B50;\n  --ds-icon-warning: #FBC828;\n  --ds-icon-warning-inverse: #1F1F21;\n  --ds-icon-success: #B3DF72;\n  --ds-icon-discovery: #BF63F3;\n  --ds-icon-information: #4688EC;\n  --ds-icon-subtlest: #96999E;\n  --ds-icon-subtle: #A9ABAF;\n  --ds-border: #E3E4F21F;\n  --ds-border-accent-lime: #82B536;\n  --ds-border-accent-red: #F15B50;\n  --ds-border-accent-orange: #F68909;\n  --ds-border-accent-yellow: #CF9F02;\n  --ds-border-accent-green: #2ABB7F;\n  --ds-border-accent-teal: #42B2D7;\n  --ds-border-accent-blue: #4688EC;\n  --ds-border-accent-purple: #BF63F3;\n  --ds-border-accent-magenta: #DA62AC;\n  --ds-border-accent-gray: #7E8188;\n  --ds-border-disabled: #CECED912;\n  --ds-border-focused: #8FB8F6;\n  --ds-border-input: #7E8188;\n  --ds-border-inverse: #18191A;\n  --ds-border-selected: #669DF1;\n  --ds-border-brand: #669DF1;\n  --ds-border-danger: #F15B50;\n  --ds-border-warning: #F68909;\n  --ds-border-success: #82B536;\n  --ds-border-discovery: #BF63F3;\n  --ds-border-information: #4688EC;\n  --ds-border-bold: #7E8188;\n  --ds-background-accent-lime-subtlest: #28311B;\n  --ds-background-accent-lime-subtlest-hovered: #37471F;\n  --ds-background-accent-lime-subtlest-pressed: #4C6B1F;\n  --ds-background-accent-lime-subtler: #37471F;\n  --ds-background-accent-lime-subtler-hovered: #4C6B1F;\n  --ds-background-accent-lime-subtler-pressed: #5B7F24;\n  --ds-background-accent-lime-subtle: #4C6B1F;\n  --ds-background-accent-lime-subtle-hovered: #37471F;\n  --ds-background-accent-lime-subtle-pressed: #28311B;\n  --ds-background-accent-lime-bolder: #94C748;\n  --ds-background-accent-lime-bolder-hovered: #B3DF72;\n  --ds-background-accent-lime-bolder-pressed: #D3F1A7;\n  --ds-background-accent-red-subtlest: #42221F;\n  --ds-background-accent-red-subtlest-hovered: #5D1F1A;\n  --ds-background-accent-red-subtlest-pressed: #AE2E24;\n  --ds-background-accent-red-subtler: #5D1F1A;\n  --ds-background-accent-red-subtler-hovered: #AE2E24;\n  --ds-background-accent-red-subtler-pressed: #C9372C;\n  --ds-background-accent-red-subtle: #AE2E24;\n  --ds-background-accent-red-subtle-hovered: #5D1F1A;\n  --ds-background-accent-red-subtle-pressed: #42221F;\n  --ds-background-accent-red-bolder: #F87168;\n  --ds-background-accent-red-bolder-hovered: #FD9891;\n  --ds-background-accent-red-bolder-pressed: #FFD5D2;\n  --ds-background-accent-orange-subtlest: #3A2C1F;\n  --ds-background-accent-orange-subtlest-hovered: #693200;\n  --ds-background-accent-orange-subtlest-pressed: #9E4C00;\n  --ds-background-accent-orange-subtler: #693200;\n  --ds-background-accent-orange-subtler-hovered: #9E4C00;\n  --ds-background-accent-orange-subtler-pressed: #BD5B00;\n  --ds-background-accent-orange-subtle: #9E4C00;\n  --ds-background-accent-orange-subtle-hovered: #693200;\n  --ds-background-accent-orange-subtle-pressed: #3A2C1F;\n  --ds-background-accent-orange-bolder: #FCA700;\n  --ds-background-accent-orange-bolder-hovered: #FBC828;\n  --ds-background-accent-orange-bolder-pressed: #FCE4A6;\n  --ds-background-accent-yellow-subtlest: #332E1B;\n  --ds-background-accent-yellow-subtlest-hovered: #533F04;\n  --ds-background-accent-yellow-subtlest-pressed: #7F5F01;\n  --ds-background-accent-yellow-subtler: #533F04;\n  --ds-background-accent-yellow-subtler-hovered: #7F5F01;\n  --ds-background-accent-yellow-subtler-pressed: #946F00;\n  --ds-background-accent-yellow-subtle: #7F5F01;\n  --ds-background-accent-yellow-subtle-hovered: #533F04;\n  --ds-background-accent-yellow-subtle-pressed: #332E1B;\n  --ds-background-accent-yellow-bolder: #DDB30E;\n  --ds-background-accent-yellow-bolder-hovered: #EED12B;\n  --ds-background-accent-yellow-bolder-pressed: #F5E989;\n  --ds-background-accent-green-subtlest: #1C3329;\n  --ds-background-accent-green-subtlest-hovered: #164B35;\n  --ds-background-accent-green-subtlest-pressed: #216E4E;\n  --ds-background-accent-green-subtler: #164B35;\n  --ds-background-accent-green-subtler-hovered: #216E4E;\n  --ds-background-accent-green-subtler-pressed: #1F845A;\n  --ds-background-accent-green-subtle: #216E4E;\n  --ds-background-accent-green-subtle-hovered: #164B35;\n  --ds-background-accent-green-subtle-pressed: #1C3329;\n  --ds-background-accent-green-bolder: #4BCE97;\n  --ds-background-accent-green-bolder-hovered: #7EE2B8;\n  --ds-background-accent-green-bolder-pressed: #BAF3DB;\n  --ds-background-accent-teal-subtlest: #1E3137;\n  --ds-background-accent-teal-subtlest-hovered: #164555;\n  --ds-background-accent-teal-subtlest-pressed: #206A83;\n  --ds-background-accent-teal-subtler: #164555;\n  --ds-background-accent-teal-subtler-hovered: #206A83;\n  --ds-background-accent-teal-subtler-pressed: #227D9B;\n  --ds-background-accent-teal-subtle: #206A83;\n  --ds-background-accent-teal-subtle-hovered: #164555;\n  --ds-background-accent-teal-subtle-pressed: #1E3137;\n  --ds-background-accent-teal-bolder: #6CC3E0;\n  --ds-background-accent-teal-bolder-hovered: #9DD9EE;\n  --ds-background-accent-teal-bolder-pressed: #C6EDFB;\n  --ds-background-accent-blue-subtlest: #1C2B42;\n  --ds-background-accent-blue-subtlest-hovered: #123263;\n  --ds-background-accent-blue-subtlest-pressed: #1558BC;\n  --ds-background-accent-blue-subtler: #123263;\n  --ds-background-accent-blue-subtler-hovered: #1558BC;\n  --ds-background-accent-blue-subtler-pressed: #1868DB;\n  --ds-background-accent-blue-subtle: #1558BC;\n  --ds-background-accent-blue-subtle-hovered: #123263;\n  --ds-background-accent-blue-subtle-pressed: #1C2B42;\n  --ds-background-accent-blue-bolder: #669DF1;\n  --ds-background-accent-blue-bolder-hovered: #8FB8F6;\n  --ds-background-accent-blue-bolder-pressed: #CFE1FD;\n  --ds-background-accent-purple-subtlest: #35243F;\n  --ds-background-accent-purple-subtlest-hovered: #48245D;\n  --ds-background-accent-purple-subtlest-pressed: #803FA5;\n  --ds-background-accent-purple-subtler: #48245D;\n  --ds-background-accent-purple-subtler-hovered: #803FA5;\n  --ds-background-accent-purple-subtler-pressed: #964AC0;\n  --ds-background-accent-purple-subtle: #803FA5;\n  --ds-background-accent-purple-subtle-hovered: #48245D;\n  --ds-background-accent-purple-subtle-pressed: #35243F;\n  --ds-background-accent-purple-bolder: #C97CF4;\n  --ds-background-accent-purple-bolder-hovered: #D8A0F7;\n  --ds-background-accent-purple-bolder-pressed: #EED7FC;\n  --ds-background-accent-magenta-subtlest: #3D2232;\n  --ds-background-accent-magenta-subtlest-hovered: #50253F;\n  --ds-background-accent-magenta-subtlest-pressed: #943D73;\n  --ds-background-accent-magenta-subtler: #50253F;\n  --ds-background-accent-magenta-subtler-hovered: #943D73;\n  --ds-background-accent-magenta-subtler-pressed: #AE4787;\n  --ds-background-accent-magenta-subtle: #943D73;\n  --ds-background-accent-magenta-subtle-hovered: #50253F;\n  --ds-background-accent-magenta-subtle-pressed: #3D2232;\n  --ds-background-accent-magenta-bolder: #E774BB;\n  --ds-background-accent-magenta-bolder-hovered: #F797D2;\n  --ds-background-accent-magenta-bolder-pressed: #FDD0EC;\n  --ds-background-accent-gray-subtlest: #303134;\n  --ds-background-accent-gray-subtlest-hovered: #3D3F43;\n  --ds-background-accent-gray-subtlest-pressed: #4B4D51;\n  --ds-background-accent-gray-subtler: #4B4D51;\n  --ds-background-accent-gray-subtler-hovered: #63666B;\n  --ds-background-accent-gray-subtler-pressed: #7E8188;\n  --ds-background-accent-gray-subtle: #63666B;\n  --ds-background-accent-gray-subtle-hovered: #4B4D51;\n  --ds-background-accent-gray-subtle-pressed: #3D3F43;\n  --ds-background-accent-gray-bolder: #96999E;\n  --ds-background-accent-gray-bolder-hovered: #A9ABAF;\n  --ds-background-accent-gray-bolder-pressed: #BFC1C4;\n  --ds-background-disabled: #BDBDBD0A;\n  --ds-background-input: #242528;\n  --ds-background-input-hovered: #2B2C2F;\n  --ds-background-input-pressed: #242528;\n  --ds-background-inverse-subtle: #FFFFFF29;\n  --ds-background-inverse-subtle-hovered: #FFFFFF3D;\n  --ds-background-inverse-subtle-pressed: #FFFFFF52;\n  --ds-background-neutral: #CECED912;\n  --ds-background-neutral-hovered: #E3E4F21F;\n  --ds-background-neutral-pressed: #E5E9F640;\n  --ds-background-neutral-subtle: #00000000;\n  --ds-background-neutral-subtle-hovered: #CECED912;\n  --ds-background-neutral-subtle-pressed: #E3E4F21F;\n  --ds-background-neutral-bold: #CECFD2;\n  --ds-background-neutral-bold-hovered: #BFC1C4;\n  --ds-background-neutral-bold-pressed: #A9ABAF;\n  --ds-background-selected: #1C2B42;\n  --ds-background-selected-hovered: #123263;\n  --ds-background-selected-pressed: #1558BC;\n  --ds-background-selected-bold: #669DF1;\n  --ds-background-selected-bold-hovered: #8FB8F6;\n  --ds-background-selected-bold-pressed: #CFE1FD;\n  --ds-background-brand-subtlest: #1C2B42;\n  --ds-background-brand-subtlest-hovered: #123263;\n  --ds-background-brand-subtlest-pressed: #1558BC;\n  --ds-background-brand-bold: #669DF1;\n  --ds-background-brand-bold-hovered: #8FB8F6;\n  --ds-background-brand-bold-pressed: #CFE1FD;\n  --ds-background-brand-boldest: #E9F2FE;\n  --ds-background-brand-boldest-hovered: #CFE1FD;\n  --ds-background-brand-boldest-pressed: #8FB8F6;\n  --ds-background-danger: #42221F;\n  --ds-background-danger-hovered: #5D1F1A;\n  --ds-background-danger-pressed: #AE2E24;\n  --ds-background-danger-bold: #F87168;\n  --ds-background-danger-bold-hovered: #FD9891;\n  --ds-background-danger-bold-pressed: #FFD5D2;\n  --ds-background-warning: #3A2C1F;\n  --ds-background-warning-hovered: #693200;\n  --ds-background-warning-pressed: #9E4C00;\n  --ds-background-warning-bold: #FBC828;\n  --ds-background-warning-bold-hovered: #FCA700;\n  --ds-background-warning-bold-pressed: #F68909;\n  --ds-background-success: #28311B;\n  --ds-background-success-hovered: #37471F;\n  --ds-background-success-pressed: #4C6B1F;\n  --ds-background-success-bold: #94C748;\n  --ds-background-success-bold-hovered: #B3DF72;\n  --ds-background-success-bold-pressed: #D3F1A7;\n  --ds-background-discovery: #35243F;\n  --ds-background-discovery-hovered: #48245D;\n  --ds-background-discovery-pressed: #803FA5;\n  --ds-background-discovery-bold: #C97CF4;\n  --ds-background-discovery-bold-hovered: #D8A0F7;\n  --ds-background-discovery-bold-pressed: #EED7FC;\n  --ds-background-information: #1C2B42;\n  --ds-background-information-hovered: #123263;\n  --ds-background-information-pressed: #1558BC;\n  --ds-background-information-bold: #669DF1;\n  --ds-background-information-bold-hovered: #8FB8F6;\n  --ds-background-information-bold-pressed: #CFE1FD;\n  --ds-blanket: #10121499;\n  --ds-blanket-selected: #1D7AFC14;\n  --ds-blanket-danger: #E3493514;\n  --ds-interaction-hovered: #ffffff33;\n  --ds-interaction-pressed: #ffffff5c;\n  --ds-skeleton: #CECED912;\n  --ds-skeleton-subtle: #BDBDBD0A;\n  --ds-chart-categorical-1: #4688EC;\n  --ds-chart-categorical-1-hovered: #669DF1;\n  --ds-chart-categorical-2: #94C748;\n  --ds-chart-categorical-2-hovered: #B3DF72;\n  --ds-chart-categorical-3: #C97CF4;\n  --ds-chart-categorical-3-hovered: #D8A0F7;\n  --ds-chart-categorical-4: #FCA700;\n  --ds-chart-categorical-4-hovered: #FBC828;\n  --ds-chart-categorical-5: #1558BC;\n  --ds-chart-categorical-5-hovered: #1868DB;\n  --ds-chart-categorical-6: #964AC0;\n  --ds-chart-categorical-6-hovered: #AF59E1;\n  --ds-chart-categorical-7: #42B2D7;\n  --ds-chart-categorical-7-hovered: #6CC3E0;\n  --ds-chart-categorical-8: #E06C00;\n  --ds-chart-categorical-8-hovered: #F68909;\n  --ds-chart-lime-bold: #82B536;\n  --ds-chart-lime-bold-hovered: #94C748;\n  --ds-chart-lime-bolder: #94C748;\n  --ds-chart-lime-bolder-hovered: #B3DF72;\n  --ds-chart-lime-boldest: #B3DF72;\n  --ds-chart-lime-boldest-hovered: #D3F1A7;\n  --ds-chart-neutral: #7E8188;\n  --ds-chart-neutral-hovered: #96999E;\n  --ds-chart-red-bold: #E2483D;\n  --ds-chart-red-bold-hovered: #F15B50;\n  --ds-chart-red-bolder: #F15B50;\n  --ds-chart-red-bolder-hovered: #F87168;\n  --ds-chart-red-boldest: #FD9891;\n  --ds-chart-red-boldest-hovered: #FFD5D2;\n  --ds-chart-orange-bold: #F68909;\n  --ds-chart-orange-bold-hovered: #FCA700;\n  --ds-chart-orange-bolder: #FCA700;\n  --ds-chart-orange-bolder-hovered: #FBC828;\n  --ds-chart-orange-boldest: #FBC828;\n  --ds-chart-orange-boldest-hovered: #FCE4A6;\n  --ds-chart-yellow-bold: #CF9F02;\n  --ds-chart-yellow-bold-hovered: #DDB30E;\n  --ds-chart-yellow-bolder: #DDB30E;\n  --ds-chart-yellow-bolder-hovered: #EED12B;\n  --ds-chart-yellow-boldest: #EED12B;\n  --ds-chart-yellow-boldest-hovered: #F5E989;\n  --ds-chart-green-bold: #2ABB7F;\n  --ds-chart-green-bold-hovered: #4BCE97;\n  --ds-chart-green-bolder: #4BCE97;\n  --ds-chart-green-bolder-hovered: #7EE2B8;\n  --ds-chart-green-boldest: #7EE2B8;\n  --ds-chart-green-boldest-hovered: #BAF3DB;\n  --ds-chart-teal-bold: #42B2D7;\n  --ds-chart-teal-bold-hovered: #6CC3E0;\n  --ds-chart-teal-bolder: #6CC3E0;\n  --ds-chart-teal-bolder-hovered: #9DD9EE;\n  --ds-chart-teal-boldest: #9DD9EE;\n  --ds-chart-teal-boldest-hovered: #C6EDFB;\n  --ds-chart-blue-bold: #357DE8;\n  --ds-chart-blue-bold-hovered: #4688EC;\n  --ds-chart-blue-bolder: #4688EC;\n  --ds-chart-blue-bolder-hovered: #669DF1;\n  --ds-chart-blue-boldest: #8FB8F6;\n  --ds-chart-blue-boldest-hovered: #CFE1FD;\n  --ds-chart-purple-bold: #AF59E1;\n  --ds-chart-purple-bold-hovered: #BF63F3;\n  --ds-chart-purple-bolder: #BF63F3;\n  --ds-chart-purple-bolder-hovered: #C97CF4;\n  --ds-chart-purple-boldest: #D8A0F7;\n  --ds-chart-purple-boldest-hovered: #EED7FC;\n  --ds-chart-magenta-bold: #CD519D;\n  --ds-chart-magenta-bold-hovered: #DA62AC;\n  --ds-chart-magenta-bolder: #DA62AC;\n  --ds-chart-magenta-bolder-hovered: #E774BB;\n  --ds-chart-magenta-boldest: #F797D2;\n  --ds-chart-magenta-boldest-hovered: #FDD0EC;\n  --ds-chart-gray-bold: #7E8188;\n  --ds-chart-gray-bold-hovered: #96999E;\n  --ds-chart-gray-bolder: #96999E;\n  --ds-chart-gray-bolder-hovered: #A9ABAF;\n  --ds-chart-gray-boldest: #A9ABAF;\n  --ds-chart-gray-boldest-hovered: #BFC1C4;\n  --ds-chart-brand: #4688EC;\n  --ds-chart-brand-hovered: #669DF1;\n  --ds-chart-danger: #E2483D;\n  --ds-chart-danger-hovered: #F15B50;\n  --ds-chart-danger-bold: #F87168;\n  --ds-chart-danger-bold-hovered: #FD9891;\n  --ds-chart-warning: #F68909;\n  --ds-chart-warning-hovered: #FCA700;\n  --ds-chart-warning-bold: #FBC828;\n  --ds-chart-warning-bold-hovered: #FCE4A6;\n  --ds-chart-success: #82B536;\n  --ds-chart-success-hovered: #94C748;\n  --ds-chart-success-bold: #B3DF72;\n  --ds-chart-success-bold-hovered: #D3F1A7;\n  --ds-chart-discovery: #BF63F3;\n  --ds-chart-discovery-hovered: #C97CF4;\n  --ds-chart-discovery-bold: #D8A0F7;\n  --ds-chart-discovery-bold-hovered: #EED7FC;\n  --ds-chart-information: #4688EC;\n  --ds-chart-information-hovered: #669DF1;\n  --ds-chart-information-bold: #8FB8F6;\n  --ds-chart-information-bold-hovered: #CFE1FD;\n  --ds-surface: #1F1F21;\n  --ds-surface-hovered: #242528;\n  --ds-surface-pressed: #2B2C2F;\n  --ds-surface-overlay: #2B2C2F;\n  --ds-surface-overlay-hovered: #303134;\n  --ds-surface-overlay-pressed: #3D3F43;\n  --ds-surface-raised: #242528;\n  --ds-surface-raised-hovered: #2B2C2F;\n  --ds-surface-raised-pressed: #303134;\n  --ds-surface-sunken: #18191A;\n  --ds-shadow-overflow: 0px 0px 12px #0104048F, 0px 0px 1px #01040480;\n  --ds-shadow-overflow-perimeter: #01040480;\n  --ds-shadow-overflow-spread: #0104048f;\n  --ds-shadow-overlay: 0px 0px 0px 1px #BDBDBD1F, 0px 8px 12px #0104045C, 0px 0px 1px 1px #01040480;\n  --ds-shadow-raised: 0px 0px 0px 1px #00000000, 0px 1px 1px #01040480, 0px 0px 1px #01040480;\n  --ds-opacity-disabled: 0.4;\n  --ds-opacity-loading: 0.2;\n  --ds-UNSAFE-transparent: transparent;\n  --ds-elevation-surface-current: #1F1F21;\n}\n";
 
   var atlassianDarkBrandRefresh$1 = /*#__PURE__*/Object.freeze({
     __proto__: null,
@@ -6127,7 +12046,7 @@ var AP = (function () {
     }
   }
 
-  var _class2;
+  var _ViewingConditions;
 
   /**
    * A color system built using CAM16 hue and chroma, and L* from
@@ -6160,7 +12079,7 @@ var AP = (function () {
       this.internalTone = lstarFromArgb(argb);
       this.argb = argb;
     }
-    _createClass(Hct, [{
+    return _createClass(Hct, [{
       key: "toInt",
       value: function toInt() {
         return this.argb;
@@ -6282,7 +12201,6 @@ var AP = (function () {
         return new Hct(argb);
       }
     }]);
-    return Hct;
   }();
 
   /**
@@ -6341,7 +12259,7 @@ var AP = (function () {
      * a*, b*, or jstar, astar, bstar in code. CAM16-UCS is included in the CAM16
      * specification, and is used to measure distances between colors.
      */
-    _createClass(Cam16, [{
+    return _createClass(Cam16, [{
       key: "distance",
       value: function distance(other) {
         var dJ = this.jstar - other.jstar;
@@ -6637,7 +12555,6 @@ var AP = (function () {
         return new Cam16(hue, C, J, Q, M, s, jstar, astar, bstar);
       }
     }]);
-    return Cam16;
   }(); // This file is automatically generated. Do not modify it.
   // material_color_utilities is designed to have a consistent API across
   // platforms and modular components that can be moved around easily. Using a
@@ -6651,7 +12568,7 @@ var AP = (function () {
     function HctSolver() {
       _classCallCheck(this, HctSolver);
     }
-    _createClass(HctSolver, null, [{
+    return _createClass(HctSolver, null, [{
       key: "sanitizeRadians",
       value:
       /**
@@ -7042,7 +12959,6 @@ var AP = (function () {
         return Cam16.fromInt(HctSolver.solveToInt(hueDegrees, chroma, lstar));
       }
     }]);
-    return HctSolver;
   }();
   _defineProperty(HctSolver, "SCALED_DISCOUNT_FROM_LINRGB", [[0.001200833568784504, 0.002389694492170889, 0.0002795742885861124], [0.0005891086651375999, 0.0029785502573438758, 0.0003270666104008398], [0.00010146692491640572, 0.0005364214359186694, 0.0032979401770712076]]);
   _defineProperty(HctSolver, "LINRGB_FROM_SCALED_DISCOUNT", [[1373.2198709594231, -1100.4251190754821, -7.278681089101213], [-271.815969077903, 559.6580465940733, -32.46047482791194], [1.9622899599665666, -57.173814538844006, 308.7233197812385]]);
@@ -7069,7 +12985,7 @@ var AP = (function () {
       this.fLRoot = fLRoot;
       this.z = z;
     }
-    _createClass(ViewingConditions, null, [{
+    return _createClass(ViewingConditions, null, [{
       key: "make",
       value:
       /**
@@ -7124,13 +13040,12 @@ var AP = (function () {
         return new ViewingConditions(n, aw, nbb, ncb, c, nc, rgbD, fl, Math.pow(fl, 0.25), z);
       }
     }]);
-    return ViewingConditions;
   }();
-  _class2 = ViewingConditions;
+  _ViewingConditions = ViewingConditions;
   /**
    * sRGB-like viewing conditions.
    */
-  _defineProperty(ViewingConditions, "DEFAULT", _class2.make());
+  _defineProperty(ViewingConditions, "DEFAULT", _ViewingConditions.make());
 
   /**
    * Utility methods for calculating contrast given two colors, or calculating a
@@ -7148,7 +13063,7 @@ var AP = (function () {
     function Contrast() {
       _classCallCheck(this, Contrast);
     }
-    _createClass(Contrast, null, [{
+    return _createClass(Contrast, null, [{
       key: "ratioOfTones",
       value:
       /**
@@ -7278,7 +13193,6 @@ var AP = (function () {
         return darkerSafe < 0.0 ? 0.0 : darkerSafe;
       }
     }]);
-    return Contrast;
   }();
 
   function ownKeys(e, r) {
