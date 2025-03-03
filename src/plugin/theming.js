@@ -1,5 +1,31 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
+import { getBooleanFeatureFlagIframe } from './featureFlag';
+
+function appendGenericStyle(rel, href, as, type, crossOrigin) {
+  const link = document.createElement('link');
+  if (rel) {
+    link.rel = rel;
+  }
+
+  if (href) {
+    link.href = href;
+  }
+
+  if (as) {
+    link.as = as;
+  }
+
+  if (type) {
+    link.type = type;
+  }
+
+  if (crossOrigin) {
+    link.crossOrigin = crossOrigin
+  }
+
+  document.head.appendChild(link);
+}
 
 function appendStyle(id, url, attr = 'theme') {
   const link = document.createElement('link');
@@ -69,6 +95,40 @@ See https://developer.atlassian.com/platform/marketplace/security-requirements/#
 
 }
 
+function preloadWebFonts() {
+  if (!getBooleanFeatureFlagIframe('acjs_new_font')) {
+    return;
+  }
+
+  const fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net'
+  const woffUrl = `${fontRoot}/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2`
+  const cssUrl = `${fontRoot}/assets/font-rules/v3/atlassian-fonts.css`
+
+  if (!document.querySelector(`link[href="${fontRoot}"]`)) {
+    appendGenericStyle('preconnect', fontRoot);
+  }
+
+  if (!document.querySelector(`link[href="${woffUrl}"]`)) {
+    appendGenericStyle(
+      'preload',
+      woffUrl,
+      'font',
+      'font/woff2',
+      'true'
+    )
+  }
+
+  if (!document.querySelector(`link[href="${cssUrl}"]`)) {
+    appendGenericStyle(
+      'preload stylesheet',
+      cssUrl,
+      'style',
+      null,
+      'true'
+    )
+  }
+}
+
 const Theming = {
   isThemingEnabled: false,
   forceNoCleanup: false,
@@ -77,6 +137,7 @@ const Theming = {
     Theming.isThemingEnabled = true;
     Theming.forceNoCleanup = data.forceNoCleanup || false;
     registerCSPViolationHandler()
+    preloadWebFonts();
     await Theming.onThemeChanged(data);
     if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
       window.AP.theming._finishedInitTheming();
@@ -90,9 +151,17 @@ const Theming = {
 
     const newTheme = data.initialTheme || data.newTheme;
 
+    if (getBooleanFeatureFlagIframe('acjs_new_font')) {
+      newTheme.typography = 'typography-refreshed'
+    }
+
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
-        await setTheme({ colorMode: 'light' });
+        let theme = { colorMode: 'light' }
+        if (getBooleanFeatureFlagIframe('acjs_new_font')) {
+          theme.typography = 'typography-refreshed'
+        }
+        await setTheme(theme);
         removeSurface();
         return;
       }
