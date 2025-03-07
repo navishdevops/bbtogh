@@ -25,6 +25,10 @@ function build(entryModule, distModule, options) {
 
   return rollup.rollup({
     input: entryModule,
+    external: [
+      '@statsig/client-core',
+      '@statsig/js-client',
+    ],
     plugins: [
       {
         name: 'output-theme-css',

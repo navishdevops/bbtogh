@@ -1,8 +1,8 @@
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-  typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory());
-})(this, (function () { 'use strict';
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@statsig/js-client'), require('@statsig/client-core')) :
+  typeof define === 'function' && define.amd ? define(['@statsig/js-client', '@statsig/client-core'], factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory(global.jsClient, global.clientCore));
+})(this, (function (jsClient, clientCore) { 'use strict';
 
   function _extends() {
     _extends = Object.assign ? Object.assign.bind() : function (target) {
@@ -2466,23 +2466,6 @@
     }
   };
 
-  var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
-
-  function getAugmentedNamespace(n) {
-  	if (n.__esModule) return n;
-  	var a = Object.defineProperty({}, '__esModule', {value: true});
-  	Object.keys(n).forEach(function (k) {
-  		var d = Object.getOwnPropertyDescriptor(n, k);
-  		Object.defineProperty(a, k, d.get ? d : {
-  			enumerable: true,
-  			get: function () {
-  				return n[k];
-  			}
-  		});
-  	});
-  	return a;
-  }
-
   var queryString = {};
 
   var strictUriEncode = function (str) {
@@ -3081,12 +3064,10 @@
   }(queryString));
 
   var toByteArray_1 = toByteArray;
-  var lookup = [];
   var revLookup = [];
   var Arr = typeof Uint8Array !== 'undefined' ? Uint8Array : Array;
   var code = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
   for (var i = 0, len = code.length; i < len; ++i) {
-    lookup[i] = code[i];
     revLookup[code.charCodeAt(i)] = i;
   }
 
@@ -3420,19 +3401,19 @@
     }
   }
 
-  function _arrayLikeToArray$3(arr, len) {
+  function _arrayLikeToArray$2(arr, len) {
     if (len == null || len > arr.length) len = arr.length;
     for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
     return arr2;
   }
 
-  function _unsupportedIterableToArray$3(o, minLen) {
+  function _unsupportedIterableToArray$2(o, minLen) {
     if (!o) return;
-    if (typeof o === "string") return _arrayLikeToArray$3(o, minLen);
+    if (typeof o === "string") return _arrayLikeToArray$2(o, minLen);
     var n = Object.prototype.toString.call(o).slice(8, -1);
     if (n === "Object" && o.constructor) n = o.constructor.name;
     if (n === "Map" || n === "Set") return Array.from(o);
-    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$3(o, minLen);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$2(o, minLen);
   }
 
   function _nonIterableRest() {
@@ -3440,7 +3421,7 @@
   }
 
   function _slicedToArray(arr, i) {
-    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$3(arr, i) || _nonIterableRest();
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray$2(arr, i) || _nonIterableRest();
   }
 
   function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
@@ -3482,11 +3463,11 @@
   function _typeof(o) {
     "@babel/helpers - typeof";
 
-    return (module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return module.exports = _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
       return typeof o;
     } : function (o) {
       return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, module.exports.__esModule = true, module.exports["default"] = module.exports), _typeof(o);
+    }, module.exports.__esModule = true, module.exports["default"] = module.exports, _typeof(o);
   }
   module.exports = _typeof, module.exports.__esModule = true, module.exports["default"] = module.exports;
   }(_typeof));
@@ -3814,3459 +3795,6 @@
       Function("r", "regeneratorRuntime = r")(runtime);
     }
   }
-
-  var src$1 = {};
-
-  function _assertThisInitialized(self) {
-    if (self === void 0) {
-      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-    }
-    return self;
-  }
-
-  function _createForOfIteratorHelperLoose$1(o, allowArrayLike) { var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"]; if (it) return (it = it.call(o)).next.bind(it); if (Array.isArray(o) || (it = _unsupportedIterableToArray$2(o)) || allowArrayLike && o && typeof o.length === "number") { if (it) o = it; var i = 0; return function () { if (i >= o.length) return { done: true }; return { done: false, value: o[i++] }; }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-  function _unsupportedIterableToArray$2(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray$2(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray$2(o, minLen); }
-  function _arrayLikeToArray$2(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
-  var __awaiter$5 = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var client_core_1 = require("@statsig/client-core");
-  var EvaluationStore_1 = require("./EvaluationStore");
-  var Network_1 = require("./Network");
-  var ParamStoreGetterFactory_1 = require("./ParamStoreGetterFactory");
-  var StatsigEvaluationsDataAdapter_1 = require("./StatsigEvaluationsDataAdapter");
-  var StatsigClient = /*#__PURE__*/function (_client_core_1$Statsi) {
-    _inheritsLoose(StatsigClient, _client_core_1$Statsi);
-    /**
-     * Retrieves an instance of the StatsigClient based on the provided SDK key.
-     *  If no SDK key is provided, the method returns the most recently created instance of the StatsigClient.
-     *  The method ensures that each unique SDK key corresponds to a single instance of StatsigClient, effectively implementing a singleton pattern for each key.
-     *
-     * @param {string} [sdkKey] - Optional. The SDK key used to identify a specific instance of the StatsigClient. If omitted, the method returns the last created instance.
-     * @returns {StatsigClient|undefined} Returns the StatsigClient instance associated with the given SDK key, or undefined if no instance is associated with the key or if no key is provided and no instances exist.
-     */
-    StatsigClient.instance = function instance(sdkKey) {
-      var instance = (0, client_core_1._getStatsigGlobal)().instance(sdkKey);
-      if (instance instanceof StatsigClient) {
-        return instance;
-      }
-      client_core_1.Log.warn((0, client_core_1._isServerEnv)() ? 'StatsigClient.instance is not supported in server environments' : 'Unable to find StatsigClient instance');
-      return new StatsigClient(sdkKey !== null && sdkKey !== void 0 ? sdkKey : '', {});
-    }
-    /**
-     * StatsigClient constructor
-     *
-     * @param {string} sdkKey A Statsig client SDK key. eg "client-xyz123..."
-     * @param {StatsigUser} user StatsigUser object containing various attributes related to a user.
-     * @param {StatsigOptions | null} options StatsigOptions, used to customize the behavior of the SDK.
-     */;
-    function StatsigClient(sdkKey, user, options) {
-      var _this;
-      if (options === void 0) {
-        options = null;
-      }
-      var _a, _b;
-      client_core_1.SDKType._setClientType(sdkKey, 'javascript-client');
-      var network = new Network_1.default(options, function (e) {
-        _this.$emt(e);
-      });
-      _this = _client_core_1$Statsi.call(this, sdkKey, (_a = options === null || options === void 0 ? void 0 : options.dataAdapter) !== null && _a !== void 0 ? _a : new StatsigEvaluationsDataAdapter_1.StatsigEvaluationsDataAdapter(), network, options) || this;
-      /**
-       * Retrieves the value of a feature gate for the current user, represented as a {@link FeatureGate} object.
-       *
-       * @param {string} name - The name of the feature gate to retrieve.
-       * @param {FeatureGateEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-       * @returns {FeatureGate} - The {@link FeatureGate} object representing the gate's current evaluation results for the user.
-       */
-      _this.getFeatureGate = _this._memoize(client_core_1.MemoPrefix._gate, _this._getFeatureGateImpl.bind(_assertThisInitialized(_this)));
-      /**
-       * Retrieves the value of a dynamic config for the current user.
-       *
-       * @param {string} name The name of the dynamic config to get.
-       * @param {DynamicConfigEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-       * @returns {DynamicConfig} - The {@link DynamicConfig} object representing the dynamic configs's current evaluation results for the user.
-       */
-      _this.getDynamicConfig = _this._memoize(client_core_1.MemoPrefix._dynamicConfig, _this._getDynamicConfigImpl.bind(_assertThisInitialized(_this)));
-      /**
-       * Retrieves the value of a experiment for the current user.
-       *
-       * @param {string} name The name of the experiment to get.
-       * @param {ExperimentEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-       * @returns {Experiment} - The {@link Experiment} object representing the experiments's current evaluation results for the user.
-       */
-      _this.getExperiment = _this._memoize(client_core_1.MemoPrefix._experiment, _this._getExperimentImpl.bind(_assertThisInitialized(_this)));
-      /**
-       * Retrieves the value of a layer for the current user.
-       *
-       * @param {string} name The name of the layer to get.
-       * @param {LayerEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-       * @returns {Layer} - The {@link Layer} object representing the layers's current evaluation results for the user.
-       */
-      _this.getLayer = _this._memoize(client_core_1.MemoPrefix._layer, _this._getLayerImpl.bind(_assertThisInitialized(_this)));
-      /**
-       * Retrieves the value of a parameter store for the current user.
-       *
-       * @param {string} name The name of the parameter store to get.
-       * @param {ParameterStoreEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-       * @returns {ParameterStore} - The {@link ParameterStore} object representing the parameter store's current mappings for the user.
-       */
-      _this.getParameterStore = _this._memoize(client_core_1.MemoPrefix._paramStore, _this._getParameterStoreImpl.bind(_assertThisInitialized(_this)));
-      _this._store = new EvaluationStore_1.default(sdkKey);
-      _this._network = network;
-      _this._user = _this._configureUser(user, options);
-      var plugins = (_b = options === null || options === void 0 ? void 0 : options.plugins) !== null && _b !== void 0 ? _b : [];
-      for (var _iterator = _createForOfIteratorHelperLoose$1(plugins), _step; !(_step = _iterator()).done;) {
-        var plugin = _step.value;
-        plugin.bind(_assertThisInitialized(_this));
-      }
-      return _this;
-    }
-    /**
-     * Initializes the StatsigClient using cached values. This method sets up the client synchronously by utilizing previously cached values.
-     * After initialization, cache values are updated in the background for future use, either in subsequent sessions or when `updateUser` is called.
-     * This is useful for quickly starting with the last-known-good configurations while refreshing data to keep settings up-to-date.
-     *
-     * @see {@link initializeAsync} for the asynchronous version of this method.
-     */
-    var _proto = StatsigClient.prototype;
-    _proto.initializeSync = function initializeSync(options) {
-      var _a;
-      if (this.loadingStatus !== 'Uninitialized') {
-        return (0, client_core_1.createUpdateDetails)(true, this._store.getSource(), -1, null, null, ['MultipleInitializations'].concat((_a = this._store.getWarnings()) !== null && _a !== void 0 ? _a : []));
-      }
-      this._logger.start();
-      return this.updateUserSync(this._user, options);
-    }
-    /**
-     * Initializes the StatsigClient asynchronously by first using cached values and then updating to the latest values from the network.
-     * Once the network values are fetched, they replace the existing cached values. If this method's promise is not awaited,
-     * there might be a transition from cached to network values during the session, which can affect consistency.
-     * This method is useful when it's acceptable to begin with potentially stale data and switch to the latest configuration as it becomes available.
-     *
-     * @param {AsyncUpdateOptions} [options] - Optional. Additional options to customize the method call.
-     * @returns {Promise<void>} A promise that resolves once the client is fully initialized with the latest values from the network or a timeout (if set) is hit.
-     * @see {@link initializeSync} for the synchronous version of this method.
-     */;
-    _proto.initializeAsync = function initializeAsync(options) {
-      return __awaiter$5(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-        return regenerator.wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              if (!this._initializePromise) {
-                _context.next = 2;
-                break;
-              }
-              return _context.abrupt("return", this._initializePromise);
-            case 2:
-              this._initializePromise = this._initializeAsyncImpl(options);
-              return _context.abrupt("return", this._initializePromise);
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, this);
-      }));
-    }
-    /**
-     * Synchronously updates the user in the Statsig client and switches the internal state to use cached values for the newly specified user.
-     * After the initial switch to cached values, this method updates these values in the background, preparing them for future sessions or subsequent calls to updateUser.
-     * This method ensures the client is quickly ready with available data.
-     *
-     * @param {StatsigUser} user - The new StatsigUser for which the client should update its internal state.
-     * @see {@link updateUserAsync} for the asynchronous version of this method.
-     */;
-    _proto.updateUserSync = function updateUserSync(user, options) {
-      var _a;
-      var startTime = performance.now();
-      var warnings = [].concat((_a = this._store.getWarnings()) !== null && _a !== void 0 ? _a : []);
-      this._resetForUser(user);
-      var result = this.dataAdapter.getDataSync(this._user);
-      if (result == null) {
-        warnings.push('NoCachedValues');
-      }
-      this._store.setValues(result, this._user);
-      this._finalizeUpdate(result);
-      var disable = options === null || options === void 0 ? void 0 : options.disableBackgroundCacheRefresh;
-      if (disable === true || disable == null && (result === null || result === void 0 ? void 0 : result.source) === 'Bootstrap') {
-        return (0, client_core_1.createUpdateDetails)(true, this._store.getSource(), performance.now() - startTime, this._errorBoundary.getLastSeenErrorAndReset(), this._network.getLastUsedInitUrlAndReset(), warnings);
-      }
-      this._runPostUpdate(result !== null && result !== void 0 ? result : null, this._user);
-      return (0, client_core_1.createUpdateDetails)(true, this._store.getSource(), performance.now() - startTime, this._errorBoundary.getLastSeenErrorAndReset(), this._network.getLastUsedInitUrlAndReset(), warnings);
-    }
-    /**
-     * Asynchronously updates the user in the Statsig client by initially using cached values and then fetching the latest values from the network.
-     * When the latest values are fetched, they replace the cached values. If the promise returned by this method is not awaited,
-     * the client's state may shift from cached to updated network values during the session, potentially affecting consistency.
-     * This method is best used in scenarios where up-to-date configuration is critical and initial delays are acceptable.
-     *
-     * @param {StatsigUser} user - The new StatsigUser for which the client should update its internal state.
-     * @param {AsyncUpdateOptions} [options] - Optional. Additional options to customize the method call.
-     * @returns {Promise<void>} A promise that resolves once the client is fully updated with the latest values from the network or a timeout (if set) is hit.
-     * @see {@link updateUserSync} for the synchronous version of this method.
-     */;
-    _proto.updateUserAsync = function updateUserAsync(user, options) {
-      return __awaiter$5(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee2() {
-        var initiator, result, isUsingNetworkValues, initDuration;
-        return regenerator.wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              this._resetForUser(user);
-              initiator = this._user;
-              client_core_1.Diagnostics._markInitOverallStart(this._sdkKey);
-              result = this.dataAdapter.getDataSync(initiator);
-              this._store.setValues(result, this._user);
-              this._setStatus('Loading', result);
-              _context2.next = 8;
-              return this.dataAdapter.getDataAsync(result, initiator, options);
-            case 8:
-              result = _context2.sent;
-              if (!(initiator !== this._user)) {
-                _context2.next = 11;
-                break;
-              }
-              return _context2.abrupt("return", (0, client_core_1.createUpdateDetails)(false, this._store.getSource(), -1, new Error('User changed during update'), this._network.getLastUsedInitUrlAndReset()));
-            case 11:
-              isUsingNetworkValues = false;
-              if (result != null) {
-                client_core_1.Diagnostics._markInitProcessStart(this._sdkKey);
-                isUsingNetworkValues = this._store.setValues(result, this._user);
-                client_core_1.Diagnostics._markInitProcessEnd(this._sdkKey, {
-                  success: isUsingNetworkValues
-                });
-              }
-              this._finalizeUpdate(result);
-              if (!isUsingNetworkValues) {
-                this._errorBoundary.attachErrorIfNoneExists(client_core_1.UPDATE_DETAIL_ERROR_MESSAGES.NO_NETWORK_DATA);
-                this.$emt({
-                  name: 'initialization_failure'
-                });
-              }
-              client_core_1.Diagnostics._markInitOverallEnd(this._sdkKey, isUsingNetworkValues, this._store.getCurrentSourceDetails());
-              initDuration = client_core_1.Diagnostics._enqueueDiagnosticsEvent(this._user, this._logger, this._sdkKey, this._options);
-              return _context2.abrupt("return", (0, client_core_1.createUpdateDetails)(isUsingNetworkValues, this._store.getSource(), initDuration, this._errorBoundary.getLastSeenErrorAndReset(), this._network.getLastUsedInitUrlAndReset(), this._store.getWarnings()));
-            case 18:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, this);
-      }));
-    }
-    /**
-     * Retrieves a synchronous context containing data currently being used by the SDK. Represented as a {@link PrecomputedEvaluationsContext} object.
-     *
-     * @returns {PrecomputedEvaluationsContext} The current synchronous context for the this StatsigClient instance.
-     */;
-    _proto.getContext = function getContext() {
-      return {
-        sdkKey: this._sdkKey,
-        options: this._options,
-        values: this._store.getValues(),
-        user: JSON.parse(JSON.stringify(this._user)),
-        errorBoundary: this._errorBoundary,
-        session: client_core_1.StatsigSession.get(this._sdkKey),
-        stableID: client_core_1.StableID.get(this._sdkKey)
-      };
-    }
-    /**
-     * Retrieves the value of a feature gate for the current user, represented as a simple boolean.
-     *
-     * @param {string} name - The name of the feature gate to retrieve.
-     * @param {FeatureGateEvaluationOptions} [options] - Optional. Additional options to customize the method call.
-     * @returns {boolean} - The boolean value representing the gate's current evaluation results for the user.
-     */;
-    _proto.checkGate = function checkGate(name, options) {
-      return this.getFeatureGate(name, options).value;
-    }
-    /**
-     * Logs an event to the internal logging system. This function allows logging by either passing a fully formed event object or by specifying the event name with optional value and metadata.
-     *
-     * @param {StatsigEvent|string} eventOrName - The event object conforming to the StatsigEvent interface, or the name of the event as a string.
-     * @param {string|number} value - Optional. The value associated with the event, which can be a string or a number. This parameter is ignored if the first parameter is a StatsigEvent object.
-     * @param {Record<string, string>} metadata - Optional. A key-value record containing metadata about the event. This is also ignored if the first parameter is an event object.
-     */;
-    _proto.logEvent = function logEvent(eventOrName, value, metadata) {
-      var event = typeof eventOrName === 'string' ? {
-        eventName: eventOrName,
-        value: value,
-        metadata: metadata
-      } : eventOrName;
-      this._logger.enqueue(Object.assign(Object.assign({}, event), {
-        user: this._user,
-        time: Date.now()
-      }));
-    };
-    _proto._primeReadyRipcord = function _primeReadyRipcord() {
-      var _this2 = this;
-      this.$on('error', function () {
-        _this2.loadingStatus === 'Loading' && _this2._finalizeUpdate(null);
-      });
-    };
-    _proto._initializeAsyncImpl = function _initializeAsyncImpl(options) {
-      return __awaiter$5(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee3() {
-        return regenerator.wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
-            case 0:
-              if (client_core_1.Storage.isReady()) {
-                _context3.next = 3;
-                break;
-              }
-              _context3.next = 3;
-              return client_core_1.Storage.isReadyResolver();
-            case 3:
-              this._logger.start();
-              return _context3.abrupt("return", this.updateUserAsync(this._user, options));
-            case 5:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, this);
-      }));
-    };
-    _proto._finalizeUpdate = function _finalizeUpdate(values) {
-      this._store.finalize();
-      this._setStatus('Ready', values);
-    };
-    _proto._runPostUpdate = function _runPostUpdate(current, user) {
-      this.dataAdapter.getDataAsync(current, user, {
-        priority: 'low'
-      }).catch(function (err) {
-        client_core_1.Log.error('An error occurred after update.', err);
-      });
-    };
-    _proto._resetForUser = function _resetForUser(user) {
-      this._logger.reset();
-      this._store.reset();
-      this._user = this._configureUser(user, this._options);
-    };
-    _proto._configureUser = function _configureUser(originalUser, options) {
-      var _a;
-      var user = (0, client_core_1._normalizeUser)(originalUser, options);
-      var stableIdOverride = (_a = user.customIDs) === null || _a === void 0 ? void 0 : _a.stableID;
-      if (stableIdOverride) {
-        client_core_1.StableID.setOverride(stableIdOverride, this._sdkKey);
-      }
-      return user;
-    };
-    _proto._getFeatureGateImpl = function _getFeatureGateImpl(name, options) {
-      var _a, _b;
-      var _this$_store$getGate = this._store.getGate(name),
-        evaluation = _this$_store$getGate.result,
-        details = _this$_store$getGate.details;
-      var gate = (0, client_core_1._makeFeatureGate)(name, details, evaluation);
-      var overridden = (_b = (_a = this.overrideAdapter) === null || _a === void 0 ? void 0 : _a.getGateOverride) === null || _b === void 0 ? void 0 : _b.call(_a, gate, this._user, options);
-      var result = overridden !== null && overridden !== void 0 ? overridden : gate;
-      this._enqueueExposure(name, (0, client_core_1._createGateExposure)(this._user, result, this._store.getExposureMapping()), options);
-      this.$emt({
-        name: 'gate_evaluation',
-        gate: result
-      });
-      return result;
-    };
-    _proto._getDynamicConfigImpl = function _getDynamicConfigImpl(name, options) {
-      var _a, _b;
-      var _this$_store$getConfi = this._store.getConfig(name),
-        evaluation = _this$_store$getConfi.result,
-        details = _this$_store$getConfi.details;
-      var config = (0, client_core_1._makeDynamicConfig)(name, details, evaluation);
-      var overridden = (_b = (_a = this.overrideAdapter) === null || _a === void 0 ? void 0 : _a.getDynamicConfigOverride) === null || _b === void 0 ? void 0 : _b.call(_a, config, this._user, options);
-      var result = overridden !== null && overridden !== void 0 ? overridden : config;
-      this._enqueueExposure(name, (0, client_core_1._createConfigExposure)(this._user, result, this._store.getExposureMapping()), options);
-      this.$emt({
-        name: 'dynamic_config_evaluation',
-        dynamicConfig: result
-      });
-      return result;
-    };
-    _proto._getExperimentImpl = function _getExperimentImpl(name, options) {
-      var _a, _b, _c, _d;
-      var _this$_store$getConfi2 = this._store.getConfig(name),
-        evaluation = _this$_store$getConfi2.result,
-        details = _this$_store$getConfi2.details;
-      var experiment = (0, client_core_1._makeExperiment)(name, details, evaluation);
-      if (experiment.__evaluation != null) {
-        experiment.__evaluation.secondary_exposures = (0, client_core_1._mapExposures)((_b = (_a = experiment.__evaluation) === null || _a === void 0 ? void 0 : _a.secondary_exposures) !== null && _b !== void 0 ? _b : [], this._store.getExposureMapping());
-      }
-      var overridden = (_d = (_c = this.overrideAdapter) === null || _c === void 0 ? void 0 : _c.getExperimentOverride) === null || _d === void 0 ? void 0 : _d.call(_c, experiment, this._user, options);
-      var result = overridden !== null && overridden !== void 0 ? overridden : experiment;
-      this._enqueueExposure(name, (0, client_core_1._createConfigExposure)(this._user, result, this._store.getExposureMapping()), options);
-      this.$emt({
-        name: 'experiment_evaluation',
-        experiment: result
-      });
-      return result;
-    };
-    _proto._getLayerImpl = function _getLayerImpl(name, options) {
-      var _this3 = this;
-      var _a, _b, _c;
-      var _this$_store$getLayer = this._store.getLayer(name),
-        evaluation = _this$_store$getLayer.result,
-        details = _this$_store$getLayer.details;
-      var layer = (0, client_core_1._makeLayer)(name, details, evaluation);
-      var overridden = (_b = (_a = this.overrideAdapter) === null || _a === void 0 ? void 0 : _a.getLayerOverride) === null || _b === void 0 ? void 0 : _b.call(_a, layer, this._user, options);
-      if (options === null || options === void 0 ? void 0 : options.disableExposureLog) {
-        this._logger.incrementNonExposureCount(name);
-      }
-      var result = (0, client_core_1._mergeOverride)(layer, overridden, (_c = overridden === null || overridden === void 0 ? void 0 : overridden.__value) !== null && _c !== void 0 ? _c : layer.__value, function (param) {
-        if (options === null || options === void 0 ? void 0 : options.disableExposureLog) {
-          return;
-        }
-        _this3._enqueueExposure(name, (0, client_core_1._createLayerParameterExposure)(_this3._user, result, param, _this3._store.getExposureMapping()), options);
-      });
-      this.$emt({
-        name: 'layer_evaluation',
-        layer: result
-      });
-      return result;
-    };
-    _proto._getParameterStoreImpl = function _getParameterStoreImpl(name, options) {
-      var _a, _b;
-      var _this$_store$getParam = this._store.getParamStore(name),
-        configuration = _this$_store$getParam.result,
-        details = _this$_store$getParam.details;
-      this._logger.incrementNonExposureCount(name);
-      var paramStore = {
-        name: name,
-        details: details,
-        __configuration: configuration,
-        get: (0, ParamStoreGetterFactory_1._makeParamStoreGetter)(this, configuration, options)
-      };
-      var overridden = (_b = (_a = this.overrideAdapter) === null || _a === void 0 ? void 0 : _a.getParamStoreOverride) === null || _b === void 0 ? void 0 : _b.call(_a, paramStore, options);
-      if (overridden != null) {
-        paramStore.__configuration = overridden.config;
-        paramStore.details = overridden.details;
-        paramStore.get = (0, ParamStoreGetterFactory_1._makeParamStoreGetter)(this, overridden.config, options);
-      }
-      return paramStore;
-    };
-    return StatsigClient;
-  }(client_core_1.StatsigClientBase);
-  exports.default = StatsigClient;
-
-  var StatsigClient$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$0 = /*@__PURE__*/getAugmentedNamespace(StatsigClient$1);
-
-  var src = {};
-
-  var $_StatsigGlobal = {};
-
-  var Log = {};
-
-  (function (exports) {
-
-  /* eslint-disable no-console */
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Log = exports.LogLevel = void 0;
-  // intentionally spaced for formatting
-  var DEBUG = ' DEBUG ';
-  var _INFO = '  INFO ';
-  var _WARN = '  WARN ';
-  var ERROR = ' ERROR ';
-  function addTag(args) {
-    args.unshift('[Statsig]');
-    return args; // ['[Statsig]', ...args];
-  }
-
-  exports.LogLevel = {
-    None: 0,
-    Error: 1,
-    Warn: 2,
-    Info: 3,
-    Debug: 4
-  };
-  var Log = /*#__PURE__*/function () {
-    function Log() {}
-    Log.info = function info() {
-      if (Log.level >= exports.LogLevel.Info) {
-        var _console;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        (_console = console).info.apply(_console, [_INFO].concat(addTag(args)));
-      }
-    };
-    Log.debug = function debug() {
-      if (Log.level >= exports.LogLevel.Debug) {
-        var _console2;
-        for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
-          args[_key2] = arguments[_key2];
-        }
-        (_console2 = console).debug.apply(_console2, [DEBUG].concat(addTag(args)));
-      }
-    };
-    Log.warn = function warn() {
-      if (Log.level >= exports.LogLevel.Warn) {
-        var _console3;
-        for (var _len3 = arguments.length, args = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
-          args[_key3] = arguments[_key3];
-        }
-        (_console3 = console).warn.apply(_console3, [_WARN].concat(addTag(args)));
-      }
-    };
-    Log.error = function error() {
-      if (Log.level >= exports.LogLevel.Error) {
-        var _console4;
-        for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
-          args[_key4] = arguments[_key4];
-        }
-        (_console4 = console).error.apply(_console4, [ERROR].concat(addTag(args)));
-      }
-    };
-    return Log;
-  }();
-  exports.Log = Log;
-  Log.level = exports.LogLevel.Warn;
-  }(Log));
-
-  (function (exports) {
-
-  /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-  var _a, _b, _c;
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._getInstance = exports._getStatsigGlobalFlag = exports._getStatsigGlobal = void 0;
-  var Log_1 = Log;
-  var _getStatsigGlobal = function _getStatsigGlobal() {
-    return __STATSIG__ ? __STATSIG__ : statsigGlobal;
-  };
-  exports._getStatsigGlobal = _getStatsigGlobal;
-  var _getStatsigGlobalFlag = function _getStatsigGlobalFlag(flag) {
-    return (0, exports._getStatsigGlobal)()[flag];
-  };
-  exports._getStatsigGlobalFlag = _getStatsigGlobalFlag;
-  var _getInstance = function _getInstance(sdkKey) {
-    var gbl = (0, exports._getStatsigGlobal)();
-    if (!sdkKey) {
-      if (gbl.instances && Object.keys(gbl.instances).length > 1) {
-        Log_1.Log.warn('Call made to Statsig global instance without an SDK key but there is more than one client instance. If you are using mulitple clients, please specify the SDK key.');
-      }
-      return gbl.firstInstance;
-    }
-    return gbl.instances && gbl.instances[sdkKey];
-  };
-  exports._getInstance = _getInstance;
-  var GLOBAL_KEY = '__STATSIG__';
-  var _window = typeof window !== 'undefined' ? window : {};
-  var _global = typeof commonjsGlobal !== 'undefined' ? commonjsGlobal : {};
-  var _globalThis = typeof globalThis !== 'undefined' ? globalThis : {};
-  var statsigGlobal = (_c = (_b = (_a = _window[GLOBAL_KEY]) !== null && _a !== void 0 ? _a : _global[GLOBAL_KEY]) !== null && _b !== void 0 ? _b : _globalThis[GLOBAL_KEY]) !== null && _c !== void 0 ? _c : {
-    instance: exports._getInstance
-  };
-  _window[GLOBAL_KEY] = statsigGlobal;
-  _global[GLOBAL_KEY] = statsigGlobal;
-  _globalThis[GLOBAL_KEY] = statsigGlobal;
-  }($_StatsigGlobal));
-
-  var Diagnostics = {};
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Diagnostics = void 0;
-  var MARKER_MAP = new Map();
-  var ACT_START = 'start';
-  var ACT_END = 'end';
-  var DIAGNOSTICS_EVENT = 'statsig::diagnostics';
-  exports.Diagnostics = {
-    _getMarkers: function _getMarkers(sdkKey) {
-      return MARKER_MAP.get(sdkKey);
-    },
-    _markInitOverallStart: function _markInitOverallStart(sdkKey) {
-      _addMarker(sdkKey, _createMarker({}, ACT_START, 'overall'));
-    },
-    _markInitOverallEnd: function _markInitOverallEnd(sdkKey, success, evaluationDetails) {
-      _addMarker(sdkKey, _createMarker({
-        success: success,
-        error: success ? undefined : {
-          name: 'InitializeError',
-          message: 'Failed to initialize'
-        },
-        evaluationDetails: evaluationDetails
-      }, ACT_END, 'overall'));
-    },
-    _markInitNetworkReqStart: function _markInitNetworkReqStart(sdkKey, data) {
-      _addMarker(sdkKey, _createMarker(data, ACT_START, 'initialize', 'network_request'));
-    },
-    _markInitNetworkReqEnd: function _markInitNetworkReqEnd(sdkKey, data) {
-      _addMarker(sdkKey, _createMarker(data, ACT_END, 'initialize', 'network_request'));
-    },
-    _markInitProcessStart: function _markInitProcessStart(sdkKey) {
-      _addMarker(sdkKey, _createMarker({}, ACT_START, 'initialize', 'process'));
-    },
-    _markInitProcessEnd: function _markInitProcessEnd(sdkKey, data) {
-      _addMarker(sdkKey, _createMarker(data, ACT_END, 'initialize', 'process'));
-    },
-    _clearMarkers: function _clearMarkers(sdkKey) {
-      MARKER_MAP.delete(sdkKey);
-    },
-    _formatError: function _formatError(e) {
-      if (!(e && typeof e === 'object')) {
-        return;
-      }
-      return {
-        code: _safeGetField(e, 'code'),
-        name: _safeGetField(e, 'name'),
-        message: _safeGetField(e, 'message')
-      };
-    },
-    _getDiagnosticsData: function _getDiagnosticsData(res, attempt, body, e) {
-      var _a;
-      return {
-        success: (res === null || res === void 0 ? void 0 : res.ok) === true,
-        statusCode: res === null || res === void 0 ? void 0 : res.status,
-        sdkRegion: (_a = res === null || res === void 0 ? void 0 : res.headers) === null || _a === void 0 ? void 0 : _a.get('x-statsig-region'),
-        isDelta: body.includes('"is_delta":true') === true ? true : undefined,
-        attempt: attempt,
-        error: exports.Diagnostics._formatError(e)
-      };
-    },
-    _enqueueDiagnosticsEvent: function _enqueueDiagnosticsEvent(user, logger, sdk, options) {
-      var markers = exports.Diagnostics._getMarkers(sdk);
-      if (markers == null || markers.length <= 0) {
-        return -1;
-      }
-      var overallInitDuration = markers[markers.length - 1].timestamp - markers[0].timestamp;
-      exports.Diagnostics._clearMarkers(sdk);
-      var event = _makeDiagnosticsEvent(user, {
-        context: 'initialize',
-        markers: markers.slice(),
-        statsigOptions: options
-      });
-      logger.enqueue(event);
-      return overallInitDuration;
-    }
-  };
-  function _createMarker(data, action, key, step) {
-    return Object.assign({
-      key: key,
-      action: action,
-      step: step,
-      timestamp: Date.now()
-    }, data);
-  }
-  function _makeDiagnosticsEvent(user, data) {
-    var latencyEvent = {
-      eventName: DIAGNOSTICS_EVENT,
-      user: user,
-      value: null,
-      metadata: data,
-      time: Date.now()
-    };
-    return latencyEvent;
-  }
-  function _addMarker(sdkKey, marker) {
-    var _a;
-    var markers = (_a = MARKER_MAP.get(sdkKey)) !== null && _a !== void 0 ? _a : [];
-    markers.push(marker);
-    MARKER_MAP.set(sdkKey, markers);
-  }
-  function _safeGetField(data, field) {
-    if (field in data) {
-      return data[field];
-    }
-    return undefined;
-  }
-  }(Diagnostics));
-
-  var __awaiter$4 = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.EventLogger = void 0;
-  var CacheKey_1$1 = require("./CacheKey");
-  var Hashing_1$2 = require("./Hashing");
-  var Log_1$8 = require("./Log");
-  var NetworkConfig_1$2 = require("./NetworkConfig");
-  var SafeJs_1$2 = require("./SafeJs");
-  var StatsigEvent_1 = require("./StatsigEvent");
-  var StorageProvider_1$3 = require("./StorageProvider");
-  var UrlConfiguration_1 = require("./UrlConfiguration");
-  var VisibilityObserving_1$1 = require("./VisibilityObserving");
-  var DEFAULT_QUEUE_SIZE = 100;
-  var DEFAULT_FLUSH_INTERVAL_MS = 10000;
-  var MAX_DEDUPER_KEYS = 1000;
-  var DEDUPER_WINDOW_DURATION_MS = 600000;
-  var MAX_FAILED_LOGS = 500;
-  var QUICK_FLUSH_WINDOW_MS = 200;
-  var EVENT_LOGGER_MAP = {};
-  var RetryFailedLogsTrigger = {
-    Startup: 'startup',
-    GainedFocus: 'gained_focus'
-  };
-  var EventLogger = /*#__PURE__*/function () {
-    EventLogger._safeFlushAndForget = function _safeFlushAndForget(sdkKey) {
-      var _a;
-      (_a = EVENT_LOGGER_MAP[sdkKey]) === null || _a === void 0 ? void 0 : _a.flush().catch(function () {
-        // noop
-      });
-    };
-    EventLogger._safeRetryFailedLogs = function _safeRetryFailedLogs(sdkKey) {
-      var _a;
-      (_a = EVENT_LOGGER_MAP[sdkKey]) === null || _a === void 0 ? void 0 : _a._retryFailedLogs(RetryFailedLogsTrigger.GainedFocus);
-    };
-    function EventLogger(_sdkKey, _emitter, _network, _options) {
-      var _a;
-      this._sdkKey = _sdkKey;
-      this._emitter = _emitter;
-      this._network = _network;
-      this._options = _options;
-      this._queue = [];
-      this._lastExposureTimeMap = {};
-      this._nonExposedChecks = {};
-      this._hasRunQuickFlush = false;
-      this._creationTime = Date.now();
-      this._isLoggingDisabled = (_options === null || _options === void 0 ? void 0 : _options.disableLogging) === true;
-      this._maxQueueSize = (_a = _options === null || _options === void 0 ? void 0 : _options.loggingBufferMaxSize) !== null && _a !== void 0 ? _a : DEFAULT_QUEUE_SIZE;
-      var config = _options === null || _options === void 0 ? void 0 : _options.networkConfig;
-      this._logEventUrlConfig = new UrlConfiguration_1.UrlConfiguration(NetworkConfig_1$2.Endpoint._rgstr, config === null || config === void 0 ? void 0 : config.logEventUrl, config === null || config === void 0 ? void 0 : config.api, config === null || config === void 0 ? void 0 : config.logEventFallbackUrls);
-    }
-    var _proto = EventLogger.prototype;
-    _proto.setLoggingDisabled = function setLoggingDisabled(isDisabled) {
-      this._isLoggingDisabled = isDisabled;
-    };
-    _proto.enqueue = function enqueue(event) {
-      if (!this._shouldLogEvent(event)) {
-        return;
-      }
-      this._normalizeAndAppendEvent(event);
-      this._quickFlushIfNeeded();
-      if (this._queue.length > this._maxQueueSize) {
-        EventLogger._safeFlushAndForget(this._sdkKey);
-      }
-    };
-    _proto.incrementNonExposureCount = function incrementNonExposureCount(name) {
-      var _a;
-      var current = (_a = this._nonExposedChecks[name]) !== null && _a !== void 0 ? _a : 0;
-      this._nonExposedChecks[name] = current + 1;
-    };
-    _proto.reset = function reset() {
-      this._lastExposureTimeMap = {};
-    };
-    _proto.start = function start() {
-      var _this = this;
-      if ((0, SafeJs_1$2._isServerEnv)()) {
-        return; // do not run in server environments
-      }
-
-      EVENT_LOGGER_MAP[this._sdkKey] = this;
-      (0, VisibilityObserving_1$1._subscribeToVisiblityChanged)(function (visibility) {
-        if (visibility === 'background') {
-          EventLogger._safeFlushAndForget(_this._sdkKey);
-        } else if (visibility === 'foreground') {
-          EventLogger._safeRetryFailedLogs(_this._sdkKey);
-        }
-      });
-      this._retryFailedLogs(RetryFailedLogsTrigger.Startup);
-      this._startBackgroundFlushInterval();
-    };
-    _proto.stop = function stop() {
-      return __awaiter$4(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-        return regenerator.wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              if (this._flushIntervalId) {
-                clearInterval(this._flushIntervalId);
-                this._flushIntervalId = null;
-              }
-              delete EVENT_LOGGER_MAP[this._sdkKey];
-              _context.next = 4;
-              return this.flush();
-            case 4:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, this);
-      }));
-    };
-    _proto.flush = function flush() {
-      return __awaiter$4(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee2() {
-        var events;
-        return regenerator.wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              this._appendAndResetNonExposedChecks();
-              if (!(this._queue.length === 0)) {
-                _context2.next = 3;
-                break;
-              }
-              return _context2.abrupt("return");
-            case 3:
-              events = this._queue;
-              this._queue = [];
-              _context2.next = 7;
-              return this._sendEvents(events);
-            case 7:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, this);
-      }));
-    }
-    /**
-     * We 'Quick Flush' following the very first event enqueued
-     * within the quick flush window
-     */;
-    _proto._quickFlushIfNeeded = function _quickFlushIfNeeded() {
-      var _this2 = this;
-      if (this._hasRunQuickFlush) {
-        return;
-      }
-      this._hasRunQuickFlush = true;
-      if (Date.now() - this._creationTime > QUICK_FLUSH_WINDOW_MS) {
-        return;
-      }
-      setTimeout(function () {
-        return EventLogger._safeFlushAndForget(_this2._sdkKey);
-      }, QUICK_FLUSH_WINDOW_MS);
-    };
-    _proto._shouldLogEvent = function _shouldLogEvent(event) {
-      if ((0, SafeJs_1$2._isServerEnv)()) {
-        return false; // do not run in server environments
-      }
-
-      if (!(0, StatsigEvent_1._isExposureEvent)(event)) {
-        return true;
-      }
-      var user = event.user ? event.user : {
-        statsigEnvironment: undefined
-      };
-      var userKey = (0, CacheKey_1$1._getUserStorageKey)(this._sdkKey, user);
-      var metadata = event.metadata ? event.metadata : {};
-      var key = [event.eventName, userKey, metadata['gate'], metadata['config'], metadata['ruleID'], metadata['allocatedExperiment'], metadata['parameterName'], String(metadata['isExplicitParameter']), metadata['reason']].join('|');
-      var previous = this._lastExposureTimeMap[key];
-      var now = Date.now();
-      if (previous && now - previous < DEDUPER_WINDOW_DURATION_MS) {
-        return false;
-      }
-      if (Object.keys(this._lastExposureTimeMap).length > MAX_DEDUPER_KEYS) {
-        this._lastExposureTimeMap = {};
-      }
-      this._lastExposureTimeMap[key] = now;
-      return true;
-    };
-    _proto._sendEvents = function _sendEvents(events) {
-      var _a, _b;
-      return __awaiter$4(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee3() {
-        var isClosing, shouldUseBeacon, response;
-        return regenerator.wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
-            case 0:
-              if (!this._isLoggingDisabled) {
-                _context3.next = 3;
-                break;
-              }
-              this._saveFailedLogsToStorage(events);
-              return _context3.abrupt("return", false);
-            case 3:
-              _context3.prev = 3;
-              isClosing = (0, VisibilityObserving_1$1._isUnloading)();
-              shouldUseBeacon = isClosing && this._network.isBeaconSupported() && ((_b = (_a = this._options) === null || _a === void 0 ? void 0 : _a.networkConfig) === null || _b === void 0 ? void 0 : _b.networkOverrideFunc) == null;
-              this._emitter({
-                name: 'pre_logs_flushed',
-                events: events
-              });
-              if (!shouldUseBeacon) {
-                _context3.next = 13;
-                break;
-              }
-              _context3.next = 10;
-              return this._sendEventsViaBeacon(events);
-            case 10:
-              _context3.t0 = _context3.sent;
-              _context3.next = 16;
-              break;
-            case 13:
-              _context3.next = 15;
-              return this._sendEventsViaPost(events);
-            case 15:
-              _context3.t0 = _context3.sent;
-            case 16:
-              response = _context3.t0;
-              if (!response.success) {
-                _context3.next = 22;
-                break;
-              }
-              this._emitter({
-                name: 'logs_flushed',
-                events: events
-              });
-              return _context3.abrupt("return", true);
-            case 22:
-              Log_1$8.Log.warn('Failed to flush events.');
-              this._saveFailedLogsToStorage(events);
-              return _context3.abrupt("return", false);
-            case 25:
-              _context3.next = 31;
-              break;
-            case 27:
-              _context3.prev = 27;
-              _context3.t1 = _context3["catch"](3);
-              Log_1$8.Log.warn('Failed to flush events.');
-              return _context3.abrupt("return", false);
-            case 31:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, this, [[3, 27]]);
-      }));
-    };
-    _proto._sendEventsViaPost = function _sendEventsViaPost(events) {
-      var _a;
-      return __awaiter$4(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee4() {
-        var result, code;
-        return regenerator.wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              _context4.next = 2;
-              return this._network.post(this._getRequestData(events));
-            case 2:
-              result = _context4.sent;
-              code = (_a = result === null || result === void 0 ? void 0 : result.code) !== null && _a !== void 0 ? _a : -1;
-              return _context4.abrupt("return", {
-                success: code >= 200 && code < 300
-              });
-            case 5:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4, this);
-      }));
-    };
-    _proto._sendEventsViaBeacon = function _sendEventsViaBeacon(events) {
-      return __awaiter$4(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee5() {
-        return regenerator.wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
-            case 0:
-              _context5.next = 2;
-              return this._network.beacon(this._getRequestData(events));
-            case 2:
-              _context5.t0 = _context5.sent;
-              return _context5.abrupt("return", {
-                success: _context5.t0
-              });
-            case 4:
-            case "end":
-              return _context5.stop();
-          }
-        }, _callee5, this);
-      }));
-    };
-    _proto._getRequestData = function _getRequestData(events) {
-      var _params;
-      return {
-        sdkKey: this._sdkKey,
-        data: {
-          events: events
-        },
-        urlConfig: this._logEventUrlConfig,
-        retries: 3,
-        isCompressable: true,
-        params: (_params = {}, _params[NetworkConfig_1$2.NetworkParam.EventCount] = String(events.length), _params)
-      };
-    };
-    _proto._saveFailedLogsToStorage = function _saveFailedLogsToStorage(events) {
-      while (events.length > MAX_FAILED_LOGS) {
-        events.shift();
-      }
-      var storageKey = this._getStorageKey();
-      try {
-        (0, StorageProvider_1$3._setObjectInStorage)(storageKey, events);
-      } catch (_a) {
-        Log_1$8.Log.warn('Unable to save failed logs to storage');
-      }
-    };
-    _proto._retryFailedLogs = function _retryFailedLogs(trigger) {
-      var _this3 = this;
-      var storageKey = this._getStorageKey();
-      (function () {
-        return __awaiter$4(_this3, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee6() {
-          var events, isSuccess;
-          return regenerator.wrap(function _callee6$(_context6) {
-            while (1) switch (_context6.prev = _context6.next) {
-              case 0:
-                if (StorageProvider_1$3.Storage.isReady()) {
-                  _context6.next = 3;
-                  break;
-                }
-                _context6.next = 3;
-                return StorageProvider_1$3.Storage.isReadyResolver();
-              case 3:
-                events = (0, StorageProvider_1$3._getObjectFromStorage)(storageKey);
-                if (events) {
-                  _context6.next = 6;
-                  break;
-                }
-                return _context6.abrupt("return");
-              case 6:
-                if (trigger === RetryFailedLogsTrigger.Startup) {
-                  StorageProvider_1$3.Storage.removeItem(storageKey);
-                }
-                _context6.next = 9;
-                return this._sendEvents(events);
-              case 9:
-                isSuccess = _context6.sent;
-                if (isSuccess && trigger === RetryFailedLogsTrigger.GainedFocus) {
-                  StorageProvider_1$3.Storage.removeItem(storageKey);
-                }
-              case 11:
-              case "end":
-                return _context6.stop();
-            }
-          }, _callee6, this);
-        }));
-      })().catch(function () {
-        Log_1$8.Log.warn('Failed to flush stored logs');
-      });
-    };
-    _proto._getStorageKey = function _getStorageKey() {
-      return "statsig.failed_logs." + (0, Hashing_1$2._DJB2)(this._sdkKey);
-    };
-    _proto._normalizeAndAppendEvent = function _normalizeAndAppendEvent(event) {
-      if (event.user) {
-        event.user = Object.assign({}, event.user);
-        delete event.user.privateAttributes;
-      }
-      var extras = {};
-      var currentPage = this._getCurrentPageUrl();
-      if (currentPage) {
-        extras.statsigMetadata = {
-          currentPage: currentPage
-        };
-      }
-      var final = Object.assign(Object.assign({}, event), extras);
-      Log_1$8.Log.debug('Enqueued Event:', final);
-      this._queue.push(final);
-    };
-    _proto._appendAndResetNonExposedChecks = function _appendAndResetNonExposedChecks() {
-      if (Object.keys(this._nonExposedChecks).length === 0) {
-        return;
-      }
-      this._normalizeAndAppendEvent({
-        eventName: 'statsig::non_exposed_checks',
-        user: null,
-        time: Date.now(),
-        metadata: {
-          checks: Object.assign({}, this._nonExposedChecks)
-        }
-      });
-      this._nonExposedChecks = {};
-    };
-    _proto._getCurrentPageUrl = function _getCurrentPageUrl() {
-      var _a;
-      if (((_a = this._options) === null || _a === void 0 ? void 0 : _a.includeCurrentPageUrlWithEvents) === false) {
-        return;
-      }
-      return (0, SafeJs_1$2._getCurrentPageUrlSafe)();
-    };
-    _proto._startBackgroundFlushInterval = function _startBackgroundFlushInterval() {
-      var _this4 = this;
-      var _a, _b;
-      var flushInterval = (_b = (_a = this._options) === null || _a === void 0 ? void 0 : _a.loggingIntervalMs) !== null && _b !== void 0 ? _b : DEFAULT_FLUSH_INTERVAL_MS;
-      var intervalId = setInterval(function () {
-        var logger = EVENT_LOGGER_MAP[_this4._sdkKey];
-        if (!logger || logger._flushIntervalId !== intervalId) {
-          clearInterval(intervalId);
-        } else {
-          EventLogger._safeFlushAndForget(_this4._sdkKey);
-        }
-      }, flushInterval);
-      this._flushIntervalId = intervalId;
-    };
-    return EventLogger;
-  }();
-  exports.EventLogger = EventLogger;
-
-  var EventLogger$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$1 = /*@__PURE__*/getAugmentedNamespace(EventLogger$1);
-
-  var StatsigMetadata = {};
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.StatsigMetadataProvider = exports.SDK_VERSION = void 0;
-  exports.SDK_VERSION = '3.12.2';
-  var metadata = {
-    sdkVersion: exports.SDK_VERSION,
-    sdkType: 'js-mono' // js-mono is overwritten by Precomp and OnDevice clients
-  };
-
-  exports.StatsigMetadataProvider = {
-    get: function get() {
-      return metadata;
-    },
-    add: function add(additions) {
-      metadata = Object.assign(Object.assign({}, metadata), additions);
-    }
-  };
-  }(StatsigMetadata));
-
-  var StorageProvider = {};
-
-  var SafeJs = {};
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._getCurrentPageUrlSafe = exports._addDocumentEventListenerSafe = exports._addWindowEventListenerSafe = exports._isServerEnv = exports._getDocumentSafe = exports._getWindowSafe = void 0;
-  var _getWindowSafe = function _getWindowSafe() {
-    return typeof window !== 'undefined' ? window : null;
-  };
-  exports._getWindowSafe = _getWindowSafe;
-  var _getDocumentSafe = function _getDocumentSafe() {
-    var _a;
-    var win = (0, exports._getWindowSafe)();
-    return (_a = win === null || win === void 0 ? void 0 : win.document) !== null && _a !== void 0 ? _a : null;
-  };
-  exports._getDocumentSafe = _getDocumentSafe;
-  var _isServerEnv = function _isServerEnv() {
-    if ((0, exports._getDocumentSafe)() !== null) {
-      return false;
-    }
-    var isNode = typeof process !== 'undefined' && process.versions != null && process.versions.node != null;
-    var isVercel = typeof EdgeRuntime === 'string';
-    return isVercel || isNode;
-  };
-  exports._isServerEnv = _isServerEnv;
-  var _addWindowEventListenerSafe = function _addWindowEventListenerSafe(key, listener) {
-    var win = (0, exports._getWindowSafe)();
-    if (typeof (win === null || win === void 0 ? void 0 : win.addEventListener) === 'function') {
-      win.addEventListener(key, listener);
-    }
-  };
-  exports._addWindowEventListenerSafe = _addWindowEventListenerSafe;
-  var _addDocumentEventListenerSafe = function _addDocumentEventListenerSafe(key, listener) {
-    var doc = (0, exports._getDocumentSafe)();
-    if (typeof (doc === null || doc === void 0 ? void 0 : doc.addEventListener) === 'function') {
-      doc.addEventListener(key, listener);
-    }
-  };
-  exports._addDocumentEventListenerSafe = _addDocumentEventListenerSafe;
-  var _getCurrentPageUrlSafe = function _getCurrentPageUrlSafe() {
-    var _a;
-    try {
-      return (_a = (0, exports._getWindowSafe)()) === null || _a === void 0 ? void 0 : _a.location.href.split(/[?#]/)[0];
-    } catch (_b) {
-      return;
-    }
-  };
-  exports._getCurrentPageUrlSafe = _getCurrentPageUrlSafe;
-  }(SafeJs));
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._setObjectInStorage = exports._getObjectFromStorage = exports.Storage = void 0;
-  var Log_1 = Log;
-  var SafeJs_1 = SafeJs;
-  var inMemoryStore = {};
-  var _inMemoryProvider = {
-    isReady: function isReady() {
-      return true;
-    },
-    isReadyResolver: function isReadyResolver() {
-      return null;
-    },
-    getProviderName: function getProviderName() {
-      return 'InMemory';
-    },
-    getItem: function getItem(key) {
-      return inMemoryStore[key] ? inMemoryStore[key] : null;
-    },
-    setItem: function setItem(key, value) {
-      inMemoryStore[key] = value;
-    },
-    removeItem: function removeItem(key) {
-      delete inMemoryStore[key];
-    },
-    getAllKeys: function getAllKeys() {
-      return Object.keys(inMemoryStore);
-    }
-  };
-  var _localStorageProvider = null;
-  try {
-    var win = (0, SafeJs_1._getWindowSafe)();
-    if (win && win.localStorage && typeof win.localStorage.getItem === 'function') {
-      _localStorageProvider = {
-        isReady: function isReady() {
-          return true;
-        },
-        isReadyResolver: function isReadyResolver() {
-          return null;
-        },
-        getProviderName: function getProviderName() {
-          return 'LocalStorage';
-        },
-        getItem: function getItem(key) {
-          return win.localStorage.getItem(key);
-        },
-        setItem: function setItem(key, value) {
-          return win.localStorage.setItem(key, value);
-        },
-        removeItem: function removeItem(key) {
-          return win.localStorage.removeItem(key);
-        },
-        getAllKeys: function getAllKeys() {
-          return Object.keys(win.localStorage);
-        }
-      };
-    }
-  } catch (error) {
-    Log_1.Log.warn('Failed to setup localStorageProvider.');
-  }
-  var _main = _localStorageProvider !== null && _localStorageProvider !== void 0 ? _localStorageProvider : _inMemoryProvider;
-  var _current = _main;
-  function _inMemoryBreaker(get) {
-    try {
-      return get();
-    } catch (error) {
-      if (error instanceof Error && error.name === 'SecurityError') {
-        exports.Storage._setProvider(_inMemoryProvider);
-        return null;
-      }
-      throw error;
-    }
-  }
-  exports.Storage = {
-    isReady: function isReady() {
-      return _current.isReady();
-    },
-    isReadyResolver: function isReadyResolver() {
-      return _current.isReadyResolver();
-    },
-    getProviderName: function getProviderName() {
-      return _current.getProviderName();
-    },
-    getItem: function getItem(key) {
-      return _inMemoryBreaker(function () {
-        return _current.getItem(key);
-      });
-    },
-    setItem: function setItem(key, value) {
-      return _current.setItem(key, value);
-    },
-    removeItem: function removeItem(key) {
-      return _current.removeItem(key);
-    },
-    getAllKeys: function getAllKeys() {
-      return _current.getAllKeys();
-    },
-    // StorageProviderManagment
-    _setProvider: function _setProvider(newProvider) {
-      _main = newProvider;
-      _current = newProvider;
-    },
-    _setDisabled: function _setDisabled(isDisabled) {
-      if (isDisabled) {
-        _current = _inMemoryProvider;
-      } else {
-        _current = _main;
-      }
-    }
-  };
-  function _getObjectFromStorage(key) {
-    var value = exports.Storage.getItem(key);
-    return JSON.parse(value !== null && value !== void 0 ? value : 'null');
-  }
-  exports._getObjectFromStorage = _getObjectFromStorage;
-  function _setObjectInStorage(key, obj) {
-    exports.Storage.setItem(key, JSON.stringify(obj));
-  }
-  exports._setObjectInStorage = _setObjectInStorage;
-  }(StorageProvider));
-
-  var CacheKey = {};
-
-  var Hashing = {};
-
-  var TypingUtils = {};
-
-  Object.defineProperty(TypingUtils, "__esModule", {
-    value: true
-  });
-  TypingUtils._isTypeMatch = TypingUtils._typeOf = void 0;
-  function _typeOf(input) {
-    return Array.isArray(input) ? 'array' : typeof input;
-  }
-  TypingUtils._typeOf = _typeOf;
-  function _isTypeMatch(a, b) {
-    var typeOf = function typeOf(x) {
-      return Array.isArray(x) ? 'array' : typeof x;
-    };
-    return typeOf(a) === typeOf(b);
-  }
-  TypingUtils._isTypeMatch = _isTypeMatch;
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._getSortedObject = exports._DJB2Object = exports._DJB2 = void 0;
-  var TypingUtils_1 = TypingUtils;
-  var _DJB2 = function _DJB2(value) {
-    var hash = 0;
-    for (var i = 0; i < value.length; i++) {
-      var character = value.charCodeAt(i);
-      hash = (hash << 5) - hash + character;
-      hash = hash & hash; // Convert to 32bit integer
-    }
-
-    return String(hash >>> 0);
-  };
-  exports._DJB2 = _DJB2;
-  var _DJB2Object = function _DJB2Object(value, maxLevels) {
-    return (0, exports._DJB2)(JSON.stringify((0, exports._getSortedObject)(value, maxLevels)));
-  };
-  exports._DJB2Object = _DJB2Object;
-  var _getSortedObject = function _getSortedObject(object, maxDepth) {
-    if (object == null) {
-      return null;
-    }
-    var keys = Object.keys(object).sort();
-    var sortedObject = {};
-    keys.forEach(function (key) {
-      var value = object[key];
-      if (maxDepth === 0 || (0, TypingUtils_1._typeOf)(value) !== 'object') {
-        sortedObject[key] = value;
-        return;
-      }
-      sortedObject[key] = (0, exports._getSortedObject)(value, maxDepth != null ? maxDepth - 1 : maxDepth);
-    });
-    return sortedObject;
-  };
-  exports._getSortedObject = _getSortedObject;
-  }(Hashing));
-
-  Object.defineProperty(CacheKey, "__esModule", {
-    value: true
-  });
-  CacheKey._getStorageKey = CacheKey._getUserStorageKey = void 0;
-  var Hashing_1$1 = Hashing;
-  function _getUserStorageKey(sdkKey, user, customKeyGenerator) {
-    var _a;
-    if (customKeyGenerator) {
-      return customKeyGenerator(sdkKey, user);
-    }
-    var cids = user && user.customIDs ? user.customIDs : {};
-    var parts = ["uid:" + ((_a = user === null || user === void 0 ? void 0 : user.userID) !== null && _a !== void 0 ? _a : ''), "cids:" + Object.keys(cids).sort(function (leftKey, rightKey) {
-      return leftKey.localeCompare(rightKey);
-    }).map(function (key) {
-      return key + "-" + cids[key];
-    }).join(','), "k:" + sdkKey];
-    return (0, Hashing_1$1._DJB2)(parts.join('|'));
-  }
-  CacheKey._getUserStorageKey = _getUserStorageKey;
-  function _getStorageKey(sdkKey, user, customKeyGenerator) {
-    if (user) {
-      return _getUserStorageKey(sdkKey, user, customKeyGenerator);
-    }
-    return (0, Hashing_1$1._DJB2)("k:" + sdkKey);
-  }
-  CacheKey._getStorageKey = _getStorageKey;
-
-  var ClientInterfaces = {};
-
-  Object.defineProperty(ClientInterfaces, "__esModule", {
-    value: true
-  });
-
-  var __awaiter$3 = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._makeDataAdapterResult = exports.DataAdapterCore = void 0;
-  var Log_1$7 = require("./Log");
-  var StableID_1$1 = require("./StableID");
-  var StatsigUser_1 = require("./StatsigUser");
-  var StorageProvider_1$2 = require("./StorageProvider");
-  var TypedJsonParse_1 = require("./TypedJsonParse");
-  var CACHE_LIMIT = 10;
-  var DataAdapterCore = /*#__PURE__*/function () {
-    function DataAdapterCore(_adapterName, _cacheSuffix) {
-      this._adapterName = _adapterName;
-      this._cacheSuffix = _cacheSuffix;
-      this._options = null;
-      this._sdkKey = null;
-      this._lastModifiedStoreKey = "statsig.last_modified_time." + _cacheSuffix;
-      this._inMemoryCache = new InMemoryCache();
-    }
-    var _proto = DataAdapterCore.prototype;
-    _proto.attach = function attach(sdkKey, options) {
-      this._sdkKey = sdkKey;
-      this._options = options;
-    };
-    _proto.getDataSync = function getDataSync(user) {
-      var normalized = user && (0, StatsigUser_1._normalizeUser)(user, this._options);
-      var cacheKey = this._getCacheKey(normalized);
-      var inMem = this._inMemoryCache.get(cacheKey, normalized);
-      if (inMem) {
-        return inMem;
-      }
-      var cache = this._loadFromCache(cacheKey);
-      if (cache) {
-        this._inMemoryCache.add(cacheKey, cache);
-        return this._inMemoryCache.get(cacheKey, normalized);
-      }
-      return null;
-    };
-    _proto.setData = function setData(data, user) {
-      var normalized = user && (0, StatsigUser_1._normalizeUser)(user, this._options);
-      var cacheKey = this._getCacheKey(normalized);
-      this._inMemoryCache.add(cacheKey, _makeDataAdapterResult('Bootstrap', data, null, normalized));
-    };
-    _proto._getDataAsyncImpl = function _getDataAsyncImpl(current, user, options) {
-      return __awaiter$3(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-        var cache, ops;
-        return regenerator.wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              if (StorageProvider_1$2.Storage.isReady()) {
-                _context.next = 3;
-                break;
-              }
-              _context.next = 3;
-              return StorageProvider_1$2.Storage.isReadyResolver();
-            case 3:
-              cache = current !== null && current !== void 0 ? current : this.getDataSync(user);
-              ops = [this._fetchAndPrepFromNetwork(cache, user, options)];
-              if (options === null || options === void 0 ? void 0 : options.timeoutMs) {
-                ops.push(new Promise(function (r) {
-                  return setTimeout(r, options.timeoutMs);
-                }).then(function () {
-                  Log_1$7.Log.debug('Fetching latest value timed out');
-                  return null;
-                }));
-              }
-              _context.next = 8;
-              return Promise.race(ops);
-            case 8:
-              return _context.abrupt("return", _context.sent);
-            case 9:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, this);
-      }));
-    };
-    _proto._prefetchDataImpl = function _prefetchDataImpl(user, options) {
-      return __awaiter$3(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee2() {
-        var normalized, cacheKey, result;
-        return regenerator.wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              normalized = user && (0, StatsigUser_1._normalizeUser)(user, this._options);
-              cacheKey = this._getCacheKey(normalized);
-              _context2.next = 4;
-              return this._getDataAsyncImpl(null, normalized, options);
-            case 4:
-              result = _context2.sent;
-              if (result) {
-                this._inMemoryCache.add(cacheKey, Object.assign(Object.assign({}, result), {
-                  source: 'Prefetch'
-                }));
-              }
-            case 6:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, this);
-      }));
-    };
-    _proto._fetchAndPrepFromNetwork = function _fetchAndPrepFromNetwork(cachedResult, user, options) {
-      var _a;
-      return __awaiter$3(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee3() {
-        var cachedData, isCacheValidFor204, latest, response, sdkKey, stableID, result, cacheKey;
-        return regenerator.wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
-            case 0:
-              cachedData = (_a = cachedResult === null || cachedResult === void 0 ? void 0 : cachedResult.data) !== null && _a !== void 0 ? _a : null;
-              isCacheValidFor204 = cachedResult != null && this._isCachedResultValidFor204(cachedResult, user);
-              _context3.next = 4;
-              return this._fetchFromNetwork(cachedData, user, options, isCacheValidFor204);
-            case 4:
-              latest = _context3.sent;
-              if (latest) {
-                _context3.next = 8;
-                break;
-              }
-              Log_1$7.Log.debug('No response returned for latest value');
-              return _context3.abrupt("return", null);
-            case 8:
-              response = (0, TypedJsonParse_1._typedJsonParse)(latest, 'has_updates', 'Response');
-              sdkKey = this._getSdkKey();
-              stableID = StableID_1$1.StableID.get(sdkKey);
-              result = null;
-              if (!((response === null || response === void 0 ? void 0 : response.has_updates) === true)) {
-                _context3.next = 16;
-                break;
-              }
-              result = _makeDataAdapterResult('Network', latest, stableID, user);
-              _context3.next = 21;
-              break;
-            case 16:
-              if (!(cachedData && (response === null || response === void 0 ? void 0 : response.has_updates) === false)) {
-                _context3.next = 20;
-                break;
-              }
-              result = _makeDataAdapterResult('NetworkNotModified', cachedData, stableID, user);
-              _context3.next = 21;
-              break;
-            case 20:
-              return _context3.abrupt("return", null);
-            case 21:
-              cacheKey = this._getCacheKey(user);
-              this._inMemoryCache.add(cacheKey, result);
-              this._writeToCache(cacheKey, result);
-              return _context3.abrupt("return", result);
-            case 25:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, this);
-      }));
-    };
-    _proto._getSdkKey = function _getSdkKey() {
-      if (this._sdkKey != null) {
-        return this._sdkKey;
-      }
-      Log_1$7.Log.error(this._adapterName + " is not attached to a Client");
-      return '';
-    };
-    _proto._loadFromCache = function _loadFromCache(cacheKey) {
-      var _a;
-      var cache = (_a = StorageProvider_1$2.Storage.getItem) === null || _a === void 0 ? void 0 : _a.call(StorageProvider_1$2.Storage, cacheKey);
-      if (cache == null) {
-        return null;
-      }
-      var result = (0, TypedJsonParse_1._typedJsonParse)(cache, 'source', 'Cached Result');
-      return result ? Object.assign(Object.assign({}, result), {
-        source: 'Cache'
-      }) : null;
-    };
-    _proto._writeToCache = function _writeToCache(cacheKey, result) {
-      StorageProvider_1$2.Storage.setItem(cacheKey, JSON.stringify(result));
-      this._runLocalStorageCacheEviction(cacheKey);
-    };
-    _proto._runLocalStorageCacheEviction = function _runLocalStorageCacheEviction(cacheKey) {
-      var _a;
-      var lastModifiedTimeMap = (_a = (0, StorageProvider_1$2._getObjectFromStorage)(this._lastModifiedStoreKey)) !== null && _a !== void 0 ? _a : {};
-      lastModifiedTimeMap[cacheKey] = Date.now();
-      var evictable = _getEvictableKey(lastModifiedTimeMap, CACHE_LIMIT);
-      if (evictable) {
-        delete lastModifiedTimeMap[evictable];
-        StorageProvider_1$2.Storage.removeItem(evictable);
-      }
-      (0, StorageProvider_1$2._setObjectInStorage)(this._lastModifiedStoreKey, lastModifiedTimeMap);
-    };
-    return DataAdapterCore;
-  }();
-  exports.DataAdapterCore = DataAdapterCore;
-  function _makeDataAdapterResult(source, data, stableID, user) {
-    return {
-      source: source,
-      data: data,
-      receivedAt: Date.now(),
-      stableID: stableID,
-      fullUserHash: (0, StatsigUser_1._getFullUserHash)(user)
-    };
-  }
-  exports._makeDataAdapterResult = _makeDataAdapterResult;
-  var InMemoryCache = /*#__PURE__*/function () {
-    function InMemoryCache() {
-      this._data = {};
-    }
-    var _proto2 = InMemoryCache.prototype;
-    _proto2.get = function get(cacheKey, user) {
-      var _a;
-      var result = this._data[cacheKey];
-      var cached = result === null || result === void 0 ? void 0 : result.stableID;
-      var provided = (_a = user === null || user === void 0 ? void 0 : user.customIDs) === null || _a === void 0 ? void 0 : _a.stableID;
-      if (provided && cached && provided !== cached) {
-        Log_1$7.Log.warn("'StatsigUser.customIDs.stableID' mismatch");
-        return null;
-      }
-      return result;
-    };
-    _proto2.add = function add(cacheKey, value) {
-      var oldest = _getEvictableKey(this._data, CACHE_LIMIT - 1);
-      if (oldest) {
-        delete this._data[oldest];
-      }
-      this._data[cacheKey] = value;
-    };
-    _proto2.merge = function merge(values) {
-      this._data = Object.assign(Object.assign({}, this._data), values);
-    };
-    return InMemoryCache;
-  }();
-  function _getEvictableKey(data, limit) {
-    var keys = Object.keys(data);
-    if (keys.length <= limit) {
-      return null;
-    }
-    return keys.reduce(function (prevKey, currKey) {
-      var prev = data[prevKey];
-      var current = data[currKey];
-      if (typeof prev === 'object' && typeof current === 'object') {
-        return current.receivedAt < prev.receivedAt ? currKey : prevKey;
-      }
-      return current < prev ? currKey : prevKey;
-    });
-  }
-
-  var DataAdapterCore$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$8 = /*@__PURE__*/getAugmentedNamespace(DataAdapterCore$1);
-
-  var DownloadConfigSpecsResponse = {};
-
-  Object.defineProperty(DownloadConfigSpecsResponse, "__esModule", {
-    value: true
-  });
-
-  var __awaiter$2 = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.ErrorBoundary = exports.EXCEPTION_ENDPOINT = void 0;
-  var Log_1$6 = require("./Log");
-  var SDKType_1$1 = require("./SDKType");
-  var StatsigMetadata_1$1 = require("./StatsigMetadata");
-  exports.EXCEPTION_ENDPOINT = 'https://statsigapi.net/v1/sdk_exception';
-  var UNKNOWN_ERROR = '[Statsig] UnknownError';
-  var ErrorBoundary = /*#__PURE__*/function () {
-    function ErrorBoundary(_sdkKey, _options, _emitter, _lastSeenError) {
-      this._sdkKey = _sdkKey;
-      this._options = _options;
-      this._emitter = _emitter;
-      this._lastSeenError = _lastSeenError;
-      this._seen = new Set();
-    }
-    var _proto = ErrorBoundary.prototype;
-    _proto.wrap = function wrap(instance) {
-      var _this = this;
-      try {
-        var obj = instance;
-        _getAllInstanceMethodNames(obj).forEach(function (name) {
-          var original = obj[name];
-          if ('$EB' in original) {
-            return;
-          }
-          obj[name] = function () {
-            for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-              args[_key] = arguments[_key];
-            }
-            return _this._capture(name, function () {
-              return original.apply(instance, args);
-            });
-          };
-          obj[name].$EB = true;
-        });
-      } catch (err) {
-        this._onError('eb:wrap', err);
-      }
-    };
-    _proto.logError = function logError(tag, error) {
-      this._onError(tag, error);
-    };
-    _proto.getLastSeenErrorAndReset = function getLastSeenErrorAndReset() {
-      var tempError = this._lastSeenError;
-      this._lastSeenError = undefined;
-      return tempError !== null && tempError !== void 0 ? tempError : null;
-    };
-    _proto.attachErrorIfNoneExists = function attachErrorIfNoneExists(error) {
-      if (this._lastSeenError) {
-        return;
-      }
-      this._lastSeenError = _resolveError(error);
-    };
-    _proto._capture = function _capture(tag, task) {
-      var _this2 = this;
-      try {
-        var res = task();
-        if (res && res instanceof Promise) {
-          return res.catch(function (err) {
-            return _this2._onError(tag, err);
-          });
-        }
-        return res;
-      } catch (error) {
-        this._onError(tag, error);
-        return null;
-      }
-    };
-    _proto._onError = function _onError(tag, error) {
-      var _this3 = this;
-      try {
-        Log_1$6.Log.warn("Caught error in " + tag, {
-          error: error
-        });
-        var impl = function impl() {
-          return __awaiter$2(_this3, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-            var _a, _b, _c, _d, _e, _f, _g, unwrapped, isError, name, resolvedError, sdkType, statsigMetadata, info, body, func;
-            return regenerator.wrap(function _callee$(_context) {
-              while (1) switch (_context.prev = _context.next) {
-                case 0:
-                  unwrapped = error ? error : Error(UNKNOWN_ERROR);
-                  isError = unwrapped instanceof Error;
-                  name = isError ? unwrapped.name : 'No Name';
-                  resolvedError = _resolveError(unwrapped);
-                  this._lastSeenError = resolvedError;
-                  if (!this._seen.has(name)) {
-                    _context.next = 7;
-                    break;
-                  }
-                  return _context.abrupt("return");
-                case 7:
-                  this._seen.add(name);
-                  if (!((_b = (_a = this._options) === null || _a === void 0 ? void 0 : _a.networkConfig) === null || _b === void 0 ? void 0 : _b.preventAllNetworkTraffic)) {
-                    _context.next = 11;
-                    break;
-                  }
-                  (_c = this._emitter) === null || _c === void 0 ? void 0 : _c.call(this, {
-                    name: 'error',
-                    error: error,
-                    tag: tag
-                  });
-                  return _context.abrupt("return");
-                case 11:
-                  sdkType = SDKType_1$1.SDKType._get(this._sdkKey);
-                  statsigMetadata = StatsigMetadata_1$1.StatsigMetadataProvider.get();
-                  info = isError ? unwrapped.stack : _getDescription(unwrapped);
-                  body = JSON.stringify(Object.assign({
-                    tag: tag,
-                    exception: name,
-                    info: info
-                  }, Object.assign(Object.assign({}, statsigMetadata), {
-                    sdkType: sdkType
-                  })));
-                  func = (_f = (_e = (_d = this._options) === null || _d === void 0 ? void 0 : _d.networkConfig) === null || _e === void 0 ? void 0 : _e.networkOverrideFunc) !== null && _f !== void 0 ? _f : fetch;
-                  _context.next = 18;
-                  return func(exports.EXCEPTION_ENDPOINT, {
-                    method: 'POST',
-                    headers: {
-                      'STATSIG-API-KEY': this._sdkKey,
-                      'STATSIG-SDK-TYPE': String(sdkType),
-                      'STATSIG-SDK-VERSION': String(statsigMetadata.sdkVersion),
-                      'Content-Type': 'application/json'
-                    },
-                    body: body
-                  });
-                case 18:
-                  (_g = this._emitter) === null || _g === void 0 ? void 0 : _g.call(this, {
-                    name: 'error',
-                    error: error,
-                    tag: tag
-                  });
-                case 19:
-                case "end":
-                  return _context.stop();
-              }
-            }, _callee, this);
-          }));
-        };
-        impl().then(function () {
-          /* noop */
-        }).catch(function () {
-          /* noop */
-        });
-      } catch (_error) {
-        /* noop */
-      }
-    };
-    return ErrorBoundary;
-  }();
-  exports.ErrorBoundary = ErrorBoundary;
-  function _resolveError(error) {
-    if (error instanceof Error) {
-      return error;
-    } else if (typeof error === 'string') {
-      return new Error(error);
-    } else {
-      return new Error('An unknown error occurred.');
-    }
-  }
-  function _getDescription(obj) {
-    try {
-      return JSON.stringify(obj);
-    } catch (_a) {
-      return UNKNOWN_ERROR;
-    }
-  }
-  function _getAllInstanceMethodNames(instance) {
-    var names = new Set();
-    var proto = Object.getPrototypeOf(instance);
-    while (proto && proto !== Object.prototype) {
-      Object.getOwnPropertyNames(proto).filter(function (prop) {
-        return typeof (proto === null || proto === void 0 ? void 0 : proto[prop]) === 'function';
-      }).forEach(function (name) {
-        return names.add(name);
-      });
-      proto = Object.getPrototypeOf(proto);
-    }
-    return Array.from(names);
-  }
-
-  var ErrorBoundary$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$10 = /*@__PURE__*/getAugmentedNamespace(ErrorBoundary$1);
-
-  var EvaluationOptions = {};
-
-  Object.defineProperty(EvaluationOptions, "__esModule", {
-    value: true
-  });
-
-  var EvaluationTypes = {};
-
-  Object.defineProperty(EvaluationTypes, "__esModule", {
-    value: true
-  });
-
-  var InitializeResponse = {};
-
-  Object.defineProperty(InitializeResponse, "__esModule", {
-    value: true
-  });
-
-  var MemoKey = {};
-
-  Object.defineProperty(MemoKey, "__esModule", {
-    value: true
-  });
-  MemoKey.createMemoKey = MemoKey.MemoPrefix = void 0;
-  MemoKey.MemoPrefix = {
-    _gate: 'g',
-    _dynamicConfig: 'c',
-    _experiment: 'e',
-    _layer: 'l',
-    _paramStore: 'p'
-  };
-  var EXIST_KEYS = new Set([
-    // Add keys that should be memoized based only on their existence, not their value
-  ]);
-  var DO_NOT_MEMO_KEYS = new Set([
-  // Add keys that if exist, should not be memoized
-  'userPersistedValues']);
-  function createMemoKey(prefix, name, options) {
-    var cacheKey = prefix + "|" + name;
-    if (!options) {
-      return cacheKey;
-    }
-    for (var _i = 0, _Object$keys = Object.keys(options); _i < _Object$keys.length; _i++) {
-      var key = _Object$keys[_i];
-      if (DO_NOT_MEMO_KEYS.has(key)) {
-        return undefined;
-      }
-      if (EXIST_KEYS.has(key)) {
-        cacheKey += "|" + key + "=true";
-      } else {
-        cacheKey += "|" + key + "=" + options[key];
-      }
-    }
-    return cacheKey;
-  }
-  MemoKey.createMemoKey = createMemoKey;
-
-  var NetworkConfig = {};
-
-  (function (exports) {
-
-  var _exports$NetworkDefau;
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.NetworkParam = exports.NetworkDefault = exports.Endpoint = void 0;
-  exports.Endpoint = {
-    _initialize: 'initialize',
-    _rgstr: 'rgstr',
-    _download_config_specs: 'download_config_specs'
-  };
-  exports.NetworkDefault = (_exports$NetworkDefau = {}, _exports$NetworkDefau[exports.Endpoint._rgstr] = 'https://prodregistryv2.org/v1', _exports$NetworkDefau[exports.Endpoint._initialize] = 'https://featureassets.org/v1', _exports$NetworkDefau[exports.Endpoint._download_config_specs] = 'https://api.statsigcdn.com/v1', _exports$NetworkDefau);
-  exports.NetworkParam = {
-    EventCount: 'ec',
-    SdkKey: 'k',
-    SdkType: 'st',
-    SdkVersion: 'sv',
-    Time: 't',
-    SessionID: 'sid',
-    StatsigEncoded: 'se',
-    IsGzipped: 'gz'
-  };
-  }(NetworkConfig));
-
-  var __awaiter$1 = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.NetworkCore = void 0;
-  require("./$_StatsigGlobal");
-  var __StatsigGlobal_1$1 = require("./$_StatsigGlobal");
-  var Diagnostics_1 = require("./Diagnostics");
-  var Log_1$5 = require("./Log");
-  var NetworkConfig_1$1 = require("./NetworkConfig");
-  var NetworkFallbackResolver_1 = require("./NetworkFallbackResolver");
-  var SDKFlags_1 = require("./SDKFlags");
-  var SDKType_1 = require("./SDKType");
-  var SafeJs_1$1 = require("./SafeJs");
-  var SessionID_1$1 = require("./SessionID");
-  var StableID_1 = require("./StableID");
-  var StatsigClientEventEmitter_1 = require("./StatsigClientEventEmitter");
-  var StatsigMetadata_1 = require("./StatsigMetadata");
-  var VisibilityObserving_1 = require("./VisibilityObserving");
-  var DEFAULT_TIMEOUT_MS = 10000;
-  var BACKOFF_BASE_MS = 500;
-  var BACKOFF_MAX_MS = 30000;
-  var RATE_LIMIT_WINDOW_MS = 1000;
-  var RATE_LIMIT_MAX_REQ_COUNT = 50;
-  var LEAK_RATE = RATE_LIMIT_MAX_REQ_COUNT / RATE_LIMIT_WINDOW_MS;
-  var RETRYABLE_CODES = new Set([408, 500, 502, 503, 504, 522, 524, 599]);
-  var NetworkCore = /*#__PURE__*/function () {
-    function NetworkCore(options, _emitter) {
-      this._emitter = _emitter;
-      this._errorBoundary = null;
-      this._timeout = DEFAULT_TIMEOUT_MS;
-      this._netConfig = {};
-      this._options = {};
-      this._leakyBucket = {};
-      this._lastUsedInitUrl = null;
-      if (options) {
-        this._options = options;
-      }
-      if (this._options.networkConfig) {
-        this._netConfig = this._options.networkConfig;
-      }
-      if (this._netConfig.networkTimeoutMs) {
-        this._timeout = this._netConfig.networkTimeoutMs;
-      }
-      this._fallbackResolver = new NetworkFallbackResolver_1.NetworkFallbackResolver(this._options);
-    }
-    var _proto = NetworkCore.prototype;
-    _proto.setErrorBoundary = function setErrorBoundary(errorBoundary) {
-      this._errorBoundary = errorBoundary;
-      this._errorBoundary.wrap(this);
-      this._errorBoundary.wrap(this._fallbackResolver);
-      this._fallbackResolver.setErrorBoundary(errorBoundary);
-    };
-    _proto.isBeaconSupported = function isBeaconSupported() {
-      return typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function';
-    };
-    _proto.getLastUsedInitUrlAndReset = function getLastUsedInitUrlAndReset() {
-      var tempUrl = this._lastUsedInitUrl;
-      this._lastUsedInitUrl = null;
-      return tempUrl;
-    };
-    _proto.beacon = function beacon(args) {
-      return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-        var argsInternal, url, nav;
-        return regenerator.wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              if (_ensureValidSdkKey(args)) {
-                _context.next = 2;
-                break;
-              }
-              return _context.abrupt("return", false);
-            case 2:
-              argsInternal = this._getInternalRequestArgs('POST', args);
-              _context.next = 5;
-              return this._tryToCompressBody(argsInternal);
-            case 5:
-              _context.next = 7;
-              return this._getPopulatedURL(argsInternal);
-            case 7:
-              url = _context.sent;
-              nav = navigator;
-              return _context.abrupt("return", nav.sendBeacon.bind(nav)(url, argsInternal.body));
-            case 10:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, this);
-      }));
-    };
-    _proto.post = function post(args) {
-      return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee2() {
-        var argsInternal;
-        return regenerator.wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              argsInternal = this._getInternalRequestArgs('POST', args);
-              this._tryEncodeBody(argsInternal);
-              _context2.next = 4;
-              return this._tryToCompressBody(argsInternal);
-            case 4:
-              return _context2.abrupt("return", this._sendRequest(argsInternal));
-            case 5:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, this);
-      }));
-    };
-    _proto.get = function get(args) {
-      var argsInternal = this._getInternalRequestArgs('GET', args);
-      return this._sendRequest(argsInternal);
-    };
-    _proto._sendRequest = function _sendRequest(args) {
-      var _a, _b, _c, _d;
-      return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee3() {
-        var _this = this;
-        var method, body, retries, attempt, endpoint, currentAttempt, abortController, timeoutHandle, populatedUrl, response, keepalive, config, bucket, func, _text, err, text, errorMessage, timedOut, fallbackUpdated, formattedErrorMsg;
-        return regenerator.wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
-            case 0:
-              if (_ensureValidSdkKey(args)) {
-                _context3.next = 2;
-                break;
-              }
-              return _context3.abrupt("return", null);
-            case 2:
-              if (!this._netConfig.preventAllNetworkTraffic) {
-                _context3.next = 4;
-                break;
-              }
-              return _context3.abrupt("return", null);
-            case 4:
-              method = args.method, body = args.body, retries = args.retries, attempt = args.attempt;
-              endpoint = args.urlConfig.endpoint;
-              if (!this._isRateLimited(endpoint)) {
-                _context3.next = 9;
-                break;
-              }
-              Log_1$5.Log.warn("Request to " + endpoint + " was blocked because you are making requests too frequently.");
-              return _context3.abrupt("return", null);
-            case 9:
-              currentAttempt = attempt !== null && attempt !== void 0 ? attempt : 1;
-              abortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
-              timeoutHandle = setTimeout(function () {
-                abortController === null || abortController === void 0 ? void 0 : abortController.abort("Timeout of " + _this._timeout + "ms expired.");
-              }, this._timeout);
-              _context3.next = 14;
-              return this._getPopulatedURL(args);
-            case 14:
-              populatedUrl = _context3.sent;
-              response = null;
-              keepalive = (0, VisibilityObserving_1._isUnloading)();
-              _context3.prev = 17;
-              config = {
-                method: method,
-                body: body,
-                headers: Object.assign({}, args.headers),
-                signal: abortController === null || abortController === void 0 ? void 0 : abortController.signal,
-                priority: args.priority,
-                keepalive: keepalive
-              };
-              _tryMarkInitStart(args, currentAttempt);
-              bucket = this._leakyBucket[endpoint];
-              if (bucket) {
-                bucket.lastRequestTime = Date.now();
-                this._leakyBucket[endpoint] = bucket;
-              }
-              func = (_a = this._netConfig.networkOverrideFunc) !== null && _a !== void 0 ? _a : fetch;
-              _context3.next = 25;
-              return func(populatedUrl, config);
-            case 25:
-              response = _context3.sent;
-              clearTimeout(timeoutHandle);
-              if (response.ok) {
-                _context3.next = 34;
-                break;
-              }
-              _context3.next = 30;
-              return response.text().catch(function () {
-                return 'No Text';
-              });
-            case 30:
-              _text = _context3.sent;
-              err = new Error("NetworkError: " + populatedUrl + " " + _text);
-              err.name = 'NetworkError';
-              throw err;
-            case 34:
-              _context3.next = 36;
-              return response.text();
-            case 36:
-              text = _context3.sent;
-              _tryMarkInitEnd(args, response, currentAttempt, text);
-              this._fallbackResolver.tryBumpExpiryTime(args.sdkKey, args.urlConfig);
-              return _context3.abrupt("return", {
-                body: text,
-                code: response.status
-              });
-            case 42:
-              _context3.prev = 42;
-              _context3.t0 = _context3["catch"](17);
-              errorMessage = _getErrorMessage(abortController, _context3.t0);
-              timedOut = _didTimeout(abortController);
-              _tryMarkInitEnd(args, response, currentAttempt, '', _context3.t0);
-              _context3.next = 49;
-              return this._fallbackResolver.tryFetchUpdatedFallbackInfo(args.sdkKey, args.urlConfig, errorMessage, timedOut);
-            case 49:
-              fallbackUpdated = _context3.sent;
-              if (fallbackUpdated) {
-                args.fallbackUrl = this._fallbackResolver.getActiveFallbackUrl(args.sdkKey, args.urlConfig);
-              }
-              if (!(!retries || currentAttempt > retries || !RETRYABLE_CODES.has((_b = response === null || response === void 0 ? void 0 : response.status) !== null && _b !== void 0 ? _b : 500))) {
-                _context3.next = 57;
-                break;
-              }
-              (_c = this._emitter) === null || _c === void 0 ? void 0 : _c.call(this, {
-                name: 'error',
-                error: _context3.t0,
-                tag: StatsigClientEventEmitter_1.ErrorTag.NetworkError,
-                requestArgs: args
-              });
-              formattedErrorMsg = "A networking error occurred during " + method + " request to " + populatedUrl + ".";
-              Log_1$5.Log.error(formattedErrorMsg, errorMessage, _context3.t0);
-              (_d = this._errorBoundary) === null || _d === void 0 ? void 0 : _d.attachErrorIfNoneExists(formattedErrorMsg);
-              return _context3.abrupt("return", null);
-            case 57:
-              _context3.next = 59;
-              return _exponentialBackoff(currentAttempt);
-            case 59:
-              return _context3.abrupt("return", this._sendRequest(Object.assign(Object.assign({}, args), {
-                retries: retries,
-                attempt: currentAttempt + 1
-              })));
-            case 60:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, this, [[17, 42]]);
-      }));
-    };
-    _proto._isRateLimited = function _isRateLimited(endpoint) {
-      var _a;
-      var now = Date.now();
-      var bucket = (_a = this._leakyBucket[endpoint]) !== null && _a !== void 0 ? _a : {
-        count: 0,
-        lastRequestTime: now
-      };
-      var elapsed = now - bucket.lastRequestTime;
-      var leakedRequests = Math.floor(elapsed * LEAK_RATE);
-      bucket.count = Math.max(0, bucket.count - leakedRequests);
-      if (bucket.count >= RATE_LIMIT_MAX_REQ_COUNT) {
-        return true;
-      }
-      bucket.count += 1;
-      bucket.lastRequestTime = now;
-      this._leakyBucket[endpoint] = bucket;
-      return false;
-    };
-    _proto._getPopulatedURL = function _getPopulatedURL(args) {
-      var _a;
-      return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee4() {
-        var _Object$assign;
-        var url, params, query;
-        return regenerator.wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              url = (_a = args.fallbackUrl) !== null && _a !== void 0 ? _a : args.urlConfig.getUrl();
-              if (args.urlConfig.endpoint === NetworkConfig_1$1.Endpoint._initialize || args.urlConfig.endpoint === NetworkConfig_1$1.Endpoint._download_config_specs) {
-                this._lastUsedInitUrl = url;
-              }
-              params = Object.assign((_Object$assign = {}, _Object$assign[NetworkConfig_1$1.NetworkParam.SdkKey] = args.sdkKey, _Object$assign[NetworkConfig_1$1.NetworkParam.SdkType] = SDKType_1.SDKType._get(args.sdkKey), _Object$assign[NetworkConfig_1$1.NetworkParam.SdkVersion] = StatsigMetadata_1.SDK_VERSION, _Object$assign[NetworkConfig_1$1.NetworkParam.Time] = String(Date.now()), _Object$assign[NetworkConfig_1$1.NetworkParam.SessionID] = SessionID_1$1.SessionID.get(args.sdkKey), _Object$assign), args.params);
-              query = Object.keys(params).map(function (key) {
-                return encodeURIComponent(key) + "=" + encodeURIComponent(params[key]);
-              }).join('&');
-              return _context4.abrupt("return", "" + url + (query ? "?" + query : ''));
-            case 5:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4, this);
-      }));
-    };
-    _proto._tryEncodeBody = function _tryEncodeBody(args) {
-      var _a;
-      var win = (0, SafeJs_1$1._getWindowSafe)();
-      var body = args.body;
-      if (!args.isStatsigEncodable || this._options.disableStatsigEncoding || typeof body !== 'string' || (0, __StatsigGlobal_1$1._getStatsigGlobalFlag)('no-encode') != null || !(win === null || win === void 0 ? void 0 : win.btoa)) {
-        return;
-      }
-      try {
-        var _Object$assign2;
-        args.body = win.btoa(body).split('').reverse().join('');
-        args.params = Object.assign(Object.assign({}, (_a = args.params) !== null && _a !== void 0 ? _a : {}), (_Object$assign2 = {}, _Object$assign2[NetworkConfig_1$1.NetworkParam.StatsigEncoded] = '1', _Object$assign2));
-      } catch (e) {
-        Log_1$5.Log.warn("Request encoding failed for " + args.urlConfig.getUrl(), e);
-      }
-    };
-    _proto._tryToCompressBody = function _tryToCompressBody(args) {
-      var _a;
-      return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee5() {
-        var body, _Object$assign3, bytes, stream, writer, reader, chunks, result, totalLength, combined, offset, _i, _chunks, chunk;
-        return regenerator.wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
-            case 0:
-              body = args.body;
-              if (!(!args.isCompressable || this._options.disableCompression || typeof body !== 'string' || SDKFlags_1.SDKFlags.get(args.sdkKey, 'enable_log_event_compression') !== true || (0, __StatsigGlobal_1$1._getStatsigGlobalFlag)('no-compress') != null || typeof CompressionStream === 'undefined' || typeof TextEncoder === 'undefined')) {
-                _context5.next = 3;
-                break;
-              }
-              return _context5.abrupt("return");
-            case 3:
-              _context5.prev = 3;
-              bytes = new TextEncoder().encode(body);
-              stream = new CompressionStream('gzip');
-              writer = stream.writable.getWriter();
-              writer.write(bytes).catch(Log_1$5.Log.error);
-              writer.close().catch(Log_1$5.Log.error);
-              reader = stream.readable.getReader();
-              chunks = [];
-            case 11:
-              _context5.next = 13;
-              return reader.read();
-            case 13:
-              if ((result = _context5.sent).done) {
-                _context5.next = 17;
-                break;
-              }
-              chunks.push(result.value);
-              _context5.next = 11;
-              break;
-            case 17:
-              totalLength = chunks.reduce(function (acc, chunk) {
-                return acc + chunk.length;
-              }, 0);
-              combined = new Uint8Array(totalLength);
-              offset = 0;
-              for (_i = 0, _chunks = chunks; _i < _chunks.length; _i++) {
-                chunk = _chunks[_i];
-                combined.set(chunk, offset);
-                offset += chunk.length;
-              }
-              args.body = combined;
-              args.params = Object.assign(Object.assign({}, (_a = args.params) !== null && _a !== void 0 ? _a : {}), (_Object$assign3 = {}, _Object$assign3[NetworkConfig_1$1.NetworkParam.IsGzipped] = '1', _Object$assign3));
-              _context5.next = 28;
-              break;
-            case 25:
-              _context5.prev = 25;
-              _context5.t0 = _context5["catch"](3);
-              Log_1$5.Log.warn("Request compression failed for " + args.urlConfig.getUrl(), _context5.t0);
-            case 28:
-            case "end":
-              return _context5.stop();
-          }
-        }, _callee5, this, [[3, 25]]);
-      }));
-    };
-    _proto._getInternalRequestArgs = function _getInternalRequestArgs(method, args) {
-      var fallbackUrl = this._fallbackResolver.getActiveFallbackUrl(args.sdkKey, args.urlConfig);
-      var result = Object.assign(Object.assign({}, args), {
-        method: method,
-        fallbackUrl: fallbackUrl
-      });
-      if ('data' in args) {
-        _populateRequestBody(result, args.data);
-      }
-      return result;
-    };
-    return NetworkCore;
-  }();
-  exports.NetworkCore = NetworkCore;
-  var _ensureValidSdkKey = function _ensureValidSdkKey(args) {
-    if (!args.sdkKey) {
-      Log_1$5.Log.warn('Unable to make request without an SDK key');
-      return false;
-    }
-    return true;
-  };
-  var _populateRequestBody = function _populateRequestBody(args, data) {
-    var sdkKey = args.sdkKey,
-      fallbackUrl = args.fallbackUrl;
-    var stableID = StableID_1.StableID.get(sdkKey);
-    var sessionID = SessionID_1$1.SessionID.get(sdkKey);
-    var sdkType = SDKType_1.SDKType._get(sdkKey);
-    args.body = JSON.stringify(Object.assign(Object.assign({}, data), {
-      statsigMetadata: Object.assign(Object.assign({}, StatsigMetadata_1.StatsigMetadataProvider.get()), {
-        stableID: stableID,
-        sessionID: sessionID,
-        sdkType: sdkType,
-        fallbackUrl: fallbackUrl
-      })
-    }));
-  };
-  function _getErrorMessage(controller, error) {
-    if ((controller === null || controller === void 0 ? void 0 : controller.signal.aborted) && typeof controller.signal.reason === 'string') {
-      return controller.signal.reason;
-    }
-    if (typeof error === 'string') {
-      return error;
-    }
-    if (error instanceof Error) {
-      return error.name + ": " + error.message;
-    }
-    return 'Unknown Error';
-  }
-  function _didTimeout(controller) {
-    var timeout = (controller === null || controller === void 0 ? void 0 : controller.signal.aborted) && typeof controller.signal.reason === 'string' && controller.signal.reason.includes('Timeout');
-    return timeout || false;
-  }
-  function _tryMarkInitStart(args, attempt) {
-    if (args.urlConfig.endpoint !== NetworkConfig_1$1.Endpoint._initialize) {
-      return;
-    }
-    Diagnostics_1.Diagnostics._markInitNetworkReqStart(args.sdkKey, {
-      attempt: attempt
-    });
-  }
-  function _tryMarkInitEnd(args, response, attempt, body, err) {
-    if (args.urlConfig.endpoint !== NetworkConfig_1$1.Endpoint._initialize) {
-      return;
-    }
-    Diagnostics_1.Diagnostics._markInitNetworkReqEnd(args.sdkKey, Diagnostics_1.Diagnostics._getDiagnosticsData(response, attempt, body, err));
-  }
-  function _exponentialBackoff(attempt) {
-    return __awaiter$1(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee6() {
-      return regenerator.wrap(function _callee6$(_context6) {
-        while (1) switch (_context6.prev = _context6.next) {
-          case 0:
-            _context6.next = 2;
-            return new Promise(function (r) {
-              return setTimeout(r, Math.min(BACKOFF_BASE_MS * (attempt * attempt), BACKOFF_MAX_MS));
-            });
-          case 2:
-          case "end":
-            return _context6.stop();
-        }
-      }, _callee6);
-    }));
-  }
-
-  var NetworkCore$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$17 = /*@__PURE__*/getAugmentedNamespace(NetworkCore$1);
-
-  var OverrideAdapter = {};
-
-  Object.defineProperty(OverrideAdapter, "__esModule", {
-    value: true
-  });
-
-  var ParamStoreTypes = {};
-
-  Object.defineProperty(ParamStoreTypes, "__esModule", {
-    value: true
-  });
-
-  var SDKType = {};
-
-  Object.defineProperty(SDKType, "__esModule", {
-    value: true
-  });
-  SDKType.SDKType = void 0;
-  var SDK_CLIENT = {};
-  var suffix;
-  SDKType.SDKType = {
-    _get: function _get(sdkKey) {
-      var _a;
-      return ((_a = SDK_CLIENT[sdkKey]) !== null && _a !== void 0 ? _a : 'js-mono') + (suffix !== null && suffix !== void 0 ? suffix : '');
-    },
-    _setClientType: function _setClientType(sdkKey, client) {
-      SDK_CLIENT[sdkKey] = client;
-    },
-    _setBindingType: function _setBindingType(binding) {
-      if (!suffix || suffix === '-react') {
-        suffix = '-' + binding;
-      }
-    }
-  };
-
-  var SessionID = {};
-
-  var UUID = {};
-
-  Object.defineProperty(UUID, "__esModule", {
-    value: true
-  });
-  UUID.getUUID = void 0;
-  function getUUID() {
-    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-      return crypto.randomUUID();
-    }
-    var d = new Date().getTime();
-    var d2 = typeof performance !== 'undefined' && performance.now && performance.now() * 1000 || 0;
-    var y = '89ab'[Math.floor(Math.random() * 4)];
-    return ("xxxxxxxx-xxxx-4xxx-" + y + "xxx-xxxxxxxxxxxx").replace(/[xy]/g, function (c) {
-      var r = Math.random() * 16;
-      if (d > 0) {
-        r = (d + r) % 16 | 0;
-        d = Math.floor(d / 16);
-      } else {
-        r = (d2 + r) % 16 | 0;
-        d2 = Math.floor(d2 / 16);
-      }
-      return (c === 'x' ? r : r & 0x7 | 0x8).toString(16);
-    });
-  }
-  UUID.getUUID = getUUID;
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.StatsigSession = exports.SessionID = void 0;
-  var CacheKey_1 = CacheKey;
-  var Log_1 = Log;
-  var StorageProvider_1 = StorageProvider;
-  var UUID_1 = UUID;
-  var MAX_SESSION_IDLE_TIME = 30 * 60 * 1000; // 30 minutes
-  var MAX_SESSION_AGE = 4 * 60 * 60 * 1000; // 4 hours
-  var PROMISE_MAP = {};
-  exports.SessionID = {
-    get: function get(sdkKey) {
-      return exports.StatsigSession.get(sdkKey).data.sessionID;
-    }
-  };
-  exports.StatsigSession = {
-    get: function get(sdkKey) {
-      if (PROMISE_MAP[sdkKey] == null) {
-        PROMISE_MAP[sdkKey] = _loadSession(sdkKey);
-      }
-      var session = PROMISE_MAP[sdkKey];
-      return _bumpSession(session);
-    },
-    overrideInitialSessionID: function overrideInitialSessionID(override, sdkKey) {
-      PROMISE_MAP[sdkKey] = _overrideSessionId(override, sdkKey);
-    }
-  };
-  function _loadSession(sdkKey) {
-    var data = _loadFromStorage(sdkKey);
-    var now = Date.now();
-    if (!data) {
-      data = {
-        sessionID: (0, UUID_1.getUUID)(),
-        startTime: now,
-        lastUpdate: now
-      };
-    }
-    return {
-      data: data,
-      sdkKey: sdkKey
-    };
-  }
-  function _overrideSessionId(override, sdkKey) {
-    var now = Date.now();
-    return {
-      data: {
-        sessionID: override,
-        startTime: now,
-        lastUpdate: now
-      },
-      sdkKey: sdkKey
-    };
-  }
-  function _bumpSession(session) {
-    var now = Date.now();
-    var data = session.data;
-    if (_isIdle(data) || _hasRunTooLong(data)) {
-      data.sessionID = (0, UUID_1.getUUID)();
-      data.startTime = now;
-    }
-    data.lastUpdate = now;
-    _persistToStorage(data, session.sdkKey);
-    clearTimeout(session.idleTimeoutID);
-    clearTimeout(session.ageTimeoutID);
-    var lifetime = now - data.startTime;
-    var sdkKey = session.sdkKey;
-    session.idleTimeoutID = _createSessionTimeout(sdkKey, MAX_SESSION_IDLE_TIME);
-    session.ageTimeoutID = _createSessionTimeout(sdkKey, MAX_SESSION_AGE - lifetime);
-    return session;
-  }
-  function _createSessionTimeout(sdkKey, duration) {
-    return setTimeout(function () {
-      var client = __STATSIG__ === null || __STATSIG__ === void 0 ? void 0 : __STATSIG__.instance(sdkKey);
-      if (client) {
-        client.$emt({
-          name: 'session_expired'
-        });
-      }
-    }, duration);
-  }
-  function _isIdle(_ref) {
-    var lastUpdate = _ref.lastUpdate;
-    return Date.now() - lastUpdate > MAX_SESSION_IDLE_TIME;
-  }
-  function _hasRunTooLong(_ref2) {
-    var startTime = _ref2.startTime;
-    return Date.now() - startTime > MAX_SESSION_AGE;
-  }
-  function _getSessionIDStorageKey(sdkKey) {
-    return "statsig.session_id." + (0, CacheKey_1._getStorageKey)(sdkKey);
-  }
-  function _persistToStorage(session, sdkKey) {
-    var storageKey = _getSessionIDStorageKey(sdkKey);
-    try {
-      (0, StorageProvider_1._setObjectInStorage)(storageKey, session);
-    } catch (e) {
-      Log_1.Log.warn('Failed to save SessionID');
-    }
-  }
-  function _loadFromStorage(sdkKey) {
-    var storageKey = _getSessionIDStorageKey(sdkKey);
-    return (0, StorageProvider_1._getObjectFromStorage)(storageKey);
-  }
-  }(SessionID));
-
-  var StableID = {};
-
-  Object.defineProperty(StableID, "__esModule", {
-    value: true
-  });
-  StableID.StableID = void 0;
-  var CacheKey_1 = CacheKey;
-  var Log_1$4 = Log;
-  var StorageProvider_1$1 = StorageProvider;
-  var UUID_1 = UUID;
-  var PROMISE_MAP = {};
-  StableID.StableID = {
-    get: function get(sdkKey) {
-      if (PROMISE_MAP[sdkKey] == null) {
-        var stableID = _loadFromStorage(sdkKey);
-        if (stableID == null) {
-          stableID = (0, UUID_1.getUUID)();
-          _persistToStorage(stableID, sdkKey);
-        }
-        PROMISE_MAP[sdkKey] = stableID;
-      }
-      return PROMISE_MAP[sdkKey];
-    },
-    setOverride: function setOverride(override, sdkKey) {
-      PROMISE_MAP[sdkKey] = override;
-      _persistToStorage(override, sdkKey);
-    }
-  };
-  function _getStableIDStorageKey(sdkKey) {
-    return "statsig.stable_id." + (0, CacheKey_1._getStorageKey)(sdkKey);
-  }
-  function _persistToStorage(stableID, sdkKey) {
-    var storageKey = _getStableIDStorageKey(sdkKey);
-    try {
-      (0, StorageProvider_1$1._setObjectInStorage)(storageKey, stableID);
-    } catch (e) {
-      Log_1$4.Log.warn('Failed to save StableID');
-    }
-  }
-  function _loadFromStorage(sdkKey) {
-    var storageKey = _getStableIDStorageKey(sdkKey);
-    return (0, StorageProvider_1$1._getObjectFromStorage)(storageKey);
-  }
-
-  var __awaiter = undefined && undefined.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.StatsigClientBase = void 0;
-  require("./$_StatsigGlobal");
-  var __StatsigGlobal_1 = require("./$_StatsigGlobal");
-  var ErrorBoundary_1 = require("./ErrorBoundary");
-  var EventLogger_1 = require("./EventLogger");
-  var Log_1$3 = require("./Log");
-  var MemoKey_1 = require("./MemoKey");
-  var SafeJs_1 = require("./SafeJs");
-  var SessionID_1 = require("./SessionID");
-  var StorageProvider_1 = require("./StorageProvider");
-  var MAX_MEMO_CACHE_SIZE = 3000;
-  var StatsigClientBase = /*#__PURE__*/function () {
-    function StatsigClientBase(sdkKey, adapter, network, options) {
-      var _a;
-      this.loadingStatus = 'Uninitialized';
-      this._initializePromise = null;
-      this._listeners = {};
-      var emitter = this.$emt.bind(this);
-      (options === null || options === void 0 ? void 0 : options.logLevel) != null && (Log_1$3.Log.level = options.logLevel);
-      (options === null || options === void 0 ? void 0 : options.disableStorage) && StorageProvider_1.Storage._setDisabled(true);
-      (options === null || options === void 0 ? void 0 : options.initialSessionID) && SessionID_1.StatsigSession.overrideInitialSessionID(options.initialSessionID, sdkKey);
-      (options === null || options === void 0 ? void 0 : options.storageProvider) && StorageProvider_1.Storage._setProvider(options.storageProvider);
-      this._sdkKey = sdkKey;
-      this._options = options !== null && options !== void 0 ? options : {};
-      this._memoCache = {};
-      this.overrideAdapter = (_a = options === null || options === void 0 ? void 0 : options.overrideAdapter) !== null && _a !== void 0 ? _a : null;
-      this._logger = new EventLogger_1.EventLogger(sdkKey, emitter, network, options);
-      this._errorBoundary = new ErrorBoundary_1.ErrorBoundary(sdkKey, options, emitter);
-      this._errorBoundary.wrap(this);
-      this._errorBoundary.wrap(adapter);
-      this._errorBoundary.wrap(this._logger);
-      network.setErrorBoundary(this._errorBoundary);
-      this.dataAdapter = adapter;
-      this.dataAdapter.attach(sdkKey, options);
-      this.storageProvider = StorageProvider_1.Storage;
-      this._primeReadyRipcord();
-      _assignGlobalInstance(sdkKey, this);
-    }
-    /**
-     * Updates runtime configuration options for the SDK, allowing toggling of certain behaviors such as logging and storage to comply with user preferences or regulations such as GDPR.
-     *
-     * @param {StatsigRuntimeMutableOptions} options - The configuration options that dictate the runtime behavior of the SDK.
-     */
-    var _proto = StatsigClientBase.prototype;
-    _proto.updateRuntimeOptions = function updateRuntimeOptions(options) {
-      if (options.disableLogging != null) {
-        this._options.disableLogging = options.disableLogging;
-        this._logger.setLoggingDisabled(options.disableLogging);
-      }
-      if (options.disableStorage != null) {
-        this._options.disableStorage = options.disableStorage;
-        StorageProvider_1.Storage._setDisabled(options.disableStorage);
-      }
-    }
-    /**
-     * Flushes any currently queued events.
-     */;
-    _proto.flush = function flush() {
-      return this._logger.flush();
-    }
-    /**
-     * Gracefully shuts down the SDK, ensuring that all pending events are send before the SDK stops.
-     * This function emits a 'pre_shutdown' event and then waits for the logger to complete its shutdown process.
-     *
-     * @returns {Promise<void>} A promise that resolves when all shutdown procedures, including logging shutdown, have been completed.
-     */;
-    _proto.shutdown = function shutdown() {
-      return __awaiter(this, void 0, void 0, /*#__PURE__*/regenerator.mark(function _callee() {
-        return regenerator.wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              this.$emt({
-                name: 'pre_shutdown'
-              });
-              this._setStatus('Uninitialized', null);
-              this._initializePromise = null;
-              _context.next = 5;
-              return this._logger.stop();
-            case 5:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, this);
-      }));
-    }
-    /**
-     * Subscribes a callback function to a specific {@link StatsigClientEvent} or all StatsigClientEvents if the wildcard '*' is used.
-     * Once subscribed, the listener callback will be invoked whenever the specified event is emitted.
-     *
-     * @param {StatsigClientEventName} event - The name of the event to subscribe to, or '*' to subscribe to all events.
-     * @param {StatsigClientEventCallback<T>} listener - The callback function to execute when the event occurs. The function receives event-specific data as its parameter.
-     * @see {@link off} for unsubscribing from events.
-     */;
-    _proto.on = function on(event, listener) {
-      if (!this._listeners[event]) {
-        this._listeners[event] = [];
-      }
-      this._listeners[event].push(listener);
-    }
-    /**
-     * Unsubscribes a previously registered callback function from a specific {@link StatsigClientEvent} or all StatsigClientEvents if the wildcard '*' is used.
-     *
-     * @param {StatsigClientEventName} event - The name of the event from which to unsubscribe, or '*' to unsubscribe from all events.
-     * @param {StatsigClientEventCallback<T>} listener - The callback function to remove from the event's notification list.
-     * @see {@link on} for subscribing to events.
-     */;
-    _proto.off = function off(event, listener) {
-      if (this._listeners[event]) {
-        var index = this._listeners[event].indexOf(listener);
-        if (index !== -1) {
-          this._listeners[event].splice(index, 1);
-        }
-      }
-    };
-    _proto.$on = function $on(event, listener) {
-      listener.__isInternal = true;
-      this.on(event, listener);
-    };
-    _proto.$emt = function $emt(event) {
-      var _this = this;
-      var _a;
-      var barrier = function barrier(listener) {
-        try {
-          listener(event);
-        } catch (error) {
-          if (listener.__isInternal === true) {
-            _this._errorBoundary.logError("__emit:" + event.name, error);
-            return;
-          }
-          Log_1$3.Log.error("An error occurred in a StatsigClientEvent listener. This is not an issue with Statsig.", event);
-        }
-      };
-      if (this._listeners[event.name]) {
-        this._listeners[event.name].forEach(function (l) {
-          return barrier(l);
-        });
-      }
-      (_a = this._listeners['*']) === null || _a === void 0 ? void 0 : _a.forEach(barrier);
-    };
-    _proto._setStatus = function _setStatus(newStatus, values) {
-      this.loadingStatus = newStatus;
-      this._memoCache = {};
-      this.$emt({
-        name: 'values_updated',
-        status: newStatus,
-        values: values
-      });
-    };
-    _proto._enqueueExposure = function _enqueueExposure(name, exposure, options) {
-      if ((options === null || options === void 0 ? void 0 : options.disableExposureLog) === true) {
-        this._logger.incrementNonExposureCount(name);
-        return;
-      }
-      this._logger.enqueue(exposure);
-    };
-    _proto._memoize = function _memoize(prefix, fn) {
-      var _this2 = this;
-      return function (name, options) {
-        if (_this2._options.disableEvaluationMemoization) {
-          return fn(name, options);
-        }
-        var memoKey = (0, MemoKey_1.createMemoKey)(prefix, name, options);
-        if (!memoKey) {
-          return fn(name, options);
-        }
-        if (!(memoKey in _this2._memoCache)) {
-          if (Object.keys(_this2._memoCache).length >= MAX_MEMO_CACHE_SIZE) {
-            _this2._memoCache = {};
-          }
-          _this2._memoCache[memoKey] = fn(name, options);
-        }
-        return _this2._memoCache[memoKey];
-      };
-    };
-    return StatsigClientBase;
-  }();
-  exports.StatsigClientBase = StatsigClientBase;
-  function _assignGlobalInstance(sdkKey, client) {
-    var _a;
-    if ((0, SafeJs_1._isServerEnv)()) {
-      return;
-    }
-    var statsigGlobal = (0, __StatsigGlobal_1._getStatsigGlobal)();
-    var instances = (_a = statsigGlobal.instances) !== null && _a !== void 0 ? _a : {};
-    var inst = client;
-    if (instances[sdkKey] != null) {
-      Log_1$3.Log.warn('Creating multiple Statsig clients with the same SDK key can lead to unexpected behavior. Multi-instance support requires different SDK keys.');
-    }
-    instances[sdkKey] = inst;
-    if (!statsigGlobal.firstInstance) {
-      statsigGlobal.firstInstance = inst;
-    }
-    statsigGlobal.instances = instances;
-    __STATSIG__ = statsigGlobal;
-  }
-
-  var StatsigClientBase$1 = /*#__PURE__*/Object.freeze({
-    __proto__: null
-  });
-
-  var require$$24 = /*@__PURE__*/getAugmentedNamespace(StatsigClientBase$1);
-
-  var StatsigClientEventEmitter = {};
-
-  Object.defineProperty(StatsigClientEventEmitter, "__esModule", {
-    value: true
-  });
-  StatsigClientEventEmitter.ErrorTag = void 0;
-  StatsigClientEventEmitter.ErrorTag = {
-    NetworkError: 'NetworkError'
-  };
-
-  var StatsigDataAdapter = {};
-
-  Object.defineProperty(StatsigDataAdapter, "__esModule", {
-    value: true
-  });
-  StatsigDataAdapter.DataAdapterCachePrefix = void 0;
-  StatsigDataAdapter.DataAdapterCachePrefix = 'statsig.cached';
-
-  var StatsigEvent = {};
-
-  Object.defineProperty(StatsigEvent, "__esModule", {
-    value: true
-  });
-  StatsigEvent._createLayerParameterExposure = StatsigEvent._createConfigExposure = StatsigEvent._mapExposures = StatsigEvent._createGateExposure = StatsigEvent._isExposureEvent = void 0;
-  var CONFIG_EXPOSURE_NAME = 'statsig::config_exposure';
-  var GATE_EXPOSURE_NAME = 'statsig::gate_exposure';
-  var LAYER_EXPOSURE_NAME = 'statsig::layer_exposure';
-  var _createExposure = function _createExposure(eventName, user, details, metadata, secondaryExposures) {
-    if (details.bootstrapMetadata) {
-      metadata['bootstrapMetadata'] = details.bootstrapMetadata;
-    }
-    return {
-      eventName: eventName,
-      user: user,
-      value: null,
-      metadata: _addEvaluationDetailsToMetadata(details, metadata),
-      secondaryExposures: secondaryExposures,
-      time: Date.now()
-    };
-  };
-  var _isExposureEvent = function _isExposureEvent(_ref) {
-    var eventName = _ref.eventName;
-    return eventName === GATE_EXPOSURE_NAME || eventName === CONFIG_EXPOSURE_NAME || eventName === LAYER_EXPOSURE_NAME;
-  };
-  StatsigEvent._isExposureEvent = _isExposureEvent;
-  var _createGateExposure = function _createGateExposure(user, gate, exposureMapping) {
-    var _a, _b, _c;
-    var metadata = {
-      gate: gate.name,
-      gateValue: String(gate.value),
-      ruleID: gate.ruleID
-    };
-    if (((_a = gate.__evaluation) === null || _a === void 0 ? void 0 : _a.version) != null) {
-      metadata['configVersion'] = gate.__evaluation.version;
-    }
-    return _createExposure(GATE_EXPOSURE_NAME, user, gate.details, metadata, _mapExposures((_c = (_b = gate.__evaluation) === null || _b === void 0 ? void 0 : _b.secondary_exposures) !== null && _c !== void 0 ? _c : [], exposureMapping));
-  };
-  StatsigEvent._createGateExposure = _createGateExposure;
-  function _mapExposures(exposures, exposureMapping) {
-    return exposures.map(function (exposure) {
-      if (typeof exposure === 'string') {
-        return (exposureMapping !== null && exposureMapping !== void 0 ? exposureMapping : {})[exposure];
-      }
-      return exposure;
-    }).filter(function (exposure) {
-      return exposure != null;
-    });
-  }
-  StatsigEvent._mapExposures = _mapExposures;
-  var _createConfigExposure = function _createConfigExposure(user, config, exposureMapping) {
-    var _a, _b, _c, _d;
-    var metadata = {
-      config: config.name,
-      ruleID: config.ruleID
-    };
-    if (((_a = config.__evaluation) === null || _a === void 0 ? void 0 : _a.version) != null) {
-      metadata['configVersion'] = config.__evaluation.version;
-    }
-    if (((_b = config.__evaluation) === null || _b === void 0 ? void 0 : _b.passed) != null) {
-      metadata['rulePassed'] = String(config.__evaluation.passed);
-    }
-    return _createExposure(CONFIG_EXPOSURE_NAME, user, config.details, metadata, _mapExposures((_d = (_c = config.__evaluation) === null || _c === void 0 ? void 0 : _c.secondary_exposures) !== null && _d !== void 0 ? _d : [], exposureMapping));
-  };
-  StatsigEvent._createConfigExposure = _createConfigExposure;
-  var _createLayerParameterExposure = function _createLayerParameterExposure(user, layer, parameterName, exposureMapping) {
-    var _a, _b, _c, _d;
-    var evaluation = layer.__evaluation;
-    var isExplicit = ((_a = evaluation === null || evaluation === void 0 ? void 0 : evaluation.explicit_parameters) === null || _a === void 0 ? void 0 : _a.includes(parameterName)) === true;
-    var allocatedExperiment = '';
-    var secondaryExposures = (_b = evaluation === null || evaluation === void 0 ? void 0 : evaluation.undelegated_secondary_exposures) !== null && _b !== void 0 ? _b : [];
-    if (isExplicit) {
-      allocatedExperiment = (_c = evaluation.allocated_experiment_name) !== null && _c !== void 0 ? _c : '';
-      secondaryExposures = evaluation.secondary_exposures;
-    }
-    var metadata = {
-      config: layer.name,
-      parameterName: parameterName,
-      ruleID: layer.ruleID,
-      allocatedExperiment: allocatedExperiment,
-      isExplicitParameter: String(isExplicit)
-    };
-    if (((_d = layer.__evaluation) === null || _d === void 0 ? void 0 : _d.version) != null) {
-      metadata['configVersion'] = layer.__evaluation.version;
-    }
-    return _createExposure(LAYER_EXPOSURE_NAME, user, layer.details, metadata, _mapExposures(secondaryExposures, exposureMapping));
-  };
-  StatsigEvent._createLayerParameterExposure = _createLayerParameterExposure;
-  var _addEvaluationDetailsToMetadata = function _addEvaluationDetailsToMetadata(details, metadata) {
-    metadata['reason'] = details.reason;
-    if (details.lcut) {
-      metadata['lcut'] = String(details.lcut);
-    }
-    if (details.receivedAt) {
-      metadata['receivedAt'] = String(details.receivedAt);
-    }
-    return metadata;
-  };
-
-  var StatsigOptionsCommon = {};
-
-  Object.defineProperty(StatsigOptionsCommon, "__esModule", {
-    value: true
-  });
-
-  var StatsigPlugin = {};
-
-  Object.defineProperty(StatsigPlugin, "__esModule", {
-    value: true
-  });
-
-  var StatsigTypeFactories = {};
-
-  Object.defineProperty(StatsigTypeFactories, "__esModule", {
-    value: true
-  });
-  StatsigTypeFactories._makeTypedGet = StatsigTypeFactories._mergeOverride = StatsigTypeFactories._makeLayer = StatsigTypeFactories._makeExperiment = StatsigTypeFactories._makeDynamicConfig = StatsigTypeFactories._makeFeatureGate = void 0;
-  var Log_1$2 = Log;
-  var TypingUtils_1 = TypingUtils;
-  var DEFAULT_RULE = 'default';
-  function _makeEvaluation(name, details, evaluation, value) {
-    var _a;
-    return {
-      name: name,
-      details: details,
-      ruleID: (_a = evaluation === null || evaluation === void 0 ? void 0 : evaluation.rule_id) !== null && _a !== void 0 ? _a : DEFAULT_RULE,
-      __evaluation: evaluation,
-      value: value
-    };
-  }
-  function _makeFeatureGate(name, details, evaluation) {
-    return _makeEvaluation(name, details, evaluation, (evaluation === null || evaluation === void 0 ? void 0 : evaluation.value) === true);
-  }
-  StatsigTypeFactories._makeFeatureGate = _makeFeatureGate;
-  function _makeDynamicConfig(name, details, evaluation) {
-    var _a;
-    var value = (_a = evaluation === null || evaluation === void 0 ? void 0 : evaluation.value) !== null && _a !== void 0 ? _a : {};
-    return Object.assign(Object.assign({}, _makeEvaluation(name, details, evaluation, value)), {
-      get: _makeTypedGet(name, evaluation === null || evaluation === void 0 ? void 0 : evaluation.value)
-    });
-  }
-  StatsigTypeFactories._makeDynamicConfig = _makeDynamicConfig;
-  function _makeExperiment(name, details, evaluation) {
-    var _a;
-    var result = _makeDynamicConfig(name, details, evaluation);
-    return Object.assign(Object.assign({}, result), {
-      groupName: (_a = evaluation === null || evaluation === void 0 ? void 0 : evaluation.group_name) !== null && _a !== void 0 ? _a : null
-    });
-  }
-  StatsigTypeFactories._makeExperiment = _makeExperiment;
-  function _makeLayer(name, details, evaluation, exposeFunc) {
-    var _a, _b;
-    return Object.assign(Object.assign({}, _makeEvaluation(name, details, evaluation, undefined)), {
-      get: _makeTypedGet(name, evaluation === null || evaluation === void 0 ? void 0 : evaluation.value, exposeFunc),
-      groupName: (_a = evaluation === null || evaluation === void 0 ? void 0 : evaluation.group_name) !== null && _a !== void 0 ? _a : null,
-      __value: (_b = evaluation === null || evaluation === void 0 ? void 0 : evaluation.value) !== null && _b !== void 0 ? _b : {}
-    });
-  }
-  StatsigTypeFactories._makeLayer = _makeLayer;
-  function _mergeOverride(original, overridden, value, exposeFunc) {
-    return Object.assign(Object.assign(Object.assign({}, original), overridden), {
-      get: _makeTypedGet(original.name, value, exposeFunc)
-    });
-  }
-  StatsigTypeFactories._mergeOverride = _mergeOverride;
-  function _makeTypedGet(name, value, exposeFunc) {
-    return function (param, fallback) {
-      var _a;
-      var found = (_a = value === null || value === void 0 ? void 0 : value[param]) !== null && _a !== void 0 ? _a : null;
-      if (found == null) {
-        return fallback !== null && fallback !== void 0 ? fallback : null;
-      }
-      if (fallback != null && !(0, TypingUtils_1._isTypeMatch)(found, fallback)) {
-        Log_1$2.Log.warn("Parameter type mismatch. '" + name + "." + param + "' was found to be type '" + typeof found + "' but fallback/return type is '" + typeof fallback + "'. See https://docs.statsig.com/client/javascript-sdk/#typed-getters");
-        return fallback !== null && fallback !== void 0 ? fallback : null;
-      }
-      exposeFunc === null || exposeFunc === void 0 ? void 0 : exposeFunc(param);
-      return found;
-    };
-  }
-  StatsigTypeFactories._makeTypedGet = _makeTypedGet;
-
-  var StatsigTypes = {};
-
-  Object.defineProperty(StatsigTypes, "__esModule", {
-    value: true
-  });
-
-  var StatsigUser = {};
-
-  Object.defineProperty(StatsigUser, "__esModule", {
-    value: true
-  });
-  StatsigUser._getFullUserHash = StatsigUser._normalizeUser = void 0;
-  var Hashing_1 = Hashing;
-  var Log_1$1 = Log;
-  function _normalizeUser(original, options, fallbackEnvironment) {
-    try {
-      var copy = JSON.parse(JSON.stringify(original));
-      if (options != null && options.environment != null) {
-        copy.statsigEnvironment = options.environment;
-      } else if (fallbackEnvironment != null) {
-        copy.statsigEnvironment = {
-          tier: fallbackEnvironment
-        };
-      }
-      return copy;
-    } catch (error) {
-      Log_1$1.Log.error('Failed to JSON.stringify user');
-      return {
-        statsigEnvironment: undefined
-      };
-    }
-  }
-  StatsigUser._normalizeUser = _normalizeUser;
-  function _getFullUserHash(user) {
-    return user ? (0, Hashing_1._DJB2Object)(user) : null;
-  }
-  StatsigUser._getFullUserHash = _getFullUserHash;
-
-  var TypedJsonParse = {};
-
-  Object.defineProperty(TypedJsonParse, "__esModule", {
-    value: true
-  });
-  TypedJsonParse._typedJsonParse = void 0;
-  var Log_1 = Log;
-  /**
-   *
-   * @param {string} data The values to parse into T
-   * @param {string} guard A field that must exists on the parsed object for the parse to be valid
-   * @param {string} error An error to print via Log.error() when parsing fails
-   * @returns {T | null} The parse object T or null if it failed
-   */
-  function _typedJsonParse(data, guard, typeName) {
-    try {
-      var result = JSON.parse(data);
-      if (result && typeof result === 'object' && guard in result) {
-        return result;
-      }
-    } catch (_a) {
-      // noop
-    }
-    Log_1.Log.error("Failed to parse " + typeName);
-    return null;
-  }
-  TypedJsonParse._typedJsonParse = _typedJsonParse;
-
-  var UrlConfiguration$1 = {};
-
-  var _ENDPOINT_DNS_KEY_MAP;
-  Object.defineProperty(UrlConfiguration$1, "__esModule", {
-    value: true
-  });
-  UrlConfiguration$1.UrlConfiguration = void 0;
-  var NetworkConfig_1 = NetworkConfig;
-  var ENDPOINT_DNS_KEY_MAP = (_ENDPOINT_DNS_KEY_MAP = {}, _ENDPOINT_DNS_KEY_MAP[NetworkConfig_1.Endpoint._initialize] = 'i', _ENDPOINT_DNS_KEY_MAP[NetworkConfig_1.Endpoint._rgstr] = 'e', _ENDPOINT_DNS_KEY_MAP[NetworkConfig_1.Endpoint._download_config_specs] = 'd', _ENDPOINT_DNS_KEY_MAP);
-  var UrlConfiguration = /*#__PURE__*/function () {
-    function UrlConfiguration(endpoint, customUrl, customApi, fallbackUrls) {
-      this.customUrl = null;
-      this.fallbackUrls = null;
-      this.endpoint = endpoint;
-      this.endpointDnsKey = ENDPOINT_DNS_KEY_MAP[endpoint];
-      if (customUrl) {
-        this.customUrl = customUrl;
-      }
-      if (!customUrl && customApi) {
-        this.customUrl = customApi.endsWith('/') ? "" + customApi + endpoint : customApi + "/" + endpoint;
-      }
-      if (fallbackUrls) {
-        this.fallbackUrls = fallbackUrls;
-      }
-      var defaultApi = NetworkConfig_1.NetworkDefault[endpoint];
-      this.defaultUrl = defaultApi + "/" + endpoint;
-    }
-    var _proto = UrlConfiguration.prototype;
-    _proto.getUrl = function getUrl() {
-      var _a;
-      return (_a = this.customUrl) !== null && _a !== void 0 ? _a : this.defaultUrl;
-    };
-    return UrlConfiguration;
-  }();
-  UrlConfiguration$1.UrlConfiguration = UrlConfiguration;
-
-  var VisibilityObserving = {};
-
-  (function (exports) {
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports._notifyVisibilityChanged = exports._subscribeToVisiblityChanged = exports._isUnloading = exports._isCurrentlyVisible = void 0;
-  var SafeJs_1 = SafeJs;
-  var FOREGROUND = 'foreground';
-  var BACKGROUND = 'background';
-  var LISTENERS = [];
-  var current = FOREGROUND;
-  var isUnloading = false;
-  var _isCurrentlyVisible = function _isCurrentlyVisible() {
-    return current === FOREGROUND;
-  };
-  exports._isCurrentlyVisible = _isCurrentlyVisible;
-  var _isUnloading = function _isUnloading() {
-    return isUnloading;
-  };
-  exports._isUnloading = _isUnloading;
-  var _subscribeToVisiblityChanged = function _subscribeToVisiblityChanged(listener) {
-    LISTENERS.unshift(listener);
-  };
-  exports._subscribeToVisiblityChanged = _subscribeToVisiblityChanged;
-  var _notifyVisibilityChanged = function _notifyVisibilityChanged(visibility) {
-    if (visibility === current) {
-      return;
-    }
-    current = visibility;
-    LISTENERS.forEach(function (l) {
-      return l(visibility);
-    });
-  };
-  exports._notifyVisibilityChanged = _notifyVisibilityChanged;
-  (0, SafeJs_1._addWindowEventListenerSafe)('focus', function () {
-    isUnloading = false;
-    (0, exports._notifyVisibilityChanged)(FOREGROUND);
-  });
-  (0, SafeJs_1._addWindowEventListenerSafe)('blur', function () {
-    return (0, exports._notifyVisibilityChanged)(BACKGROUND);
-  });
-  (0, SafeJs_1._addWindowEventListenerSafe)('beforeunload', function () {
-    isUnloading = true;
-    (0, exports._notifyVisibilityChanged)(BACKGROUND);
-  });
-  (0, SafeJs_1._addDocumentEventListenerSafe)('visibilitychange', function () {
-    (0, exports._notifyVisibilityChanged)(document.visibilityState === 'visible' ? FOREGROUND : BACKGROUND);
-  });
-  }(VisibilityObserving));
-
-  var StatsigUpdateDetails = {};
-
-  Object.defineProperty(StatsigUpdateDetails, "__esModule", {
-    value: true
-  });
-  StatsigUpdateDetails.UPDATE_DETAIL_ERROR_MESSAGES = StatsigUpdateDetails.createUpdateDetails = void 0;
-  var createUpdateDetails = function createUpdateDetails(success, source, initDuration, error, sourceUrl, warnings) {
-    return {
-      duration: initDuration,
-      source: source,
-      success: success,
-      error: error,
-      sourceUrl: sourceUrl,
-      warnings: warnings
-    };
-  };
-  StatsigUpdateDetails.createUpdateDetails = createUpdateDetails;
-  StatsigUpdateDetails.UPDATE_DETAIL_ERROR_MESSAGES = {
-    NO_NETWORK_DATA: 'No data was returned from the network. This may be due to a network timeout if a timeout value was specified in the options or ad blocker error.'
-  };
-
-  var SDKFlags = {};
-
-  Object.defineProperty(SDKFlags, "__esModule", {
-    value: true
-  });
-  SDKFlags.SDKFlags = void 0;
-  var FLAGMAP = {};
-  SDKFlags.SDKFlags = {
-    setFlags: function setFlags(sdkKey, flags) {
-      FLAGMAP[sdkKey] = flags;
-    },
-    get: function get(sdkKey, flagKey) {
-      var _a, _b;
-      return (_b = (_a = FLAGMAP[sdkKey]) === null || _a === void 0 ? void 0 : _a[flagKey]) !== null && _b !== void 0 ? _b : false;
-    }
-  };
-
-  (function (exports) {
-
-  var __createBinding = commonjsGlobal && commonjsGlobal.__createBinding || (Object.create ? function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = {
-        enumerable: true,
-        get: function get() {
-          return m[k];
-        }
-      };
-    }
-    Object.defineProperty(o, k2, desc);
-  } : function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-  });
-  var __exportStar = commonjsGlobal && commonjsGlobal.__exportStar || function (m, exports) {
-    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Storage = exports.Log = exports.EventLogger = exports.Diagnostics = void 0;
-  /** Statsig Global should go first */
-
-  var Diagnostics_1 = Diagnostics;
-  Object.defineProperty(exports, "Diagnostics", {
-    enumerable: true,
-    get: function get() {
-      return Diagnostics_1.Diagnostics;
-    }
-  });
-  var EventLogger_1 = require$$1;
-  Object.defineProperty(exports, "EventLogger", {
-    enumerable: true,
-    get: function get() {
-      return EventLogger_1.EventLogger;
-    }
-  });
-  var Log_1 = Log;
-  Object.defineProperty(exports, "Log", {
-    enumerable: true,
-    get: function get() {
-      return Log_1.Log;
-    }
-  });
-  var StatsigMetadata_1 = StatsigMetadata;
-  var StorageProvider_1 = StorageProvider;
-  Object.defineProperty(exports, "Storage", {
-    enumerable: true,
-    get: function get() {
-      return StorageProvider_1.Storage;
-    }
-  });
-  __exportStar($_StatsigGlobal, exports);
-  __exportStar(CacheKey, exports);
-  __exportStar(ClientInterfaces, exports);
-  __exportStar(require$$8, exports);
-  __exportStar(Diagnostics, exports);
-  __exportStar(DownloadConfigSpecsResponse, exports);
-  __exportStar(require$$10, exports);
-  __exportStar(EvaluationOptions, exports);
-  __exportStar(EvaluationTypes, exports);
-  __exportStar(Hashing, exports);
-  __exportStar(InitializeResponse, exports);
-  __exportStar(Log, exports);
-  __exportStar(MemoKey, exports);
-  __exportStar(NetworkConfig, exports);
-  __exportStar(require$$17, exports);
-  __exportStar(OverrideAdapter, exports);
-  __exportStar(ParamStoreTypes, exports);
-  __exportStar(SafeJs, exports);
-  __exportStar(SDKType, exports);
-  __exportStar(SessionID, exports);
-  __exportStar(StableID, exports);
-  __exportStar(require$$24, exports);
-  __exportStar(StatsigClientEventEmitter, exports);
-  __exportStar(StatsigDataAdapter, exports);
-  __exportStar(StatsigEvent, exports);
-  __exportStar(StatsigMetadata, exports);
-  __exportStar(StatsigOptionsCommon, exports);
-  __exportStar(StatsigPlugin, exports);
-  __exportStar(StatsigTypeFactories, exports);
-  __exportStar(StatsigTypes, exports);
-  __exportStar(StatsigUser, exports);
-  __exportStar(StorageProvider, exports);
-  __exportStar(TypedJsonParse, exports);
-  __exportStar(TypingUtils, exports);
-  __exportStar(UrlConfiguration$1, exports);
-  __exportStar(UUID, exports);
-  __exportStar(VisibilityObserving, exports);
-  __exportStar(StatsigUpdateDetails, exports);
-  __exportStar(SDKFlags, exports);
-  __STATSIG__ = Object.assign(Object.assign({}, __STATSIG__ !== null && __STATSIG__ !== void 0 ? __STATSIG__ : {}), {
-    Log: Log_1.Log,
-    SDK_VERSION: StatsigMetadata_1.SDK_VERSION
-  });
-  }(src));
-
-  (function (exports) {
-
-  var __createBinding = commonjsGlobal && commonjsGlobal.__createBinding || (Object.create ? function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = {
-        enumerable: true,
-        get: function get() {
-          return m[k];
-        }
-      };
-    }
-    Object.defineProperty(o, k2, desc);
-  } : function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-  });
-  var __exportStar = commonjsGlobal && commonjsGlobal.__exportStar || function (m, exports) {
-    for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.StatsigClient = void 0;
-  var StatsigClient_1 = require$$0;
-  exports.StatsigClient = StatsigClient_1.default;
-  __exportStar(src, exports);
-  __STATSIG__ = Object.assign(Object.assign({}, __STATSIG__ !== null && __STATSIG__ !== void 0 ? __STATSIG__ : {}), {
-    StatsigClient: StatsigClient_1.default
-  });
-  exports.default = __STATSIG__;
-  }(src$1));
 
   var eventemitter2 = {exports: {}};
 
@@ -8191,7 +4719,7 @@
   var toStatsigUser = function toStatsigUser(identifiers, customAttributes, sdkKey) {
     var user = {
       customIDs: !(customAttributes !== null && customAttributes !== void 0 && customAttributes.stableID) && sdkKey ? _objectSpread$5({
-        stableID: src$1.StableID.get(sdkKey)
+        stableID: jsClient.StableID.get(sdkKey)
       }, identifiers) : identifiers,
       custom: customAttributes
     };
@@ -8399,7 +4927,14 @@
   }();
 
   /// <reference types="node" />
-  var CLIENT_VERSION = "4.26.3";
+  var CLIENT_VERSION = "4.26.4";
+
+  function _assertThisInitialized(self) {
+    if (self === void 0) {
+      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    }
+    return self;
+  }
 
   function _possibleConstructorReturn(self, call) {
     if (call && (_typeof$1(call) === "object" || typeof call === "function")) {
@@ -8487,7 +5022,7 @@
     }
     _inherits(ResponseError, _Error);
     return _createClass(ResponseError);
-  }( /*#__PURE__*/_wrapNativeSuper(Error));
+  }(/*#__PURE__*/_wrapNativeSuper(Error));
 
   function ownKeys$4(e, r) {
     var t = Object.keys(e);
@@ -8524,7 +5059,7 @@
     return _createClass(Fetcher, null, [{
       key: "fetchClientSdk",
       value: function () {
-        var _fetchClientSdk = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
+        var _fetchClientSdk = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee(fetcherOptions) {
           var targetApp, url;
           return regenerator.wrap(function _callee$(_context) {
             while (1) switch (_context.prev = _context.next) {
@@ -8560,7 +5095,7 @@
     }, {
       key: "fetchExperimentValues",
       value: function () {
-        var _fetchExperimentValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
+        var _fetchExperimentValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee2(fetcherOptions, identifiers, customAttributes) {
           var requestBody;
           return regenerator.wrap(function _callee2$(_context2) {
             while (1) switch (_context2.prev = _context2.next) {
@@ -8599,7 +5134,7 @@
     }, {
       key: "handleResponseError",
       value: function () {
-        var _handleResponseError = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(response) {
+        var _handleResponseError = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee3(response) {
           var body;
           return regenerator.wrap(function _callee3$(_context3) {
             while (1) switch (_context3.prev = _context3.next) {
@@ -8633,7 +5168,7 @@
     }, {
       key: "extractResponseBody",
       value: function () {
-        var _extractResponseBody = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(response) {
+        var _extractResponseBody = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee4(response) {
           var value;
           return regenerator.wrap(function _callee4$(_context4) {
             while (1) switch (_context4.prev = _context4.next) {
@@ -8687,7 +5222,7 @@
     }, {
       key: "fetchRequest",
       value: function () {
-        var _fetchRequest = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
+        var _fetchRequest = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee5(path, method, fetcherOptions, body) {
           var baseUrl, fetchTimeout, abortSignal, abortController, response;
           return regenerator.wrap(function _callee5$(_context5) {
             while (1) switch (_context5.prev = _context5.next) {
@@ -8829,14 +5364,14 @@
           source: 'Bootstrap',
           data: JSON.stringify(data),
           receivedAt: Date.now(),
-          stableID: src$1.StableID.get(this._getSdkKey()),
+          stableID: jsClient.StableID.get(this._getSdkKey()),
           fullUserHash: null
         } : null;
       }
     }, {
       key: "prefetchData",
       value: function () {
-        var _prefetchData = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(_user, _options) {
+        var _prefetchData = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee(_user, _options) {
           return regenerator.wrap(function _callee$(_context) {
             while (1) switch (_context.prev = _context.next) {
               case 0:
@@ -8853,12 +5388,12 @@
     }, {
       key: "getDataAsync",
       value: function () {
-        var _getDataAsync = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(_current, user, _options) {
+        var _getDataAsync = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee2(_current, user, _options) {
           return regenerator.wrap(function _callee2$(_context2) {
             while (1) switch (_context2.prev = _context2.next) {
               case 0:
                 return _context2.abrupt("return", this.bootstrapResult && _objectSpread$3(_objectSpread$3({}, this.bootstrapResult), {}, {
-                  fullUserHash: src$1._getFullUserHash(user)
+                  fullUserHash: jsClient._getFullUserHash(user)
                 }));
               case 1:
               case "end":
@@ -8875,13 +5410,13 @@
       key: "getDataSync",
       value: function getDataSync(user) {
         return this.bootstrapResult && _objectSpread$3(_objectSpread$3({}, this.bootstrapResult), {}, {
-          fullUserHash: src$1._getFullUserHash(user)
+          fullUserHash: jsClient._getFullUserHash(user)
         });
       }
     }, {
       key: "_fetchFromNetwork",
       value: function () {
-        var _fetchFromNetwork2 = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(_current, _user, _options) {
+        var _fetchFromNetwork2 = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee3(_current, _user, _options) {
           return regenerator.wrap(function _callee3$(_context3) {
             while (1) switch (_context3.prev = _context3.next) {
               case 0:
@@ -8902,8 +5437,8 @@
       value: function _getCacheKey(user) {
         // Same logic as default data adapter
         // https://github.com/statsig-io/js-client-monorepo/blob/main/packages/js-client/src/StatsigEvaluationsDataAdapter.ts
-        var key = src$1._getStorageKey(this._getSdkKey(), user);
-        return "".concat(src$1.DataAdapterCachePrefix, ".").concat(this._cacheSuffix, ".").concat(key);
+        var key = jsClient._getStorageKey(this._getSdkKey(), user);
+        return "".concat(jsClient.DataAdapterCachePrefix, ".").concat(this._cacheSuffix, ".").concat(key);
       }
     }, {
       key: "_isCachedResultValidFor204",
@@ -8929,7 +5464,7 @@
         return result;
       }
     }]);
-  }(src$1.DataAdapterCore);
+  }(jsClient.DataAdapterCore);
 
   function ownKeys$2(e, r) {
     var t = Object.keys(e);
@@ -9103,7 +5638,7 @@
           try {
             for (_iterator.s(); !(_step = _iterator.n()).done;) {
               var name = _step.value;
-              var hash = src._DJB2(name);
+              var hash = clientCore._DJB2(name);
               if (allKeys.has(hash)) {
                 delete container[hash];
               }
@@ -9144,7 +5679,7 @@
             var _Object$entries5$_i = _slicedToArray(_Object$entries5[_i7], 2),
               name = _Object$entries5$_i[0],
               value = _Object$entries5$_i[1];
-            this._djb2Map.set(djb2MapKey(src._DJB2(name), containerName), value);
+            this._djb2Map.set(djb2MapKey(clientCore._DJB2(name), containerName), value);
           }
         }
         this._overrides = newOverrides;
@@ -9159,14 +5694,14 @@
       key: "overrideGate",
       value: function overrideGate(name, value) {
         this._overrides.gates[name] = value;
-        this._djb2Map.set(djb2MapKey(src._DJB2(name), 'gates'), value);
+        this._djb2Map.set(djb2MapKey(clientCore._DJB2(name), 'gates'), value);
         this.saveOverrides();
       }
     }, {
       key: "removeGateOverride",
       value: function removeGateOverride(name) {
         delete this._overrides.gates[name];
-        this._djb2Map.delete(djb2MapKey(src._DJB2(name), 'gates'));
+        this._djb2Map.delete(djb2MapKey(clientCore._DJB2(name), 'gates'));
         this.saveOverrides();
       }
     }, {
@@ -9188,14 +5723,14 @@
       key: "overrideDynamicConfig",
       value: function overrideDynamicConfig(name, value) {
         this._overrides.configs[name] = value;
-        this._djb2Map.set(djb2MapKey(src._DJB2(name), 'configs'), value);
+        this._djb2Map.set(djb2MapKey(clientCore._DJB2(name), 'configs'), value);
         this.saveOverrides();
       }
     }, {
       key: "removeDynamicConfigOverride",
       value: function removeDynamicConfigOverride(name) {
         delete this._overrides.configs[name];
-        this._djb2Map.delete(djb2MapKey(src._DJB2(name), 'configs'));
+        this._djb2Map.delete(djb2MapKey(clientCore._DJB2(name), 'configs'));
         this.saveOverrides();
       }
     }, {
@@ -9207,14 +5742,14 @@
       key: "overrideExperiment",
       value: function overrideExperiment(name, value) {
         this._overrides.configs[name] = value;
-        this._djb2Map.set(djb2MapKey(src._DJB2(name), 'configs'), value);
+        this._djb2Map.set(djb2MapKey(clientCore._DJB2(name), 'configs'), value);
         this.saveOverrides();
       }
     }, {
       key: "removeExperimentOverride",
       value: function removeExperimentOverride(name) {
         delete this._overrides.configs[name];
-        this._djb2Map.delete(djb2MapKey(src._DJB2(name), 'configs'));
+        this._djb2Map.delete(djb2MapKey(clientCore._DJB2(name), 'configs'));
         this.saveOverrides();
       }
     }, {
@@ -9226,14 +5761,14 @@
       key: "overrideLayer",
       value: function overrideLayer(name, value) {
         this._overrides.layers[name] = value;
-        this._djb2Map.set(djb2MapKey(src._DJB2(name), 'layers'), value);
+        this._djb2Map.set(djb2MapKey(clientCore._DJB2(name), 'layers'), value);
         this.saveOverrides();
       }
     }, {
       key: "removeLayerOverride",
       value: function removeLayerOverride(name) {
         delete this._overrides.layers[name];
-        this._djb2Map.delete(djb2MapKey(src._DJB2(name), 'layers'));
+        this._djb2Map.delete(djb2MapKey(clientCore._DJB2(name), 'layers'));
         this.saveOverrides();
       }
     }, {
@@ -9252,7 +5787,7 @@
         }
         return _objectSpread$2(_objectSpread$2({}, current), {}, {
           __value: overridden,
-          get: src._makeTypedGet(current.name, overridden),
+          get: clientCore._makeTypedGet(current.name, overridden),
           details: _objectSpread$2(_objectSpread$2({}, current.details), {}, {
             reason: LOCAL_OVERRIDE_REASON
           })
@@ -9268,7 +5803,7 @@
         }
         return _objectSpread$2(_objectSpread$2({}, current), {}, {
           value: overridden,
-          get: src._makeTypedGet(current.name, overridden),
+          get: clientCore._makeTypedGet(current.name, overridden),
           details: _objectSpread$2(_objectSpread$2({}, current.details), {}, {
             reason: LOCAL_OVERRIDE_REASON
           })
@@ -9360,7 +5895,7 @@
     return _createClass(Client, [{
       key: "initialize",
       value: function () {
-        var _initialize = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
+        var _initialize = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee(clientOptions, identifiers, customAttributes) {
           var _this2 = this;
           var clientOptionsWithDefaults, startTime;
           return regenerator.wrap(function _callee$(_context) {
@@ -9419,7 +5954,7 @@
     }, {
       key: "initializeWithProvider",
       value: function () {
-        var _initializeWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2(clientOptions, provider, identifiers, customAttributes) {
+        var _initializeWithProvider = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee2(clientOptions, provider, identifiers, customAttributes) {
           var _this3 = this;
           var clientOptionsWithDefaults, startTime;
           return regenerator.wrap(function _callee2$(_context2) {
@@ -9511,7 +6046,7 @@
     }, {
       key: "initializeFromValues",
       value: function () {
-        var _initializeFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee3(clientOptions, identifiers, customAttributes) {
+        var _initializeFromValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee3(clientOptions, identifiers, customAttributes) {
           var _this5 = this;
           var initializeValues,
             clientOptionsWithDefaults,
@@ -9576,7 +6111,7 @@
     }, {
       key: "updateUser",
       value: function () {
-        var _updateUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee4(fetchOptions, identifiers, customAttributes) {
+        var _updateUser = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee4(fetchOptions, identifiers, customAttributes) {
           var fetchOptionsWithDefaults, initializeValuesProducer;
           return regenerator.wrap(function _callee4$(_context4) {
             while (1) switch (_context4.prev = _context4.next) {
@@ -9615,7 +6150,7 @@
     }, {
       key: "updateUserWithProvider",
       value: function () {
-        var _updateUserWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(identifiers, customAttributes) {
+        var _updateUserWithProvider = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee5(identifiers, customAttributes) {
           var _this6 = this;
           return regenerator.wrap(function _callee5$(_context5) {
             while (1) switch (_context5.prev = _context5.next) {
@@ -9656,7 +6191,7 @@
     }, {
       key: "updateUserWithValues",
       value: function () {
-        var _updateUserWithValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee6(identifiers, customAttributes) {
+        var _updateUserWithValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee6(identifiers, customAttributes) {
           var initializeValues,
             initializeValuesProducer,
             _args6 = arguments;
@@ -10132,7 +6667,7 @@
     }, {
       key: "init",
       value: function () {
-        var _init = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee7(clientOptions, identifiers, customAttributes) {
+        var _init = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee7(clientOptions, identifiers, customAttributes) {
           var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all, _yield$Promise$all2, experimentValuesResult;
           return regenerator.wrap(function _callee7$(_context7) {
             while (1) switch (_context7.prev = _context7.next) {
@@ -10186,7 +6721,7 @@
     }, {
       key: "initWithProvider",
       value: function () {
-        var _initWithProvider = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee8(baseClientOptions, provider, identifiers, customAttributes) {
+        var _initWithProvider = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee8(baseClientOptions, provider, identifiers, customAttributes) {
           var fromValuesClientOptions, experimentValues, customAttributesFromResult, clientSdkKeyPromise, experimentValuesPromise, _yield$Promise$all3, _yield$Promise$all4, experimentValuesResult;
           return regenerator.wrap(function _callee8$(_context8) {
             while (1) switch (_context8.prev = _context8.next) {
@@ -10255,7 +6790,7 @@
     }, {
       key: "initFromValues",
       value: function () {
-        var _initFromValues = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee9(clientOptions, identifiers, customAttributes) {
+        var _initFromValues = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee9(clientOptions, identifiers, customAttributes) {
           var _newClientOptions$net;
           var initializeValues,
             newClientOptions,
@@ -10284,7 +6819,7 @@
                   // disable all logging in FedRAMP to prevent egress of sensitive data
                   newClientOptions.disableLogging = true;
                 }
-                sdkKey = newClientOptions.sdkKey, environment = newClientOptions.environment, restClientOptions = _objectWithoutProperties(newClientOptions, _excluded);
+                sdkKey = newClientOptions.sdkKey, environment = newClientOptions.environment, newClientOptions.updateUserCompletionCallback, newClientOptions.perimeter, restClientOptions = _objectWithoutProperties(newClientOptions, _excluded);
                 this.sdkKey = sdkKey;
                 this.user = toStatsigUser(identifiers, customAttributes, this.sdkKey);
                 statsigOptions = _objectSpread$1(_objectSpread$1({}, restClientOptions), {}, {
@@ -10296,7 +6831,7 @@
                   overrideAdapter: this.overrideAdapter
                 });
                 _context9.prev = 12;
-                this.statsigClient = new src$1.StatsigClient(sdkKey, this.user, statsigOptions);
+                this.statsigClient = new jsClient.StatsigClient(sdkKey, this.user, statsigOptions);
                 this.dataAdapter.setBootstrapData(initializeValues);
                 _context9.next = 17;
                 return this.statsigClient.initializeAsync();
@@ -10312,7 +6847,7 @@
                 }
                 // eslint-disable-next-line no-console
                 console.warn("Initialising Statsig client with default sdk key and without values");
-                this.statsigClient = new src$1.StatsigClient(DEFAULT_CLIENT_KEY, this.user, statsigOptions);
+                this.statsigClient = new jsClient.StatsigClient(DEFAULT_CLIENT_KEY, this.user, statsigOptions);
                 this.dataAdapter.setBootstrapData();
                 _context9.next = 27;
                 return this.statsigClient.initializeAsync();
@@ -10344,7 +6879,7 @@
     }, {
       key: "updateUserUsingInitializeValuesProducer",
       value: function () {
-        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee11(getInitializeValues, identifiers, customAttributes) {
+        var _updateUserUsingInitializeValuesProducer = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee11(getInitializeValues, identifiers, customAttributes) {
           var _this9 = this;
           var originalInitPromise, initializeValuesPromise, updateUserPromise;
           return regenerator.wrap(function _callee11$(_context11) {
@@ -10379,7 +6914,7 @@
                 updateUserPromise = this.updateStatsigClientUser(initializeValuesPromise, identifiers, customAttributes); // We replace the init promise here since we are essentially re-initializing the client at this
                 // point. Any subsequent calls to await client.initialize() or client.updateUser()
                 // will now also await this user update.
-                this.initPromise = updateUserPromise.catch( /*#__PURE__*/_asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee10() {
+                this.initPromise = updateUserPromise.catch(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee10() {
                   return regenerator.wrap(function _callee10$(_context10) {
                     while (1) switch (_context10.prev = _context10.next) {
                       case 0:
@@ -10422,7 +6957,7 @@
     }, {
       key: "updateStatsigClientUser",
       value: function () {
-        var _updateStatsigClientUser = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee12(initializeValuesPromise, identifiers, customAttributes) {
+        var _updateStatsigClientUser = _asyncToGenerator(/*#__PURE__*/regenerator.mark(function _callee12(initializeValuesPromise, identifiers, customAttributes) {
           var _this$initOptions, _this$initOptions$upd;
           var initializeValues, user, _updateUserCompletion, _ref4, errMsg, success, errorMessage;
           return regenerator.wrap(function _callee12$(_context12) {
@@ -10513,7 +7048,7 @@
        */
     }, {
       key: "getLayer",
-      value: function getLayer( /** The name of the layer */
+      value: function getLayer(/** The name of the layer */
       layerName) {
         var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
         try {
@@ -10536,7 +7071,7 @@
           }
 
           // Return a default value
-          return Layer.fromLayer(src$1._makeLayer(layerName, {
+          return Layer.fromLayer(jsClient._makeLayer(layerName, {
             reason: 'Error'
           }, null));
         }
@@ -10631,7 +7166,7 @@
   _defineProperty(FeatureGates, "checkGate", function (gateName, options) {
     try {
       // Check if the CRITERION override mechanism is available
-      if (window && window.__CRITERION__ && typeof window.__CRITERION__.getFeatureFlagOverride === 'function') {
+      if (typeof window !== 'undefined' && window.__CRITERION__ && typeof window.__CRITERION__.getFeatureFlagOverride === 'function') {
         // Attempt to retrieve an override value for the feature gate
         var overrideValue = window.__CRITERION__.getFeatureFlagOverride(gateName);
         // If an override value is found, return it immediately
@@ -10837,7 +7372,12 @@
   undefined === 'true' : false;
   var ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE = ENV_ENABLE_PLATFORM_FF || ENV_STORYBOOK_ENABLE_PLATFORM_FF;
   var DEFAULT_PFF_GLOBAL = {
-    booleanResolver: undefined
+    // In development mode we want to capture any feature flag checks that happen using the default resolver and log this result when the resolver is replaced.
+    // This is because evaluating feature flags when the resolver/FF client is loaded asynchronously could cause unexpected issues.
+    earlyResolvedFlags: new Map(),
+    booleanResolver: function booleanResolver(flagKey) {
+      return false;
+    }
   };
   var globalVar = typeof window !== 'undefined' ? window : globalThis;
   globalVar[PFF_GLOBAL_KEY] = globalVar[PFF_GLOBAL_KEY] || DEFAULT_PFF_GLOBAL;
@@ -10847,14 +7387,14 @@
       return true;
     }
     try {
-      var _globalVar$PFF_GLOBAL, _globalVar$PFF_GLOBAL2, _globalVar$PFF_GLOBAL3;
+      var _globalVar$PFF_GLOBAL2, _globalVar$PFF_GLOBAL3, _globalVar$PFF_GLOBAL4;
       // booleanResolver will be empty for products like Trello, Elevate, Recruit etc.
       // Currently only Confluence, Jira and Bitbucket has set it.
-      if (((_globalVar$PFF_GLOBAL = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL === void 0 ? void 0 : _globalVar$PFF_GLOBAL.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === null) {
+      if (((_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL3 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver) === null) {
         // eslint-disable-next-line @atlaskit/platform/use-recommended-utils
         return FeatureGates$1.checkGate(flagKey);
       }
-      var result = (_globalVar$PFF_GLOBAL3 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver(flagKey);
+      var result = (_globalVar$PFF_GLOBAL4 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL4 === void 0 ? void 0 : _globalVar$PFF_GLOBAL4.booleanResolver(flagKey);
       if (typeof result !== 'boolean') {
         // eslint-disable-next-line no-console
         console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
@@ -11499,7 +8039,6 @@
       // var simpleXdmDefinition = module.getSimpleXdmDefinition(props);
       // this.registerModuleWithHost(moduleRegistrationName, simpleXdmDefinition);
     };
-
     ACJSFrameworkAdaptor.prototype.getModuleByName = function (moduleName) {
       return this.moduleNamesToModules.get(moduleName);
     };
@@ -13814,7 +10353,6 @@
     if (lastScrollEventTriggered === type) {
       return; // only once per scroll.
     }
-
     EventActions.broadcast('scroll.' + type, {
       id: activeGeneralPageAddon
     }, {});
@@ -14195,7 +10733,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
@@ -14231,7 +10769,7 @@
    */
   var themeStringToObject = function themeStringToObject(themeState) {
     return themeState.split(' ').map(function (theme) {
-      return theme.split(/:([\s\S]*)/);
+      return theme.split(/:([^]*)/);
     }).reduce(function (themeObject, _ref) {
       var _ref2 = _slicedToArray(_ref, 2),
         kind = _ref2[0],
@@ -14312,7 +10850,7 @@
       this.callback = callback;
       ThemeMutationObserver.callbacks.add(callback);
     }
-    _createClass(ThemeMutationObserver, [{
+    return _createClass(ThemeMutationObserver, [{
       key: "observe",
       value: function observe() {
         if (!ThemeMutationObserver.observer) {
@@ -14340,7 +10878,6 @@
         }
       }
     }]);
-    return ThemeMutationObserver;
   }();
   _defineProperty(ThemeMutationObserver, "observer", null);
   _defineProperty(ThemeMutationObserver, "callbacks", new Set());
