@@ -3,7 +3,8 @@ import getBooleanFeatureFlag from '../utils/feature-flag';
 import { fg } from '@atlaskit/platform-feature-flags';
 
 const allowedPlatformFeatureFlags = [
-  'platform-visual-refresh-icons'
+  'platform-visual-refresh-icons',
+  'acjs_new_font'
 ]
 
 function isPlatformAllowedFeatureFlag(flagName) {
