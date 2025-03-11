@@ -1337,6 +1337,17 @@
     return XDMRPC;
   }(PostMessage);
 
+  var allowedPlatformFeatureFlags$1 = ['platform-visual-refresh-icons'];
+  function getPlatformFeatureFlags() {
+    var flags = {};
+    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
+      allowedPlatformFeatureFlags$1.forEach(function (key) {
+        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
+      });
+    }
+    return flags;
+  }
+
   var Connect = /*#__PURE__*/function () {
     function Connect() {
       this._xdm = new XDMRPC();
@@ -1398,6 +1409,7 @@
     _proto.create = function create(extension, initCallback, unloadCallback) {
       var extension_id = this.registerExtension(extension, initCallback, unloadCallback);
       var options = extension.options || {};
+      options.platformFeatureFlags = getPlatformFeatureFlags();
       var data = {
         extension_id: extension_id,
         api: this._xdm.getApiSpec(extension.addon_key),
