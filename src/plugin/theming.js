@@ -95,8 +95,10 @@ See https://developer.atlassian.com/platform/marketplace/security-requirements/#
 
 }
 
-function preloadWebFonts() {
-  if (!getBooleanFeatureFlagIframe('acjs_new_font')) {
+async function preloadWebFonts () {
+  const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
+
+  if (!isInNewFontCohort) {
     return;
   }
 
@@ -151,14 +153,16 @@ const Theming = {
 
     const newTheme = data.initialTheme || data.newTheme;
 
-    if (getBooleanFeatureFlagIframe('acjs_new_font')) {
+    const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
+
+    if (isInNewFontCohort) {
       newTheme.typography = 'typography-refreshed'
     }
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
         let theme = { colorMode: 'light' }
-        if (getBooleanFeatureFlagIframe('acjs_new_font')) {
+        if (isInNewFontCohort) {
           theme.typography = 'typography-refreshed'
         }
         await setTheme(theme);
