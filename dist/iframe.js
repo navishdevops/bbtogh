@@ -1359,7 +1359,7 @@ var AP = (function (jsClient, clientCore) {
       _this._eventHandlers = {};
       _this._pendingCallbacks = {};
       _this._keyListeners = [];
-      _this._version = "5.3.178";
+      _this._version = "5.3.180";
       _this._apiTampered = undefined;
       _this._isSubIframe = _this._topHost !== window.parent;
       _this._onConfirmedFns = [];

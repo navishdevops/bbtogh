@@ -209,6 +209,10 @@ class HostApi {
     AnalyticsAction.trackContentResolverEvent(success, extra);
   }
 
+  notifyContentResolverFailed(extension) {
+    EventDispatcher.dispatch('notify-content-resolver-failed', extension);
+  }
+
   setJwtClockSkew(skew) {
     jwtActions.setClockSkew(skew);
   }

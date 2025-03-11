@@ -18,6 +18,7 @@ const DIALOG_BUTTON_CUSTOM_CLASS = 'ap-dialog-custom-button';
 const DIALOG_FOOTER_CLASS = 'aui-dialog2-footer';
 const DIALOG_FOOTER_ACTIONS_CLASS = 'aui-dialog2-footer-actions';
 const DIALOG_HEADER_ACTIONS_CLASS = 'header-control-panel';
+const DIALOG_ERROR_CLOSE_BTN_ID = 'dialog-error-close-btn';
 
 function getActiveDialog() {
   const $el = AJS.LayerManager.global.getTopLayer();
@@ -274,6 +275,51 @@ class Dialog {
     var $actionBar = getActionBar($dialog);
     $actionBar.append($button);
     return $dialog;
+  }
+
+  renderErrorState(extension) {
+    const $dialog = this.getByExtension({
+      addon_key: extension.addon_key,
+      key: extension.key,
+    })[0].$el;
+
+    // Fullscreen dialogs already render a close button in the header
+    if ($dialog.hasClass('aui-dialog2-fullscreen')) {
+      return;
+    }
+
+    // Replace maximum size with xlarge - for better UI experience + less code changes required
+    if ($dialog.hasClass('aui-dialog2-maximum')) {
+      $dialog.removeClass('aui-dialog2-maximum');
+      $dialog.addClass('aui-dialog2-xlarge');
+    }
+
+    $dialog.removeClass('aui-dialog2-chromeless');
+
+    const $footerActions = $dialog.find(`.${DIALOG_FOOTER_ACTIONS_CLASS}`);
+    const closeButtonExists = $dialog.find(`#${DIALOG_ERROR_CLOSE_BTN_ID}`).length > 0;
+
+    if (!closeButtonExists) {
+      const closeButtonOptions = {
+        name: 'close',
+        id: 'dialog-error-close-btn',
+        text: 'Close',
+        type: 'primary',
+        disabled: false,
+      };
+
+      if ($footerActions.length) {
+        const $closeButton = this._renderDialogButton(closeButtonOptions, extension);
+        $footerActions.append($closeButton);
+      } else {
+        $dialog.append(
+          this._renderFooter({
+            extension: extension,
+            actions: [closeButtonOptions],
+          })
+        );
+      }
+    }
   }
 }
 
