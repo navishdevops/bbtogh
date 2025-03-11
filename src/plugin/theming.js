@@ -1,6 +1,8 @@
 import AP from 'simple-xdm/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
-import { getBooleanFeatureFlagIframe } from './featureFlag';
+// import { getBooleanFeatureFlagIframe } from './featureFlag';
+
+const getBooleanFeatureFlagIframe = () => { };
 
 function appendGenericStyle(rel, href, as, type, crossOrigin) {
   const link = document.createElement('link');

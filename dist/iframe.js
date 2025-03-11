@@ -791,6 +791,17 @@ var AP = (function () {
     return XDMRPC;
   }(PostMessage);
 
+  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
+  function getPlatformFeatureFlags() {
+    var flags = {};
+    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
+      allowedPlatformFeatureFlags.forEach(function (key) {
+        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
+      });
+    }
+    return flags;
+  }
+
   var Connect = /*#__PURE__*/function () {
     function Connect() {
       this._xdm = new XDMRPC();
@@ -852,6 +863,7 @@ var AP = (function () {
     _proto.create = function create(extension, initCallback, unloadCallback) {
       var extension_id = this.registerExtension(extension, initCallback, unloadCallback);
       var options = extension.options || {};
+      options.platformFeatureFlags = getPlatformFeatureFlags();
       var data = {
         extension_id: extension_id,
         api: this._xdm.getApiSpec(extension.addon_key),
@@ -1359,7 +1371,7 @@ var AP = (function () {
       _this._eventHandlers = {};
       _this._pendingCallbacks = {};
       _this._keyListeners = [];
-      _this._version = "5.3.181";
+      _this._version = "5.3.182";
       _this._apiTampered = undefined;
       _this._isSubIframe = _this._topHost !== window.parent;
       _this._onConfirmedFns = [];
@@ -9089,7 +9101,7 @@ var AP = (function () {
   };
 
   var pkgName = '@atlaskit/platform-feature-flags';
-  var PFF_GLOBAL_KEY = '__PLATFORM_FEATURE_FLAGS__';
+  var PFF_GLOBAL_KEY$1 = '__PLATFORM_FEATURE_FLAGS__';
   var hasProcessEnv = typeof process !== 'undefined' && typeof process.env !== 'undefined';
 
   // FF global overrides can be configured by test runners or Storybook
@@ -9104,11 +9116,11 @@ var AP = (function () {
   // Use global "process" variable and process.env['FLAG_NAME'] syntax, so it can be replaced by webpack DefinePlugin
   undefined === 'true' : false;
   var ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE = ENV_ENABLE_PLATFORM_FF || ENV_STORYBOOK_ENABLE_PLATFORM_FF;
-  var DEFAULT_PFF_GLOBAL = {
+  var DEFAULT_PFF_GLOBAL$1 = {
     booleanResolver: undefined
   };
-  var globalVar = typeof window !== 'undefined' ? window : globalThis;
-  globalVar[PFF_GLOBAL_KEY] = globalVar[PFF_GLOBAL_KEY] || DEFAULT_PFF_GLOBAL;
+  var globalVar$1 = typeof window !== 'undefined' ? window : globalThis;
+  globalVar$1[PFF_GLOBAL_KEY$1] = globalVar$1[PFF_GLOBAL_KEY$1] || DEFAULT_PFF_GLOBAL$1;
   function resolveBooleanFlag(flagKey) {
     if (ENABLE_GLOBAL_PLATFORM_FF_OVERRIDE) {
       debug('[%s]: The feature flags were enabled while running tests. The flag "%s" will be always enabled.', pkgName, flagKey);
@@ -9118,11 +9130,11 @@ var AP = (function () {
       var _globalVar$PFF_GLOBAL, _globalVar$PFF_GLOBAL2, _globalVar$PFF_GLOBAL3;
       // booleanResolver will be empty for products like Trello, Elevate, Recruit etc.
       // Currently only Confluence, Jira and Bitbucket has set it.
-      if (((_globalVar$PFF_GLOBAL = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL === void 0 ? void 0 : _globalVar$PFF_GLOBAL.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL2 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === null) {
+      if (((_globalVar$PFF_GLOBAL = globalVar$1[PFF_GLOBAL_KEY$1]) === null || _globalVar$PFF_GLOBAL === void 0 ? void 0 : _globalVar$PFF_GLOBAL.booleanResolver) === undefined || ((_globalVar$PFF_GLOBAL2 = globalVar$1[PFF_GLOBAL_KEY$1]) === null || _globalVar$PFF_GLOBAL2 === void 0 ? void 0 : _globalVar$PFF_GLOBAL2.booleanResolver) === null) {
         // eslint-disable-next-line @atlaskit/platform/use-recommended-utils
         return FeatureGates$1.checkGate(flagKey);
       }
-      var result = (_globalVar$PFF_GLOBAL3 = globalVar[PFF_GLOBAL_KEY]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver(flagKey);
+      var result = (_globalVar$PFF_GLOBAL3 = globalVar$1[PFF_GLOBAL_KEY$1]) === null || _globalVar$PFF_GLOBAL3 === void 0 ? void 0 : _globalVar$PFF_GLOBAL3.booleanResolver(flagKey);
       if (typeof result !== 'boolean') {
         // eslint-disable-next-line no-console
         console.warn("".concat(flagKey, " resolved to a non-boolean value, returning false for safety"));
@@ -10789,52 +10801,9 @@ var AP = (function () {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
-  var ECOSYSTEM_PFF_GLOBAL_KEY = '__ECOSYSTEM_PLATFORM_FEATURE_FLAGS__';
-  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
+  // import { getBooleanFeatureFlagIframe } from './featureFlag';
 
-  // Sets feature flags in the iframe
-  var setPlatformFeatureFlags = function setPlatformFeatureFlags() {
-    window[ECOSYSTEM_PFF_GLOBAL_KEY] = {};
-    if (combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag) {
-      var _loop = function _loop() {
-        var flag = _allowedPlatformFeatu[_i];
-        combined._featureFlag.getBooleanFeatureFlag(flag).then(function (value) {
-          window[ECOSYSTEM_PFF_GLOBAL_KEY][flag] = value;
-        }).catch(function (err) {
-          console.error(err);
-        });
-      };
-      for (var _i = 0, _allowedPlatformFeatu = allowedPlatformFeatureFlags; _i < _allowedPlatformFeatu.length; _i++) {
-        _loop();
-      }
-    }
-  };
-
-  // Helper to get a boolean feature flag in the iframe
-  function getBooleanFeatureFlagIframe(_x) {
-    return _getBooleanFeatureFlagIframe.apply(this, arguments);
-  }
-  function _getBooleanFeatureFlagIframe() {
-    _getBooleanFeatureFlagIframe = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(flagName) {
-      return regenerator.wrap(function _callee$(_context) {
-        while (1) switch (_context.prev = _context.next) {
-          case 0:
-            if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
-              _context.next = 2;
-              break;
-            }
-            return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
-          case 2:
-            return _context.abrupt("return", false);
-          case 3:
-          case "end":
-            return _context.stop();
-        }
-      }, _callee);
-    }));
-    return _getBooleanFeatureFlagIframe.apply(this, arguments);
-  }
-
+  var getBooleanFeatureFlagIframe = function getBooleanFeatureFlagIframe() {};
   function appendGenericStyle(rel, href, as, type, crossOrigin) {
     var link = document.createElement('link');
     if (rel) {
@@ -10950,7 +10919,7 @@ var AP = (function () {
         while (1) switch (_context5.prev = _context5.next) {
           case 0:
             _context5.next = 2;
-            return getBooleanFeatureFlagIframe('acjs_new_font');
+            return getBooleanFeatureFlagIframe();
           case 2:
             isInNewFontCohort = _context5.sent;
             if (isInNewFontCohort) {
@@ -11018,7 +10987,7 @@ var AP = (function () {
             case 2:
               newTheme = data.initialTheme || data.newTheme;
               _context2.next = 5;
-              return getBooleanFeatureFlagIframe('acjs_new_font');
+              return getBooleanFeatureFlagIframe();
             case 5:
               isInNewFontCohort = _context2.sent;
               if (isInNewFontCohort) {
@@ -11383,6 +11352,32 @@ var AP = (function () {
     setupWebVitals: setupWebVitals
   };
 
+  var PFF_GLOBAL_KEY = '__PLATFORM_FEATURE_FLAGS__';
+  typeof process !== 'undefined' && typeof process.env !== 'undefined';
+  var DEFAULT_PFF_GLOBAL = {
+    // In development mode we want to capture any feature flag checks that happen using the default resolver and log this result when the resolver is replaced.
+    // This is because evaluating feature flags when the resolver/FF client is loaded asynchronously could cause unexpected issues.
+    earlyResolvedFlags: new Map(),
+    booleanResolver: function booleanResolver(flagKey) {
+      return false;
+    }
+  };
+  var globalVar = typeof window !== 'undefined' ? window : globalThis;
+  globalVar[PFF_GLOBAL_KEY] = globalVar[PFF_GLOBAL_KEY] || DEFAULT_PFF_GLOBAL;
+  function setBooleanResolver(resolver) {
+    globalVar[PFF_GLOBAL_KEY].booleanResolver = resolver;
+  }
+
+  /**
+   * This creates a boolean flag resolver that allows calls to `getBooleanFF` inside of Platform components to use a Product's
+   * feature flag client and LD project, rather than installing a feature flag client of their own, or passing those flags in via props.
+   *
+   * @param flagResolver
+   */
+  function setBooleanFeatureFlagResolver(flagResolver) {
+    setBooleanResolver(flagResolver);
+  }
+
   combined._hostModules._dollar = $$1;
   combined._hostModules['inline-dialog'] = combined._hostModules.inlineDialog;
   if (consumerOptions.get('sizeToParent') === true) {
@@ -11468,7 +11463,10 @@ var AP = (function () {
   loadLegacyTextColorStyles();
 
   // Reads platform feature flags from the parent and sets them as global variables.
-  setPlatformFeatureFlags();
+  setBooleanFeatureFlagResolver(function (flagName) {
+    var _AP$_data$options$pla;
+    return ((_AP$_data$options$pla = combined._data.options.platformFeatureFlags) == null ? void 0 : _AP$_data$options$pla[flagName]) || false;
+  });
 
   // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
   ExtensionConfigurationOptionsStore$1.set(combined._data.options.globalOptions);
