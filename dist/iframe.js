@@ -10801,9 +10801,31 @@ var AP = (function () {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
-  // import { getBooleanFeatureFlagIframe } from './featureFlag';
+  function getBooleanFeatureFlagIframe(_x) {
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
+  function _getBooleanFeatureFlagIframe() {
+    _getBooleanFeatureFlagIframe = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(flagName) {
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            console.log(combined, 'AP');
+            if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
+              _context.next = 3;
+              break;
+            }
+            return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
+          case 3:
+            return _context.abrupt("return", false);
+          case 4:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
 
-  var getBooleanFeatureFlagIframe = function getBooleanFeatureFlagIframe() {};
   function appendGenericStyle(rel, href, as, type, crossOrigin) {
     var link = document.createElement('link');
     if (rel) {
@@ -10919,7 +10941,7 @@ var AP = (function () {
         while (1) switch (_context5.prev = _context5.next) {
           case 0:
             _context5.next = 2;
-            return getBooleanFeatureFlagIframe();
+            return getBooleanFeatureFlagIframe('acjs_new_font');
           case 2:
             isInNewFontCohort = _context5.sent;
             if (isInNewFontCohort) {
@@ -10975,7 +10997,7 @@ var AP = (function () {
     },
     onThemeChanged: function onThemeChanged(data) {
       return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
-        var newTheme, isInNewFontCohort, theme;
+        var newTheme, theme;
         return regenerator.wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -10986,48 +11008,38 @@ var AP = (function () {
               return _context2.abrupt("return");
             case 2:
               newTheme = data.initialTheme || data.newTheme;
-              _context2.next = 5;
-              return getBooleanFeatureFlagIframe();
-            case 5:
-              isInNewFontCohort = _context2.sent;
-              if (isInNewFontCohort) {
-                newTheme.typography = 'typography-refreshed';
-              }
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 19;
+                _context2.next = 14;
                 break;
               }
               if (!Theming.forceNoCleanup) {
-                _context2.next = 15;
+                _context2.next = 10;
                 break;
               }
               theme = {
                 colorMode: 'light'
               };
-              if (isInNewFontCohort) {
-                theme.typography = 'typography-refreshed';
-              }
-              _context2.next = 13;
+              _context2.next = 8;
               return setTheme(theme);
-            case 13:
+            case 8:
               removeSurface();
               return _context2.abrupt("return");
-            case 15:
+            case 10:
               removeSurface();
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 19:
-              _context2.next = 21;
+            case 14:
+              _context2.next = 16;
               return setTheme(newTheme);
-            case 21:
+            case 16:
               // Remove existing surface styles.
               removeSurface();
               if (!!data.surface) {
                 // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-            case 23:
+            case 18:
             case "end":
               return _context2.stop();
           }
