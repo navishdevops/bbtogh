@@ -8464,6 +8464,9 @@
     _proto.trackContentResolverEvent = function trackContentResolverEvent(success, extra) {
       AnalyticsAction.trackContentResolverEvent(success, extra);
     };
+    _proto.notifyContentResolverFailed = function notifyContentResolverFailed(extension) {
+      EventDispatcher$1.dispatch('notify-content-resolver-failed', extension);
+    };
     _proto.setJwtClockSkew = function setJwtClockSkew(skew) {
       jwtActions.setClockSkew(skew);
     };
@@ -8572,6 +8575,7 @@
   var DIALOG_FOOTER_CLASS = 'aui-dialog2-footer';
   var DIALOG_FOOTER_ACTIONS_CLASS = 'aui-dialog2-footer-actions';
   var DIALOG_HEADER_ACTIONS_CLASS = 'header-control-panel';
+  var DIALOG_ERROR_CLOSE_BTN_ID = 'dialog-error-close-btn';
   function getActiveDialog() {
     var $el = AJS.LayerManager.global.getTopLayer();
     if ($el && DLGID_REGEXP.test($el.attr('id'))) {
@@ -8807,6 +8811,44 @@
       $actionBar.append($button);
       return $dialog;
     };
+    _proto.renderErrorState = function renderErrorState(extension) {
+      var $dialog = this.getByExtension({
+        addon_key: extension.addon_key,
+        key: extension.key
+      })[0].$el;
+
+      // Fullscreen dialogs already render a close button in the header
+      if ($dialog.hasClass('aui-dialog2-fullscreen')) {
+        return;
+      }
+
+      // Replace maximum size with xlarge - for better UI experience + less code changes required
+      if ($dialog.hasClass('aui-dialog2-maximum')) {
+        $dialog.removeClass('aui-dialog2-maximum');
+        $dialog.addClass('aui-dialog2-xlarge');
+      }
+      $dialog.removeClass('aui-dialog2-chromeless');
+      var $footerActions = $dialog.find("." + DIALOG_FOOTER_ACTIONS_CLASS);
+      var closeButtonExists = $dialog.find("#" + DIALOG_ERROR_CLOSE_BTN_ID).length > 0;
+      if (!closeButtonExists) {
+        var closeButtonOptions = {
+          name: 'close',
+          id: 'dialog-error-close-btn',
+          text: 'Close',
+          type: 'primary',
+          disabled: false
+        };
+        if ($footerActions.length) {
+          var $closeButton = this._renderDialogButton(closeButtonOptions, extension);
+          $footerActions.append($closeButton);
+        } else {
+          $dialog.append(this._renderFooter({
+            extension: extension,
+            actions: [closeButtonOptions]
+          }));
+        }
+      }
+    };
     return Dialog;
   }();
   var DialogComponent = new Dialog$1();
@@ -8962,6 +9004,9 @@
       });
       return $dialog;
     };
+    _proto.renderErrorState = function renderErrorState(extension) {
+      DialogComponent.renderErrorState(extension);
+    };
     _proto.getActiveDialog = function getActiveDialog() {
       return DialogComponent.getActive();
     };
@@ -9018,6 +9063,9 @@
     } else {
       DialogExtensionComponent.render(dialogExtension, data.options);
     }
+  });
+  EventDispatcher$1.register('notify-content-resolver-failed', function (extension) {
+    DialogExtensionComponent.renderErrorState(extension);
   });
 
   var _dialogs = {};

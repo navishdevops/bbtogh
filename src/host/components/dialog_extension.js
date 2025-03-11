@@ -36,6 +36,11 @@ class DialogExtension {
     return $dialog;
   }
 
+
+  renderErrorState(extension) {
+    DialogComponent.renderErrorState(extension);
+  }
+
   getActiveDialog(){
     return DialogComponent.getActive();
   }
@@ -92,6 +97,10 @@ EventDispatcher.register('dialog-extension-open', function(data){
   } else {
     DialogExtensionComponent.render(dialogExtension, data.options);
   }
+});
+
+EventDispatcher.register('notify-content-resolver-failed', function (extension) {
+  DialogExtensionComponent.renderErrorState(extension);
 });
 
 export default DialogExtensionComponent;
