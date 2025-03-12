@@ -2171,7 +2171,8 @@
         attributes: {
           appId: data.addonKey,
           moduleType: data.moduleType,
-          moduleLocation: data.moduleLocation
+          moduleLocation: data.moduleLocation,
+          baseUrl: data.baseUrl
         }
       });
     };
@@ -13886,7 +13887,8 @@
       var analyticsData = {
         moduleLocation: iframeInfoOptions.moduleLocation,
         moduleType: iframeInfoOptions.moduleType,
-        addonKey: data.addon_key
+        addonKey: data.addon_key,
+        baseUrl: iframeInfoOptions.origin
       };
       AnalyticsAction.trackIframeClick(analyticsData);
     });

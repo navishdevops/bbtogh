@@ -97,6 +97,7 @@ if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
       moduleLocation: iframeInfoOptions.moduleLocation,
       moduleType: iframeInfoOptions.moduleType,
       addonKey: data.addon_key,
+      baseUrl: iframeInfoOptions.origin,
     };
     AnalyticsAction.trackIframeClick(analyticsData);
   });
