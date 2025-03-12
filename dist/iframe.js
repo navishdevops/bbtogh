@@ -10801,14 +10801,57 @@ var AP = (function () {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
-  function appendStyle(id, url, attr) {
-    if (attr === void 0) {
-      attr = 'theme';
-    }
+  function getBooleanFeatureFlagIframe(_x) {
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
+  function _getBooleanFeatureFlagIframe() {
+    _getBooleanFeatureFlagIframe = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(flagName) {
+      return regenerator.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
+              _context.next = 2;
+              break;
+            }
+            return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
+          case 2:
+            return _context.abrupt("return", false);
+          case 3:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }));
+    return _getBooleanFeatureFlagIframe.apply(this, arguments);
+  }
+
+  function appendStyle(_ref) {
+    var rel = _ref.rel,
+      href = _ref.href,
+      as = _ref.as,
+      type = _ref.type,
+      crossOrigin = _ref.crossOrigin,
+      id = _ref.id,
+      attr = _ref.attr;
     var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = url;
-    link.dataset[attr] = id;
+    if (rel) {
+      link.rel = rel;
+    }
+    if (href) {
+      link.href = href;
+    }
+    if (as) {
+      link.as = as;
+    }
+    if (type) {
+      link.type = type;
+    }
+    if (crossOrigin) {
+      link.crossOrigin = crossOrigin;
+    }
+    if (id && attr) {
+      link.dataset[attr] = id;
+    }
     document.head.appendChild(link);
   }
   function themeLoader(id) {
@@ -10816,14 +10859,24 @@ var AP = (function () {
     if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
       return;
     }
-    appendStyle(id, stylesheetUrl);
+    appendStyle({
+      rel: 'stylesheet',
+      id: id,
+      attr: 'theme',
+      href: stylesheetUrl
+    });
   }
   function appendSurface(surface) {
     document.documentElement.dataset.surface = surface;
     if (document.querySelector('link[data-surface]')) {
       return;
     }
-    appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
+    appendStyle({
+      rel: 'stylesheet',
+      id: surface,
+      attr: 'surface',
+      href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+    });
   }
   function removeSurface() {
     delete document.documentElement.dataset.surface;
@@ -10855,7 +10908,12 @@ var AP = (function () {
     if (document.querySelector('link[data-legacy-text-colors]')) {
       return;
     }
-    appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
+    appendStyle({
+      rel: 'stylesheet',
+      id: 'legacy-text-colors',
+      attr: 'legacyTextColors',
+      href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+    });
   }
   function setTheme(_x) {
     return _setTheme.apply(this, arguments);
@@ -10887,6 +10945,60 @@ var AP = (function () {
       }
     });
   }
+  function preloadWebFonts(_x2) {
+    return _preloadWebFonts.apply(this, arguments);
+  }
+  function _preloadWebFonts() {
+    _preloadWebFonts = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(data) {
+      var hasRefreshedTypography, isInNewFontCohort, fontRoot, woffUrl, cssUrl;
+      return regenerator.wrap(function _callee5$(_context5) {
+        while (1) switch (_context5.prev = _context5.next) {
+          case 0:
+            hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
+            _context5.next = 3;
+            return getBooleanFeatureFlagIframe('acjs_new_font');
+          case 3:
+            isInNewFontCohort = _context5.sent;
+            if (!(!isInNewFontCohort || !hasRefreshedTypography)) {
+              _context5.next = 6;
+              break;
+            }
+            return _context5.abrupt("return");
+          case 6:
+            fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
+            woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
+            cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
+            if (!document.querySelector("link[href=\"" + fontRoot + "\"]")) {
+              appendStyle({
+                rel: 'preconnect',
+                href: fontRoot
+              });
+            }
+            if (!document.querySelector("link[href=\"" + woffUrl + "\"]")) {
+              appendStyle({
+                rel: 'preload',
+                href: woffUrl,
+                as: 'font',
+                type: 'font/woff2',
+                crossOrigin: 'true'
+              });
+            }
+            if (!document.querySelector("link[href=\"" + cssUrl + "\"]")) {
+              appendStyle({
+                rel: 'preload stylesheet',
+                href: cssUrl,
+                as: 'style',
+                crossOrigin: 'true'
+              });
+            }
+          case 12:
+          case "end":
+            return _context5.stop();
+        }
+      }, _callee5);
+    }));
+    return _preloadWebFonts.apply(this, arguments);
+  }
   var Theming = {
     isThemingEnabled: false,
     forceNoCleanup: false,
@@ -10898,13 +11010,14 @@ var AP = (function () {
               Theming.isThemingEnabled = true;
               Theming.forceNoCleanup = data.forceNoCleanup || false;
               registerCSPViolationHandler();
-              _context.next = 5;
+              preloadWebFonts(data);
+              _context.next = 6;
               return Theming.onThemeChanged(data);
-            case 5:
+            case 6:
               if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
                 window.AP.theming._finishedInitTheming();
               }
-            case 6:
+            case 7:
             case "end":
               return _context.stop();
           }
