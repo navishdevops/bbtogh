@@ -106,9 +106,11 @@ See https://developer.atlassian.com/platform/marketplace/security-requirements/#
 
 }
 
-async function preloadWebFonts () {
+async function preloadWebFonts(data) {
+  const hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
+
   const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
-  if (!isInNewFontCohort) {
+  if (!isInNewFontCohort || !hasRefreshedTypography) {
     return;
   }
 
@@ -148,7 +150,7 @@ const Theming = {
     Theming.isThemingEnabled = true;
     Theming.forceNoCleanup = data.forceNoCleanup || false;
     registerCSPViolationHandler()
-    preloadWebFonts();
+    preloadWebFonts(data);
     await Theming.onThemeChanged(data);
     if (window.AP && window.AP.theming && window.AP.theming._finishedInitTheming) {
       window.AP.theming._finishedInitTheming();

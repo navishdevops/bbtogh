@@ -10945,25 +10945,26 @@ var AP = (function () {
       }
     });
   }
-  function preloadWebFonts() {
+  function preloadWebFonts(_x2) {
     return _preloadWebFonts.apply(this, arguments);
   }
   function _preloadWebFonts() {
-    _preloadWebFonts = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5() {
-      var isInNewFontCohort, fontRoot, woffUrl, cssUrl;
+    _preloadWebFonts = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(data) {
+      var hasRefreshedTypography, isInNewFontCohort, fontRoot, woffUrl, cssUrl;
       return regenerator.wrap(function _callee5$(_context5) {
         while (1) switch (_context5.prev = _context5.next) {
           case 0:
-            _context5.next = 2;
+            hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
+            _context5.next = 3;
             return getBooleanFeatureFlagIframe('acjs_new_font');
-          case 2:
+          case 3:
             isInNewFontCohort = _context5.sent;
-            if (isInNewFontCohort) {
-              _context5.next = 5;
+            if (!(!isInNewFontCohort || !hasRefreshedTypography)) {
+              _context5.next = 6;
               break;
             }
             return _context5.abrupt("return");
-          case 5:
+          case 6:
             fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
             woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
             cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
@@ -10990,7 +10991,7 @@ var AP = (function () {
                 crossOrigin: 'true'
               });
             }
-          case 11:
+          case 12:
           case "end":
             return _context5.stop();
         }
@@ -11009,7 +11010,7 @@ var AP = (function () {
               Theming.isThemingEnabled = true;
               Theming.forceNoCleanup = data.forceNoCleanup || false;
               registerCSPViolationHandler();
-              preloadWebFonts();
+              preloadWebFonts(data);
               _context.next = 6;
               return Theming.onThemeChanged(data);
             case 6:
