@@ -164,8 +164,7 @@ const Theming = {
 
     if (!newTheme || Object.keys(newTheme).length === 0) {
       if (Theming.forceNoCleanup) {
-        let theme = { colorMode: 'light' }
-        await setTheme(theme);
+        await setTheme({ colorMode: 'light' });
         removeSurface();
         return;
       }

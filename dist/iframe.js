@@ -11025,7 +11025,7 @@ var AP = (function () {
     },
     onThemeChanged: function onThemeChanged(data) {
       return _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee2() {
-        var newTheme, theme;
+        var newTheme;
         return regenerator.wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -11037,37 +11037,36 @@ var AP = (function () {
             case 2:
               newTheme = data.initialTheme || data.newTheme;
               if (!(!newTheme || Object.keys(newTheme).length === 0)) {
-                _context2.next = 14;
+                _context2.next = 13;
                 break;
               }
               if (!Theming.forceNoCleanup) {
-                _context2.next = 10;
+                _context2.next = 9;
                 break;
               }
-              theme = {
+              _context2.next = 7;
+              return setTheme({
                 colorMode: 'light'
-              };
-              _context2.next = 8;
-              return setTheme(theme);
-            case 8:
+              });
+            case 7:
               removeSurface();
               return _context2.abrupt("return");
-            case 10:
+            case 9:
               removeSurface();
               document.documentElement.removeAttribute('data-theme');
               document.documentElement.removeAttribute('data-color-mode');
               return _context2.abrupt("return");
-            case 14:
-              _context2.next = 16;
+            case 13:
+              _context2.next = 15;
               return setTheme(newTheme);
-            case 16:
+            case 15:
               // Remove existing surface styles.
               removeSurface();
               if (!!data.surface) {
                 // Surface styles must be applied after themes for specificity.
                 appendSurface(data.surface);
               }
-            case 18:
+            case 17:
             case "end":
               return _context2.stop();
           }
