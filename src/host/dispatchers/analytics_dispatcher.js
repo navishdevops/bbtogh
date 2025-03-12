@@ -438,6 +438,7 @@ class AnalyticsDispatcher {
         appId: data.addonKey,
         moduleType: data.moduleType,
         moduleLocation: data.moduleLocation,
+        baseUrl: data.baseUrl,
       }
     })
   }
