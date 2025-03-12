@@ -2,8 +2,9 @@ import AP from 'simple-xdm/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
 import { getBooleanFeatureFlagIframe } from './featureFlag';
 
-function appendGenericStyle(rel, href, as, type, crossOrigin) {
+function appendStyle({ rel, href, as, type, crossOrigin, id, attr }) {
   const link = document.createElement('link');
+
   if (rel) {
     link.rel = rel;
   }
@@ -24,14 +25,9 @@ function appendGenericStyle(rel, href, as, type, crossOrigin) {
     link.crossOrigin = crossOrigin
   }
 
-  document.head.appendChild(link);
-}
-
-function appendStyle(id, url, attr = 'theme') {
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = url;
-  link.dataset[attr] = id;
+  if (id && attr) {
+    link.dataset[attr] = id
+  }
 
   document.head.appendChild(link);
 }
@@ -43,7 +39,12 @@ function themeLoader(id) {
     return;
   }
 
-  appendStyle(id, stylesheetUrl);
+  appendStyle({
+    rel: 'stylesheet',
+    id,
+    attr: 'theme',
+    href: stylesheetUrl,
+  })
 }
 
 function appendSurface(surface) {
@@ -53,7 +54,12 @@ function appendSurface(surface) {
     return;
   }
 
-  appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
+  appendStyle({
+    rel: 'stylesheet',
+    id: surface,
+    attr: 'surface',
+    href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+  })
 }
 
 function removeSurface() {
@@ -71,7 +77,12 @@ export function loadLegacyTextColorStylesCdn() {
   if (document.querySelector('link[data-legacy-text-colors]')) {
     return;
   }
-  appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
+  appendStyle({
+    rel: 'stylesheet',
+    id: 'legacy-text-colors',
+    attr: 'legacyTextColors',
+    href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+  })
 }
 
 async function setTheme(options) {
@@ -106,27 +117,26 @@ async function preloadWebFonts () {
   const cssUrl = `${fontRoot}/assets/font-rules/v3/atlassian-fonts.css`
 
   if (!document.querySelector(`link[href="${fontRoot}"]`)) {
-    appendGenericStyle('preconnect', fontRoot);
+    appendStyle({ rel: 'preconnect', href: fontRoot });
   }
 
   if (!document.querySelector(`link[href="${woffUrl}"]`)) {
-    appendGenericStyle(
-      'preload',
-      woffUrl,
-      'font',
-      'font/woff2',
-      'true'
-    )
+    appendStyle({
+      rel: 'preload',
+      href: woffUrl,
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'true'
+    })
   }
 
   if (!document.querySelector(`link[href="${cssUrl}"]`)) {
-    appendGenericStyle(
-      'preload stylesheet',
-      cssUrl,
-      'style',
-      null,
-      'true'
-    )
+    appendStyle({
+      rel: 'preload stylesheet',
+      href: cssUrl,
+      as: 'style',
+      crossOrigin: 'true'
+    })
   }
 }
 

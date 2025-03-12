@@ -10809,15 +10809,14 @@ var AP = (function () {
       return regenerator.wrap(function _callee$(_context) {
         while (1) switch (_context.prev = _context.next) {
           case 0:
-            console.log(combined, 'AP');
             if (!(combined._featureFlag && combined._featureFlag.getBooleanFeatureFlag)) {
-              _context.next = 3;
+              _context.next = 2;
               break;
             }
             return _context.abrupt("return", combined._featureFlag.getBooleanFeatureFlag(flagName));
-          case 3:
+          case 2:
             return _context.abrupt("return", false);
-          case 4:
+          case 3:
           case "end":
             return _context.stop();
         }
@@ -10826,7 +10825,14 @@ var AP = (function () {
     return _getBooleanFeatureFlagIframe.apply(this, arguments);
   }
 
-  function appendGenericStyle(rel, href, as, type, crossOrigin) {
+  function appendStyle(_ref) {
+    var rel = _ref.rel,
+      href = _ref.href,
+      as = _ref.as,
+      type = _ref.type,
+      crossOrigin = _ref.crossOrigin,
+      id = _ref.id,
+      attr = _ref.attr;
     var link = document.createElement('link');
     if (rel) {
       link.rel = rel;
@@ -10843,16 +10849,9 @@ var AP = (function () {
     if (crossOrigin) {
       link.crossOrigin = crossOrigin;
     }
-    document.head.appendChild(link);
-  }
-  function appendStyle(id, url, attr) {
-    if (attr === void 0) {
-      attr = 'theme';
+    if (id && attr) {
+      link.dataset[attr] = id;
     }
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = url;
-    link.dataset[attr] = id;
     document.head.appendChild(link);
   }
   function themeLoader(id) {
@@ -10860,14 +10859,24 @@ var AP = (function () {
     if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
       return;
     }
-    appendStyle(id, stylesheetUrl);
+    appendStyle({
+      rel: 'stylesheet',
+      id: id,
+      attr: 'theme',
+      href: stylesheetUrl
+    });
   }
   function appendSurface(surface) {
     document.documentElement.dataset.surface = surface;
     if (document.querySelector('link[data-surface]')) {
       return;
     }
-    appendStyle(surface, 'https://connect-cdn.atl-paas.net/surfaces.css', 'surface');
+    appendStyle({
+      rel: 'stylesheet',
+      id: surface,
+      attr: 'surface',
+      href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+    });
   }
   function removeSurface() {
     delete document.documentElement.dataset.surface;
@@ -10899,7 +10908,12 @@ var AP = (function () {
     if (document.querySelector('link[data-legacy-text-colors]')) {
       return;
     }
-    appendStyle('legacy-text-colors', 'https://connect-cdn.atl-paas.net/legacy-text-colors.css', 'legacyTextColors');
+    appendStyle({
+      rel: 'stylesheet',
+      id: 'legacy-text-colors',
+      attr: 'legacyTextColors',
+      href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+    });
   }
   function setTheme(_x) {
     return _setTheme.apply(this, arguments);
@@ -10954,13 +10968,27 @@ var AP = (function () {
             woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
             cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
             if (!document.querySelector("link[href=\"" + fontRoot + "\"]")) {
-              appendGenericStyle('preconnect', fontRoot);
+              appendStyle({
+                rel: 'preconnect',
+                href: fontRoot
+              });
             }
             if (!document.querySelector("link[href=\"" + woffUrl + "\"]")) {
-              appendGenericStyle('preload', woffUrl, 'font', 'font/woff2', 'true');
+              appendStyle({
+                rel: 'preload',
+                href: woffUrl,
+                as: 'font',
+                type: 'font/woff2',
+                crossOrigin: 'true'
+              });
             }
             if (!document.querySelector("link[href=\"" + cssUrl + "\"]")) {
-              appendGenericStyle('preload stylesheet', cssUrl, 'style', null, 'true');
+              appendStyle({
+                rel: 'preload stylesheet',
+                href: cssUrl,
+                as: 'style',
+                crossOrigin: 'true'
+              });
             }
           case 11:
           case "end":
