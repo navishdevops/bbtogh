@@ -10954,17 +10954,18 @@ var AP = (function () {
       return regenerator.wrap(function _callee5$(_context5) {
         while (1) switch (_context5.prev = _context5.next) {
           case 0:
+            _context5.prev = 0;
             hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
-            _context5.next = 3;
+            _context5.next = 4;
             return getBooleanFeatureFlagIframe('acjs_new_font');
-          case 3:
+          case 4:
             isInNewFontCohort = _context5.sent;
             if (!(!isInNewFontCohort || !hasRefreshedTypography)) {
-              _context5.next = 6;
+              _context5.next = 7;
               break;
             }
             return _context5.abrupt("return");
-          case 6:
+          case 7:
             fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
             woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
             cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
@@ -10991,11 +10992,16 @@ var AP = (function () {
                 crossOrigin: 'true'
               });
             }
-          case 12:
+            _context5.next = 17;
+            break;
+          case 15:
+            _context5.prev = 15;
+            _context5.t0 = _context5["catch"](0);
+          case 17:
           case "end":
             return _context5.stop();
         }
-      }, _callee5);
+      }, _callee5, null, [[0, 15]]);
     }));
     return _preloadWebFonts.apply(this, arguments);
   }

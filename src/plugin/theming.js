@@ -107,38 +107,41 @@ See https://developer.atlassian.com/platform/marketplace/security-requirements/#
 }
 
 async function preloadWebFonts(data) {
-  const hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
+  try {
+    const hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
+    const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
+    if (!isInNewFontCohort || !hasRefreshedTypography) {
+      return;
+    }
 
-  const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
-  if (!isInNewFontCohort || !hasRefreshedTypography) {
-    return;
-  }
+    const fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net'
+    const woffUrl = `${fontRoot}/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2`
+    const cssUrl = `${fontRoot}/assets/font-rules/v3/atlassian-fonts.css`
 
-  const fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net'
-  const woffUrl = `${fontRoot}/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2`
-  const cssUrl = `${fontRoot}/assets/font-rules/v3/atlassian-fonts.css`
+    if (!document.querySelector(`link[href="${fontRoot}"]`)) {
+      appendStyle({ rel: 'preconnect', href: fontRoot });
+    }
 
-  if (!document.querySelector(`link[href="${fontRoot}"]`)) {
-    appendStyle({ rel: 'preconnect', href: fontRoot });
-  }
+    if (!document.querySelector(`link[href="${woffUrl}"]`)) {
+      appendStyle({
+        rel: 'preload',
+        href: woffUrl,
+        as: 'font',
+        type: 'font/woff2',
+        crossOrigin: 'true'
+      })
+    }
 
-  if (!document.querySelector(`link[href="${woffUrl}"]`)) {
-    appendStyle({
-      rel: 'preload',
-      href: woffUrl,
-      as: 'font',
-      type: 'font/woff2',
-      crossOrigin: 'true'
-    })
-  }
-
-  if (!document.querySelector(`link[href="${cssUrl}"]`)) {
-    appendStyle({
-      rel: 'preload stylesheet',
-      href: cssUrl,
-      as: 'style',
-      crossOrigin: 'true'
-    })
+    if (!document.querySelector(`link[href="${cssUrl}"]`)) {
+      appendStyle({
+        rel: 'preload stylesheet',
+        href: cssUrl,
+        as: 'style',
+        crossOrigin: 'true'
+      })
+    }
+  } catch (_err) {
+    // do nothing with the error
   }
 }
 
