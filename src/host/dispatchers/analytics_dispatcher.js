@@ -419,6 +419,7 @@ class AnalyticsDispatcher {
       action: 'returned',
       actionSubject: 'defaultFalseFeatureFlag',
       actionSubjectId: featureFlag,
+      source: 'host',
       attributes: {
         featureFlag
       },
