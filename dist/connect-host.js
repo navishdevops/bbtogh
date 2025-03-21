@@ -2149,15 +2149,16 @@
      * Confluence - https://data-portal.internal.atlassian.com/analytics/registry/67271
      */;
     _proto.trackGasV3FeatureFlagDefaultFalse = function trackGasV3FeatureFlagDefaultFalse(featureFlag) {
-      this._trackAndForwardGasV3('operational', {
+      var _this$_trackAndForwar;
+      this._trackAndForwardGasV3('operational', (_this$_trackAndForwar = {
         action: 'returned',
         actionSubject: 'defaultFalseFeatureFlag',
         actionSubjectId: featureFlag,
+        source: 'host',
         attributes: {
           featureFlag: featureFlag
-        },
-        source: 'Host'
-      });
+        }
+      }, _this$_trackAndForwar["source"] = 'Host', _this$_trackAndForwar));
     }
 
     /**
