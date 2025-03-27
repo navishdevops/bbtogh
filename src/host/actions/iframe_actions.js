@@ -1,5 +1,5 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlassian/simple-xdm/host';
 
 export default {
   notifyIframeCreated: function($el, extension) {

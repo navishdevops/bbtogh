@@ -1,8 +1,13 @@
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-  typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory());
-})(this, (function () { 'use strict';
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@atlassian/simple-xdm/host'), require('@atlassian/simple-xdm/src/common/util')) :
+  typeof define === 'function' && define.amd ? define(['@atlassian/simple-xdm/host', '@atlassian/simple-xdm/src/common/util'], factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory(global.simpleXDM, global.SimpleXDMUtil));
+})(this, (function (simpleXDM, SimpleXDMUtil) { 'use strict';
+
+  function _interopDefaultLegacy (e) { return e && typeof e === 'object' && 'default' in e ? e : { 'default': e }; }
+
+  var simpleXDM__default = /*#__PURE__*/_interopDefaultLegacy(simpleXDM);
+  var SimpleXDMUtil__default = /*#__PURE__*/_interopDefaultLegacy(SimpleXDMUtil);
 
   function _extends() {
     _extends = Object.assign ? Object.assign.bind() : function (target) {
@@ -568,917 +573,6 @@
     return target;
   }
 
-  function _isNativeReflectConstruct$1() {
-    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
-    if (Reflect.construct.sham) return false;
-    if (typeof Proxy === "function") return true;
-    try {
-      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct$1()) {
-      _construct = Reflect.construct.bind();
-    } else {
-      _construct = function _construct(Parent, args, Class) {
-        var a = [null];
-        a.push.apply(a, args);
-        var Constructor = Function.bind.apply(Parent, a);
-        var instance = new Constructor();
-        if (Class) _setPrototypeOf(instance, Class.prototype);
-        return instance;
-      };
-    }
-    return _construct.apply(null, arguments);
-  }
-
-  var LOG_PREFIX = "[Simple-XDM] ";
-  var nativeBind = Function.prototype.bind;
-  var util = {
-    locationOrigin: function locationOrigin() {
-      if (!window.location.origin) {
-        return window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
-      } else {
-        return window.location.origin;
-      }
-    },
-    randomString: function randomString() {
-      return Math.floor(Math.random() * 1000000000).toString(16);
-    },
-    isString: function isString(str) {
-      return typeof str === "string" || str instanceof String;
-    },
-    argumentsToArray: function argumentsToArray(arrayLike) {
-      return Array.prototype.slice.call(arrayLike);
-    },
-    argumentNames: function argumentNames(fn) {
-      return fn.toString().replace(/((\/\/.*$)|(\/\*[^]*?\*\/))/mg, '') // strip comments
-      .replace(/[^(]+\(([^)]*)[^]+/, '$1') // get signature
-      .match(/([^\s,]+)/g) || [];
-    },
-    hasCallback: function hasCallback(args) {
-      var length = args.length;
-      return length > 0 && typeof args[length - 1] === 'function';
-    },
-    error: function error(msg) {
-      if (window.console && window.console.error) {
-        var outputError = [];
-        if (typeof msg === "string") {
-          outputError.push(LOG_PREFIX + msg);
-          outputError = outputError.concat(Array.prototype.slice.call(arguments, 1));
-        } else {
-          outputError.push(LOG_PREFIX);
-          outputError = outputError.concat(Array.prototype.slice.call(arguments));
-        }
-        window.console.error.apply(null, outputError);
-      }
-    },
-    warn: function warn(msg) {
-      if (window.console) {
-        console.warn(LOG_PREFIX + msg);
-      }
-    },
-    log: function log(msg) {
-      if (window.console) {
-        window.console.log(LOG_PREFIX + msg);
-      }
-    },
-    _bind: function _bind(thisp, fn) {
-      if (nativeBind && fn.bind === nativeBind) {
-        return fn.bind(thisp);
-      }
-      return function () {
-        return fn.apply(thisp, arguments);
-      };
-    },
-    throttle: function throttle(func, wait, context) {
-      var previous = 0;
-      return function () {
-        var now = Date.now();
-        if (now - previous > wait) {
-          previous = now;
-          func.apply(context, arguments);
-        }
-      };
-    },
-    each: function each(list, iteratee) {
-      var length;
-      var key;
-      if (list) {
-        length = list.length;
-        if (length != null && typeof list !== 'function') {
-          key = 0;
-          while (key < length) {
-            if (iteratee.call(list[key], key, list[key]) === false) {
-              break;
-            }
-            key += 1;
-          }
-        } else {
-          for (key in list) {
-            if (list.hasOwnProperty(key)) {
-              if (iteratee.call(list[key], key, list[key]) === false) {
-                break;
-              }
-            }
-          }
-        }
-      }
-    },
-    extend: function extend(dest) {
-      var args = arguments;
-      var srcs = [].slice.call(args, 1, args.length);
-      srcs.forEach(function (source) {
-        if (typeof source === "object") {
-          Object.getOwnPropertyNames(source).forEach(function (name) {
-            dest[name] = source[name];
-          });
-        }
-      });
-      return dest;
-    },
-    sanitizeStructuredClone: function sanitizeStructuredClone(object) {
-      var whiteList = [Boolean, String, Date, RegExp, Blob, File, FileList, ArrayBuffer];
-      var blackList = [Error, Node];
-      var warn = util.warn;
-      var visitedObjects = [];
-      function _clone(value) {
-        if (typeof value === 'function') {
-          warn("A function was detected and removed from the message.");
-          return null;
-        }
-        if (blackList.some(function (t) {
-          if (value instanceof t) {
-            warn(t.name + " object was detected and removed from the message.");
-            return true;
-          }
-          return false;
-        })) {
-          return {};
-        }
-        if (value && typeof value === 'object' && whiteList.every(function (t) {
-          return !(value instanceof t);
-        })) {
-          var newValue;
-          if (Array.isArray(value)) {
-            newValue = value.map(function (element) {
-              return _clone(element);
-            });
-          } else {
-            if (visitedObjects.indexOf(value) > -1) {
-              warn("A circular reference was detected and removed from the message.");
-              return null;
-            }
-            visitedObjects.push(value);
-            newValue = {};
-            for (var name in value) {
-              if (value.hasOwnProperty(name)) {
-                var clonedValue = _clone(value[name]);
-                if (clonedValue !== null) {
-                  newValue[name] = clonedValue;
-                }
-              }
-            }
-            visitedObjects.pop();
-          }
-          return newValue;
-        }
-        return value;
-      }
-      return _clone(object);
-    },
-    getOrigin: function getOrigin(url, base) {
-      // everything except IE11
-      if (typeof URL === 'function') {
-        try {
-          return new URL(url, base).origin;
-        } catch (e) {}
-      }
-      // ie11 + safari 10
-      var doc = document.implementation.createHTMLDocument('');
-      if (base) {
-        var baseElement = doc.createElement('base');
-        baseElement.href = base;
-        doc.head.appendChild(baseElement);
-      }
-      var anchorElement = doc.createElement('a');
-      anchorElement.href = url;
-      doc.body.appendChild(anchorElement);
-      var origin = anchorElement.protocol + '//' + anchorElement.hostname;
-      //ie11, only include port if referenced in initial URL
-      if (url.match(/\/\/[^/]+:[0-9]+\//)) {
-        origin += anchorElement.port ? ':' + anchorElement.port : '';
-      }
-      return origin;
-    }
-  };
-
-  var PostMessage = /*#__PURE__*/function () {
-    function PostMessage(data) {
-      var d = data || {};
-      this._registerListener(d.listenOn);
-    }
-    var _proto = PostMessage.prototype;
-    _proto._registerListener = function _registerListener(listenOn) {
-      if (!listenOn || !listenOn.addEventListener) {
-        listenOn = window;
-      }
-      listenOn.addEventListener("message", util._bind(this, this._receiveMessage), false);
-    };
-    _proto._receiveMessage = function _receiveMessage(event) {
-      var handler = this._messageHandlers[event.data.type],
-        extensionId = event.data.eid,
-        reg;
-      if (extensionId && this._registeredExtensions) {
-        reg = this._registeredExtensions[extensionId];
-      }
-      if (!handler || !this._checkOrigin(event, reg)) {
-        return false;
-      }
-      handler.call(this, event, reg);
-    };
-    return PostMessage;
-  }();
-
-  var VALID_EVENT_TIME_MS = 30000; //30 seconds
-  var XDMRPC = /*#__PURE__*/function (_PostMessage) {
-    _inheritsLoose(XDMRPC, _PostMessage);
-    var _proto = XDMRPC.prototype;
-    _proto._padUndefinedArguments = function _padUndefinedArguments(array, length) {
-      return array.length >= length ? array : array.concat(new Array(length - array.length));
-    };
-    function XDMRPC(config) {
-      var _this;
-      config = config || {};
-      _this = _PostMessage.call(this, config) || this;
-      _this._registeredExtensions = config.extensions || {};
-      _this._registeredAPIModules = {};
-      _this._registeredAPIModules._globals = {};
-      _this._pendingCallbacks = {};
-      _this._keycodeCallbacks = {};
-      _this._clickHandlers = [];
-      _this._pendingEvents = {};
-      _this._messageHandlers = {
-        init: _this._handleInit,
-        req: _this._handleRequest,
-        resp: _this._handleResponse,
-        broadcast: _this._handleBroadcast,
-        event_query: _this._handleEventQuery,
-        key_triggered: _this._handleKeyTriggered,
-        addon_clicked: _this._handleAddonClick,
-        get_host_offset: _this._getHostOffset,
-        unload: _this._handleUnload
-      };
-      return _this;
-    }
-    _proto._verifyAPI = function _verifyAPI(event, reg) {
-      var untrustedTargets = event.data.targets;
-      if (!untrustedTargets) {
-        return;
-      }
-      var trustedSpec = this.getApiSpec();
-      var tampered = false;
-      function check(trusted, untrusted) {
-        Object.getOwnPropertyNames(untrusted).forEach(function (name) {
-          if (typeof untrusted[name] === 'object' && trusted[name]) {
-            check(trusted[name], untrusted[name]);
-          } else {
-            if (untrusted[name] === 'parent' && trusted[name]) {
-              tampered = true;
-            }
-          }
-        });
-      }
-      check(trustedSpec, untrustedTargets);
-      if (event.source && event.source.postMessage) {
-        // only post a message if the source of the event still exists
-        event.source.postMessage({
-          type: 'api_tamper',
-          tampered: tampered
-        }, reg.extension.url);
-      } else {
-        console.warn("_verifyAPI postMessage skipped as event source missing.");
-      }
-    };
-    _proto._handleInit = function _handleInit(event, reg) {
-      if (event.source && event.source.postMessage) {
-        // only post a message if the source of the event still exists
-        event.source.postMessage({
-          type: 'init_received'
-        }, reg.extension.url);
-      } else {
-        console.warn("_handleInit postMessage skipped as event source missing.");
-      }
-      this._registeredExtensions[reg.extension_id].source = event.source;
-      if (reg.initCallback) {
-        reg.initCallback(event.data.eid);
-        delete reg.initCallback;
-      }
-      if (event.data.targets) {
-        this._verifyAPI(event, reg);
-      }
-    };
-    _proto._getHostOffset = function _getHostOffset(event, _window) {
-      var hostWindow = event.source;
-      var hostFrameOffset = null;
-      var windowReference = _window || window; // For testing
-
-      if (windowReference === windowReference.top && typeof windowReference.getHostOffsetFunctionOverride === 'function') {
-        hostFrameOffset = windowReference.getHostOffsetFunctionOverride(hostWindow);
-      }
-      if (typeof hostFrameOffset !== 'number') {
-        hostFrameOffset = 0;
-        // Find the closest frame that has the same origin as event source
-        while (!this._hasSameOrigin(hostWindow)) {
-          // Climb up the iframe tree 1 layer
-          hostFrameOffset++;
-          hostWindow = hostWindow.parent;
-        }
-      }
-      if (event.source && event.source.postMessage) {
-        // only post a message if the source of the event still exists
-        event.source.postMessage({
-          hostFrameOffset: hostFrameOffset
-        }, event.origin);
-      } else {
-        console.warn("_getHostOffset postMessage skipped as event source missing.");
-      }
-    };
-    _proto._hasSameOrigin = function _hasSameOrigin(window) {
-      if (window === window.top) {
-        return true;
-      }
-      try {
-        // Try set & read a variable on the given window
-        // If we can successfully read the value then it means the given window has the same origin
-        // as the window that is currently executing the script
-        var testVariableName = 'test_var_' + Math.random().toString(16).substr(2);
-        window[testVariableName] = true;
-        return window[testVariableName];
-      } catch (e) {
-        // A exception will be thrown if the windows doesn't have the same origin
-      }
-      return false;
-    };
-    _proto._handleResponse = function _handleResponse(event) {
-      var data = event.data;
-      var pendingCallback = this._pendingCallbacks[data.mid];
-      if (pendingCallback) {
-        delete this._pendingCallbacks[data.mid];
-        pendingCallback.apply(window, data.args);
-      }
-    };
-    _proto.registerRequestNotifier = function registerRequestNotifier(cb) {
-      this._registeredRequestNotifier = cb;
-    };
-    _proto._handleRequest = function _handleRequest(event, reg) {
-      function sendResponse() {
-        var args = util.sanitizeStructuredClone(util.argumentsToArray(arguments));
-        if (event.source && event.source.postMessage) {
-          // only post a message if the source of the event still exists
-          event.source.postMessage({
-            mid: event.data.mid,
-            type: 'resp',
-            forPlugin: true,
-            args: args
-          }, reg.extension.url);
-        } else {
-          console.warn("_handleRequest postMessage skipped as event source missing.");
-        }
-      }
-      var data = event.data;
-      var module = this._registeredAPIModules[data.mod];
-      var extension = this.getRegisteredExtensions(reg.extension)[0];
-      if (module) {
-        var fnName = data.fn;
-        if (data._cls) {
-          var Cls = module[data._cls];
-          var ns = data.mod + '-' + data._cls + '-';
-          sendResponse._id = data._id;
-          if (fnName === 'constructor') {
-            if (!Cls._construct) {
-              Cls.constructor.prototype._destroy = function () {
-                delete this._context._proxies[ns + this._id];
-              };
-              Cls._construct = function () {
-                for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-                  args[_key] = arguments[_key];
-                }
-                var inst = _construct(Cls.constructor, args);
-                var callback = args[args.length - 1];
-                inst._id = callback._id;
-                inst._context = callback._context;
-                inst._context._proxies[ns + inst._id] = inst;
-                return inst;
-              };
-            }
-            module = Cls;
-            fnName = '_construct';
-          } else {
-            module = extension._proxies[ns + data._id];
-          }
-        }
-        var method = module[fnName];
-        if (method) {
-          var methodArgs = data.args;
-          var padLength = method.length - 1;
-          if (fnName === '_construct') {
-            padLength = module.constructor.length - 1;
-          }
-          sendResponse._context = extension;
-          methodArgs = this._padUndefinedArguments(methodArgs, padLength);
-          methodArgs.push(sendResponse);
-          var promiseResult = method.apply(module, methodArgs);
-          if (method.returnsPromise) {
-            if (!(typeof promiseResult === 'object' || typeof promiseResult === 'function') || typeof promiseResult.then !== 'function') {
-              sendResponse('Defined module method did not return a promise.');
-            } else {
-              promiseResult.then(function (result) {
-                sendResponse(undefined, result);
-              }).catch(function (err) {
-                err = err instanceof Error ? err.message : err;
-                sendResponse(err);
-              });
-            }
-          }
-          if (this._registeredRequestNotifier) {
-            this._registeredRequestNotifier.call(null, {
-              module: data.mod,
-              fn: data.fn,
-              type: data.type,
-              args: methodArgs,
-              addon_key: reg.extension.addon_key,
-              key: reg.extension.key,
-              extension_id: reg.extension_id
-            });
-          }
-        }
-      }
-    };
-    _proto._handleBroadcast = function _handleBroadcast(event, reg) {
-      var event_data = event.data;
-      var targetSpec = function targetSpec(r) {
-        return r.extension.addon_key === reg.extension.addon_key && r.extension_id !== reg.extension_id;
-      };
-      this.dispatch(event_data.etyp, targetSpec, event_data.evnt, null, null);
-    };
-    _proto._handleKeyTriggered = function _handleKeyTriggered(event, reg) {
-      var eventData = event.data;
-      var keycodeEntry = this._keycodeKey(eventData.keycode, eventData.modifiers, reg.extension_id);
-      var listeners = this._keycodeCallbacks[keycodeEntry];
-      if (listeners) {
-        listeners.forEach(function (listener) {
-          listener.call(null, {
-            addon_key: reg.extension.addon_key,
-            key: reg.extension.key,
-            extension_id: reg.extension_id,
-            keycode: eventData.keycode,
-            modifiers: eventData.modifiers
-          });
-        }, this);
-      }
-    };
-    _proto.defineAPIModule = function defineAPIModule(module, moduleName) {
-      moduleName = moduleName || '_globals';
-      this._registeredAPIModules[moduleName] = util.extend({}, this._registeredAPIModules[moduleName] || {}, module);
-      return this._registeredAPIModules;
-    };
-    _proto.isAPIModuleDefined = function isAPIModuleDefined(moduleName) {
-      return typeof this._registeredAPIModules[moduleName] !== 'undefined';
-    };
-    _proto._pendingEventKey = function _pendingEventKey(targetSpec, time) {
-      var key = targetSpec.addon_key || 'global';
-      if (targetSpec.key) {
-        key = key + "@@" + targetSpec.key;
-      }
-      key = key + "@@" + time;
-      return key;
-    };
-    _proto.queueEvent = function queueEvent(type, targetSpec, event, callback) {
-      var loaded_frame,
-        targets = this._findRegistrations(targetSpec);
-      loaded_frame = targets.some(function (target) {
-        return target.registered_events !== undefined;
-      }, this);
-      if (loaded_frame) {
-        this.dispatch(type, targetSpec, event, callback);
-      } else {
-        this._cleanupInvalidEvents();
-        var time = new Date().getTime();
-        this._pendingEvents[this._pendingEventKey(targetSpec, time)] = {
-          type: type,
-          targetSpec: targetSpec,
-          event: event,
-          callback: callback,
-          time: time,
-          uid: util.randomString()
-        };
-      }
-    };
-    _proto._cleanupInvalidEvents = function _cleanupInvalidEvents() {
-      var _this2 = this;
-      var now = new Date().getTime();
-      var keys = Object.keys(this._pendingEvents);
-      keys.forEach(function (index) {
-        var element = _this2._pendingEvents[index];
-        var eventIsValid = now - element.time <= VALID_EVENT_TIME_MS;
-        if (!eventIsValid) {
-          delete _this2._pendingEvents[index];
-        }
-      });
-    };
-    _proto._handleEventQuery = function _handleEventQuery(message, extension) {
-      var _this3 = this;
-      var executed = {};
-      var now = new Date().getTime();
-      var keys = Object.keys(this._pendingEvents);
-      keys.forEach(function (index) {
-        var element = _this3._pendingEvents[index];
-        var eventIsValid = now - element.time <= VALID_EVENT_TIME_MS;
-        var isSameTarget = !element.targetSpec || _this3._findRegistrations(element.targetSpec).length !== 0;
-        if (isSameTarget && element.targetSpec.key) {
-          isSameTarget = element.targetSpec.addon_key === extension.extension.addon_key && element.targetSpec.key === extension.extension.key;
-        }
-        if (eventIsValid && isSameTarget) {
-          executed[index] = element;
-          element.targetSpec = element.targetSpec || {};
-          _this3.dispatch(element.type, element.targetSpec, element.event, element.callback, message.source);
-        } else if (!eventIsValid) {
-          delete _this3._pendingEvents[index];
-        }
-      });
-      this._registeredExtensions[extension.extension_id].registered_events = message.data.args;
-      return executed;
-    };
-    _proto._handleUnload = function _handleUnload(event, reg) {
-      if (!reg) {
-        return;
-      }
-      if (reg.extension_id && this._registeredExtensions[reg.extension_id]) {
-        delete this._registeredExtensions[reg.extension_id].source;
-      }
-      if (reg.unloadCallback) {
-        reg.unloadCallback(event.data.eid);
-      }
-    };
-    _proto.dispatch = function dispatch(type, targetSpec, event, callback, source) {
-      function sendEvent(reg, evnt) {
-        if (reg.source && reg.source.postMessage) {
-          var mid;
-          if (callback) {
-            mid = util.randomString();
-            this._pendingCallbacks[mid] = callback;
-          }
-          reg.source.postMessage({
-            type: 'evt',
-            mid: mid,
-            etyp: type,
-            evnt: evnt
-          }, reg.extension.url);
-        }
-      }
-      var registrations = this._findRegistrations(targetSpec || {});
-      registrations.forEach(function (reg) {
-        if (source && !reg.source) {
-          reg.source = source;
-        }
-        if (reg.source) {
-          util._bind(this, sendEvent)(reg, event);
-        }
-      }, this);
-    };
-    _proto._findRegistrations = function _findRegistrations(targetSpec) {
-      var _this4 = this;
-      if (this._registeredExtensions.length === 0) {
-        util.error('no registered extensions', this._registeredExtensions);
-        return [];
-      }
-      var keys = Object.getOwnPropertyNames(targetSpec);
-      var registrations = Object.getOwnPropertyNames(this._registeredExtensions).map(function (key) {
-        return _this4._registeredExtensions[key];
-      });
-      if (targetSpec instanceof Function) {
-        return registrations.filter(targetSpec);
-      } else {
-        return registrations.filter(function (reg) {
-          return keys.every(function (key) {
-            return reg.extension[key] === targetSpec[key];
-          });
-        });
-      }
-    };
-    _proto.registerExtension = function registerExtension(extension_id, data) {
-      data._proxies = {};
-      data.extension_id = extension_id;
-      this._registeredExtensions[extension_id] = data;
-    };
-    _proto._keycodeKey = function _keycodeKey(key, modifiers, extension_id) {
-      var code = key;
-      if (modifiers) {
-        if (typeof modifiers === "string") {
-          modifiers = [modifiers];
-        }
-        modifiers.sort();
-        modifiers.forEach(function (modifier) {
-          code += '$$' + modifier;
-        }, this);
-      }
-      return code + '__' + extension_id;
-    };
-    _proto.registerKeyListener = function registerKeyListener(extension_id, key, modifiers, callback) {
-      if (typeof modifiers === "string") {
-        modifiers = [modifiers];
-      }
-      var reg = this._registeredExtensions[extension_id];
-      var keycodeEntry = this._keycodeKey(key, modifiers, extension_id);
-      if (!this._keycodeCallbacks[keycodeEntry]) {
-        this._keycodeCallbacks[keycodeEntry] = [];
-        reg.source.postMessage({
-          type: 'key_listen',
-          keycode: key,
-          modifiers: modifiers,
-          action: 'add'
-        }, reg.extension.url);
-      }
-      this._keycodeCallbacks[keycodeEntry].push(callback);
-    };
-    _proto.unregisterKeyListener = function unregisterKeyListener(extension_id, key, modifiers, callback) {
-      var keycodeEntry = this._keycodeKey(key, modifiers, extension_id);
-      var potentialCallbacks = this._keycodeCallbacks[keycodeEntry];
-      var reg = this._registeredExtensions[extension_id];
-      if (potentialCallbacks) {
-        if (callback) {
-          var index = potentialCallbacks.indexOf(callback);
-          this._keycodeCallbacks[keycodeEntry].splice(index, 1);
-        } else {
-          delete this._keycodeCallbacks[keycodeEntry];
-        }
-        if (reg.source && reg.source.postMessage) {
-          reg.source.postMessage({
-            type: 'key_listen',
-            keycode: key,
-            modifiers: modifiers,
-            action: 'remove'
-          }, reg.extension.url);
-        }
-      }
-    };
-    _proto.registerClickHandler = function registerClickHandler(callback) {
-      if (typeof callback !== 'function') {
-        throw new Error('callback must be a function');
-      }
-      this._clickHandlers.push(callback);
-    };
-    _proto._handleAddonClick = function _handleAddonClick(event, reg) {
-      for (var i = 0; i < this._clickHandlers.length; i++) {
-        if (typeof this._clickHandlers[i] === 'function') {
-          this._clickHandlers[i]({
-            addon_key: reg.extension.addon_key,
-            key: reg.extension.key,
-            extension_id: reg.extension_id
-          });
-        }
-      }
-    };
-    _proto.unregisterClickHandler = function unregisterClickHandler() {
-      this._clickHandlers = [];
-    };
-    _proto.getApiSpec = function getApiSpec(addonKey) {
-      var _this5 = this;
-      function getModuleDefinition(mod) {
-        return Object.getOwnPropertyNames(mod).reduce(function (accumulator, memberName) {
-          var member = mod[memberName];
-          switch (typeof member) {
-            case 'function':
-              accumulator[memberName] = {
-                args: util.argumentNames(member),
-                returnsPromise: member.returnsPromise || false
-              };
-              break;
-            case 'object':
-              if (member.hasOwnProperty('constructor')) {
-                accumulator[memberName] = getModuleDefinition(member);
-              }
-              break;
-          }
-          return accumulator;
-        }, {});
-      }
-      return Object.getOwnPropertyNames(this._registeredAPIModules).reduce(function (accumulator, moduleName) {
-        var module = _this5._registeredAPIModules[moduleName];
-        if (typeof module.addonKey === 'undefined' || module.addonKey === addonKey) {
-          accumulator[moduleName] = getModuleDefinition(module);
-        }
-        return accumulator;
-      }, {});
-    };
-    _proto._originEqual = function _originEqual(url, origin) {
-      function strCheck(str) {
-        return typeof str === 'string' && str.length > 0;
-      }
-      var urlOrigin = util.getOrigin(url);
-      // check strings are strings and they contain something
-      if (!strCheck(url) || !strCheck(origin) || !strCheck(urlOrigin)) {
-        return false;
-      }
-      return origin === urlOrigin;
-    }
-
-    // validate origin of postMessage
-    ;
-    _proto._checkOrigin = function _checkOrigin(event, reg) {
-      var no_source_types = ['init'];
-      var isNoSourceType = reg && !reg.source && no_source_types.indexOf(event.data.type) > -1;
-      var sourceTypeMatches = reg && event.source === reg.source;
-      var hasExtensionUrl = reg && this._originEqual(reg.extension.url, event.origin);
-      var isValidOrigin = hasExtensionUrl && (isNoSourceType || sourceTypeMatches);
-
-      // get_host_offset fires before init
-      if (event.data.type === 'get_host_offset' && window === window.top) {
-        isValidOrigin = true;
-      }
-
-      // check undefined for chromium (Issue 395010)
-      if (event.data.type === 'unload' && (sourceTypeMatches || event.source === undefined)) {
-        isValidOrigin = true;
-      }
-      return isValidOrigin;
-    };
-    _proto.getRegisteredExtensions = function getRegisteredExtensions(filter) {
-      if (filter) {
-        return this._findRegistrations(filter);
-      }
-      return this._registeredExtensions;
-    };
-    _proto.unregisterExtension = function unregisterExtension(filter) {
-      var registrations = this._findRegistrations(filter);
-      if (registrations.length !== 0) {
-        registrations.forEach(function (registration) {
-          var _this6 = this;
-          var keys = Object.keys(this._pendingEvents);
-          keys.forEach(function (index) {
-            var element = _this6._pendingEvents[index];
-            var targetSpec = element.targetSpec || {};
-            if (targetSpec.addon_key === registration.extension.addon_key && targetSpec.key === registration.extension.key) {
-              delete _this6._pendingEvents[index];
-            }
-          });
-          delete this._registeredExtensions[registration.extension_id];
-        }, this);
-      }
-    };
-    _proto.setFeatureFlagGetter = function setFeatureFlagGetter(getBooleanFeatureFlag) {
-      this._getBooleanFeatureFlag = getBooleanFeatureFlag;
-    };
-    return XDMRPC;
-  }(PostMessage);
-
-  var allowedPlatformFeatureFlags$1 = ['platform-visual-refresh-icons'];
-  function getPlatformFeatureFlags() {
-    var flags = {};
-    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
-      allowedPlatformFeatureFlags$1.forEach(function (key) {
-        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
-      });
-    }
-    return flags;
-  }
-
-  var Connect = /*#__PURE__*/function () {
-    function Connect() {
-      this._xdm = new XDMRPC();
-    }
-
-    /**
-     * Send a message to iframes matching the targetSpec. This message is added to
-     *  a message queue for delivery to ensure the message is received if an iframe
-     *  has not yet loaded
-     *
-     * @param type The name of the event type
-     * @param targetSpec The spec to match against extensions when sending this event
-     * @param event The event payload
-     * @param callback A callback to be executed when the remote iframe calls its callback
-     */
-    var _proto = Connect.prototype;
-    _proto.dispatch = function dispatch(type, targetSpec, event, callback) {
-      this._xdm.queueEvent(type, targetSpec, event, callback);
-      return this.getExtensions(targetSpec);
-    }
-
-    /**
-     * Send a message to iframes matching the targetSpec immediately. This message will
-     *  only be sent to iframes that are already open, and will not be delivered if none
-     *  are currently open.
-     *
-     * @param type The name of the event type
-     * @param targetSpec The spec to match against extensions when sending this event
-     * @param event The event payload
-     */;
-    _proto.broadcast = function broadcast(type, targetSpec, event) {
-      this._xdm.dispatch(type, targetSpec, event, null, null);
-      return this.getExtensions(targetSpec);
-    };
-    _proto._createId = function _createId(extension) {
-      if (!extension.addon_key || !extension.key) {
-        throw Error('Extensions require addon_key and key');
-      }
-      return extension.addon_key + '__' + extension.key + '__' + util.randomString();
-    }
-    /**
-    * Creates a new iframed module, without actually creating the DOM element.
-    * The iframe attributes are passed to the 'setupCallback', which is responsible for creating
-    * the DOM element and returning the window reference.
-    *
-    * @param extension The extension definition. Example:
-    *   {
-    *     addon_key: 'my-addon',
-    *     key: 'my-module',
-    *     url: 'https://example.com/my-module',
-    *     options: {
-    *         autoresize: false,
-    *         hostOrigin: 'https://connect-host.example.com/'
-    *     }
-    *   }
-    *
-    * @param initCallback The optional initCallback is called when the bridge between host and iframe is established.
-    **/;
-    _proto.create = function create(extension, initCallback, unloadCallback) {
-      var extension_id = this.registerExtension(extension, initCallback, unloadCallback);
-      var options = extension.options || {};
-      options.platformFeatureFlags = getPlatformFeatureFlags();
-      var data = {
-        extension_id: extension_id,
-        api: this._xdm.getApiSpec(extension.addon_key),
-        origin: util.locationOrigin(),
-        options: options
-      };
-      return {
-        id: extension_id,
-        name: JSON.stringify(data),
-        src: extension.url
-      };
-    }
-
-    // This is called from ACJS
-    // noinspection JSUnusedGlobalSymbols
-    ;
-    _proto.registerRequestNotifier = function registerRequestNotifier(callback) {
-      this._xdm.registerRequestNotifier(callback);
-    };
-    _proto.registerExtension = function registerExtension(extension, initCallback, unloadCallback) {
-      var extension_id = this._createId(extension);
-      this._xdm.registerExtension(extension_id, {
-        extension: extension,
-        initCallback: initCallback,
-        unloadCallback: unloadCallback
-      });
-      return extension_id;
-    };
-    _proto.registerKeyListener = function registerKeyListener(extension_id, key, modifiers, callback) {
-      this._xdm.registerKeyListener(extension_id, key, modifiers, callback);
-    };
-    _proto.unregisterKeyListener = function unregisterKeyListener(extension_id, key, modifiers, callback) {
-      this._xdm.unregisterKeyListener(extension_id, key, modifiers, callback);
-    };
-    _proto.registerClickHandler = function registerClickHandler(callback) {
-      this._xdm.registerClickHandler(callback);
-    };
-    _proto.unregisterClickHandler = function unregisterClickHandler() {
-      this._xdm.unregisterClickHandler();
-    };
-    _proto.defineModule = function defineModule(moduleName, module, options) {
-      this._xdm.defineAPIModule(module, moduleName, options);
-    };
-    _proto.isModuleDefined = function isModuleDefined(moduleName) {
-      return this._xdm.isAPIModuleDefined(moduleName);
-    };
-    _proto.defineGlobals = function defineGlobals(module) {
-      this._xdm.defineAPIModule(module);
-    };
-    _proto.getExtensions = function getExtensions(filter) {
-      return this._xdm.getRegisteredExtensions(filter);
-    };
-    _proto.unregisterExtension = function unregisterExtension(filter) {
-      return this._xdm.unregisterExtension(filter);
-    };
-    _proto.returnsPromise = function returnsPromise(wrappedMethod) {
-      wrappedMethod.returnsPromise = true;
-    };
-    _proto.setFeatureFlagGetter = function setFeatureFlagGetter(getBooleanFeatureFlag) {
-      this._xdm.setFeatureFlagGetter(getBooleanFeatureFlag);
-    };
-    _proto.registerExistingExtension = function registerExistingExtension(extension_id, data) {
-      return this._xdm.registerExtension(extension_id, data);
-    };
-    return Connect;
-  }();
-
-  var host$1 = new Connect();
-
   var _excluded$1 = ["contextJwt", "url"];
   var EventActions = {
     targetSpecNoDialogs: function targetSpecNoDialogs(registration) {
@@ -1486,7 +580,7 @@
       return (registration == null || (_registration$extensi = registration.extension) == null || (_registration$extensi = _registration$extensi.options) == null ? void 0 : _registration$extensi.moduleType) !== 'dialogs';
     },
     broadcast: function broadcast(type, targetSpec, event) {
-      host$1.dispatch(type, targetSpec, event);
+      simpleXDM__default["default"].dispatch(type, targetSpec, event);
       EventDispatcher$1.dispatch('event-dispatch', {
         type: type,
         targetSpec: targetSpec,
@@ -1503,11 +597,11 @@
         _ref.contextJwt;
         _ref.url;
         var filteredOptions = _objectWithoutPropertiesLoose(_ref, _excluded$1);
-      host$1.dispatch(type, {}, {
+      simpleXDM__default["default"].dispatch(type, {}, {
         sender: {
           addonKey: sender.addon_key,
           key: sender.key,
-          options: util.sanitizeStructuredClone(filteredOptions)
+          options: SimpleXDMUtil__default["default"].sanitizeStructuredClone(filteredOptions)
         },
         event: event
       });
@@ -1686,11 +780,11 @@
 
   var DomEventActions = {
     registerKeyEvent: function registerKeyEvent(data) {
-      host$1.registerKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
+      simpleXDM__default["default"].registerKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
       EventDispatcher$1.dispatch('dom-event-register', data);
     },
     unregisterKeyEvent: function unregisterKeyEvent(data) {
-      host$1.unregisterKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
+      simpleXDM__default["default"].unregisterKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
       EventDispatcher$1.dispatch('dom-event-unregister', data);
     },
     registerWindowKeyEvent: function registerWindowKeyEvent(data) {
@@ -1701,7 +795,7 @@
       });
     },
     registerClickHandler: function registerClickHandler(handleIframeClick) {
-      host$1.registerClickHandler(function (data) {
+      simpleXDM__default["default"].registerClickHandler(function (data) {
         var iframe = document.getElementById(data.extension_id);
         if (iframe) {
           handleIframeClick(iframe, data);
@@ -1709,7 +803,7 @@
       });
     },
     unregisterClickHandler: function unregisterClickHandler() {
-      host$1.unregisterClickHandler();
+      simpleXDM__default["default"].unregisterClickHandler();
     }
   };
 
@@ -2462,12 +1556,12 @@
           id: filter
         };
       }
-      var extensions = host$1.getExtensions(filter);
+      var extensions = simpleXDM__default["default"].getExtensions(filter);
       extensions.forEach(function (extension) {
         EventDispatcher$1.dispatch('iframe-destroyed', {
           extension: extension
         });
-        host$1.unregisterExtension({
+        simpleXDM__default["default"].unregisterExtension({
           id: extension.extension_id
         });
       }, this);
@@ -7909,6 +7003,34 @@
     }
   }
 
+  function _isNativeReflectConstruct$1() {
+    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
+    if (Reflect.construct.sham) return false;
+    if (typeof Proxy === "function") return true;
+    try {
+      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function _construct(Parent, args, Class) {
+    if (_isNativeReflectConstruct$1()) {
+      _construct = Reflect.construct.bind();
+    } else {
+      _construct = function _construct(Parent, args, Class) {
+        var a = [null];
+        a.push.apply(a, args);
+        var Constructor = Function.bind.apply(Parent, a);
+        var instance = new Constructor();
+        if (Class) _setPrototypeOf(instance, Class.prototype);
+        return instance;
+      };
+    }
+    return _construct.apply(null, arguments);
+  }
+
   function _wrapNativeSuper(Class) {
     var _cache = typeof Map === "function" ? new Map() : undefined;
     _wrapNativeSuper = function _wrapNativeSuper(Class) {
@@ -9784,9 +8906,9 @@
         });
       }
     };
-    host$1.returnsPromise(performanceModule.getPerformanceTiming);
-    host$1.returnsPromise(performanceModule.getPerformanceNavigationTiming);
-    host$1.defineModule('_performance', performanceModule);
+    simpleXDM__default["default"].returnsPromise(performanceModule.getPerformanceTiming);
+    simpleXDM__default["default"].returnsPromise(performanceModule.getPerformanceNavigationTiming);
+    simpleXDM__default["default"].defineModule('_performance', performanceModule);
   }
 
   var _process, _process2;
@@ -9892,8 +9014,8 @@
         });
       }
     };
-    host$1.returnsPromise(featureFlagModule.getBooleanFeatureFlag);
-    host$1.defineModule('_featureFlag', featureFlagModule);
+    simpleXDM__default["default"].returnsPromise(featureFlagModule.getBooleanFeatureFlag);
+    simpleXDM__default["default"].defineModule('_featureFlag', featureFlagModule);
   }
 
   // nowhere better to put this. Wires an extension for oldschool and new enviroments
@@ -9903,7 +9025,7 @@
     extension.options = extensionConfig.options = Util.extend({}, extensionConfig.options);
     extension.options.globalOptions = systemExtensionConfigOptions;
     loadConditionalModules(extension.addon_key);
-    var iframeAttributes = host$1.create(extensionConfig, function () {
+    var iframeAttributes = simpleXDM__default["default"].create(extensionConfig, function () {
       if (!extension.options.noDOM) {
         extension.$el = $(document.getElementById(extension.id));
       }
@@ -10803,7 +9925,7 @@
      * Used when the extension has been created by a sub host
      */;
     _proto.registerExistingExtension = function registerExistingExtension(extension_id, data) {
-      return host$1.registerExistingExtension(extension_id, data);
+      return simpleXDM__default["default"].registerExistingExtension(extension_id, data);
     }
 
     /**
@@ -10897,13 +10019,13 @@
       ModuleActions.defineCustomModule(name, methods);
     };
     _proto.isModuleDefined = function isModuleDefined(moduleName) {
-      return host$1.isModuleDefined(moduleName);
+      return simpleXDM__default["default"].isModuleDefined(moduleName);
     };
     _proto.broadcastEvent = function broadcastEvent(type, targetSpec, event) {
       EventActions.broadcast(type, targetSpec, event);
     };
     _proto.getExtensions = function getExtensions(filter) {
-      return host$1.getExtensions(filter);
+      return simpleXDM__default["default"].getExtensions(filter);
     };
     _proto.trackDeprecatedMethodUsed = function trackDeprecatedMethodUsed(methodUsed, extension) {
       AnalyticsAction.trackDeprecatedMethodUsed(methodUsed, extension);
@@ -13413,7 +12535,7 @@
     if (ThemingModuleState.extensionIds.length) {
       ThemingModuleState.extensionIds.forEach(function (id) {
         var surface = getSurfaceValue(id);
-        host$1.broadcast('theme_changed', {
+        simpleXDM__default["default"].broadcast('theme_changed', {
           id: id
         }, {
           newTheme: newTheme,
@@ -13464,7 +12586,7 @@
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
       // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
       // The theme_initialized event is needed to change it to `true` for any new page.
-      host$1.broadcast('theme_initialized', {
+      simpleXDM__default["default"].broadcast('theme_initialized', {
         id: extension_id
       }, {
         initialTheme: initialTheme,
@@ -13836,25 +12958,25 @@
   if (!window._AP.version) {
     window._AP.version = '5.3.186';
   }
-  host$1.defineModule('messages', messages);
-  host$1.defineModule('flag', flag);
-  host$1.defineModule('dialog', dialog);
-  host$1.defineModule('inlineDialog', inlineDialog);
-  host$1.defineModule('env', env);
-  host$1.defineModule('events', events);
-  host$1.defineModule('_analytics', analytics);
-  host$1.defineModule('scrollPosition', scrollPosition);
-  host$1.defineModule('dropdown', dropdown);
-  host$1.defineModule('host', host);
-  host$1.defineModule('theming', ThemingModule);
-  host$1.defineModule('page', page);
+  simpleXDM__default["default"].defineModule('messages', messages);
+  simpleXDM__default["default"].defineModule('flag', flag);
+  simpleXDM__default["default"].defineModule('dialog', dialog);
+  simpleXDM__default["default"].defineModule('inlineDialog', inlineDialog);
+  simpleXDM__default["default"].defineModule('env', env);
+  simpleXDM__default["default"].defineModule('events', events);
+  simpleXDM__default["default"].defineModule('_analytics', analytics);
+  simpleXDM__default["default"].defineModule('scrollPosition', scrollPosition);
+  simpleXDM__default["default"].defineModule('dropdown', dropdown);
+  simpleXDM__default["default"].defineModule('host', host);
+  simpleXDM__default["default"].defineModule('theming', ThemingModule);
+  simpleXDM__default["default"].defineModule('page', page);
   EventDispatcher$1.register('module-define-custom', function (data) {
-    host$1.defineModule(data.name, data.methods);
+    simpleXDM__default["default"].defineModule(data.name, data.methods);
   });
-  host$1.registerRequestNotifier(function (data) {
+  simpleXDM__default["default"].registerRequestNotifier(function (data) {
     var dispatchEvent = function dispatchEvent() {
       if (data.type === 'req') {
-        var registeredExtension = host$1.getExtensions(function (ext) {
+        var registeredExtension = simpleXDM__default["default"].getExtensions(function (ext) {
           return ext.extension_id === data.extension_id;
         })[0];
         if (registeredExtension) {
@@ -13894,7 +13016,7 @@
       AnalyticsAction.trackIframeClick(analyticsData);
     });
   }
-  host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
+  simpleXDM__default["default"].setFeatureFlagGetter(getBooleanFeatureFlag);
 
   return HostApi$1;
 

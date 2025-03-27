@@ -16,7 +16,7 @@ import HostApi from './host-api';
 import './components/inline_dialog_webitem';
 import './components/dialog_webitem';
 import './components/dialog_extension';
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlassian/simple-xdm/host';
 import getBooleanFeatureFlag from './utils/feature-flag';
 import { observeIframeRemoval } from './utils/removal-observer';
 import DomEventActions from './actions/dom_event_actions';

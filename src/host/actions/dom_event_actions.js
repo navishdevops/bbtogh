@@ -1,5 +1,5 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
-import SimpleXDM from 'simple-xdm/host';
+import SimpleXDM from '@atlassian/simple-xdm/host';
 import util from '../util';
 
 export default {

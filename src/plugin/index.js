@@ -1,7 +1,7 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlassian/simple-xdm/combined';
 import deprecate from './deprecate';
 import $ from './dollar';
-import consumerOptions from 'simple-xdm/src/plugin/consumer-options';
+import consumerOptions from '@atlassian/simple-xdm/src/plugin/consumer-options';
 import EventsInstance from './events-instance';
 import PublicEventsInstance from './public-events';
 import './dialog';

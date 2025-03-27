@@ -1,4 +1,4 @@
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlassian/simple-xdm/host';
 
 let performanceModuleDefined = false;
 export const ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';

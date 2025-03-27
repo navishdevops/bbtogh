@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlassian/simple-xdm/combined';
 
 export async function getBooleanFeatureFlagIframe(flagName) {
   if (AP._featureFlag && AP._featureFlag.getBooleanFeatureFlag) {

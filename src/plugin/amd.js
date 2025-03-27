@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlassian/simple-xdm/combined';
 
 var modules = {};
 
