@@ -1,7 +1,7 @@
 import HostApi from 'src/host/host-api';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
 import eventActions from 'src/host/actions/event_actions';
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlassian/simple-xdm/host';
 
 describe('Host API', function() {
 

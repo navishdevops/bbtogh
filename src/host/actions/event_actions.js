@@ -1,6 +1,6 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
-import SimpleXDM from '@atlassian/simple-xdm/host';
-import SimpleXDMUtil from '@atlassian/simple-xdm/src/common/util';
+import SimpleXDM from '@atlassian/@atlassian/simple-xdm/host';
+import SimpleXDMUtil from '@atlassian/@atlassian/simple-xdm/src/common/util';
 
 export default {
   targetSpecNoDialogs: (registration) => registration?.extension?.options?.moduleType !== 'dialogs',

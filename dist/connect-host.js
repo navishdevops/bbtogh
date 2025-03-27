@@ -1,6 +1,6 @@
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@atlassian/simple-xdm/host'), require('@atlassian/simple-xdm/src/common/util')) :
-  typeof define === 'function' && define.amd ? define(['@atlassian/simple-xdm/host', '@atlassian/simple-xdm/src/common/util'], factory) :
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@atlassian/@atlassian/simple-xdm/host'), require('@atlassian/@atlassian/simple-xdm/src/common/util')) :
+  typeof define === 'function' && define.amd ? define(['@atlassian/@atlassian/simple-xdm/host', '@atlassian/@atlassian/simple-xdm/src/common/util'], factory) :
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory(global.simpleXDM, global.SimpleXDMUtil));
 })(this, (function (simpleXDM, SimpleXDMUtil) { 'use strict';
 

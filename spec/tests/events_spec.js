@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/plugin';
+import AP from '@atlassian/simple-xdm/plugin';
 AP._data.origin = '*'; // prevent AP._registerOnUnload() from failing
 
 import Events from 'src/plugin/events';

@@ -1,4 +1,4 @@
-import AP from '@atlassian/simple-xdm/combined';
+import AP from '@atlassian/@atlassian/simple-xdm/combined';
 
 /**
  * The Events module provides a mechanism for emitting and receiving events.<br>

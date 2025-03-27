@@ -1,6 +1,6 @@
 import IframeComponent from 'src/host/components/iframe';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlassian/simple-xdm/host';
 import urlUtil from 'src/host/utils/url';
 
 describe('Iframe component', () => {

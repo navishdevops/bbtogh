@@ -1,4 +1,4 @@
-import simpleXDM from '@atlassian/simple-xdm/host';
+import simpleXDM from '@atlassian/@atlassian/simple-xdm/host';
 import { getGlobalTheme, ThemeMutationObserver, CURRENT_SURFACE_CSS_VAR } from '@atlaskit/tokens';
 
 import util from '../util';

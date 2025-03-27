@@ -1,5 +1,5 @@
 import iframeUtils from './iframe';
-import simpleXDM from '@atlassian/simple-xdm/host';
+import simpleXDM from '@atlassian/@atlassian/simple-xdm/host';
 import IframeActions from '../actions/iframe_actions';
 import util from '../util';
 import $ from '../dollar';

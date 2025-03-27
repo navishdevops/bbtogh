@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlassian/simple-xdm/combined';
 import AMD from 'src/plugin/amd';
 
 var testFunctionSpy = jasmine.createSpy('testFunction').and.callFake(() => 1337);

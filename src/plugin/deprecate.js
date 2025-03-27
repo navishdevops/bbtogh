@@ -1,4 +1,4 @@
-import AP from '@atlassian/simple-xdm/combined';
+import AP from '@atlassian/@atlassian/simple-xdm/combined';
 
 export default function (fn, name, alternate, sinceVersion) {
   let called = false;

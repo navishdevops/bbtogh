@@ -1,4 +1,4 @@
-import AP from '@atlassian/simple-xdm/combined';
+import AP from '@atlassian/@atlassian/simple-xdm/combined';
 import deprecate from './deprecate';
 import EventsInstance from './events-instance';
 
