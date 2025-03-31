@@ -1292,7 +1292,7 @@
     ;
     _proto._checkOrigin = function _checkOrigin(event, reg) {
       var no_source_types = ['init'];
-      var isNoSourceType = reg && !reg.source && no_source_types.indexOf(event.data.type) > -1;
+      var isNoSourceType = reg && no_source_types.includes(event.data.type);
       var sourceTypeMatches = reg && event.source === reg.source;
       var hasExtensionUrl = reg && this._originEqual(reg.extension.url, event.origin);
       var isValidOrigin = hasExtensionUrl && (isNoSourceType || sourceTypeMatches);
