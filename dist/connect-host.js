@@ -1814,8 +1814,8 @@
      * @returns {boolean}
      */;
     _proto._shouldSampleLoadEvent = function _shouldSampleLoadEvent(extension) {
-      // Only send 0.01% of iframe load events
-      var IFRAME_LOAD_SAMPLE_RATE = 0.01;
+      // Only send 1% of iframe load events
+      var IFRAME_LOAD_SAMPLE_RATE = 1;
       if (this._sampleLoadEvent.has(extension.id)) {
         return this._sampleLoadEvent.get(extension.id);
       }
