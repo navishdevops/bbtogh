@@ -10826,9 +10826,9 @@ var AP = (function () {
   }
 
   // The CDN URL is now dynamic since we now serve all.js for both commercial and in FedRamp
-  // atlassian-connect-js-cdn handles injecting the correct CDN domain via gulp-env
+  // It will be injected during the build process
   // eslint-disable-next-line no-undef
-  var CDN_DOMAIN = undefined;
+  var CDN_DOMAIN = "connect-cdn.atl-paas.net";
   var CDN_URL = "https://" + CDN_DOMAIN;
   function appendStyle(_ref) {
     var rel = _ref.rel,

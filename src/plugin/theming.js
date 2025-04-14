@@ -3,10 +3,10 @@ import { setGlobalTheme } from '@atlaskit/tokens';
 import { getBooleanFeatureFlagIframe } from './featureFlag';
 
 // The CDN URL is now dynamic since we now serve all.js for both commercial and in FedRamp
-// atlassian-connect-js-cdn handles injecting the correct CDN domain via gulp-env
+// It will be injected during the build process
 // eslint-disable-next-line no-undef
-const CDN_DOMAIN = process.env.CDN_DOMAIN
-const CDN_URL = `https://${CDN_DOMAIN}`
+const CDN_DOMAIN = process.env.CDN_DOMAIN;
+const CDN_URL = `https://${CDN_DOMAIN}`;
 
 function appendStyle({ rel, href, as, type, crossOrigin, id, attr }) {
   const link = document.createElement('link');
