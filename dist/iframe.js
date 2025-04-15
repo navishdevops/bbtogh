@@ -10825,6 +10825,11 @@ var AP = (function () {
     return _getBooleanFeatureFlagIframe.apply(this, arguments);
   }
 
+  // The CDN URL is now dynamic since we now serve all.js for both commercial and in FedRamp
+  // It will be injected during the build process
+  // eslint-disable-next-line no-undef
+  var CDN_DOMAIN = "connect-cdn.atl-paas.net";
+  var CDN_URL = "https://" + CDN_DOMAIN;
   function appendStyle(_ref) {
     var rel = _ref.rel,
       href = _ref.href,
@@ -10855,7 +10860,7 @@ var AP = (function () {
     document.head.appendChild(link);
   }
   function themeLoader(id) {
-    var stylesheetUrl = "https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_" + id + ".css";
+    var stylesheetUrl = CDN_URL + "/themes/atlaskit-tokens_" + id + ".css";
     if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
       return;
     }
@@ -10875,7 +10880,7 @@ var AP = (function () {
       rel: 'stylesheet',
       id: surface,
       attr: 'surface',
-      href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+      href: CDN_URL + "/surfaces.css"
     });
   }
   function removeSurface() {
@@ -10912,7 +10917,7 @@ var AP = (function () {
       rel: 'stylesheet',
       id: 'legacy-text-colors',
       attr: 'legacyTextColors',
-      href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+      href: CDN_URL + "/legacy-text-colors.css"
     });
   }
   function setTheme(_x) {
@@ -10940,8 +10945,8 @@ var AP = (function () {
     }
     hasRegisteredCSPViolationHandler = true;
     window.addEventListener('securitypolicyviolation', function (event) {
-      if (event.blockedURI.includes('connect-cdn.atl-paas.net')) {
-        console.warn("CSP violation detected for " + event.violatedDirective + " in app " + event.documentURI + "\nPlease add https://connect-cdn.atl-paas.net to your security policy for script-src and style-src.\nSee https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.");
+      if (event.blockedURI.includes(CDN_DOMAIN)) {
+        console.warn("CSP violation detected for " + event.violatedDirective + " in app " + event.documentURI + "\nPlease add " + CDN_URL + " to your security policy for script-src and style-src.\nSee https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.");
       }
     });
   }

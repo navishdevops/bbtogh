@@ -2,6 +2,12 @@ import AP from 'simple-xdm/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
 import { getBooleanFeatureFlagIframe } from './featureFlag';
 
+// The CDN URL is now dynamic since we now serve all.js for both commercial and in FedRamp
+// It will be injected during the build process
+// eslint-disable-next-line no-undef
+const CDN_DOMAIN = process.env.CDN_DOMAIN;
+const CDN_URL = `https://${CDN_DOMAIN}`;
+
 function appendStyle({ rel, href, as, type, crossOrigin, id, attr }) {
   const link = document.createElement('link');
 
@@ -33,7 +39,7 @@ function appendStyle({ rel, href, as, type, crossOrigin, id, attr }) {
 }
 
 function themeLoader(id) {
-  const stylesheetUrl = `https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_${id}.css`;
+  const stylesheetUrl = `${CDN_URL}/themes/atlaskit-tokens_${id}.css`;
 
   if (document.querySelector(`link[href="${stylesheetUrl}"]`)) {
     return;
@@ -58,7 +64,7 @@ function appendSurface(surface) {
     rel: 'stylesheet',
     id: surface,
     attr: 'surface',
-    href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+    href: `${CDN_URL}/surfaces.css`
   })
 }
 
@@ -81,7 +87,7 @@ export function loadLegacyTextColorStylesCdn() {
     rel: 'stylesheet',
     id: 'legacy-text-colors',
     attr: 'legacyTextColors',
-    href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+    href: `${CDN_URL}/legacy-text-colors.css`
   })
 }
 
@@ -97,9 +103,9 @@ function registerCSPViolationHandler() {
   hasRegisteredCSPViolationHandler = true;
 
   window.addEventListener('securitypolicyviolation', (event) => {
-    if (event.blockedURI.includes('connect-cdn.atl-paas.net')) {
+    if (event.blockedURI.includes(CDN_DOMAIN)) {
       console.warn(`CSP violation detected for ${event.violatedDirective} in app ${event.documentURI}
-Please add https://connect-cdn.atl-paas.net to your security policy for script-src and style-src.
+Please add ${CDN_URL} to your security policy for script-src and style-src.
 See https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.`);
     }
   });
