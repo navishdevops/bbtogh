@@ -10976,7 +10976,7 @@ var AP = (function () {
           case 7:
             fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
             woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
-            cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
+            cssUrl = fontRoot + "/assets/font-rules/v4/atlassian-fonts.css";
             if (!document.querySelector("link[href=\"" + fontRoot + "\"]")) {
               appendStyle({
                 rel: 'preconnect',

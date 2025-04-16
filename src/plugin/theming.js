@@ -122,7 +122,7 @@ async function preloadWebFonts(data) {
 
     const fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net'
     const woffUrl = `${fontRoot}/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2`
-    const cssUrl = `${fontRoot}/assets/font-rules/v3/atlassian-fonts.css`
+    const cssUrl = `${fontRoot}/assets/font-rules/v4/atlassian-fonts.css`
 
     if (!document.querySelector(`link[href="${fontRoot}"]`)) {
       appendStyle({ rel: 'preconnect', href: fontRoot });
