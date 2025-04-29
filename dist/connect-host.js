@@ -3228,7 +3228,8 @@
         EventDispatcher$1.dispatch('jwt-url-refreshed-failed', {
           extension: data.extension,
           $container: data.$container,
-          errorText: error.text
+          errorText: error.text,
+          errorTraceId: error.traceId
         });
       });
       promise.done(function (promiseData) {
@@ -9738,6 +9739,9 @@
   function getBooleanFeatureFlag(flagName) {
     return getBooleanFeatureFlagStatsig(flagName);
   }
+  var Flags = {
+    getBooleanFeatureFlag: getBooleanFeatureFlag
+  };
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -10000,11 +10004,14 @@
       $container.prepend(extension.$el);
       IframeActions.notifyIframeCreated(extension.$el, extension);
     };
-    _proto._appendExtensionError = function _appendExtensionError($container, text) {
+    _proto._appendExtensionError = function _appendExtensionError($container, text, traceId) {
       var $error = $('<div class="connect-resolve-error"></div>');
       var $additionalText = $('<p />').text(text);
       $error.append('<p class="error">Error: The content resolver threw the following error:</p>');
       $error.append($additionalText);
+      if (Flags.getBooleanFeatureFlag('display_trace_for_confluence_top_errors') && traceId) {
+        $error.append("<br><p class=\"error-trace-id\">Trace: " + traceId + "</p>");
+      }
       $container.prepend($error);
     };
     _proto.resolverResponse = function resolverResponse(data) {
@@ -10012,7 +10019,7 @@
       this._appendExtension(data.$container, simpleExtension);
     };
     _proto.resolverFailResponse = function resolverFailResponse(data) {
-      this._appendExtensionError(data.$container, data.errorText);
+      this._appendExtensionError(data.$container, data.errorText, data.errorTraceId);
     };
     _proto.render = function render(attributes) {
       attributes = attributes || {};
