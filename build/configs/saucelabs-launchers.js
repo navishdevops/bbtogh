@@ -24,6 +24,7 @@ module.exports = {
   // Safari latest (don't specify platform for latest version)
   'safari_latest_osx': {
     base: 'SauceLabs',
-    browserName: 'safari'
+    browserName: 'safari',
+    platform: 'macOS 13'
   }
 };
