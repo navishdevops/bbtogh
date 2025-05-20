@@ -4,21 +4,16 @@ pipelines:
     branches:
       master:
         - step:
-            name: Publish to NPM
+            name: Publish to Atlassian Artifactory
+            oidc: true
             script:
+              - pipe: docker://atlassian/packages-oidc-pipe:latest
+              - source .envrc
               - apt-get update && apt-get install -y jq
-              - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN
-              - TOKEN=`curl -s -S -f -X POST -u "${BUILDBOT_KEY}:${BUILDBOT_SECRET}" https://bitbucket.org/site/oauth2/access_token -d grant_type=client_credentials | jq '.access_token'`
-              - git remote set-url origin https://x-token-auth:${TOKEN}@bitbucket.org/${BITBUCKET_REPO_OWNER}/${BITBUCKET_REPO_SLUG}.git
-              - git config user.email "${BUILDBOT_EMAIL}"
-              - git config user.name "${BUILDBOT_NAME}"
-              - npm version patch --no-git-tag-version
               - npm ci # prepublish/build also runs at this stage
               - NODE_OPTIONS=--openssl-legacy-provider npm run test-sl
-              - npm publish --loglevel silly
-              - PACKAGE_VERSION=$(node -p "require('./package.json').version") && git add . && git commit -m "$PACKAGE_VERSION release [skip ci]"
-              - git push origin master
-              - npm run tag
+              - echo "Publishing to Atlassian Artifactory npm-public..."
+              - npm publish --ddd --userconfig=./.npmrc-public --@atlassian/atlassian-connect-js:registry="https://packages.atlassian.com/api/npm/npm-public/"
 
     default:
         - step:

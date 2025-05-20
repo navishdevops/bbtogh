@@ -1,5 +1,5 @@
 {
-  "name": "atlassian-connect-js",
+  "name": "@atlassian/atlassian-connect-js",
   "version": "5.3.190",
   "license": "Apache-2.0",
   "description": "Atlassian Connect JavaScript bridge",
@@ -9,7 +9,7 @@
     "url": "ssh://git@bitbucket.org:atlassian/atlassian-connect-js.git"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://packages.atlassian.com/api/npm/npm-public/"
   },
   "scripts": {
     "build": "npx gulp",
