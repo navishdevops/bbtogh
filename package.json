@@ -16,7 +16,7 @@
     "dev:build": "npx yalc publish --push",
     "bundlesize": "bundlesize --config=bundlesize.config.json",
     "depcheck": "depcheck --config=.depcheckrc.json",
-    "karma": "karma start spec/config/karma.conf.js",
+    "karma": "NODE_OPTIONS=--openssl-legacy-provider karma start spec/config/karma.conf.js",
     "karma-ci": "npm run karma -- --single-run",
     "lint": "eslint \"**/*.js\"",
     "prepublish": "npm run build",
