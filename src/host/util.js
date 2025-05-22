@@ -84,6 +84,14 @@ function guessProductFromModuleDefined(connectHost) {
   return '';
 }
 
+/**
+ * Returns whether the page we are on is Jira based on meta tag 'application-name'
+ * @returns {boolean}
+ */
+function guessIsJiraFromMetaTag() {
+  return $('meta[name=\'application-name\']').attr('content') === 'JIRA';
+}
+
 export default {
   escapeSelector,
   stringToDimension,
@@ -95,4 +103,5 @@ export default {
   isSupported,
   extend: Object.assign,
   guessProductFromModuleDefined,
+  guessIsJiraFromMetaTag
 };
