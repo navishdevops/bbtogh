@@ -9729,14 +9729,48 @@
    */
   var FeatureGates$1 = boundFGJS;
 
+  function getFeatureGateJiraLegacy(flagName) {
+    try {
+      var FeatureManager = window.require('jira/featureflags/feature-manager');
+      var value = FeatureManager.isFeatureEnabled(flagName);
+      console.debug('[ACJS] Feature flag evaluated via Jira Legacy Feature Flag Manager', {
+        flagName: flagName,
+        value: value
+      });
+      return value;
+    } catch (e) {
+      console.error('[ACJS] Jira Legacy Feature Flag Manager not available. Default flag to false', {
+        flagName: flagName,
+        e: e
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
+    }
+  }
+  function getFeatureGateConfluenceLegacy(flagName) {
+    if (!AJS.DarkFeatures) {
+      console.error('[ACJS] Confluence Dark Features not available. Default flag to false', {
+        flagName: flagName
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
+    }
+    var value = AJS.DarkFeatures.isEnabled(flagName);
+    console.debug('[ACJS] Feature flag evaluated via Confluence Dark Features', {
+      flagName: flagName,
+      value: value
+    });
+    return value;
+  }
+
   /**
    * Fetches feature flag value from Statsig either from:
    *    - feature-gate-js-client which is initialised in AFM
    *    - AMD module jira/featureflags/feature-manager
-   *    - AMD module confluence/featureflags/feature-manager
+   *    - AJS.DarkFeatures module
    *
    * For legacy pages, the feature gate client is initialised after the ACJS host code is run (i.e. connectHost)
-   * Therefore, upon page load for legacy pages, we use AMD modules defined by Legacy WRMs to retrieve the feature flag values instead.
+   * Therefore, upon page load for legacy pages, we use modules defined by Legacy WRMs to retrieve the feature flag values instead.
    *
    * @param {string} flagName Feature flag name
    * @returns {boolean}
@@ -9754,22 +9788,10 @@
       flagName: flagName
     });
     var product = Util.guessIsJiraFromMetaTag() ? 'jira' : 'confluence';
-    try {
-      var FeatureManager = window.require(product + "/featureflags/feature-manager");
-      var _value = FeatureManager.isFeatureEnabled(flagName);
-      console.debug('[ACJS] Feature flag evaluated via Legacy Feature Flag Manager', {
-        flagName: flagName,
-        value: _value
-      });
-      return _value;
-    } catch (e) {
-      console.error('[ACJS] Legacy Feature Flag Manager not available. Default flag to false', {
-        flagName: flagName,
-        e: e
-      });
-      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
-      return false;
+    if (product === 'jira') {
+      return getFeatureGateJiraLegacy(flagName);
     }
+    return getFeatureGateConfluenceLegacy(flagName);
   }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag

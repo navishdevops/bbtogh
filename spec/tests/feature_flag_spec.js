@@ -6,10 +6,11 @@ import getBooleanFeatureFlag from 'src/host/utils/feature-flag';
 describe('getBooleanFeatureFlag', () => {
   const mockFlagName = 'test-flag';
   let originalRequire;
+  let originalAJS;
 
   beforeEach(() => {
-    // Save the original `window.require` function so we can restore it after tests
     originalRequire = window.require;
+    originalAJS = window.AJS;
 
     // Spy on and reset all dependencies
     spyOn(FeatureGates, 'initializeCompleted').and.callFake(() => false);
@@ -19,8 +20,8 @@ describe('getBooleanFeatureFlag', () => {
   });
 
   afterEach(() => {
-    // Restore the original `window.require` function
     window.require = originalRequire;
+    window.AJS = originalAJS;
   });
 
   it('should return Statsig JS Client return value when client has been initialized', () => {
@@ -53,26 +54,7 @@ describe('getBooleanFeatureFlag', () => {
     expect(result).toBe(true);
   });
 
-  it('should return value from Confluence feature-manager AMD when client has not yet initialized in Confluence', () => {
-    util.guessIsJiraFromMetaTag.and.returnValue(false);
-
-    const mockFeatureManager = { isFeatureEnabled: jasmine.createSpy('isFeatureEnabled').and.returnValue(true) };
-    window.require = jasmine.createSpy('require').and.callFake((moduleName) => {
-      if (moduleName === 'confluence/featureflags/feature-manager') {
-        return mockFeatureManager;
-      }
-      throw new Error('Module not found');
-    });
-
-    const result = getBooleanFeatureFlag(mockFlagName);
-
-    expect(util.guessIsJiraFromMetaTag).toHaveBeenCalled();
-    expect(window.require).toHaveBeenCalledWith('confluence/featureflags/feature-manager');
-    expect(mockFeatureManager.isFeatureEnabled).toHaveBeenCalledWith(mockFlagName);
-    expect(result).toBe(true);
-  });
-
-  it('should fallback to false when we fail to load feature-manager AMD module', () => {
+  it('should fallback to false when we fail to load feature-manager AMD module in Jira', () => {
     util.guessIsJiraFromMetaTag.and.returnValue(true);
 
     window.require = jasmine.createSpy('require').and.callFake(() => {
@@ -83,6 +65,33 @@ describe('getBooleanFeatureFlag', () => {
 
     expect(util.guessIsJiraFromMetaTag).toHaveBeenCalled();
     expect(window.require).toHaveBeenCalledWith('jira/featureflags/feature-manager');
+    expect(AnalyticsDispatcher.trackGasV3FeatureFlagDefaultFalse).toHaveBeenCalledWith(mockFlagName);
+    expect(result).toBe(false);
+  });
+
+  it('should return value from AJS.DarkFeatures when client has not yet initialized in Confluence', () => {
+    util.guessIsJiraFromMetaTag.and.returnValue(false);
+    const mockAJS = {
+      DarkFeatures: {
+        isEnabled: jasmine.createSpy('isEnabled').and.returnValue(true),
+      },
+    };
+    window.AJS = mockAJS;
+    const result = getBooleanFeatureFlag(mockFlagName);
+    expect(util.guessIsJiraFromMetaTag).toHaveBeenCalled();
+    expect(mockAJS.DarkFeatures.isEnabled).toHaveBeenCalledWith(mockFlagName);
+    expect(result).toBe(true);
+  });
+  it('should fallback to false when AJS.DarkFeatures is not defined in Confluence', () => {
+    util.guessIsJiraFromMetaTag.and.returnValue(false);
+    window.AJS = {};
+    spyOn(console, 'error');
+    const result = getBooleanFeatureFlag(mockFlagName);
+    expect(util.guessIsJiraFromMetaTag).toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledWith(
+      '[ACJS] Confluence Dark Features not available. Default flag to false',
+      { flagName: mockFlagName }
+    );
     expect(AnalyticsDispatcher.trackGasV3FeatureFlagDefaultFalse).toHaveBeenCalledWith(mockFlagName);
     expect(result).toBe(false);
   });
