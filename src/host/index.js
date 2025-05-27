@@ -89,19 +89,17 @@ if (document.readyState === 'loading') {
   onDocumentReady();
 }
 
-if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-  DomEventActions.registerClickHandler(function (iframe, data) {
-    var iframeInfo = JSON.parse(iframe.name || '{}')
-    var iframeInfoOptions = iframeInfo.options || {}
-    var analyticsData = {
-      moduleLocation: iframeInfoOptions.moduleLocation,
-      moduleType: iframeInfoOptions.moduleType,
-      addonKey: data.addon_key,
-      baseUrl: iframeInfoOptions.origin,
-    };
-    AnalyticsAction.trackIframeClick(analyticsData);
-  });
-}
+DomEventActions.registerClickHandler(function (iframe, data) {
+  var iframeInfo = JSON.parse(iframe.name || '{}')
+  var iframeInfoOptions = iframeInfo.options || {}
+  var analyticsData = {
+    moduleLocation: iframeInfoOptions.moduleLocation,
+    moduleType: iframeInfoOptions.moduleType,
+    addonKey: data.addon_key,
+    baseUrl: iframeInfoOptions.origin,
+  };
+  AnalyticsAction.trackIframeClick(analyticsData);
+});
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
 

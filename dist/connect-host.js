@@ -1588,6 +1588,14 @@
     }
     return '';
   }
+
+  /**
+   * Returns whether the page we are on is Jira based on meta tag 'application-name'
+   * @returns {boolean}
+   */
+  function guessIsJiraFromMetaTag() {
+    return $('meta[name=\'application-name\']').attr('content') === 'JIRA';
+  }
   var Util = {
     escapeSelector: escapeSelector,
     stringToDimension: stringToDimension,
@@ -1598,7 +1606,8 @@
     debounce: debounce$1,
     isSupported: isSupported,
     extend: Object.assign,
-    guessProductFromModuleDefined: guessProductFromModuleDefined
+    guessProductFromModuleDefined: guessProductFromModuleDefined,
+    guessIsJiraFromMetaTag: guessIsJiraFromMetaTag
   };
 
   var events = {
@@ -9720,24 +9729,69 @@
    */
   var FeatureGates$1 = boundFGJS;
 
-  function getBooleanFeatureFlagStatsig(flagName) {
-    if (FeatureGates$1.initializeCompleted()) {
-      return FeatureGates$1.checkGate(flagName);
+  function getFeatureGateJiraLegacy(flagName) {
+    try {
+      var FeatureManager = window.require('jira/featureflags/feature-manager');
+      var value = FeatureManager.isFeatureEnabled(flagName);
+      console.debug('[ACJS] Feature flag evaluated via Jira Legacy Feature Flag Manager', {
+        flagName: flagName,
+        value: value
+      });
+      return value;
+    } catch (e) {
+      console.error('[ACJS] Jira Legacy Feature Flag Manager not available. Default flag to false', {
+        flagName: flagName,
+        e: e
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
     }
-    analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
-    console.error("[ACJS] Feature flag service is not initialised. Default flag '" + flagName + "' to false");
-    return false;
+  }
+  function getFeatureGateConfluenceLegacy(flagName) {
+    if (!AJS.DarkFeatures) {
+      console.error('[ACJS] Confluence Dark Features not available. Default flag to false', {
+        flagName: flagName
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
+    }
+    var value = AJS.DarkFeatures.isEnabled(flagName);
+    console.debug('[ACJS] Feature flag evaluated via Confluence Dark Features', {
+      flagName: flagName,
+      value: value
+    });
+    return value;
   }
 
   /**
-   * For all new feature flags, please create them in Statsig
-   * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
+   * Fetches feature flag value from Statsig either from:
+   *    - feature-gate-js-client which is initialised in AFM
+   *    - AMD module jira/featureflags/feature-manager
+   *    - AJS.DarkFeatures module
+   *
+   * For legacy pages, the feature gate client is initialised after the ACJS host code is run (i.e. connectHost)
+   * Therefore, upon page load for legacy pages, we use modules defined by Legacy WRMs to retrieve the feature flag values instead.
    *
    * @param {string} flagName Feature flag name
    * @returns {boolean}
    */
   function getBooleanFeatureFlag(flagName) {
-    return getBooleanFeatureFlagStatsig(flagName);
+    if (FeatureGates$1.initializeCompleted()) {
+      var value = FeatureGates$1.checkGate(flagName);
+      console.debug('[ACJS] Feature flag evaluated via SPA Statsig Client', {
+        flagName: flagName,
+        value: value
+      });
+      return value;
+    }
+    console.warn('[ACJS] SPA Statsig Client not initialised.', {
+      flagName: flagName
+    });
+    var product = Util.guessIsJiraFromMetaTag() ? 'jira' : 'confluence';
+    if (product === 'jira') {
+      return getFeatureGateJiraLegacy(flagName);
+    }
+    return getFeatureGateConfluenceLegacy(flagName);
   }
   var Flags = {
     getBooleanFeatureFlag: getBooleanFeatureFlag
@@ -13888,19 +13942,17 @@
   } else {
     onDocumentReady();
   }
-  if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-    DomEventActions.registerClickHandler(function (iframe, data) {
-      var iframeInfo = JSON.parse(iframe.name || '{}');
-      var iframeInfoOptions = iframeInfo.options || {};
-      var analyticsData = {
-        moduleLocation: iframeInfoOptions.moduleLocation,
-        moduleType: iframeInfoOptions.moduleType,
-        addonKey: data.addon_key,
-        baseUrl: iframeInfoOptions.origin
-      };
-      AnalyticsAction.trackIframeClick(analyticsData);
-    });
-  }
+  DomEventActions.registerClickHandler(function (iframe, data) {
+    var iframeInfo = JSON.parse(iframe.name || '{}');
+    var iframeInfoOptions = iframeInfo.options || {};
+    var analyticsData = {
+      moduleLocation: iframeInfoOptions.moduleLocation,
+      moduleType: iframeInfoOptions.moduleType,
+      addonKey: data.addon_key,
+      baseUrl: iframeInfoOptions.origin
+    };
+    AnalyticsAction.trackIframeClick(analyticsData);
+  });
   host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
 
   return HostApi$1;

@@ -115,8 +115,7 @@ See https://developer.atlassian.com/platform/marketplace/security-requirements/#
 async function preloadWebFonts(data) {
   try {
     const hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
-    const isInNewFontCohort = await getBooleanFeatureFlagIframe('acjs_new_font')
-    if (!isInNewFontCohort || !hasRefreshedTypography) {
+    if (!hasRefreshedTypography) {
       return;
     }
 
