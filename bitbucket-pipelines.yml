@@ -10,10 +10,13 @@ pipelines:
               - pipe: docker://atlassian/packages-oidc-pipe:latest
               - source .envrc
               - apt-get update && apt-get install -y jq
+              - npm version patch --no-git-tag-version
               - npm ci # prepublish/build also runs at this stage
               - NODE_OPTIONS=--openssl-legacy-provider npm run test-sl
               - echo "Publishing to Atlassian Artifactory npm-public..."
               - npm publish --ddd --userconfig=./.npmrc-public --@atlassian/atlassian-connect-js:registry="https://packages.atlassian.com/api/npm/npm-public/"
+              - PACKAGE_VERSION=$(node -p "require('./package.json').version") && git add . && git commit -m "$PACKAGE_VERSION release [skip ci]"
+              - git push origin master
 
     default:
         - step:
