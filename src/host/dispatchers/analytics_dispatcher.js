@@ -31,6 +31,12 @@ const CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 // Only send 0.1% of invoke method events
 const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
+// Send 1% of web vitals events (HOC-1770)
+const WEB_VITALS_SAMPLE_RATE = 1;
+
+// Only send 0.1% of iframe load events
+const IFRAME_LOAD_SAMPLE_RATE = 0.1;
+
 
 const ALLOWLISTED_METHODS = [
   'saveMacro',
@@ -59,8 +65,6 @@ class AnalyticsDispatcher {
    * @returns {boolean}
    */
   _shouldSampleLoadEvent(extension) {
-    // Only send 1% of iframe load events
-    const IFRAME_LOAD_SAMPLE_RATE = 1;
     if (this._sampleLoadEvent.has(extension.id)) {
       return this._sampleLoadEvent.get(extension.id);
     }
@@ -174,7 +178,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3WebVitals(metrics, extension) {
-    if (!this._shouldSampleLoadEvent(extension)) {
+    if (!this._shouldSampleEvent(WEB_VITALS_SAMPLE_RATE)) {
       return;
     }
     this._trackAndForwardGasV3('operational', {
