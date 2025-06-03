@@ -247,7 +247,7 @@ describe('Iframe component', () => {
       IframeComponent._appendExtensionError($container, 'test error message', traceId);
       expect($container.find('.connect-resolve-error').length).toEqual(1);
       expect($container.find('.error').text()).toContain('Error: The content resolver threw the following error:');
-      expect($container.find('.error-trace-id').text()).toContain('Trace: trace-123');
+      expect($container.find('.error-trace-id').text()).toContain('If this keeps happening, pass this information to your admin, who should contact support. Trace: trace-123.');
     });
 
     it('displays error message without trace ID when traceId is not provided and gate display_trace_for_confluence_top_errors is on', () => {

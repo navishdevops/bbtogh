@@ -78,7 +78,7 @@ class Iframe {
     $error.append($additionalText);
 
     if (Flags.getBooleanFeatureFlag('display_trace_for_confluence_top_errors') && traceId) {
-      $error.append(`<br><p class="error-trace-id">Trace: ${traceId}</p>`);
+      $error.append(`<br><p class="error-trace-id">If this keeps happening, pass this information to your admin, who should contact support. Trace: ${traceId}.</p>`);
     }
 
     $container.prepend($error);
