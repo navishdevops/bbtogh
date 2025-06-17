@@ -48,6 +48,7 @@ class AnalyticsDispatcher {
   constructor() {
     this._addons = {};
     this._sampleLoadEvent = new Map();
+    this._sampleWebVitalsEvent = new Map();
   }
 
   /**
@@ -70,6 +71,15 @@ class AnalyticsDispatcher {
     }
     const shouldSample = this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE);
     this._sampleLoadEvent.set(extension.id, shouldSample);
+    return shouldSample;
+  }
+
+  _shouldSampleWebVitalsEvent(extension) {
+    if (this._sampleWebVitalsEvent.has(extension.id)) {
+      return this._sampleWebVitalsEvent.get(extension.id);
+    }
+    const shouldSample = this._shouldSampleEvent(WEB_VITALS_SAMPLE_RATE);
+    this._sampleWebVitalsEvent.set(extension.id, shouldSample);
     return shouldSample;
   }
 
@@ -178,7 +188,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3WebVitals(metrics, extension) {
-    if (!this._shouldSampleEvent(WEB_VITALS_SAMPLE_RATE)) {
+    if (!this._shouldSampleWebVitalsEvent(extension)) {
       return;
     }
     this._trackAndForwardGasV3('operational', {
