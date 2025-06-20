@@ -16,7 +16,7 @@ import HostApi from './host-api';
 import './components/inline_dialog_webitem';
 import './components/dialog_webitem';
 import './components/dialog_extension';
-import simpleXDM from '@atlassian/@atlassian/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/host';
 import getBooleanFeatureFlag from './utils/feature-flag';
 import { observeIframeRemoval } from './utils/removal-observer';
 import DomEventActions from './actions/dom_event_actions';
@@ -89,19 +89,17 @@ if (document.readyState === 'loading') {
   onDocumentReady();
 }
 
-if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-  DomEventActions.registerClickHandler(function (iframe, data) {
-    var iframeInfo = JSON.parse(iframe.name || '{}')
-    var iframeInfoOptions = iframeInfo.options || {}
-    var analyticsData = {
-      moduleLocation: iframeInfoOptions.moduleLocation,
-      moduleType: iframeInfoOptions.moduleType,
-      addonKey: data.addon_key,
-      baseUrl: iframeInfoOptions.origin,
-    };
-    AnalyticsAction.trackIframeClick(analyticsData);
-  });
-}
+DomEventActions.registerClickHandler(function (iframe, data) {
+  var iframeInfo = JSON.parse(iframe.name || '{}')
+  var iframeInfoOptions = iframeInfo.options || {}
+  var analyticsData = {
+    moduleLocation: iframeInfoOptions.moduleLocation,
+    moduleType: iframeInfoOptions.moduleType,
+    addonKey: data.addon_key,
+    baseUrl: iframeInfoOptions.origin,
+  };
+  AnalyticsAction.trackIframeClick(analyticsData);
+});
 
 simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
 

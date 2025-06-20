@@ -1,7 +1,8 @@
 import IframeComponent from 'src/host/components/iframe';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
-import simpleXDM from '@atlassian/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/host';
 import urlUtil from 'src/host/utils/url';
+import { Flags } from 'src/host/utils/feature-flag';
 
 describe('Iframe component', () => {
   function randomWholeNumber(max){
@@ -224,5 +225,41 @@ describe('Iframe component', () => {
     expect($iframe.attr('referrerpolicy')).toEqual('no-referrer');
   });
 
+  describe('_appendExtensionError', () => {
+    it('displays error message without trace ID when gate display_trace_for_confluence_top_errors is off', () => {
+      var $container = $('<div />');
+      var traceId = 'trace-123';
+      spyOn(Flags, 'getBooleanFeatureFlag').and.callFake((flag) => (
+        !(flag === 'display_trace_for_confluence_top_errors')
+      ));
+      IframeComponent._appendExtensionError($container, 'test error message', traceId);
+      expect($container.find('.connect-resolve-error').length).toEqual(1);
+      expect($container.find('.error').text()).toContain('Error: The content resolver threw the following error:');
+      expect($container.find('.error-trace-id').length).toBe(0);
+    });
+
+    it('displays error message with trace ID when gate display_trace_for_confluence_top_errors is on', () => {
+      var $container = $('<div />');
+      var traceId = 'trace-123';
+      spyOn(Flags, 'getBooleanFeatureFlag').and.callFake((flag) => (
+        flag === 'display_trace_for_confluence_top_errors'
+      ));
+      IframeComponent._appendExtensionError($container, 'test error message', traceId);
+      expect($container.find('.connect-resolve-error').length).toEqual(1);
+      expect($container.find('.error').text()).toContain('Error: The content resolver threw the following error:');
+      expect($container.find('.error-trace-id').text()).toContain('If this keeps happening, pass this information to your admin, who should contact support. Trace: trace-123.');
+    });
+
+    it('displays error message without trace ID when traceId is not provided and gate display_trace_for_confluence_top_errors is on', () => {
+      var $container = $('<div />');
+      spyOn(Flags, 'getBooleanFeatureFlag').and.callFake((flag) => (
+        flag === 'display_trace_for_confluence_top_errors'
+      ));
+      IframeComponent._appendExtensionError($container, 'test error message');
+      expect($container.find('.connect-resolve-error').length).toEqual(1);
+      expect($container.find('.error').text()).toContain('Error: The content resolver threw the following error:');
+      expect($container.find('.error-trace-id').length).toBe(0);
+    });
+  });
 
 });

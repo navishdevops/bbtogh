@@ -1,4 +1,4 @@
-import AP from '@atlassian/@atlassian/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/combined';
 import {onCLS, onFCP, onLCP, onTTFB} from 'web-vitals';
 
 function getMetrics() {

@@ -18,10 +18,15 @@ const { getThemeStyles } = require('@atlaskit/tokens');
 
 const deployPath = argv.deployPath || '../atlassian-connect/jsapi-v5/src/main/resources/v5';
 const dest = 'dist';
+const commercialCdnDomain = 'connect-cdn.atl-paas.net';
+const fedrampCdnDomain = 'connect-alljs-cdn-bifrost.frontend.cdn.atlassian-us-gov-mod.com/assets';
 
 function build(entryModule, distModule, options) {
   // Required for transform-inline-environment-variables plugin
   process.env.NODE_ENV = 'production'
+  process.env.CDN_DOMAIN = options.isFedRAMP ? fedrampCdnDomain : commercialCdnDomain;
+
+  const fileName = distModule + (options.isFedRAMP ? '-fedramp' : '') + '.js';
 
   return rollup.rollup({
     input: entryModule,
@@ -95,7 +100,7 @@ function build(entryModule, distModule, options) {
       indent: true,
       format: options.format || 'umd',
       name: options.standalone || distModule,
-      file: './dist/' + distModule + '.js',
+      file: './dist/' + fileName,
       inlineDynamicImports: true
     });
   });
@@ -106,6 +111,15 @@ function buildPlugin() {
     standalone: 'AP',
     env: {ENV: 'plugin'},
     format: 'iife'
+  });
+}
+
+function buildFedrampPlugin() {
+  return build('src/plugin/index.js', 'iframe', {
+    standalone: 'AP',
+    env: {ENV: 'plugin'},
+    format: 'iife',
+    isFedRAMP: true
   });
 }
 
@@ -172,6 +186,7 @@ function deploy() {
 }
 
 gulp.task('plugin:build', buildPlugin);
+gulp.task('plugin:build:fedramp', buildFedrampPlugin);
 gulp.task('plugin:watch', watchPlugin);
 
 gulp.task('host:build', buildHost);
@@ -182,7 +197,7 @@ gulp.task('css:build', buildCss);
 gulp.task('css:minify', buildCss.bind(null, {minify: true}));
 
 gulp.task('watch', gulp.series(['plugin:watch', 'host:watch']));
-gulp.task('build', gulp.series(['plugin:build', 'host:build']));
+gulp.task('build', gulp.series(['plugin:build', 'plugin:build:fedramp', 'host:build']));
 
 gulp.task('deploy', deploy);
 

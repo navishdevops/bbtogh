@@ -1,6 +1,6 @@
 {
-  "name": "atlassian-connect-js",
-  "version": "5.3.186",
+  "name": "@atlassian/atlassian-connect-js",
+  "version": "5.3.195",
   "license": "Apache-2.0",
   "description": "Atlassian Connect JavaScript bridge",
   "main": "dist/connect-host.js",
@@ -9,14 +9,14 @@
     "url": "ssh://git@bitbucket.org:atlassian/atlassian-connect-js.git"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://packages.atlassian.com/api/npm/npm-public/"
   },
   "scripts": {
     "build": "npx gulp",
     "dev:build": "npx yalc publish --push",
     "bundlesize": "bundlesize --config=bundlesize.config.json",
     "depcheck": "depcheck --config=.depcheckrc.json",
-    "karma": "karma start spec/config/karma.conf.js",
+    "karma": "NODE_OPTIONS=--openssl-legacy-provider karma start spec/config/karma.conf.js",
     "karma-ci": "npm run karma -- --single-run",
     "lint": "eslint \"**/*.js\"",
     "prepublish": "npm run build",
@@ -82,7 +82,7 @@
     "yargs": "6.3.0"
   },
   "dependencies": {
-    "@atlassian/simple-xdm": "^1.0.0",
+    "@atlaskit/simple-xdm": "^1.0.2",
     "@atlaskit/feature-gate-js-client": "4.23.4",
     "@atlaskit/platform-feature-flags": "1.0.0",
     "@atlaskit/tokens": "4.2.0",

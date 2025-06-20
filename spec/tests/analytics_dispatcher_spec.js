@@ -349,7 +349,7 @@ describe('Analytics Dispatcher', () => {
 
   it('should trigger analytics when statsig client is not initialized', () => {
     spyOn(AnalyticsDispatcher, '_trackAndForwardGasV3');
-    getBooleanFeatureFlag('some-flag', true);
+    getBooleanFeatureFlag('some-flag');
     expect(AnalyticsDispatcher._trackAndForwardGasV3).toHaveBeenCalledWith('operational', {
       action: 'returned',
       actionSubject: 'defaultFalseFeatureFlag',

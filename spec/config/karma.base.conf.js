@@ -167,6 +167,9 @@ module.exports = function(config) {
     karmaConfig.reporters.push('saucelabs');
     karmaConfig.plugins.push('karma-sauce-launcher');
     karmaConfig.captureTimeout = 120000;
+    karmaConfig.browserNoActivityTimeout = 60000;  // Increase from 30000
+    karmaConfig.browserDisconnectTimeout = 10000;  // Increase from 2000
+    karmaConfig.browserDisconnectTolerance = 3;    // Increase from 0
     karmaConfig.singleRun = true;
     karmaConfig.sauceLabs = {
       testName: 'Connect JS unit tests'

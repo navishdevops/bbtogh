@@ -2,11 +2,12 @@ import EventDispatcher from '../dispatchers/event_dispatcher';
 import IframeActions from '../actions/iframe_actions';
 import $ from '../dollar';
 import util from '../util';
-import simpleXDM from '@atlassian/@atlassian/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/host';
 import urlUtil from '../utils/url';
 import JwtActions from '../actions/jwt_actions';
 import iframeUtils from '../utils/iframe';
 import simpleXdmUtils from '../utils/simplexdm';
+import { Flags } from '../utils/feature-flag';
 
 const CONTAINER_CLASSES = ['ap-container'];
 
@@ -70,11 +71,16 @@ class Iframe {
     IframeActions.notifyIframeCreated(extension.$el, extension);
   }
 
-  _appendExtensionError($container, text) {
+  _appendExtensionError($container, text, traceId) {
     var $error = $('<div class="connect-resolve-error"></div>');
     var $additionalText = $('<p />').text(text);
     $error.append('<p class="error">Error: The content resolver threw the following error:</p>');
     $error.append($additionalText);
+
+    if (Flags.getBooleanFeatureFlag('display_trace_for_confluence_top_errors') && traceId) {
+      $error.append(`<br><p class="error-trace-id">If this keeps happening, pass this information to your admin, who should contact support. Trace: ${traceId}.</p>`);
+    }
+
     $container.prepend($error);
   }
 
@@ -84,7 +90,7 @@ class Iframe {
   }
 
   resolverFailResponse(data) {
-    this._appendExtensionError(data.$container, data.errorText);
+    this._appendExtensionError(data.$container, data.errorText, data.errorTraceId);
   }
 
   render(attributes){

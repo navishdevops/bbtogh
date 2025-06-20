@@ -31,6 +31,12 @@ const CONTENT_RESOLVER_SAMPLE_RATE = 0.1;
 // Only send 0.1% of invoke method events
 const INVOKE_METHOD_SAMPLE_RATE = 0.1;
 
+// Send 1% of web vitals events (HOC-1770)
+const WEB_VITALS_SAMPLE_RATE = 1;
+
+// Only send 0.1% of iframe load events
+const IFRAME_LOAD_SAMPLE_RATE = 0.1;
+
 
 const ALLOWLISTED_METHODS = [
   'saveMacro',
@@ -42,6 +48,7 @@ class AnalyticsDispatcher {
   constructor() {
     this._addons = {};
     this._sampleLoadEvent = new Map();
+    this._sampleWebVitalsEvent = new Map();
   }
 
   /**
@@ -59,13 +66,20 @@ class AnalyticsDispatcher {
    * @returns {boolean}
    */
   _shouldSampleLoadEvent(extension) {
-    // Only send 0.01% of iframe load events
-    const IFRAME_LOAD_SAMPLE_RATE = 0.01;
     if (this._sampleLoadEvent.has(extension.id)) {
       return this._sampleLoadEvent.get(extension.id);
     }
     const shouldSample = this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE);
     this._sampleLoadEvent.set(extension.id, shouldSample);
+    return shouldSample;
+  }
+
+  _shouldSampleWebVitalsEvent(extension) {
+    if (this._sampleWebVitalsEvent.has(extension.id)) {
+      return this._sampleWebVitalsEvent.get(extension.id);
+    }
+    const shouldSample = this._shouldSampleEvent(WEB_VITALS_SAMPLE_RATE);
+    this._sampleWebVitalsEvent.set(extension.id, shouldSample);
     return shouldSample;
   }
 
@@ -174,7 +188,7 @@ class AnalyticsDispatcher {
   }
 
   trackGasV3WebVitals(metrics, extension) {
-    if (!this._shouldSampleLoadEvent(extension)) {
+    if (!this._shouldSampleWebVitalsEvent(extension)) {
       return;
     }
     this._trackAndForwardGasV3('operational', {

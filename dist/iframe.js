@@ -8977,30 +8977,11 @@ var AP = (function (AP, consumerOptions) {
   }();
   var setGlobalTheme$1 = setGlobalTheme;
 
-  function getBooleanFeatureFlagIframe(_x) {
-    return _getBooleanFeatureFlagIframe.apply(this, arguments);
-  }
-  function _getBooleanFeatureFlagIframe() {
-    _getBooleanFeatureFlagIframe = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee(flagName) {
-      return regenerator.wrap(function _callee$(_context) {
-        while (1) switch (_context.prev = _context.next) {
-          case 0:
-            if (!(AP__default["default"]._featureFlag && AP__default["default"]._featureFlag.getBooleanFeatureFlag)) {
-              _context.next = 2;
-              break;
-            }
-            return _context.abrupt("return", AP__default["default"]._featureFlag.getBooleanFeatureFlag(flagName));
-          case 2:
-            return _context.abrupt("return", false);
-          case 3:
-          case "end":
-            return _context.stop();
-        }
-      }, _callee);
-    }));
-    return _getBooleanFeatureFlagIframe.apply(this, arguments);
-  }
-
+  // The CDN URL is now dynamic since we now serve all.js for both commercial and in FedRamp
+  // It will be injected during the build process
+  // eslint-disable-next-line no-undef
+  var CDN_DOMAIN = "connect-cdn.atl-paas.net";
+  var CDN_URL = "https://" + CDN_DOMAIN;
   function appendStyle(_ref) {
     var rel = _ref.rel,
       href = _ref.href,
@@ -9031,7 +9012,7 @@ var AP = (function (AP, consumerOptions) {
     document.head.appendChild(link);
   }
   function themeLoader(id) {
-    var stylesheetUrl = "https://connect-cdn.atl-paas.net/themes/atlaskit-tokens_" + id + ".css";
+    var stylesheetUrl = CDN_URL + "/themes/atlaskit-tokens_" + id + ".css";
     if (document.querySelector("link[href=\"" + stylesheetUrl + "\"]")) {
       return;
     }
@@ -9051,7 +9032,7 @@ var AP = (function (AP, consumerOptions) {
       rel: 'stylesheet',
       id: surface,
       attr: 'surface',
-      href: 'https://connect-cdn.atl-paas.net/surfaces.css'
+      href: CDN_URL + "/surfaces.css"
     });
   }
   function removeSurface() {
@@ -9088,7 +9069,7 @@ var AP = (function (AP, consumerOptions) {
       rel: 'stylesheet',
       id: 'legacy-text-colors',
       attr: 'legacyTextColors',
-      href: 'https://connect-cdn.atl-paas.net/legacy-text-colors.css'
+      href: CDN_URL + "/legacy-text-colors.css"
     });
   }
   function setTheme(_x) {
@@ -9116,8 +9097,8 @@ var AP = (function (AP, consumerOptions) {
     }
     hasRegisteredCSPViolationHandler = true;
     window.addEventListener('securitypolicyviolation', function (event) {
-      if (event.blockedURI.includes('connect-cdn.atl-paas.net')) {
-        console.warn("CSP violation detected for " + event.violatedDirective + " in app " + event.documentURI + "\nPlease add https://connect-cdn.atl-paas.net to your security policy for script-src and style-src.\nSee https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.");
+      if (event.blockedURI.includes(CDN_DOMAIN)) {
+        console.warn("CSP violation detected for " + event.violatedDirective + " in app " + event.documentURI + "\nPlease add " + CDN_URL + " to your security policy for script-src and style-src.\nSee https://developer.atlassian.com/platform/marketplace/security-requirements/#connect-apps for details.");
       }
     });
   }
@@ -9126,25 +9107,21 @@ var AP = (function (AP, consumerOptions) {
   }
   function _preloadWebFonts() {
     _preloadWebFonts = _asyncToGenerator( /*#__PURE__*/regenerator.mark(function _callee5(data) {
-      var hasRefreshedTypography, isInNewFontCohort, fontRoot, woffUrl, cssUrl;
+      var hasRefreshedTypography, fontRoot, woffUrl, cssUrl;
       return regenerator.wrap(function _callee5$(_context5) {
         while (1) switch (_context5.prev = _context5.next) {
           case 0:
             _context5.prev = 0;
             hasRefreshedTypography = data && data.initialTheme && data.initialTheme.typography === 'typography-refreshed';
-            _context5.next = 4;
-            return getBooleanFeatureFlagIframe('acjs_new_font');
-          case 4:
-            isInNewFontCohort = _context5.sent;
-            if (!(!isInNewFontCohort || !hasRefreshedTypography)) {
-              _context5.next = 7;
+            if (hasRefreshedTypography) {
+              _context5.next = 4;
               break;
             }
             return _context5.abrupt("return");
-          case 7:
+          case 4:
             fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
             woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v2/AtlassianSans-latin.woff2";
-            cssUrl = fontRoot + "/assets/font-rules/v3/atlassian-fonts.css";
+            cssUrl = fontRoot + "/assets/font-rules/v4/atlassian-fonts.css";
             if (!document.querySelector("link[href=\"" + fontRoot + "\"]")) {
               appendStyle({
                 rel: 'preconnect',
@@ -9168,16 +9145,16 @@ var AP = (function (AP, consumerOptions) {
                 crossOrigin: 'true'
               });
             }
-            _context5.next = 17;
+            _context5.next = 14;
             break;
-          case 15:
-            _context5.prev = 15;
+          case 12:
+            _context5.prev = 12;
             _context5.t0 = _context5["catch"](0);
-          case 17:
+          case 14:
           case "end":
             return _context5.stop();
         }
-      }, _callee5, null, [[0, 15]]);
+      }, _callee5, null, [[0, 12]]);
     }));
     return _preloadWebFonts.apply(this, arguments);
   }

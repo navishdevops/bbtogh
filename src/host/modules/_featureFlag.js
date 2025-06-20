@@ -1,4 +1,4 @@
-import simpleXDM from '@atlassian/@atlassian/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/host';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 import { fg } from '@atlaskit/platform-feature-flags';
 

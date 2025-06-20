@@ -1,6 +1,6 @@
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@atlassian/@atlassian/simple-xdm/host'), require('@atlassian/@atlassian/simple-xdm/src/common/util')) :
-  typeof define === 'function' && define.amd ? define(['@atlassian/@atlassian/simple-xdm/host', '@atlassian/@atlassian/simple-xdm/src/common/util'], factory) :
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('@atlaskit/simple-xdm/host'), require('@atlaskit/simple-xdm/src/common/util')) :
+  typeof define === 'function' && define.amd ? define(['@atlaskit/simple-xdm/host', '@atlaskit/simple-xdm/src/common/util'], factory) :
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.connectHost = factory(global.simpleXDM, global.SimpleXDMUtil));
 })(this, (function (simpleXDM, SimpleXDMUtil) { 'use strict';
 
@@ -682,6 +682,14 @@
     }
     return '';
   }
+
+  /**
+   * Returns whether the page we are on is Jira based on meta tag 'application-name'
+   * @returns {boolean}
+   */
+  function guessIsJiraFromMetaTag() {
+    return $('meta[name=\'application-name\']').attr('content') === 'JIRA';
+  }
   var Util = {
     escapeSelector: escapeSelector,
     stringToDimension: stringToDimension,
@@ -692,7 +700,8 @@
     debounce: debounce$1,
     isSupported: isSupported,
     extend: Object.assign,
-    guessProductFromModuleDefined: guessProductFromModuleDefined
+    guessProductFromModuleDefined: guessProductFromModuleDefined,
+    guessIsJiraFromMetaTag: guessIsJiraFromMetaTag
   };
 
   var events = {
@@ -885,11 +894,18 @@
 
   // Only send 0.1% of invoke method events
   var INVOKE_METHOD_SAMPLE_RATE = 0.1;
+
+  // Send 1% of web vitals events (HOC-1770)
+  var WEB_VITALS_SAMPLE_RATE = 1;
+
+  // Only send 0.1% of iframe load events
+  var IFRAME_LOAD_SAMPLE_RATE = 0.1;
   var ALLOWLISTED_METHODS = ['saveMacro'];
   var AnalyticsDispatcher = /*#__PURE__*/function () {
     function AnalyticsDispatcher() {
       this._addons = {};
       this._sampleLoadEvent = new Map();
+      this._sampleWebVitalsEvent = new Map();
     }
 
     /**
@@ -908,13 +924,19 @@
      * @returns {boolean}
      */;
     _proto._shouldSampleLoadEvent = function _shouldSampleLoadEvent(extension) {
-      // Only send 0.01% of iframe load events
-      var IFRAME_LOAD_SAMPLE_RATE = 0.01;
       if (this._sampleLoadEvent.has(extension.id)) {
         return this._sampleLoadEvent.get(extension.id);
       }
       var shouldSample = this._shouldSampleEvent(IFRAME_LOAD_SAMPLE_RATE);
       this._sampleLoadEvent.set(extension.id, shouldSample);
+      return shouldSample;
+    };
+    _proto._shouldSampleWebVitalsEvent = function _shouldSampleWebVitalsEvent(extension) {
+      if (this._sampleWebVitalsEvent.has(extension.id)) {
+        return this._sampleWebVitalsEvent.get(extension.id);
+      }
+      var shouldSample = this._shouldSampleEvent(WEB_VITALS_SAMPLE_RATE);
+      this._sampleWebVitalsEvent.set(extension.id, shouldSample);
       return shouldSample;
     }
 
@@ -1014,7 +1036,7 @@
       });
     };
     _proto.trackGasV3WebVitals = function trackGasV3WebVitals(metrics, extension) {
-      if (!this._shouldSampleLoadEvent(extension)) {
+      if (!this._shouldSampleWebVitalsEvent(extension)) {
         return;
       }
       this._trackAndForwardGasV3('operational', {
@@ -2322,7 +2344,8 @@
         EventDispatcher$1.dispatch('jwt-url-refreshed-failed', {
           extension: data.extension,
           $container: data.$container,
-          errorText: error.text
+          errorText: error.text,
+          errorTraceId: error.traceId
         });
       });
       promise.done(function (promiseData) {
@@ -8841,25 +8864,73 @@
    */
   var FeatureGates$1 = boundFGJS;
 
-  function getBooleanFeatureFlagStatsig(flagName) {
-    if (FeatureGates$1.initializeCompleted()) {
-      return FeatureGates$1.checkGate(flagName);
+  function getFeatureGateJiraLegacy(flagName) {
+    try {
+      var FeatureManager = window.require('jira/featureflags/feature-manager');
+      var value = FeatureManager.isFeatureEnabled(flagName);
+      console.debug('[ACJS] Feature flag evaluated via Jira Legacy Feature Flag Manager', {
+        flagName: flagName,
+        value: value
+      });
+      return value;
+    } catch (e) {
+      console.error('[ACJS] Jira Legacy Feature Flag Manager not available. Default flag to false', {
+        flagName: flagName,
+        e: e
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
     }
-    analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
-    console.error("[ACJS] Feature flag service is not initialised. Default flag '" + flagName + "' to false");
-    return false;
+  }
+  function getFeatureGateConfluenceLegacy(flagName) {
+    if (!AJS.DarkFeatures) {
+      console.error('[ACJS] Confluence Dark Features not available. Default flag to false', {
+        flagName: flagName
+      });
+      analytics$1.trackGasV3FeatureFlagDefaultFalse(flagName);
+      return false;
+    }
+    var value = AJS.DarkFeatures.isEnabled(flagName);
+    console.debug('[ACJS] Feature flag evaluated via Confluence Dark Features', {
+      flagName: flagName,
+      value: value
+    });
+    return value;
   }
 
   /**
-   * For all new feature flags, please create them in Statsig
-   * https://hello.atlassian.net/wiki/spaces/ECO/pages/3707522428
+   * Fetches feature flag value from Statsig either from:
+   *    - feature-gate-js-client which is initialised in AFM
+   *    - AMD module jira/featureflags/feature-manager
+   *    - AJS.DarkFeatures module
+   *
+   * For legacy pages, the feature gate client is initialised after the ACJS host code is run (i.e. connectHost)
+   * Therefore, upon page load for legacy pages, we use modules defined by Legacy WRMs to retrieve the feature flag values instead.
    *
    * @param {string} flagName Feature flag name
    * @returns {boolean}
    */
   function getBooleanFeatureFlag(flagName) {
-    return getBooleanFeatureFlagStatsig(flagName);
+    if (FeatureGates$1.initializeCompleted()) {
+      var value = FeatureGates$1.checkGate(flagName);
+      console.debug('[ACJS] Feature flag evaluated via SPA Statsig Client', {
+        flagName: flagName,
+        value: value
+      });
+      return value;
+    }
+    console.warn('[ACJS] SPA Statsig Client not initialised.', {
+      flagName: flagName
+    });
+    var product = Util.guessIsJiraFromMetaTag() ? 'jira' : 'confluence';
+    if (product === 'jira') {
+      return getFeatureGateJiraLegacy(flagName);
+    }
+    return getFeatureGateConfluenceLegacy(flagName);
   }
+  var Flags = {
+    getBooleanFeatureFlag: getBooleanFeatureFlag
+  };
 
   var performanceModuleDefined = false;
   var ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';
@@ -9122,11 +9193,14 @@
       $container.prepend(extension.$el);
       IframeActions.notifyIframeCreated(extension.$el, extension);
     };
-    _proto._appendExtensionError = function _appendExtensionError($container, text) {
+    _proto._appendExtensionError = function _appendExtensionError($container, text, traceId) {
       var $error = $('<div class="connect-resolve-error"></div>');
       var $additionalText = $('<p />').text(text);
       $error.append('<p class="error">Error: The content resolver threw the following error:</p>');
       $error.append($additionalText);
+      if (Flags.getBooleanFeatureFlag('display_trace_for_confluence_top_errors') && traceId) {
+        $error.append("<br><p class=\"error-trace-id\">If this keeps happening, pass this information to your admin, who should contact support. Trace: " + traceId + ".</p>");
+      }
       $container.prepend($error);
     };
     _proto.resolverResponse = function resolverResponse(data) {
@@ -9134,7 +9208,7 @@
       this._appendExtension(data.$container, simpleExtension);
     };
     _proto.resolverFailResponse = function resolverFailResponse(data) {
-      this._appendExtensionError(data.$container, data.errorText);
+      this._appendExtensionError(data.$container, data.errorText, data.errorTraceId);
     };
     _proto.render = function render(attributes) {
       attributes = attributes || {};
@@ -12956,7 +13030,7 @@
    * Add version
    */
   if (!window._AP.version) {
-    window._AP.version = '5.3.186';
+    window._AP.version = '5.3.195';
   }
   simpleXDM__default["default"].defineModule('messages', messages);
   simpleXDM__default["default"].defineModule('flag', flag);
@@ -13003,19 +13077,17 @@
   } else {
     onDocumentReady();
   }
-  if (getBooleanFeatureFlag('acjs_iframe_click_analytics')) {
-    DomEventActions.registerClickHandler(function (iframe, data) {
-      var iframeInfo = JSON.parse(iframe.name || '{}');
-      var iframeInfoOptions = iframeInfo.options || {};
-      var analyticsData = {
-        moduleLocation: iframeInfoOptions.moduleLocation,
-        moduleType: iframeInfoOptions.moduleType,
-        addonKey: data.addon_key,
-        baseUrl: iframeInfoOptions.origin
-      };
-      AnalyticsAction.trackIframeClick(analyticsData);
-    });
-  }
+  DomEventActions.registerClickHandler(function (iframe, data) {
+    var iframeInfo = JSON.parse(iframe.name || '{}');
+    var iframeInfoOptions = iframeInfo.options || {};
+    var analyticsData = {
+      moduleLocation: iframeInfoOptions.moduleLocation,
+      moduleType: iframeInfoOptions.moduleType,
+      addonKey: data.addon_key,
+      baseUrl: iframeInfoOptions.origin
+    };
+    AnalyticsAction.trackIframeClick(analyticsData);
+  });
   simpleXDM__default["default"].setFeatureFlagGetter(getBooleanFeatureFlag);
 
   return HostApi$1;

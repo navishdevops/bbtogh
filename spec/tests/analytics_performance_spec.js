@@ -1,4 +1,4 @@
-import AP from '@atlassian/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/combined';
 import analytics from 'src/plugin/analytics';
 
 describe('Plugin Performance Analytics', () => {

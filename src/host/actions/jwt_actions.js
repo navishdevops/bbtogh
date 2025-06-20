@@ -14,7 +14,8 @@ export default {
       EventDispatcher.dispatch('jwt-url-refreshed-failed', {
         extension: data.extension,
         $container: data.$container,
-        errorText: error.text
+        errorText: error.text,
+        errorTraceId: error.traceId
       });
     });
     promise.done(function (promiseData) {
