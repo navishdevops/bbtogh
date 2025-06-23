@@ -1,4 +1,4 @@
-import AP from '@atlaskit/simple-xdm/plugin';
+import AP from '@atlaskit/simple-xdm/dist/es2019/plugin';
 AP._data.origin = '*'; // prevent AP._registerOnUnload() from failing
 
 import events from 'src/plugin/public-events';

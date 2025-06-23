@@ -1,5 +1,5 @@
 import Events from './events';
-import AP from '@atlaskit/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 
 class PublicEvents extends Events {
   constructor(){

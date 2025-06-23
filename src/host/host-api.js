@@ -6,7 +6,7 @@ import IframeCreate from './iframe-create';
 import jwtActions from './actions/jwt_actions';
 import ModuleActions from './actions/module_actions';
 import EventActions from './actions/event_actions';
-import simpleXDM from '@atlaskit/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import IframeActions from './actions/iframe_actions';
 import AnalyticsAction from './actions/analytics_action';
 import WebItemUtils from './utils/webitem';

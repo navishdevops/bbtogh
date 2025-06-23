@@ -1,4 +1,4 @@
-import AP from '@atlaskit/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 import AMD from 'src/plugin/amd';
 
 var testFunctionSpy = jasmine.createSpy('testFunction').and.callFake(() => 1337);

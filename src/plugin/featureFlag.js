@@ -1,4 +1,4 @@
-import AP from '@atlaskit/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 
 export async function getBooleanFeatureFlagIframe(flagName) {
   if (AP._featureFlag && AP._featureFlag.getBooleanFeatureFlag) {

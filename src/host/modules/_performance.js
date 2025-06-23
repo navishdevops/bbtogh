@@ -1,4 +1,4 @@
-import simpleXDM from '@atlaskit/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 
 let performanceModuleDefined = false;
 export const ADDON_KEY_CODEBARREL = 'com.codebarrel.addons.automation';

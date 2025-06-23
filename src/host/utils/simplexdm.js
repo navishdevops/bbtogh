@@ -1,5 +1,5 @@
 import iframeUtils from './iframe';
-import simpleXDM from '@atlaskit/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import IframeActions from '../actions/iframe_actions';
 import util from '../util';
 import $ from '../dollar';

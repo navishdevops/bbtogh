@@ -1,6 +1,6 @@
 import IframeComponent from 'src/host/components/iframe';
 import EventDispatcher from 'src/host/dispatchers/event_dispatcher';
-import simpleXDM from '@atlaskit/simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import urlUtil from 'src/host/utils/url';
 import { Flags } from 'src/host/utils/feature-flag';
 

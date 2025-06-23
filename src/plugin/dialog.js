@@ -1,4 +1,4 @@
-import AP from '@atlaskit/simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 import deprecate from './deprecate';
 import EventsInstance from './events-instance';
 
