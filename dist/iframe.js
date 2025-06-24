@@ -914,7 +914,7 @@ var AP = (function () {
     _proto.unregisterClickHandler = function unregisterClickHandler() {
       this._xdm.unregisterClickHandler();
     };
-    _proto.defineModule = function defineModule(moduleName, module) {
+    _proto.defineModule = function defineModule(moduleName, module, options) {
       this._xdm.defineAPIModule(module, moduleName, options);
     };
     _proto.isModuleDefined = function isModuleDefined(moduleName) {
@@ -1213,12 +1213,15 @@ var AP = (function () {
       var options = {},
         $optionElement = $$2('#ac-iframe-options'),
         $scriptElement = $$2("script[src*='/atlassian-connect/all']"),
-        $cdnScriptElement = $$2("script[src*='/connect-cdn.atl-paas.net/all']");
+        $cdnScriptElement = $$2("script[src*='/connect-cdn.atl-paas.net/all']"),
+        $fedrampCdnScriptElement = $$2("script[src*='/connect-alljs-cdn-bifrost.frontend.cdn.atlassian-us-gov-mod.com/assets/all']");
       if (!this._elementExists($optionElement) || !this._elementOptions($optionElement)) {
         if (this._elementExists($scriptElement)) {
           $optionElement = $scriptElement;
         } else if (this._elementExists($cdnScriptElement)) {
           $optionElement = $cdnScriptElement;
+        } else if (this._elementExists($fedrampCdnScriptElement)) {
+          $optionElement = $fedrampCdnScriptElement;
         }
       }
       if (this._elementExists($optionElement)) {

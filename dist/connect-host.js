@@ -1460,7 +1460,7 @@
     _proto.unregisterClickHandler = function unregisterClickHandler() {
       this._xdm.unregisterClickHandler();
     };
-    _proto.defineModule = function defineModule(moduleName, module) {
+    _proto.defineModule = function defineModule(moduleName, module, options) {
       this._xdm.defineAPIModule(module, moduleName, options);
     };
     _proto.isModuleDefined = function isModuleDefined(moduleName) {

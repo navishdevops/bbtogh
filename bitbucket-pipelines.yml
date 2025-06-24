@@ -27,7 +27,7 @@ pipelines:
         - step:
             name: Test
             script:
-                # - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN
+                - npm set //registry.npmjs.org/:_authToken=$NPM_PUBLISH_TOKEN
                 - npm ci # prepublish/build also runs at this stage
                 - >-
                   if git diff --exit-code dist; then
