@@ -1,7 +1,7 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 import deprecate from './deprecate';
 import $ from './dollar';
-import consumerOptions from 'simple-xdm/src/plugin/consumer-options';
+import consumerOptions from '@atlaskit/simple-xdm/dist/es2019/plugin/consumer-options';
 import EventsInstance from './events-instance';
 import PublicEventsInstance from './public-events';
 import './dialog';

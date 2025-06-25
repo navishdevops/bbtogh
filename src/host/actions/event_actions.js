@@ -1,6 +1,6 @@
 import EventDispatcher from '../dispatchers/event_dispatcher';
-import SimpleXDM from 'simple-xdm/host';
-import SimpleXDMUtil from 'simple-xdm/src/common/util';
+import SimpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
+import SimpleXDMUtil from '@atlaskit/simple-xdm/dist/es2019/common/util';
 
 export default {
   targetSpecNoDialogs: (registration) => registration?.extension?.options?.moduleType !== 'dialogs',

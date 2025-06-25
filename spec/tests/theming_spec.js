@@ -1,5 +1,5 @@
-import host from 'simple-xdm/host';
-import plugin from 'simple-xdm/combined';
+import host from '@atlaskit/simple-xdm/dist/es2019/host';
+import plugin from '@atlaskit/simple-xdm/dist/es2019/combined';
 import ThemingHost, { ThemingModuleState } from '../../src/host/modules/theming';
 import ThemingPlugin, {
   loadLegacyTextColorStylesCdn,

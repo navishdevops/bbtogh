@@ -1,4 +1,4 @@
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import { InlineDialogWebItem as InlineDialogWebItemConstructor } from 'src/host/components/inline_dialog_webitem';
 import 'src/host/components/inline_dialog';
 import WebItemActions from 'src/host/actions/webitem_actions';

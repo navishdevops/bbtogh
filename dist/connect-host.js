@@ -568,40 +568,13 @@
     return target;
   }
 
-  function _isNativeReflectConstruct$1() {
-    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
-    if (Reflect.construct.sham) return false;
-    if (typeof Proxy === "function") return true;
-    try {
-      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct$1()) {
-      _construct = Reflect.construct.bind();
-    } else {
-      _construct = function _construct(Parent, args, Class) {
-        var a = [null];
-        a.push.apply(a, args);
-        var Constructor = Function.bind.apply(Parent, a);
-        var instance = new Constructor();
-        if (Class) _setPrototypeOf(instance, Class.prototype);
-        return instance;
-      };
-    }
-    return _construct.apply(null, arguments);
-  }
-
-  var LOG_PREFIX = "[Simple-XDM] ";
+  // @ts-nocheck
+  var LOG_PREFIX = '[Simple-XDM] ';
   var nativeBind = Function.prototype.bind;
   var util = {
     locationOrigin: function locationOrigin() {
       if (!window.location.origin) {
-        return window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
+        return window.location.protocol + '//' + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
       } else {
         return window.location.origin;
       }
@@ -610,13 +583,13 @@
       return Math.floor(Math.random() * 1000000000).toString(16);
     },
     isString: function isString(str) {
-      return typeof str === "string" || str instanceof String;
+      return typeof str === 'string' || str instanceof String;
     },
     argumentsToArray: function argumentsToArray(arrayLike) {
       return Array.prototype.slice.call(arrayLike);
     },
     argumentNames: function argumentNames(fn) {
-      return fn.toString().replace(/((\/\/.*$)|(\/\*[^]*?\*\/))/mg, '') // strip comments
+      return fn.toString().replace(/((\/\/.*$)|(\/\*[^]*?\*\/))/gm, '') // strip comments
       .replace(/[^(]+\(([^)]*)[^]+/, '$1') // get signature
       .match(/([^\s,]+)/g) || [];
     },
@@ -627,7 +600,7 @@
     error: function error(msg) {
       if (window.console && window.console.error) {
         var outputError = [];
-        if (typeof msg === "string") {
+        if (typeof msg === 'string') {
           outputError.push(LOG_PREFIX + msg);
           outputError = outputError.concat(Array.prototype.slice.call(arguments, 1));
         } else {
@@ -639,6 +612,7 @@
     },
     warn: function warn(msg) {
       if (window.console) {
+        // eslint-disable-next-line no-console
         console.warn(LOG_PREFIX + msg);
       }
     },
@@ -693,7 +667,7 @@
       var args = arguments;
       var srcs = [].slice.call(args, 1, args.length);
       srcs.forEach(function (source) {
-        if (typeof source === "object") {
+        if (typeof source === 'object') {
           Object.getOwnPropertyNames(source).forEach(function (name) {
             dest[name] = source[name];
           });
@@ -708,7 +682,7 @@
       var visitedObjects = [];
       function _clone(value) {
         if (typeof value === 'function') {
-          warn("A function was detected and removed from the message.");
+          warn('A function was detected and removed from the message.');
           return null;
         }
         if (blackList.some(function (t) {
@@ -730,7 +704,7 @@
             });
           } else {
             if (visitedObjects.indexOf(value) > -1) {
-              warn("A circular reference was detected and removed from the message.");
+              warn('A circular reference was detected and removed from the message.');
               return null;
             }
             visitedObjects.push(value);
@@ -777,6 +751,47 @@
     }
   };
 
+  // @ts-nocheck
+  var allowedPlatformFeatureFlags$1 = ['platform-visual-refresh-icons'];
+  function getPlatformFeatureFlags() {
+    var flags = {};
+    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
+      allowedPlatformFeatureFlags$1.forEach(function (key) {
+        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
+      });
+    }
+    return flags;
+  }
+
+  function _isNativeReflectConstruct$1() {
+    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
+    if (Reflect.construct.sham) return false;
+    if (typeof Proxy === "function") return true;
+    try {
+      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function _construct(Parent, args, Class) {
+    if (_isNativeReflectConstruct$1()) {
+      _construct = Reflect.construct.bind();
+    } else {
+      _construct = function _construct(Parent, args, Class) {
+        var a = [null];
+        a.push.apply(a, args);
+        var Constructor = Function.bind.apply(Parent, a);
+        var instance = new Constructor();
+        if (Class) _setPrototypeOf(instance, Class.prototype);
+        return instance;
+      };
+    }
+    return _construct.apply(null, arguments);
+  }
+
+  // @ts-nocheck
   var PostMessage = /*#__PURE__*/function () {
     function PostMessage(data) {
       var d = data || {};
@@ -787,7 +802,8 @@
       if (!listenOn || !listenOn.addEventListener) {
         listenOn = window;
       }
-      listenOn.addEventListener("message", util._bind(this, this._receiveMessage), false);
+      // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
+      listenOn.addEventListener('message', util._bind(this, this._receiveMessage), false);
     };
     _proto._receiveMessage = function _receiveMessage(event) {
       var handler = this._messageHandlers[event.data.type],
@@ -861,7 +877,8 @@
           tampered: tampered
         }, reg.extension.url);
       } else {
-        console.warn("_verifyAPI postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_verifyAPI postMessage skipped as event source missing.');
       }
     };
     _proto._handleInit = function _handleInit(event, reg) {
@@ -871,7 +888,8 @@
           type: 'init_received'
         }, reg.extension.url);
       } else {
-        console.warn("_handleInit postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_handleInit postMessage skipped as event source missing.');
       }
       this._registeredExtensions[reg.extension_id].source = event.source;
       if (reg.initCallback) {
@@ -905,7 +923,8 @@
           hostFrameOffset: hostFrameOffset
         }, event.origin);
       } else {
-        console.warn("_getHostOffset postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_getHostOffset postMessage skipped as event source missing.');
       }
     };
     _proto._hasSameOrigin = function _hasSameOrigin(window) {
@@ -947,7 +966,8 @@
             args: args
           }, reg.extension.url);
         } else {
-          console.warn("_handleRequest postMessage skipped as event source missing.");
+          // eslint-disable-next-line no-console
+          console.warn('_handleRequest postMessage skipped as event source missing.');
         }
       }
       var data = event.data;
@@ -1179,7 +1199,7 @@
     _proto._keycodeKey = function _keycodeKey(key, modifiers, extension_id) {
       var code = key;
       if (modifiers) {
-        if (typeof modifiers === "string") {
+        if (typeof modifiers === 'string') {
           modifiers = [modifiers];
         }
         modifiers.sort();
@@ -1190,7 +1210,7 @@
       return code + '__' + extension_id;
     };
     _proto.registerKeyListener = function registerKeyListener(extension_id, key, modifiers, callback) {
-      if (typeof modifiers === "string") {
+      if (typeof modifiers === 'string') {
         modifiers = [modifiers];
       }
       var reg = this._registeredExtensions[extension_id];
@@ -1337,17 +1357,7 @@
     return XDMRPC;
   }(PostMessage);
 
-  var allowedPlatformFeatureFlags$1 = ['platform-visual-refresh-icons'];
-  function getPlatformFeatureFlags() {
-    var flags = {};
-    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
-      allowedPlatformFeatureFlags$1.forEach(function (key) {
-        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
-      });
-    }
-    return flags;
-  }
-
+  // @ts-nocheck
   var Connect = /*#__PURE__*/function () {
     function Connect() {
       this._xdm = new XDMRPC();
@@ -1389,23 +1399,23 @@
       return extension.addon_key + '__' + extension.key + '__' + util.randomString();
     }
     /**
-    * Creates a new iframed module, without actually creating the DOM element.
-    * The iframe attributes are passed to the 'setupCallback', which is responsible for creating
-    * the DOM element and returning the window reference.
-    *
-    * @param extension The extension definition. Example:
-    *   {
-    *     addon_key: 'my-addon',
-    *     key: 'my-module',
-    *     url: 'https://example.com/my-module',
-    *     options: {
-    *         autoresize: false,
-    *         hostOrigin: 'https://connect-host.example.com/'
-    *     }
-    *   }
-    *
-    * @param initCallback The optional initCallback is called when the bridge between host and iframe is established.
-    **/;
+     * Creates a new iframed module, without actually creating the DOM element.
+     * The iframe attributes are passed to the 'setupCallback', which is responsible for creating
+     * the DOM element and returning the window reference.
+     *
+     * @param extension The extension definition. Example:
+     *   {
+     *     addon_key: 'my-addon',
+     *     key: 'my-module',
+     *     url: 'https://example.com/my-module',
+     *     options: {
+     *         autoresize: false,
+     *         hostOrigin: 'https://connect-host.example.com/'
+     *     }
+     *   }
+     *
+     * @param initCallback The optional initCallback is called when the bridge between host and iframe is established.
+     **/;
     _proto.create = function create(extension, initCallback, unloadCallback) {
       var extension_id = this.registerExtension(extension, initCallback, unloadCallback);
       var options = extension.options || {};
@@ -1477,7 +1487,8 @@
     return Connect;
   }();
 
-  var host$1 = new Connect();
+  // @ts-nocheck
+  var simpleXDM = new Connect();
 
   var _excluded$1 = ["contextJwt", "url"];
   var EventActions = {
@@ -1486,7 +1497,7 @@
       return (registration == null || (_registration$extensi = registration.extension) == null || (_registration$extensi = _registration$extensi.options) == null ? void 0 : _registration$extensi.moduleType) !== 'dialogs';
     },
     broadcast: function broadcast(type, targetSpec, event) {
-      host$1.dispatch(type, targetSpec, event);
+      simpleXDM.dispatch(type, targetSpec, event);
       EventDispatcher$1.dispatch('event-dispatch', {
         type: type,
         targetSpec: targetSpec,
@@ -1503,7 +1514,7 @@
         _ref.contextJwt;
         _ref.url;
         var filteredOptions = _objectWithoutPropertiesLoose(_ref, _excluded$1);
-      host$1.dispatch(type, {}, {
+      simpleXDM.dispatch(type, {}, {
         sender: {
           addonKey: sender.addon_key,
           key: sender.key,
@@ -1695,11 +1706,11 @@
 
   var DomEventActions = {
     registerKeyEvent: function registerKeyEvent(data) {
-      host$1.registerKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
+      simpleXDM.registerKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
       EventDispatcher$1.dispatch('dom-event-register', data);
     },
     unregisterKeyEvent: function unregisterKeyEvent(data) {
-      host$1.unregisterKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
+      simpleXDM.unregisterKeyListener(data.extension_id, data.key, data.modifiers, data.callback);
       EventDispatcher$1.dispatch('dom-event-unregister', data);
     },
     registerWindowKeyEvent: function registerWindowKeyEvent(data) {
@@ -1710,7 +1721,7 @@
       });
     },
     registerClickHandler: function registerClickHandler(handleIframeClick) {
-      host$1.registerClickHandler(function (data) {
+      simpleXDM.registerClickHandler(function (data) {
         var iframe = document.getElementById(data.extension_id);
         if (iframe) {
           handleIframeClick(iframe, data);
@@ -1718,7 +1729,7 @@
       });
     },
     unregisterClickHandler: function unregisterClickHandler() {
-      host$1.unregisterClickHandler();
+      simpleXDM.unregisterClickHandler();
     }
   };
 
@@ -2484,12 +2495,12 @@
           id: filter
         };
       }
-      var extensions = host$1.getExtensions(filter);
+      var extensions = simpleXDM.getExtensions(filter);
       extensions.forEach(function (extension) {
         EventDispatcher$1.dispatch('iframe-destroyed', {
           extension: extension
         });
-        host$1.unregisterExtension({
+        simpleXDM.unregisterExtension({
           id: extension.extension_id
         });
       }, this);
@@ -9855,9 +9866,9 @@
         });
       }
     };
-    host$1.returnsPromise(performanceModule.getPerformanceTiming);
-    host$1.returnsPromise(performanceModule.getPerformanceNavigationTiming);
-    host$1.defineModule('_performance', performanceModule);
+    simpleXDM.returnsPromise(performanceModule.getPerformanceTiming);
+    simpleXDM.returnsPromise(performanceModule.getPerformanceNavigationTiming);
+    simpleXDM.defineModule('_performance', performanceModule);
   }
 
   var _process, _process2;
@@ -9963,8 +9974,8 @@
         });
       }
     };
-    host$1.returnsPromise(featureFlagModule.getBooleanFeatureFlag);
-    host$1.defineModule('_featureFlag', featureFlagModule);
+    simpleXDM.returnsPromise(featureFlagModule.getBooleanFeatureFlag);
+    simpleXDM.defineModule('_featureFlag', featureFlagModule);
   }
 
   // nowhere better to put this. Wires an extension for oldschool and new enviroments
@@ -9974,7 +9985,7 @@
     extension.options = extensionConfig.options = Util.extend({}, extensionConfig.options);
     extension.options.globalOptions = systemExtensionConfigOptions;
     loadConditionalModules(extension.addon_key);
-    var iframeAttributes = host$1.create(extensionConfig, function () {
+    var iframeAttributes = simpleXDM.create(extensionConfig, function () {
       if (!extension.options.noDOM) {
         extension.$el = $(document.getElementById(extension.id));
       }
@@ -10877,7 +10888,7 @@
      * Used when the extension has been created by a sub host
      */;
     _proto.registerExistingExtension = function registerExistingExtension(extension_id, data) {
-      return host$1.registerExistingExtension(extension_id, data);
+      return simpleXDM.registerExistingExtension(extension_id, data);
     }
 
     /**
@@ -10971,13 +10982,13 @@
       ModuleActions.defineCustomModule(name, methods);
     };
     _proto.isModuleDefined = function isModuleDefined(moduleName) {
-      return host$1.isModuleDefined(moduleName);
+      return simpleXDM.isModuleDefined(moduleName);
     };
     _proto.broadcastEvent = function broadcastEvent(type, targetSpec, event) {
       EventActions.broadcast(type, targetSpec, event);
     };
     _proto.getExtensions = function getExtensions(filter) {
-      return host$1.getExtensions(filter);
+      return simpleXDM.getExtensions(filter);
     };
     _proto.trackDeprecatedMethodUsed = function trackDeprecatedMethodUsed(methodUsed, extension) {
       AnalyticsAction.trackDeprecatedMethodUsed(methodUsed, extension);
@@ -13487,7 +13498,7 @@
     if (ThemingModuleState.extensionIds.length) {
       ThemingModuleState.extensionIds.forEach(function (id) {
         var surface = getSurfaceValue(id);
-        host$1.broadcast('theme_changed', {
+        simpleXDM.broadcast('theme_changed', {
           id: id
         }, {
           newTheme: newTheme,
@@ -13538,7 +13549,7 @@
       // This is to ensure that theming works in multi-page apps after navigating to a different page.
       // The reason is that isThemingInitialized on the plugin side starts as `false` when all.js is loaded.
       // The theme_initialized event is needed to change it to `true` for any new page.
-      host$1.broadcast('theme_initialized', {
+      simpleXDM.broadcast('theme_initialized', {
         id: extension_id
       }, {
         initialTheme: initialTheme,
@@ -13910,25 +13921,25 @@
   if (!window._AP.version) {
     window._AP.version = '5.3.195';
   }
-  host$1.defineModule('messages', messages);
-  host$1.defineModule('flag', flag);
-  host$1.defineModule('dialog', dialog);
-  host$1.defineModule('inlineDialog', inlineDialog);
-  host$1.defineModule('env', env);
-  host$1.defineModule('events', events);
-  host$1.defineModule('_analytics', analytics);
-  host$1.defineModule('scrollPosition', scrollPosition);
-  host$1.defineModule('dropdown', dropdown);
-  host$1.defineModule('host', host);
-  host$1.defineModule('theming', ThemingModule);
-  host$1.defineModule('page', page);
+  simpleXDM.defineModule('messages', messages);
+  simpleXDM.defineModule('flag', flag);
+  simpleXDM.defineModule('dialog', dialog);
+  simpleXDM.defineModule('inlineDialog', inlineDialog);
+  simpleXDM.defineModule('env', env);
+  simpleXDM.defineModule('events', events);
+  simpleXDM.defineModule('_analytics', analytics);
+  simpleXDM.defineModule('scrollPosition', scrollPosition);
+  simpleXDM.defineModule('dropdown', dropdown);
+  simpleXDM.defineModule('host', host);
+  simpleXDM.defineModule('theming', ThemingModule);
+  simpleXDM.defineModule('page', page);
   EventDispatcher$1.register('module-define-custom', function (data) {
-    host$1.defineModule(data.name, data.methods);
+    simpleXDM.defineModule(data.name, data.methods);
   });
-  host$1.registerRequestNotifier(function (data) {
+  simpleXDM.registerRequestNotifier(function (data) {
     var dispatchEvent = function dispatchEvent() {
       if (data.type === 'req') {
-        var registeredExtension = host$1.getExtensions(function (ext) {
+        var registeredExtension = simpleXDM.getExtensions(function (ext) {
           return ext.extension_id === data.extension_id;
         })[0];
         if (registeredExtension) {
@@ -13966,7 +13977,7 @@
     };
     AnalyticsAction.trackIframeClick(analyticsData);
   });
-  host$1.setFeatureFlagGetter(getBooleanFeatureFlag);
+  simpleXDM.setFeatureFlagGetter(getBooleanFeatureFlag);
 
   return HostApi$1;
 

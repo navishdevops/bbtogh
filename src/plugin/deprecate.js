@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 
 export default function (fn, name, alternate, sinceVersion) {
   let called = false;

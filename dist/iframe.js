@@ -22,40 +22,13 @@ var AP = (function () {
     _setPrototypeOf(subClass, superClass);
   }
 
-  function _isNativeReflectConstruct$1() {
-    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
-    if (Reflect.construct.sham) return false;
-    if (typeof Proxy === "function") return true;
-    try {
-      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function _construct(Parent, args, Class) {
-    if (_isNativeReflectConstruct$1()) {
-      _construct = Reflect.construct.bind();
-    } else {
-      _construct = function _construct(Parent, args, Class) {
-        var a = [null];
-        a.push.apply(a, args);
-        var Constructor = Function.bind.apply(Parent, a);
-        var instance = new Constructor();
-        if (Class) _setPrototypeOf(instance, Class.prototype);
-        return instance;
-      };
-    }
-    return _construct.apply(null, arguments);
-  }
-
-  var LOG_PREFIX = "[Simple-XDM] ";
+  // @ts-nocheck
+  var LOG_PREFIX = '[Simple-XDM] ';
   var nativeBind = Function.prototype.bind;
   var util = {
     locationOrigin: function locationOrigin() {
       if (!window.location.origin) {
-        return window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
+        return window.location.protocol + '//' + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
       } else {
         return window.location.origin;
       }
@@ -64,13 +37,13 @@ var AP = (function () {
       return Math.floor(Math.random() * 1000000000).toString(16);
     },
     isString: function isString(str) {
-      return typeof str === "string" || str instanceof String;
+      return typeof str === 'string' || str instanceof String;
     },
     argumentsToArray: function argumentsToArray(arrayLike) {
       return Array.prototype.slice.call(arrayLike);
     },
     argumentNames: function argumentNames(fn) {
-      return fn.toString().replace(/((\/\/.*$)|(\/\*[^]*?\*\/))/mg, '') // strip comments
+      return fn.toString().replace(/((\/\/.*$)|(\/\*[^]*?\*\/))/gm, '') // strip comments
       .replace(/[^(]+\(([^)]*)[^]+/, '$1') // get signature
       .match(/([^\s,]+)/g) || [];
     },
@@ -81,7 +54,7 @@ var AP = (function () {
     error: function error(msg) {
       if (window.console && window.console.error) {
         var outputError = [];
-        if (typeof msg === "string") {
+        if (typeof msg === 'string') {
           outputError.push(LOG_PREFIX + msg);
           outputError = outputError.concat(Array.prototype.slice.call(arguments, 1));
         } else {
@@ -93,6 +66,7 @@ var AP = (function () {
     },
     warn: function warn(msg) {
       if (window.console) {
+        // eslint-disable-next-line no-console
         console.warn(LOG_PREFIX + msg);
       }
     },
@@ -147,7 +121,7 @@ var AP = (function () {
       var args = arguments;
       var srcs = [].slice.call(args, 1, args.length);
       srcs.forEach(function (source) {
-        if (typeof source === "object") {
+        if (typeof source === 'object') {
           Object.getOwnPropertyNames(source).forEach(function (name) {
             dest[name] = source[name];
           });
@@ -162,7 +136,7 @@ var AP = (function () {
       var visitedObjects = [];
       function _clone(value) {
         if (typeof value === 'function') {
-          warn("A function was detected and removed from the message.");
+          warn('A function was detected and removed from the message.');
           return null;
         }
         if (blackList.some(function (t) {
@@ -184,7 +158,7 @@ var AP = (function () {
             });
           } else {
             if (visitedObjects.indexOf(value) > -1) {
-              warn("A circular reference was detected and removed from the message.");
+              warn('A circular reference was detected and removed from the message.');
               return null;
             }
             visitedObjects.push(value);
@@ -231,6 +205,47 @@ var AP = (function () {
     }
   };
 
+  // @ts-nocheck
+  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
+  function getPlatformFeatureFlags() {
+    var flags = {};
+    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
+      allowedPlatformFeatureFlags.forEach(function (key) {
+        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
+      });
+    }
+    return flags;
+  }
+
+  function _isNativeReflectConstruct$1() {
+    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
+    if (Reflect.construct.sham) return false;
+    if (typeof Proxy === "function") return true;
+    try {
+      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function _construct(Parent, args, Class) {
+    if (_isNativeReflectConstruct$1()) {
+      _construct = Reflect.construct.bind();
+    } else {
+      _construct = function _construct(Parent, args, Class) {
+        var a = [null];
+        a.push.apply(a, args);
+        var Constructor = Function.bind.apply(Parent, a);
+        var instance = new Constructor();
+        if (Class) _setPrototypeOf(instance, Class.prototype);
+        return instance;
+      };
+    }
+    return _construct.apply(null, arguments);
+  }
+
+  // @ts-nocheck
   var PostMessage = /*#__PURE__*/function () {
     function PostMessage(data) {
       var d = data || {};
@@ -241,7 +256,8 @@ var AP = (function () {
       if (!listenOn || !listenOn.addEventListener) {
         listenOn = window;
       }
-      listenOn.addEventListener("message", util._bind(this, this._receiveMessage), false);
+      // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
+      listenOn.addEventListener('message', util._bind(this, this._receiveMessage), false);
     };
     _proto._receiveMessage = function _receiveMessage(event) {
       var handler = this._messageHandlers[event.data.type],
@@ -315,7 +331,8 @@ var AP = (function () {
           tampered: tampered
         }, reg.extension.url);
       } else {
-        console.warn("_verifyAPI postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_verifyAPI postMessage skipped as event source missing.');
       }
     };
     _proto._handleInit = function _handleInit(event, reg) {
@@ -325,7 +342,8 @@ var AP = (function () {
           type: 'init_received'
         }, reg.extension.url);
       } else {
-        console.warn("_handleInit postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_handleInit postMessage skipped as event source missing.');
       }
       this._registeredExtensions[reg.extension_id].source = event.source;
       if (reg.initCallback) {
@@ -359,7 +377,8 @@ var AP = (function () {
           hostFrameOffset: hostFrameOffset
         }, event.origin);
       } else {
-        console.warn("_getHostOffset postMessage skipped as event source missing.");
+        // eslint-disable-next-line no-console
+        console.warn('_getHostOffset postMessage skipped as event source missing.');
       }
     };
     _proto._hasSameOrigin = function _hasSameOrigin(window) {
@@ -401,7 +420,8 @@ var AP = (function () {
             args: args
           }, reg.extension.url);
         } else {
-          console.warn("_handleRequest postMessage skipped as event source missing.");
+          // eslint-disable-next-line no-console
+          console.warn('_handleRequest postMessage skipped as event source missing.');
         }
       }
       var data = event.data;
@@ -633,7 +653,7 @@ var AP = (function () {
     _proto._keycodeKey = function _keycodeKey(key, modifiers, extension_id) {
       var code = key;
       if (modifiers) {
-        if (typeof modifiers === "string") {
+        if (typeof modifiers === 'string') {
           modifiers = [modifiers];
         }
         modifiers.sort();
@@ -644,7 +664,7 @@ var AP = (function () {
       return code + '__' + extension_id;
     };
     _proto.registerKeyListener = function registerKeyListener(extension_id, key, modifiers, callback) {
-      if (typeof modifiers === "string") {
+      if (typeof modifiers === 'string') {
         modifiers = [modifiers];
       }
       var reg = this._registeredExtensions[extension_id];
@@ -791,17 +811,7 @@ var AP = (function () {
     return XDMRPC;
   }(PostMessage);
 
-  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
-  function getPlatformFeatureFlags() {
-    var flags = {};
-    if (window.connectHost && window.connectHost.getBooleanFeatureFlag) {
-      allowedPlatformFeatureFlags.forEach(function (key) {
-        return flags[key] = window.connectHost.getBooleanFeatureFlag(key);
-      });
-    }
-    return flags;
-  }
-
+  // @ts-nocheck
   var Connect = /*#__PURE__*/function () {
     function Connect() {
       this._xdm = new XDMRPC();
@@ -843,23 +853,23 @@ var AP = (function () {
       return extension.addon_key + '__' + extension.key + '__' + util.randomString();
     }
     /**
-    * Creates a new iframed module, without actually creating the DOM element.
-    * The iframe attributes are passed to the 'setupCallback', which is responsible for creating
-    * the DOM element and returning the window reference.
-    *
-    * @param extension The extension definition. Example:
-    *   {
-    *     addon_key: 'my-addon',
-    *     key: 'my-module',
-    *     url: 'https://example.com/my-module',
-    *     options: {
-    *         autoresize: false,
-    *         hostOrigin: 'https://connect-host.example.com/'
-    *     }
-    *   }
-    *
-    * @param initCallback The optional initCallback is called when the bridge between host and iframe is established.
-    **/;
+     * Creates a new iframed module, without actually creating the DOM element.
+     * The iframe attributes are passed to the 'setupCallback', which is responsible for creating
+     * the DOM element and returning the window reference.
+     *
+     * @param extension The extension definition. Example:
+     *   {
+     *     addon_key: 'my-addon',
+     *     key: 'my-module',
+     *     url: 'https://example.com/my-module',
+     *     options: {
+     *         autoresize: false,
+     *         hostOrigin: 'https://connect-host.example.com/'
+     *     }
+     *   }
+     *
+     * @param initCallback The optional initCallback is called when the bridge between host and iframe is established.
+     **/;
     _proto.create = function create(extension, initCallback, unloadCallback) {
       var extension_id = this.registerExtension(extension, initCallback, unloadCallback);
       var options = extension.options || {};
@@ -946,6 +956,40 @@ var AP = (function () {
     return _extends.apply(this, arguments);
   }
 
+  // @ts-nocheck
+  /**
+   * Extension wide configuration values
+   */
+  var ConfigurationOptions = /*#__PURE__*/function () {
+    function ConfigurationOptions() {
+      this.options = {};
+    }
+    var _proto = ConfigurationOptions.prototype;
+    _proto._flush = function _flush() {
+      this.options = {};
+    };
+    _proto.get = function get(item) {
+      return item ? this.options[item] : this.options;
+    };
+    _proto.set = function set(data, value) {
+      var _this = this;
+      if (!data) {
+        return;
+      }
+      if (value) {
+        var _data;
+        data = (_data = {}, _data[data] = value, _data);
+      }
+      var keys = Object.getOwnPropertyNames(data);
+      keys.forEach(function (key) {
+        _this.options[key] = data[key];
+      }, this);
+    };
+    return ConfigurationOptions;
+  }();
+  var ConfigurationOptions$1 = new ConfigurationOptions();
+
+  // @ts-nocheck
   var _each$1 = util.each,
     document$2 = window.document;
   function $$2(sel, context) {
@@ -1031,15 +1075,16 @@ var AP = (function () {
   $$2.onDomLoad = function (func) {
     var w = window,
       readyState = w.document.readyState;
-    if (readyState === "complete") {
+    if (readyState === 'complete') {
       func.call(w);
     } else {
-      $$2.bind(w, "load", function () {
+      $$2.bind(w, 'load', function () {
         func.call(w);
       });
     }
   };
 
+  // @ts-nocheck
   function getContainer() {
     // Look for these two selectors first... you need these to allow for the auto-shrink to work
     // Otherwise, it'll default to document.body which can't auto-grow or auto-shrink
@@ -1047,38 +1092,7 @@ var AP = (function () {
     return container.length > 0 ? container[0] : document.body;
   }
 
-  /**
-  * Extension wide configuration values
-  */
-  var ConfigurationOptions = /*#__PURE__*/function () {
-    function ConfigurationOptions() {
-      this.options = {};
-    }
-    var _proto = ConfigurationOptions.prototype;
-    _proto._flush = function _flush() {
-      this.options = {};
-    };
-    _proto.get = function get(item) {
-      return item ? this.options[item] : this.options;
-    };
-    _proto.set = function set(data, value) {
-      var _this = this;
-      if (!data) {
-        return;
-      }
-      if (value) {
-        var _data;
-        data = (_data = {}, _data[data] = value, _data);
-      }
-      var keys = Object.getOwnPropertyNames(data);
-      keys.forEach(function (key) {
-        _this.options[key] = data[key];
-      }, this);
-    };
-    return ConfigurationOptions;
-  }();
-  var ConfigurationOptions$1 = new ConfigurationOptions();
-
+  // @ts-nocheck
   var size = function size(width, height, container) {
     var verticalScrollbarWidth = function verticalScrollbarWidth() {
       var sbWidth = window.innerWidth - container.clientWidth;
@@ -1102,7 +1116,7 @@ var AP = (function () {
     if (!container) {
       util.warn('size called before container or body appeared, ignoring');
     }
-    if (widthInPx && typeof w === "string" && w.search('%') !== -1) {
+    if (widthInPx && typeof w === 'string' && w.search('%') !== -1) {
       w = Math.max(container.scrollWidth, container.offsetWidth, container.clientWidth);
     }
     if (height) {
@@ -1136,6 +1150,117 @@ var AP = (function () {
     };
   };
 
+  // @ts-nocheck
+  var AutoResizeAction = /*#__PURE__*/function () {
+    function AutoResizeAction(callback) {
+      this.resizeError = util.throttle(function (msg) {
+        // eslint-disable-next-line no-console
+        console.info(msg);
+      }, 1000);
+      this.dimensionStores = {
+        width: [],
+        height: []
+      };
+      this.callback = callback;
+    }
+    var _proto = AutoResizeAction.prototype;
+    _proto._setVal = function _setVal(val, type, time) {
+      this.dimensionStores[type] = this.dimensionStores[type].filter(function (entry) {
+        return time - entry.setAt < 400;
+      });
+      this.dimensionStores[type].push({
+        val: parseInt(val, 10),
+        setAt: time
+      });
+    };
+    _proto._isFlicker = function _isFlicker(val, type) {
+      return this.dimensionStores[type].length >= 5;
+    };
+    _proto.triggered = function triggered(dimensions) {
+      dimensions = dimensions || size();
+      var now = Date.now();
+      this._setVal(dimensions.w, 'width', now);
+      this._setVal(dimensions.h, 'height', now);
+      var isFlickerWidth = this._isFlicker(dimensions.w, 'width', now);
+      var isFlickerHeight = this._isFlicker(dimensions.h, 'height', now);
+      if (isFlickerWidth) {
+        dimensions.w = '100%';
+        this.resizeError('SIMPLE XDM: auto resize flickering width detected, setting to 100%');
+      }
+      if (isFlickerHeight) {
+        var vals = this.dimensionStores['height'].map(function (x) {
+          return x.val;
+        });
+        dimensions.h = Math.max.apply(null, vals) + 'px';
+        this.resizeError('SIMPLE XDM: auto resize flickering height detected, setting to: ' + dimensions.h);
+      }
+      this.callback(dimensions.w, dimensions.h);
+    };
+    return AutoResizeAction;
+  }();
+
+  // @ts-nocheck
+  var ConsumerOptions = /*#__PURE__*/function () {
+    function ConsumerOptions() {}
+    var _proto = ConsumerOptions.prototype;
+    _proto._elementExists = function _elementExists($el) {
+      return $el && $el.length === 1;
+    };
+    _proto._elementOptions = function _elementOptions($el) {
+      return $el.attr('data-options');
+    };
+    _proto._getConsumerOptions = function _getConsumerOptions() {
+      var options = {},
+        $optionElement = $$2('#ac-iframe-options'),
+        $scriptElement = $$2("script[src*='/atlassian-connect/all']"),
+        $cdnScriptElement = $$2("script[src*='/connect-cdn.atl-paas.net/all']"),
+        $fedrampCdnScriptElement = $$2("script[src*='/connect-alljs-cdn-bifrost.frontend.cdn.atlassian-us-gov-mod.com/assets/all']");
+      if (!this._elementExists($optionElement) || !this._elementOptions($optionElement)) {
+        if (this._elementExists($scriptElement)) {
+          $optionElement = $scriptElement;
+        } else if (this._elementExists($cdnScriptElement)) {
+          $optionElement = $cdnScriptElement;
+        } else if (this._elementExists($fedrampCdnScriptElement)) {
+          $optionElement = $fedrampCdnScriptElement;
+        }
+      }
+      if (this._elementExists($optionElement)) {
+        // get its data-options attribute, if any
+        var optStr = this._elementOptions($optionElement);
+        if (optStr) {
+          // if found, parse the value into kv pairs following the format of a style element
+          optStr.split(';').forEach(function (nvpair) {
+            nvpair = nvpair.trim();
+            if (nvpair) {
+              var nv = nvpair.split(':'),
+                k = nv[0].trim(),
+                v = nv[1].trim();
+              if (k && v != null) {
+                options[k] = v === 'true' || v === 'false' ? v === 'true' : v;
+              }
+            }
+          });
+        }
+      }
+      return options;
+    };
+    _proto._flush = function _flush() {
+      delete this._options;
+    };
+    _proto.get = function get(key) {
+      if (!this._options) {
+        this._options = this._getConsumerOptions();
+      }
+      if (key) {
+        return this._options[key];
+      }
+      return this._options;
+    };
+    return ConsumerOptions;
+  }();
+  var consumerOptions = new ConsumerOptions();
+
+  // @ts-nocheck
   function EventQueue() {
     this.q = [];
     this.add = function (ev) {
@@ -1170,13 +1295,13 @@ var AP = (function () {
     var styleChild = 'position: absolute; left: 0; top: 0;';
     element.resizeSensor.style.cssText = style;
     var expand = document.createElement('div');
-    expand.className = "ac-resize-sensor-expand";
+    expand.className = 'ac-resize-sensor-expand';
     expand.style.cssText = style;
     var expandChild = document.createElement('div');
     expand.appendChild(expandChild);
     expandChild.style.cssText = styleChild;
     var shrink = document.createElement('div');
-    shrink.className = "ac-resize-sensor-shrink";
+    shrink.className = 'ac-resize-sensor-shrink';
     shrink.style.cssText = style;
     var shrinkChild = document.createElement('div');
     shrink.appendChild(shrinkChild);
@@ -1213,7 +1338,10 @@ var AP = (function () {
       }
       reset();
     };
+
+    // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
     expand.addEventListener('scroll', onScroll);
+    // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
     shrink.addEventListener('scroll', onScroll);
     var observerConfig = {
       attributes: true,
@@ -1239,115 +1367,8 @@ var AP = (function () {
     }
   };
 
-  var AutoResizeAction = /*#__PURE__*/function () {
-    function AutoResizeAction(callback) {
-      this.resizeError = util.throttle(function (msg) {
-        console.info(msg);
-      }, 1000);
-      this.dimensionStores = {
-        width: [],
-        height: []
-      };
-      this.callback = callback;
-    }
-    var _proto = AutoResizeAction.prototype;
-    _proto._setVal = function _setVal(val, type, time) {
-      this.dimensionStores[type] = this.dimensionStores[type].filter(function (entry) {
-        return time - entry.setAt < 400;
-      });
-      this.dimensionStores[type].push({
-        val: parseInt(val, 10),
-        setAt: time
-      });
-    };
-    _proto._isFlicker = function _isFlicker(val, type) {
-      return this.dimensionStores[type].length >= 5;
-    };
-    _proto.triggered = function triggered(dimensions) {
-      dimensions = dimensions || size();
-      var now = Date.now();
-      this._setVal(dimensions.w, 'width', now);
-      this._setVal(dimensions.h, 'height', now);
-      var isFlickerWidth = this._isFlicker(dimensions.w, 'width', now);
-      var isFlickerHeight = this._isFlicker(dimensions.h, 'height', now);
-      if (isFlickerWidth) {
-        dimensions.w = "100%";
-        this.resizeError("SIMPLE XDM: auto resize flickering width detected, setting to 100%");
-      }
-      if (isFlickerHeight) {
-        var vals = this.dimensionStores['height'].map(function (x) {
-          return x.val;
-        });
-        dimensions.h = Math.max.apply(null, vals) + 'px';
-        this.resizeError("SIMPLE XDM: auto resize flickering height detected, setting to: " + dimensions.h);
-      }
-      this.callback(dimensions.w, dimensions.h);
-    };
-    return AutoResizeAction;
-  }();
-
-  var ConsumerOptions = /*#__PURE__*/function () {
-    function ConsumerOptions() {}
-    var _proto = ConsumerOptions.prototype;
-    _proto._elementExists = function _elementExists($el) {
-      return $el && $el.length === 1;
-    };
-    _proto._elementOptions = function _elementOptions($el) {
-      return $el.attr("data-options");
-    };
-    _proto._getConsumerOptions = function _getConsumerOptions() {
-      var options = {},
-        $optionElement = $$2("#ac-iframe-options"),
-        $scriptElement = $$2("script[src*='/atlassian-connect/all']"),
-        $cdnScriptElement = $$2("script[src*='/connect-cdn.atl-paas.net/all']"),
-        $fedrampCdnScriptElement = $$2("script[src*='/connect-alljs-cdn-bifrost.frontend.cdn.atlassian-us-gov-mod.com/assets/all']");
-      if (!this._elementExists($optionElement) || !this._elementOptions($optionElement)) {
-        if (this._elementExists($scriptElement)) {
-          $optionElement = $scriptElement;
-        } else if (this._elementExists($cdnScriptElement)) {
-          $optionElement = $cdnScriptElement;
-        } else if (this._elementExists($fedrampCdnScriptElement)) {
-          $optionElement = $fedrampCdnScriptElement;
-        }
-      }
-      if (this._elementExists($optionElement)) {
-        // get its data-options attribute, if any
-        var optStr = this._elementOptions($optionElement);
-        if (optStr) {
-          // if found, parse the value into kv pairs following the format of a style element
-          optStr.split(";").forEach(function (nvpair) {
-            nvpair = nvpair.trim();
-            if (nvpair) {
-              var nv = nvpair.split(":"),
-                k = nv[0].trim(),
-                v = nv[1].trim();
-              if (k && v != null) {
-                options[k] = v === "true" || v === "false" ? v === "true" : v;
-              }
-            }
-          });
-        }
-      }
-      return options;
-    };
-    _proto._flush = function _flush() {
-      delete this._options;
-    };
-    _proto.get = function get(key) {
-      if (!this._options) {
-        this._options = this._getConsumerOptions();
-      }
-      if (key) {
-        return this._options[key];
-      }
-      return this._options;
-    };
-    return ConsumerOptions;
-  }();
-  var consumerOptions = new ConsumerOptions();
-
   var POSSIBLE_MODIFIER_KEYS = ['ctrl', 'shift', 'alt', 'meta'];
-  var AP = /*#__PURE__*/function (_PostMessage) {
+  var AP$1 = /*#__PURE__*/function (_PostMessage) {
     _inheritsLoose(AP, _PostMessage);
     function AP(options, initCheck) {
       var _this;
@@ -1374,7 +1395,7 @@ var AP = (function () {
       _this._eventHandlers = {};
       _this._pendingCallbacks = {};
       _this._keyListeners = [];
-      _this._version = "5.3.195";
+      _this._version = '5.3.195';
       _this._apiTampered = undefined;
       _this._isSubIframe = _this._topHost !== window.parent;
       _this._onConfirmedFns = [];
@@ -1416,6 +1437,7 @@ var AP = (function () {
       $$2(util._bind(_assertThisInitialized(_this), _this._autoResizer));
       _this.container = getContainer;
       _this.size = size;
+      // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
       window.addEventListener('click', function (e) {
         _this._host.postMessage({
           eid: _this._data.extension_id,
@@ -1442,6 +1464,7 @@ var AP = (function () {
       // Asynchronously verify the host frame option with this._top
       var callback = function callback(e) {
         if (e.source === _this2._top && e.data && typeof e.data.hostFrameOffset === 'number') {
+          // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
           window.removeEventListener('message', callback);
           if (_this2._getHostFrame(e.data.hostFrameOffset) !== _this2._topHost) {
             util.error('hostFrameOffset tampering detected, setting host frame to top window');
@@ -1449,6 +1472,7 @@ var AP = (function () {
           }
         }
       };
+      // eslint-disable-next-line @repo/internal/dom-events/no-unsafe-event-listeners
       window.addEventListener('message', callback);
       this._top.postMessage({
         type: 'get_host_offset'
@@ -1498,21 +1522,21 @@ var AP = (function () {
     }
 
     /**
-    * The initialization data is passed in when the iframe is created as its 'name' attribute.
-    * Example:
-    * {
-    *   extension_id: The ID of this iframe as defined by the host
-    *   origin: 'https://example.org'  // The parent's window origin
-    *   api: {
-    *     _globals: { ... },
-    *     messages = {
-    *       clear: {},
-    *       ...
-    *     },
-    *     ...
-    *   }
-    * }
-    **/;
+     * The initialization data is passed in when the iframe is created as its 'name' attribute.
+     * Example:
+     * {
+     *   extension_id: The ID of this iframe as defined by the host
+     *   origin: 'https://example.org'  // The parent's window origin
+     *   api: {
+     *     _globals: { ... },
+     *     messages = {
+     *       clear: {},
+     *       ...
+     *     },
+     *     ...
+     *   }
+     * }
+     **/;
     _proto._parseInitData = function _parseInitData(data) {
       try {
         return JSON.parse(data || window.name);
@@ -1552,7 +1576,7 @@ var AP = (function () {
     _proto._setupAPIWithoutRequire = function _setupAPIWithoutRequire(api) {
       var _this5 = this;
       Object.getOwnPropertyNames(api).forEach(function (moduleName) {
-        if (typeof _this5[moduleName] !== "undefined") {
+        if (typeof _this5[moduleName] !== 'undefined') {
           throw new Error('XDM module: ' + moduleName + ' will collide with existing variable');
         }
         _this5[moduleName] = _this5._createModule(moduleName, api[moduleName]);
@@ -1585,6 +1609,7 @@ var AP = (function () {
       return Cls;
     };
     _proto._createMethodHandler = function _createMethodHandler(methodData) {
+      // eslint-disable-next-line @typescript-eslint/no-this-alias
       var that = this;
       return function () {
         var args = util.argumentsToArray(arguments);
@@ -1658,7 +1683,7 @@ var AP = (function () {
           // Promise methods always return error result as first arg
           // If a promise method is invoked using callbacks, strip first arg.
           if (pendingCallback.useCallback && pendingCallback.isPromiseMethod) {
-            data.args.shift();
+            data.shift();
           }
           pendingCallback.apply(window, data.args);
         } catch (e) {
@@ -1724,7 +1749,7 @@ var AP = (function () {
     _proto._keyListenerId = function _keyListenerId(keycode, modifiers) {
       var keyListenerId = keycode;
       if (modifiers) {
-        if (typeof modifiers === "string") {
+        if (typeof modifiers === 'string') {
           modifiers = [modifiers];
         }
         modifiers.sort();
@@ -1736,10 +1761,10 @@ var AP = (function () {
     };
     _proto._handleKeyListen = function _handleKeyListen(postMessageEvent) {
       var keyListenerId = this._keyListenerId(postMessageEvent.data.keycode, postMessageEvent.data.modifiers);
-      if (postMessageEvent.data.action === "remove") {
+      if (postMessageEvent.data.action === 'remove') {
         var index = this._keyListeners.indexOf(keyListenerId);
         this._keyListeners.splice(index, 1);
-      } else if (postMessageEvent.data.action === "add") {
+      } else if (postMessageEvent.data.action === 'add') {
         // only bind onKeyDown once a key is registered.
         this._bindKeyDown();
         this._keyListeners.push(keyListenerId);
@@ -1771,13 +1796,13 @@ var AP = (function () {
       }, origin || '*');
       this._initCheck && this._data.options.globalOptions.check_init && setTimeout(function () {
         if (!_this6._initReceived) {
-          throw new Error("Initialization message not received");
+          throw new Error('Initialization message not received');
         }
       }, this._initTimeout);
     };
     _proto.broadcast = function broadcast(event, evnt) {
       if (!util.isString(event)) {
-        throw new Error("Event type must be string");
+        throw new Error('Event type must be string');
       }
       this._host.postMessage({
         eid: this._data.extension_id,
@@ -1795,7 +1820,7 @@ var AP = (function () {
       callback.apply(window, args);
     };
     _proto.register = function register(handlers) {
-      if (typeof handlers === "object") {
+      if (typeof handlers === 'object') {
         this._eventHandlers = _extends({}, this._eventHandlers, handlers) || {};
         this._host.postMessage({
           eid: this._data.extension_id,
@@ -1806,7 +1831,7 @@ var AP = (function () {
     };
     _proto.registerAny = function registerAny(handlers) {
       this.register({
-        '_any': handlers
+        _any: handlers
       });
     };
     _proto._initResize = function _initResize() {
@@ -1828,7 +1853,7 @@ var AP = (function () {
       _this.parentTargets = {
         _globals: {}
       };
-      var plugin = new AP(undefined, initCheck);
+      var plugin = new AP$1(undefined, initCheck);
       // export options from plugin to host.
       Object.getOwnPropertyNames(plugin).forEach(function (prop) {
         if (['_hostModules', '_globals'].indexOf(prop) === -1 && this[prop] === undefined) {
@@ -1880,7 +1905,8 @@ var AP = (function () {
     return Combined;
   }(Connect);
 
-  var combined = new Combined();
+  // @ts-nocheck
+  var AP = new Combined();
 
   function deprecate (fn, name, alternate, sinceVersion) {
     var called = false;
@@ -1888,8 +1914,8 @@ var AP = (function () {
       if (!called && typeof console !== 'undefined' && console.warn) {
         called = true;
         console.warn("DEPRECATED API - " + name + " has been deprecated " + (sinceVersion ? "since ACJS " + sinceVersion : 'in ACJS') + (" and will be removed in a future release. " + (alternate ? "Use " + alternate + " instead." : 'No alternative will be provided.')));
-        if (combined._analytics) {
-          combined._analytics.trackDeprecatedMethodUsed(name);
+        if (AP._analytics) {
+          AP._analytics.trackDeprecatedMethodUsed(name);
         }
       }
       return fn.apply(void 0, arguments);
@@ -2371,9 +2397,9 @@ var AP = (function () {
 
   var customButtonIncrement = 1;
   var getCustomData = deprecate(function () {
-    return combined._data.options.customData;
+    return AP._data.options.customData;
   }, 'AP.dialog.customData', 'AP.dialog.getCustomData()', '5.0');
-  if (combined._hostModules && combined._hostModules.dialog) {
+  if (AP._hostModules && AP._hostModules.dialog) {
     /**
      * Returns the custom data Object passed to the dialog at creation.
      * @noDemo
@@ -2386,15 +2412,15 @@ var AP = (function () {
      *
      * @return {Object} Data Object passed to the dialog on creation.
      */
-    Object.defineProperty(combined._hostModules.dialog, 'customData', {
+    Object.defineProperty(AP._hostModules.dialog, 'customData', {
       get: getCustomData
     });
-    Object.defineProperty(combined.dialog, 'customData', {
+    Object.defineProperty(AP.dialog, 'customData', {
       get: getCustomData
     });
-    combined.dialog._disableCloseOnSubmit = false;
-    combined.dialog.disableCloseOnSubmit = function () {
-      combined.dialog._disableCloseOnSubmit = true;
+    AP.dialog._disableCloseOnSubmit = false;
+    AP.dialog.disableCloseOnSubmit = function () {
+      AP.dialog._disableCloseOnSubmit = true;
     };
   }
   var dialogHandlers = {};
@@ -2433,13 +2459,13 @@ var AP = (function () {
     }
 
     // if the submit button has been set to not close on click
-    if (name === 'submit' && combined.dialog._disableCloseOnSubmit) {
+    if (name === 'submit' && AP.dialog._disableCloseOnSubmit) {
       shouldClose = false;
     }
     try {
       if (handlers) {
         if (args && args.button && args.button.name) {
-          context = combined.dialog.getButton(args.button.name);
+          context = AP.dialog.getButton(args.button.name);
         }
         shouldClose = handlers.reduce(function (result, cb) {
           return cb.call(context, args) && result;
@@ -2454,7 +2480,7 @@ var AP = (function () {
       }
     }
     if (shouldClose) {
-      combined.dialog.close();
+      AP.dialog.close();
     }
   }
   function registerHandler(event, callback) {
@@ -2465,9 +2491,9 @@ var AP = (function () {
       dialogHandlers[event].push(callback);
     }
   }
-  if (combined.dialog && combined.dialog.create) {
-    var original_dialogCreate = combined.dialog.create.prototype.constructor.bind({});
-    combined.dialog.create = combined._hostModules.dialog.create = function () {
+  if (AP.dialog && AP.dialog.create) {
+    var original_dialogCreate = AP.dialog.create.prototype.constructor.bind({});
+    AP.dialog.create = AP._hostModules.dialog.create = function () {
       var dialog = original_dialogCreate.apply(void 0, arguments);
       /**
        * Allows the add-on to register a callback function for the given event. The listener is only called once and must be re-registered if needed.
@@ -2485,9 +2511,9 @@ var AP = (function () {
       return dialog;
     };
   }
-  if (combined.dialog && combined.dialog.getButton) {
-    var original_dialogGetButton = combined.dialog.getButton.prototype.constructor.bind({});
-    combined.dialog.getButton = combined._hostModules.dialog.getButton = function (name) {
+  if (AP.dialog && AP.dialog.getButton) {
+    var original_dialogGetButton = AP.dialog.getButton.prototype.constructor.bind({});
+    AP.dialog.getButton = AP._hostModules.dialog.getButton = function (name) {
       try {
         var button = original_dialogGetButton(name);
         /**
@@ -2512,9 +2538,9 @@ var AP = (function () {
       }
     };
   }
-  if (combined.dialog && combined.dialog.createButton) {
-    var original_dialogCreateButton = combined.dialog.createButton.prototype.constructor.bind({});
-    combined.dialog.createButton = combined._hostModules.dialog.createButton = function (options) {
+  if (AP.dialog && AP.dialog.createButton) {
+    var original_dialogCreateButton = AP.dialog.createButton.prototype.constructor.bind({});
+    AP.dialog.createButton = AP._hostModules.dialog.createButton = function (options) {
       var buttonProperties = {};
       if (typeof options !== 'object') {
         buttonProperties.text = options;
@@ -2526,7 +2552,7 @@ var AP = (function () {
         buttonProperties.identifier = 'user.button.' + customButtonIncrement++;
       }
       original_dialogCreateButton(buttonProperties);
-      return combined.dialog.getButton(buttonProperties.identifier);
+      return AP.dialog.getButton(buttonProperties.identifier);
     };
   }
 
@@ -2539,11 +2565,11 @@ var AP = (function () {
    * @param {String} buttonName - button either "cancel" or "submit"
    * @param {Function} listener - callback function invoked when the requested button is pressed
    */
-  if (combined.dialog) {
-    combined.dialog.onDialogMessage = combined._hostModules.dialog.onDialogMessage = deprecate(registerHandler, 'AP.dialog.onDialogMessage()', 'AP.events.on("dialog.message", callback)', '5.0');
+  if (AP.dialog) {
+    AP.dialog.onDialogMessage = AP._hostModules.dialog.onDialogMessage = deprecate(registerHandler, 'AP.dialog.onDialogMessage()', 'AP.events.on("dialog.message", callback)', '5.0');
   }
-  if (!combined.Dialog) {
-    combined.Dialog = combined._hostModules.Dialog = combined.dialog;
+  if (!AP.Dialog) {
+    AP.Dialog = AP._hostModules.Dialog = AP.dialog;
   }
 
   var modules = {};
@@ -2606,12 +2632,12 @@ var AP = (function () {
   }
   function getFromHostModules(name) {
     var module;
-    if (combined._hostModules) {
-      if (combined._hostModules[name]) {
-        module = combined._hostModules[name];
+    if (AP._hostModules) {
+      if (AP._hostModules[name]) {
+        module = AP._hostModules[name];
       }
-      if (combined._hostModules._globals && combined._hostModules._globals[name]) {
-        module = combined._hostModules._globals[name];
+      if (AP._hostModules._globals && AP._hostModules._globals[name]) {
+        module = AP._hostModules._globals[name];
       }
       if (module) {
         return {
@@ -10873,7 +10899,7 @@ var AP = (function () {
       return regenerator.wrap(function _callee3$(_context3) {
         while (1) switch (_context3.prev = _context3.next) {
           case 0:
-            if (!(combined._data.options.moduleType !== 'dynamicContentMacros')) {
+            if (!(AP._data.options.moduleType !== 'dynamicContentMacros')) {
               _context3.next = 2;
               break;
             }
@@ -11061,10 +11087,10 @@ var AP = (function () {
       }))();
     },
     initializeThemeListeners: function initializeThemeListeners() {
-      if (!combined.theming) {
+      if (!AP.theming) {
         return;
       }
-      combined.register({
+      AP.register({
         theme_initialized: Theming.onThemeInitialized,
         theme_changed: Theming.onThemeChanged
       });
@@ -11328,8 +11354,8 @@ var AP = (function () {
   }
   function sendMetrics() {
     var metrics = getMetrics();
-    if (combined._analytics && combined._analytics.trackIframePerformanceMetrics) {
-      combined._analytics.trackIframePerformanceMetrics(metrics);
+    if (AP._analytics && AP._analytics.trackIframePerformanceMetrics) {
+      AP._analytics.trackIframePerformanceMetrics(metrics);
     }
   }
   function setupWebVitals(timeout) {
@@ -11337,8 +11363,8 @@ var AP = (function () {
     var collectMetrics = function collectMetrics(source) {
       if (Object.keys(metrics).length > 0) {
         console.log("[web-vitals] Sending metrics triggered by: " + source, metrics);
-        if (combined._analytics && combined._analytics.trackWebVitals) {
-          combined._analytics.trackWebVitals(metrics);
+        if (AP._analytics && AP._analytics.trackWebVitals) {
+          AP._analytics.trackWebVitals(metrics);
           metrics = {};
         }
       }
@@ -11404,15 +11430,15 @@ var AP = (function () {
     setBooleanResolver(flagResolver);
   }
 
-  combined._hostModules._dollar = $$1;
-  combined._hostModules['inline-dialog'] = combined._hostModules.inlineDialog;
+  AP._hostModules._dollar = $$1;
+  AP._hostModules['inline-dialog'] = AP._hostModules.inlineDialog;
   if (consumerOptions.get('sizeToParent') === true) {
-    combined.env && combined.env.sizeToParent(consumerOptions.get('hideFooter') === true);
+    AP.env && AP.env.sizeToParent(consumerOptions.get('hideFooter') === true);
   } else {
-    combined.env && combined.env.hideFooter(consumerOptions.get('hideFooter') === true);
+    AP.env && AP.env.hideFooter(consumerOptions.get('hideFooter') === true);
   }
   if (consumerOptions.get('base') === true) {
-    combined.env && combined.env.getLocation(function (loc) {
+    AP.env && AP.env.getLocation(function (loc) {
       $$1('head').append({
         tag: 'base',
         href: loc,
@@ -11421,18 +11447,18 @@ var AP = (function () {
     });
   }
   $$1.each(EventsInstance.methods, function (i, method) {
-    if (combined._hostModules && combined._hostModules.events) {
-      combined._hostModules.events[method] = combined.events[method] = EventsInstance[method].bind(EventsInstance);
-      combined._hostModules.events[method + 'Public'] = combined.events[method + 'Public'] = PublicEventsInstance[method].bind(PublicEventsInstance);
+    if (AP._hostModules && AP._hostModules.events) {
+      AP._hostModules.events[method] = AP.events[method] = EventsInstance[method].bind(EventsInstance);
+      AP._hostModules.events[method + 'Public'] = AP.events[method + 'Public'] = PublicEventsInstance[method].bind(PublicEventsInstance);
     }
   });
-  combined.define = deprecate(function () {
+  AP.define = deprecate(function () {
     return AMD.define.apply(AMD, arguments);
   }, 'AP.define()', null, '5.0');
-  combined.require = deprecate(function () {
+  AP.require = deprecate(function () {
     return AMD.require.apply(AMD, arguments);
   }, 'AP.require()', null, '5.0');
-  var margin = combined._data.options.isDialog ? '10px 10px 0 10px' : '0';
+  var margin = AP._data.options.isDialog ? '10px 10px 0 10px' : '0';
   if (consumerOptions.get('margin') !== false) {
     var setBodyMargin = function setBodyMargin() {
       if (document.body) {
@@ -11443,12 +11469,12 @@ var AP = (function () {
     window.addEventListener('DOMContentLoaded', setBodyMargin); // If it doesn't exist now (likely) we can set it later
   }
 
-  combined.Meta = {
+  AP.Meta = {
     get: Meta.getMeta
   };
-  combined.meta = Meta.getMeta;
-  combined.localUrl = Meta.localUrl;
-  combined._hostModules._util = combined._util = {
+  AP.meta = Meta.getMeta;
+  AP.localUrl = Meta.localUrl;
+  AP._hostModules._util = AP._util = {
     each: _util.each,
     log: _util.log,
     decodeQueryComponent: _util.decodeQueryComponent,
@@ -11460,8 +11486,8 @@ var AP = (function () {
     isFunction: _util.isFunction,
     handleError: _util.handleError
   };
-  if (combined.defineModule) {
-    combined.defineModule('env', {
+  if (AP.defineModule) {
+    AP.defineModule('env', {
       resize: function resize(w, h, callback) {
         var iframe = document.getElementById(callback._context.extension_id);
         iframe.style.width = w + (typeof w === 'number' ? 'px' : '');
@@ -11469,8 +11495,8 @@ var AP = (function () {
       }
     });
   }
-  if (combined._data && combined._data.origin) {
-    combined.registerAny(function (data, callback) {
+  if (AP._data && AP._data.origin) {
+    AP.registerAny(function (data, callback) {
       // dialog.close event doesn't have event data
       if (data && data.event && data.sender) {
         PublicEventsInstance._anyListener(data, callback);
@@ -11491,11 +11517,11 @@ var AP = (function () {
   // Reads platform feature flags from the parent and sets them as global variables.
   setBooleanFeatureFlagResolver(function (flagName) {
     var _AP$_data$options$pla;
-    return ((_AP$_data$options$pla = combined._data.options.platformFeatureFlags) == null ? void 0 : _AP$_data$options$pla[flagName]) || false;
+    return ((_AP$_data$options$pla = AP._data.options.platformFeatureFlags) == null ? void 0 : _AP$_data$options$pla[flagName]) || false;
   });
 
   // gets the global options from the parent iframe (if present) so they can propagate to future sub-iframes.
-  ExtensionConfigurationOptionsStore$1.set(combined._data.options.globalOptions);
+  ExtensionConfigurationOptionsStore$1.set(AP._data.options.globalOptions);
   if (document.readyState === 'complete') {
     if (typeof window.requestIdleCallback === 'function') {
       window.requestIdleCallback(analytics.sendMetrics, {
@@ -13630,6 +13656,6 @@ var AP = (function () {
     loadAndAppendCustomThemeCss: loadAndAppendCustomThemeCss
   });
 
-  return combined;
+  return AP;
 
 })();

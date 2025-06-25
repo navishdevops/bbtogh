@@ -1,4 +1,4 @@
-import AP from 'simple-xdm/combined';
+import AP from '@atlaskit/simple-xdm/dist/es2019/combined';
 import { setGlobalTheme } from '@atlaskit/tokens';
 import { getBooleanFeatureFlagIframe } from './featureFlag';
 

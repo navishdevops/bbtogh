@@ -1,4 +1,4 @@
-import simpleXDM from 'simple-xdm/host';
+import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 import { fg } from '@atlaskit/platform-feature-flags';
 
