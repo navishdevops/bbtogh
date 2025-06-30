@@ -82,7 +82,7 @@
     "yargs": "6.3.0"
   },
   "dependencies": {
-    "@atlaskit/simple-xdm": "^1.0.3",
+    "@atlaskit/simple-xdm": "^1.0.4",
     "@atlaskit/feature-gate-js-client": "4.23.4",
     "@atlaskit/platform-feature-flags": "1.0.0",
     "@atlaskit/tokens": "4.2.0",
