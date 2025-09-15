@@ -1,6 +1,7 @@
 import EventDispatcher from './event_dispatcher';
 import $ from '../dollar';
 import observe from '../utils/observe';
+import JwtUtils from '../utils/jwt';
 
 /**
  * Timings beyond 20 seconds (connect's load timeout) will be clipped to an X.
@@ -45,7 +46,11 @@ const ALLOWLISTED_METHODS = [
 
 class AnalyticsDispatcher {
 
+  static IFRAME_CLICK_THROTTLE_MS = 60 * 60 * 1000; // 1 hour
+
+
   constructor() {
+    this._iframeClickThrottleCache = new Map();
     this._addons = {};
     this._sampleLoadEvent = new Map();
     this._sampleWebVitalsEvent = new Map();
@@ -126,6 +131,51 @@ class AnalyticsDispatcher {
 
   _time() {
     return window.performance && window.performance.now ? window.performance.now() : new Date().getTime();
+  }
+
+  _nowMs() {
+    return Date.now();
+  }
+
+  _parseUserTenantFromJwt(contextJwt) {
+    try {
+      if (!contextJwt) return {};
+      const claims = JwtUtils.parseJwtClaims(contextJwt);
+      // Commonly available claims in ACJS context JWTs
+      const userId = claims.sub || claims.contextUserId || claims.userId || claims['user_id'];
+      // cloudId/tenantId can be under aud or tenant or context.organizationId depending on issuer
+      const tenantId = claims['tenantId'] || claims['cloudId'] || claims['cloud_id'] || (Array.isArray(claims.aud) ? claims.aud[0] : claims.aud);
+      return { userId, tenantId };
+    } catch (e) {
+      return {};
+    }
+  }
+
+  _buildThrottleKey(data) {
+    const { userId, tenantId } = this._parseUserTenantFromJwt(data.contextJwt);
+    // Scope by appId as requested
+    const appId = data.addonKey || data.appId;
+    const fallbackKey = `${appId}|${tenantId || 'no-tenant'}|browser`;
+    if (!userId || !tenantId) {
+      return fallbackKey;
+    }
+    return `${appId}|${tenantId}|${userId}`;
+  }
+
+  _isIframeClickThrottled(data) {
+    try {
+      const key = this._buildThrottleKey(data);
+      const last = this._iframeClickThrottleCache.get(key);
+      const now = this._nowMs();
+      if (last && (now - last) < AnalyticsDispatcher.IFRAME_CLICK_THROTTLE_MS) {
+        return true;
+      }
+      this._iframeClickThrottleCache.set(key, now);
+      return false;
+    } catch (e) {
+      // On any error, don't throttle
+      return false;
+    }
   }
 
   trackLoadingStarted(extension) {
@@ -443,8 +493,13 @@ class AnalyticsDispatcher {
 
   /**
    * Tracks when a Connect iframe is clicked
+   * Throttle to once per hour per (userId, tenantId) combination (scoped to appId),
+   * falling back to per-tenant per-browser when userId cannot be resolved.
    */
   trackGasV3IframeClicked(data) {
+    if (this._isIframeClickThrottled(data)) {
+      return;
+    }
     this._trackAndForwardGasV3('ui', {
       action: 'iframeClicked',
       actionSubject: 'connectAddon',

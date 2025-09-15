@@ -13,6 +13,7 @@ import host from './modules/host';
 import theming from './modules/theming';
 import page from './modules/page';
 import HostApi from './host-api';
+import JwtUtils from './utils/jwt';
 import './components/inline_dialog_webitem';
 import './components/dialog_webitem';
 import './components/dialog_extension';
@@ -97,6 +98,7 @@ DomEventActions.registerClickHandler(function (iframe, data) {
     moduleType: iframeInfoOptions.moduleType,
     addonKey: data.addon_key,
     baseUrl: iframeInfoOptions.origin,
+    contextJwt: iframeInfoOptions.contextJwt
   };
   AnalyticsAction.trackIframeClick(analyticsData);
 });
