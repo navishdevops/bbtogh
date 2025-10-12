@@ -21,7 +21,7 @@ pipelines:
               - git remote set-url origin https://x-token-auth:${TOKEN}@bitbucket.org/${BITBUCKET_REPO_OWNER}/${BITBUCKET_REPO_SLUG}.git
               - git config user.email "${BUILDBOT_EMAIL}"
               - git config user.name "${BUILDBOT_NAME}"
-              - git add . && git commit -m "$PACKAGE_VERSION release [skip ci]" && git push origin master
+              - git add package.json package-lock.json dist/ && git commit -m "$PACKAGE_VERSION release [skip ci]" && git push origin master
 
     default:
         - step:
