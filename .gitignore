@@ -19,5 +19,3 @@ test/test-reports
 /coverage
 .yalc
 yalc.lock
-.envrc
-.netrc
