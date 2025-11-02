@@ -9886,7 +9886,7 @@
     return resolveBooleanFlag(name);
   }
 
-  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons', 'acjs_new_font'];
+  var allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
   function isPlatformAllowedFeatureFlag(flagName) {
     return allowedPlatformFeatureFlags.includes(flagName);
   }

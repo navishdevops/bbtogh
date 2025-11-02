@@ -2,10 +2,7 @@ import simpleXDM from '@atlaskit/simple-xdm/dist/es2019/host';
 import getBooleanFeatureFlag from '../utils/feature-flag';
 import { fg } from '@atlaskit/platform-feature-flags';
 
-const allowedPlatformFeatureFlags = [
-  'platform-visual-refresh-icons',
-  'acjs_new_font'
-]
+const allowedPlatformFeatureFlags = ['platform-visual-refresh-icons'];
 
 function isPlatformAllowedFeatureFlag(flagName) {
   return allowedPlatformFeatureFlags.includes(flagName);
