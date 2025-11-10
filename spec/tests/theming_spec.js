@@ -13,6 +13,7 @@ const lightTheme = {
   light: 'light',
   spacing: 'spacing',
   colorMode: 'light',
+  typography: 'typography',
 };
 
 const darkTheme = {
@@ -20,6 +21,7 @@ const darkTheme = {
   light: 'light',
   spacing: 'spacing',
   colorMode: 'dark',
+  typography: 'typography',
 };
 
 function getFakeCallback(extensionId) {
@@ -241,7 +243,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light spacing:spacing'
+        'dark:dark light:light spacing:spacing typography:typography'
       );
       expect(document.documentElement.getAttribute('data-color-mode')).toBe(
         'light'
@@ -255,7 +257,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light spacing:spacing'
+        'dark:dark light:light spacing:spacing typography:typography'
       );
       expect(document.documentElement.getAttribute('data-color-mode')).toBe(
         'light'
@@ -266,7 +268,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeChanged({ newTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light spacing:spacing'
+        'dark:dark light:light spacing:spacing typography:typography'
       );
       expect(document.documentElement.getAttribute('data-color-mode')).toBe(
         'dark'
@@ -280,7 +282,7 @@ describe('theming module', () => {
       await ThemingPlugin.onThemeInitialized({ initialTheme });
 
       expect(document.documentElement.dataset.theme).toBe(
-        'dark:dark light:light spacing:spacing'
+        'dark:dark light:light spacing:spacing typography:typography'
       );
       expect(document.documentElement.getAttribute('data-color-mode')).toBe(
         'light'
@@ -329,7 +331,7 @@ describe('theming module', () => {
         await ThemingPlugin.onThemeInitialized({ initialTheme, forceNoCleanup: true });
 
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'
@@ -347,7 +349,7 @@ describe('theming module', () => {
         });
 
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'
@@ -358,7 +360,7 @@ describe('theming module', () => {
         await ThemingPlugin.onThemeChanged({ newTheme });
 
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'
@@ -381,7 +383,7 @@ describe('theming module', () => {
           document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'
@@ -402,7 +404,7 @@ describe('theming module', () => {
           document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'
@@ -419,7 +421,7 @@ describe('theming module', () => {
           document.querySelectorAll('link[data-theme="dark"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'dark'
@@ -440,7 +442,7 @@ describe('theming module', () => {
           document.querySelectorAll('link[data-theme="light"]').length
         ).toEqual(1);
         expect(document.documentElement.dataset.theme).toBe(
-          'dark:dark light:light spacing:spacing'
+          'dark:dark light:light spacing:spacing typography:typography'
         );
         expect(document.documentElement.getAttribute('data-color-mode')).toBe(
           'light'

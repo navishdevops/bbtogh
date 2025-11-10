@@ -60,6 +60,7 @@ html[data-color-mode="dark"][data-theme~="dark:legacy-light"] {
   --ds-icon-success: #00875A;
   --ds-icon-discovery: #8777D9;
   --ds-icon-information: #0747A6;
+  --ds-icon-subtlest: #6B778C;
   --ds-icon-subtle: #6B778C;
   --ds-border: #091e4221;
   --ds-border-accent-lime: #6A9A23;
