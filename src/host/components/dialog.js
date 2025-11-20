@@ -289,6 +289,10 @@ class Dialog {
       });
       if (ext.length === 0) {
         const dialogs = $('.' + DIALOG_CLASS).toArray();
+        if (dialogs.length === 0) {
+          return;
+        }
+
         $dialog = AJS.dialog2(dialogs[0]).$el;
       } else {
         $dialog = ext[0].$el;
