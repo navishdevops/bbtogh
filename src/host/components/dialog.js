@@ -278,10 +278,31 @@ class Dialog {
   }
 
   renderErrorState(extension) {
-    const $dialog = this.getByExtension({
-      addon_key: extension.addon_key,
-      key: extension.key,
-    })[0].$el;
+    let $dialog;
+
+    if (
+      HostApi.getBooleanFeatureFlag('acjs-iframe-allowlist-dialog-flexibility')
+    ) {
+      const ext = this.getByExtension({
+        addon_key: extension.addon_key,
+        key: extension.key,
+      });
+      if (ext.length === 0) {
+        const dialogs = $('.' + DIALOG_CLASS).toArray();
+        $dialog = AJS.dialog2(dialogs[0]).$el;
+      } else {
+        $dialog = ext[0].$el;
+      }
+
+      if (!$dialog) {
+        return null;
+      }
+    } else {
+      $dialog = this.getByExtension({
+        addon_key: extension.addon_key,
+        key: extension.key,
+      })[0].$el;
+    }
 
     // Fullscreen dialogs already render a close button in the header
     if ($dialog.hasClass('aui-dialog2-fullscreen')) {

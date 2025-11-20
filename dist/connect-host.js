@@ -11287,10 +11287,27 @@
       return $dialog;
     };
     _proto.renderErrorState = function renderErrorState(extension) {
-      var $dialog = this.getByExtension({
-        addon_key: extension.addon_key,
-        key: extension.key
-      })[0].$el;
+      var $dialog;
+      if (HostApi$1.getBooleanFeatureFlag('acjs-iframe-allowlist-dialog-flexibility')) {
+        var ext = this.getByExtension({
+          addon_key: extension.addon_key,
+          key: extension.key
+        });
+        if (ext.length === 0) {
+          var dialogs = $('.' + DIALOG_CLASS).toArray();
+          $dialog = AJS.dialog2(dialogs[0]).$el;
+        } else {
+          $dialog = ext[0].$el;
+        }
+        if (!$dialog) {
+          return null;
+        }
+      } else {
+        $dialog = this.getByExtension({
+          addon_key: extension.addon_key,
+          key: extension.key
+        })[0].$el;
+      }
 
       // Fullscreen dialogs already render a close button in the header
       if ($dialog.hasClass('aui-dialog2-fullscreen')) {
@@ -13257,7 +13274,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'dark', 'dark-future', 'dark-increased-contrast', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
@@ -13292,9 +13309,7 @@
    * ```
    */
   var themeStringToObject = function themeStringToObject(themeState) {
-    return themeState.split(' ')
-    // @ts-ignore - TS1501 TypeScript 5.9.2 upgrade
-    .map(function (theme) {
+    return themeState.split(' ').map(function (theme) {
       return theme.split(/:([^]*)/);
     }).reduce(function (themeObject, _ref) {
       var _ref2 = _slicedToArray(_ref, 2),
