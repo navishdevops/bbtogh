@@ -11287,10 +11287,30 @@
       return $dialog;
     };
     _proto.renderErrorState = function renderErrorState(extension) {
-      var $dialog = this.getByExtension({
-        addon_key: extension.addon_key,
-        key: extension.key
-      })[0].$el;
+      var $dialog;
+      if (HostApi$1.getBooleanFeatureFlag('acjs-iframe-allowlist-dialog-flexibility')) {
+        var ext = this.getByExtension({
+          addon_key: extension.addon_key,
+          key: extension.key
+        });
+        if (ext.length === 0) {
+          var dialogs = $('.' + DIALOG_CLASS).toArray();
+          if (dialogs.length === 0) {
+            return;
+          }
+          $dialog = AJS.dialog2(dialogs[0]).$el;
+        } else {
+          $dialog = ext[0].$el;
+        }
+        if (!$dialog) {
+          return;
+        }
+      } else {
+        $dialog = this.getByExtension({
+          addon_key: extension.addon_key,
+          key: extension.key
+        })[0].$el;
+      }
 
       // Fullscreen dialogs already render a close button in the header
       if ($dialog.hasClass('aui-dialog2-fullscreen')) {
