@@ -13274,7 +13274,7 @@
    *
    * These ids must be kebab case
    */
-  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'light-brand-refresh', 'dark', 'dark-future', 'dark-increased-contrast', 'dark-brand-refresh', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
+  var themeIds = ['light-increased-contrast', 'light', 'light-future', 'dark', 'dark-future', 'dark-increased-contrast', 'legacy-light', 'legacy-dark', 'spacing', 'shape', 'typography', 'typography-adg3', 'typography-modernized', 'typography-refreshed'];
 
   var THEME_DATA_ATTRIBUTE = 'data-theme';
   var COLOR_MODE_ATTRIBUTE = 'data-color-mode';
@@ -13309,7 +13309,9 @@
    * ```
    */
   var themeStringToObject = function themeStringToObject(themeState) {
-    return themeState.split(' ').map(function (theme) {
+    return themeState.split(' ')
+    // @ts-ignore - TS1501 TypeScript 5.9.2 upgrade
+    .map(function (theme) {
       return theme.split(/:([^]*)/);
     }).reduce(function (themeObject, _ref) {
       var _ref2 = _slicedToArray(_ref, 2),
