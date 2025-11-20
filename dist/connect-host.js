@@ -11300,7 +11300,7 @@
           $dialog = ext[0].$el;
         }
         if (!$dialog) {
-          return null;
+          return;
         }
       } else {
         $dialog = this.getByExtension({

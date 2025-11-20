@@ -295,7 +295,7 @@ class Dialog {
       }
 
       if (!$dialog) {
-        return null;
+        return;
       }
     } else {
       $dialog = this.getByExtension({
