@@ -39,7 +39,7 @@
     "@rollup/plugin-replace": "^5.0.5",
     "@types/jasmine": "^2.5.54",
     "@types/jquery": "^3.5.29",
-    "babel-loader": "8.0.6",
+    "babel-loader": "8.4.1",
     "babel-plugin-istanbul": "^6.1.1",
     "babel-plugin-transform-inline-environment-variables": "^0.4.4",
     "bundlesize": "^1.0.0-beta.2",
