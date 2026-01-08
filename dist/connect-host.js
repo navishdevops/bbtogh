@@ -13881,7 +13881,7 @@
    * Add version
    */
   if (!window._AP.version) {
-    window._AP.version = '5.3.206';
+    window._AP.version = '5.3.207';
   }
   simpleXDM.defineModule('messages', messages);
   simpleXDM.defineModule('flag', flag);
