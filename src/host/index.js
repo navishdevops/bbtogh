@@ -79,6 +79,19 @@ simpleXDM.registerRequestNotifier(function (data) {
   }
 });
 
+simpleXDM.registerInitTimeoutNotifier(function (data) {
+  const registeredExtension = simpleXDM.getExtensions(
+    (ext) => ext.extension_id === data.extension_id
+  )[0];
+  if (registeredExtension) {
+    const extension = registeredExtension.extension;
+    EventDispatcher.dispatch('iframe-init-timeout', {
+      extension_id: data.extension_id,
+      extension: extension
+    });
+  }
+});
+
 function onDocumentReady() {
   observeIframeRemoval();
 }

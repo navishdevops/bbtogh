@@ -386,6 +386,26 @@ class AnalyticsDispatcher {
     });
   }
 
+  trackGasV3InitTimeout (extension) {
+    if (!this._shouldSampleLoadEvent(extension)) {
+      return;
+    }
+    this._trackGasV3('operational', {
+      action: 'iframeInitTimeout',
+      actionSubject: 'connectAddon',
+      actionSubjectId: extension['addon_key'],
+      attributes: {
+        moduleType: this._getModuleType(extension),
+        iframeIsCacheable: this._isCacheable(extension),
+        moduleKey: extension.key,
+        moduleLocation: this._getModuleLocation(extension),
+        pearApp: this._getPearApp(extension),
+        connectedStatus: typeof window.navigator.onLine === 'boolean' ? window.navigator.onLine.toString() : 'not-supported'
+      },
+      source: extension.addon_key
+    });
+  }
+
   /**
    * @param {WebItemInvokedEventData} data
    */
@@ -519,7 +539,11 @@ EventDispatcher.register('analytics-legacy-dialog-opened', function (data) {
 
 EventDispatcher.register('analytics-track-iframe-clicked', function (data) {
   analytics.trackGasV3IframeClicked(data);
-})
+});
+
+EventDispatcher.register('iframe-init-timeout', function (data) {
+  analytics.trackGasV3InitTimeout(data.extension);
+});
 
 
 
