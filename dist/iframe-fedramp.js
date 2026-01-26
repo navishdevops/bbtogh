@@ -11050,8 +11050,8 @@ var AP = (function () {
             return _context5.abrupt("return");
           case 4:
             fontRoot = 'https://ds-cdn.prod-east.frontend.public.atl-paas.net';
-            woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v3/AtlassianSans-latin.woff2";
-            cssUrl = fontRoot + "/assets/font-rules/v5/atlassian-fonts.css";
+            woffUrl = fontRoot + "/assets/fonts/atlassian-sans/v4/AtlassianSans-latin.woff2";
+            cssUrl = fontRoot + "/assets/font-rules/v6/atlassian-fonts.css";
             if (!document.querySelector("link[href=\"" + fontRoot + "\"]")) {
               appendStyle({
                 rel: 'preconnect',
